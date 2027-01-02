@@ -9,6 +9,10 @@ Auteur : MINKA MI NGUIDJOÏ Thierry Emmanuel, enseignant-chercheur (LIMSI, ENSPY
 
 Pour la plupart des élèves ingénieurs, ce cours est le seul consacré à l'audit, au contrôle interne, à la gestion des risques, à l'audit de sécurité et à l'audit de conformité. Il est autoportant. Il va du cas concret vers la méthode, de la méthode vers la pratique, et de la pratique vers la recherche. Il admet, à côté de OUI et de NON, une troisième réponse : NEK, « connaissance insuffisante », et lit chaque domaine avec trois mesures (conformité µ, incertitude U, entropie H). Trois missions fictives servent de fil rouge : LiZbiZ (logistique, cabinet AUDIX CONSEIL), la BANQUE SANAGA et l'ANPP (Chambre des comptes). Les noms et les montants sont fictifs ; les normes et les textes de loi sont cités d'après leur version officielle.
 
+## Fiches d'évaluation journalières
+
+Après chaque journée de cours, vous composez sur votre ordinateur puis vous remettez vos réponses à l'enseignant. Lisez le mode d'emploi, [en français](application/README.md) ou [in English](application/README_EN.md).
+
 ## Structure du dépôt
 
 Le dépôt est rangé par langue. Chaque dossier de langue a son propre descriptif.
