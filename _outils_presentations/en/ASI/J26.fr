@@ -1,0 +1,92 @@
+1|Jour 26 / 30 · Séance de 2 heures
+2|Auditer la conformité
+3|L'ANPP respecte-t-elle les règles de la dépense ?
+4|Partie IV · Chapitre 25
+5|**On externalise une activité, pas sa responsabilité** ; un prestataire critique se recense et sa dépendance…
+6|**Ce qu'est un Audit de Conformité** ; La Méthode de l'ISSAI 4000
+7|**Le Registre des Obligations** ; Conclure sur la Conformité
+8|**Les Paiements de l'ANPP** ; La Conformité au Droit des Données…
+9|Chapitre 25
+10|Auditer la Conformité
+11|Définir l'audit de conformité, sa relation à trois parties et ses deux niveaux d'assurance.
+12|Conduire un audit de conformité selon l'ISSAI 4000, de la planification au rapport.
+13|Formuler une conclusion ou une opinion de conformité, avec ou sans réserve.
+14|Auditer la conformité au droit des données personnelles.
+15|Assurance raisonnable et assurance limitée
+16|Section 25.1
+17|Assurance
+18|Forme de la conclusion
+19|Tests étendus, preuves suffisantes pour une opinion
+20|« En tous points significatifs, les paiements sont conformes … »
+21|Limitée
+22|Travaux réduits (analyses, entretiens)
+23|« Nous n'avons rien relevé qui nous porte à croire que les paiements ne sont pas conformes … »
+24|Définition · Section 25.1
+25|évaluation indépendante de la mesure dans laquelle un objet (une activité, des opérations, des informations) respecte, en tous points significatifs, les critères qui lui sont applicables : lois, règlements, contrats, règles internes.
+26|Les phases de l'audit de conformité (d'après l'ISSAI 4000 et l'IDI)
+27|Section 25.2
+28|Étapes
+29|Outil du cours
+30|Comprendre l'entité et son contrôle interne ; identifier l'objet et les critères…
+31|Lettre de mission, registre des obligations, décomposition, fiches d'assertion
+32|Recueillir les preuves (tests sur échantillon ou sur population) ; évaluer les écarts
+33|Cotation OUI, NON, NEK ; papiers de travail
+34|Conclusion ou opinion ; constats ; réponses de la partie responsable ; recommandations
+35|Lecture µ, U, H ; observation en sept éléments
+36|Seuil de signification
+37|Définition · Section 25.2
+38|niveau au-delà duquel une non-conformité, seule ou cumulée, influencerait la décision des utilisateurs prévus. Il peut être quantitatif (un montant) ou qualitatif (une infraction grave est significative quel que soit son montant).
+39|Formes de conclusion de conformité et lecture du cours
+40|Section 25.4
+41|Quand
+42|Lecture du cours
+43|Sans réserve
+44|Aucune non-conformité significative
+45|Avec réserve
+46|Non-conformités significatives mais circonscrites, ou limitation d'étendue partielle
+47|Conformité claire avec µ élevé mais des NON significatifs ; ou U localisé
+48|Défavorable
+49|Non-conformités significatives et généralisées
+50|Impossibilité de conclure
+51|Preuves insuffisantes sur une part significative
+52|Domaine opaque (U élevé)
+53|Les Paiements de l'ANPP
+54|Opération MEFOU. La conclusion de M. NJOYA
+55|« Sur la base des travaux réalisés sur un échantillon aléatoire de 40 paiements de l'exercice 2025, et à l'exception des points décrits ci-après, les paiements de l'ANPP sont conformes, en tous points significatifs…
+56|Thèmes d'un audit de conformité au droit des données personnelles (à…
+57|Section 25.6
+58|Inventaire des traitements
+59|Les traitements de données personnelles sont-ils recensés ?
+60|Registre des traitements
+61|Finalité et base
+62|Chaque traitement a-t-il une finalité et un fondement ?
+63|Registre, mentions d'information
+64|Minimisation et durée
+65|Ne collecte-t-on que le nécessaire, pour une durée fixée ?
+66|Formulaires, règles de purge
+67|Sécurité
+68|Les mesures de sécurité sont-elles adaptées au risque ?
+69|Mesures techniques (Chapitre 21)
+70|Droits des personnes
+71|Les demandes d'accès et de rectification sont-elles traitées ?
+72|Registre des demandes
+73|Violations
+74|Les violations sont-elles détectées, notifiées et documentées ?
+75|Registre des violations
+76|La Conformité au Droit des Données Personnelles
+77|Opération LIZBIZ. Les données des clients
+78|**Faits.** LiZbiZ traite les données de 12 000 clients (identité, téléphone, adresses de livraison). Il n'existe aucun registre des traitements ; le portail de suivi présente une faille critique (Chapitre 22)…
+79|**Analyse** (confiance moyenne). Sur les sept thèmes, trois sont manifestement défaillants (inventaire, sécurité, sous-traitants) ; les autres ne peuvent pas être jugés sans registre (NEK)…
+80|**L'audit de conformité** évalue le respect des critères applicables, dans une relation à trois parties…
+81|**La méthode de l'ISSAI 4000** : planification (critères, risques, seuils), exécution (preuves), rapport (conclusion, réponses…
+82|**Le registre des obligations** écrit chaque obligation de façon atomique, avec son propriétaire, son contrôle et sa preuve.
+83|**La conclusion** est sans réserve, avec réserve, défavorable, ou impossible ; les seuils, quantitatif et qualitatif, la fixent.
+84|**NEK mesure la limitation d'étendue** ; on ne projette pas un échantillon sans méthode.
+85|Le seuil
+86|Le total des 40 paiements testés vaut 186 millions de FCFA. Calculez le seuil quantitatif retenu par M. NJOYA. Les 1 424 000 FCFA payés à des agents partis le dépassent-ils ? Pourquoi la réserve est-elle quand même…
+87|Chapitre 25, à relire avec ses exercices
+88|Préparer : chapitre 26
+89|Jour 27 · Études de cas intégratrices
+90|Conduire trois missions complètes : LiZbiZ…
+91|Positionner chaque domaine selon µ, U et H…
+92|Lire une mission dans le temps : second cycle…

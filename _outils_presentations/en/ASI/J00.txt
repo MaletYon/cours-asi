@@ -1,0 +1,107 @@
+1|Course overview · 60 hours
+2|Information Systems\nAudit
+3|Internal control, risk, security and compliance: from the profession to auditology
+4|Course INF3226 · 30 sessions of 2 hours
+5|Contents
+6|This document
+7|**Why this course**: the engineer's only audit course
+8|**The plan**: a prologue, six parts, thirty-one chapters
+9|**Organisation**: 60 hours, ten labs, thirty-two worksheets
+10|**Calendar** of the thirty sessions
+11|**Cases, tools and assessment**
+12|The principle that opens the course
+13|What an organisation does not know about its own systems conditions the quality of the decisions it can take about them.
+14|Vers l'auditologie (A0)
+15|Why this course?
+16|A self-contained course, and the reference treatise of a corpus
+17|What it is
+18|**Audit**, **internal control**, **risk management**, **security** and **compliance** audit
+19|A complete engagement **method**, from the engagement letter to follow-up
+20|A domain-by-domain practice, three **integrative cases**
+21|A **research** programme: auditology (A0, A1 on HAL)
+22|What it is not
+23|A summary of professional standards
+24|Preparation for a certification
+25|A penetration testing course
+26|What follows: **evidence** in courses SEC4031 and SEC4052
+27|A third answer besides YES and NO: **NEK**, not enough knowledge.
+28|The course plan
+29|A prologue, six parts, thirty-one chapters
+30|Part
+31|Chapters
+32|Sessions
+33|Prologue · Forty-five questions
+34|I · Foundations: audit, internal control, risk, fraud
+35|II · Engagement method, from letter to follow-up
+36|III · Standards, frameworks, law, ethics
+37|IV · IS audit practice and integrative cases
+38|V and VI · Advanced challenges; research
+39|How teaching is organised
+40|60 contact hours, personal work outside class
+41|contact sessions
+42|60-minute NDAP SUKULU labs
+43|self-assessment worksheets of 40 questions
+44|running-case engagements: LIZBIZ, SANAGA, MEFOU
+45|Labs and worksheets are done **at home**, outside the 60 hours. Course code: **INF3226**.
+46|The calendar (1/3)
+47|Prologue, Parts I and II · days 1 to 13
+48|Day
+49|Theme
+50|Opening · forty-five questions
+51|Audit, control, assurance; major failures
+52|Internal control; risk; risk management; fraud
+53|Engagement; preparing and planning; decomposing
+54|Collecting evidence; concluding and drafting; following up
+55|The calendar (2/3)
+56|Parts III and IV · days 14 to 27
+57|Standards; frameworks; law; ethics
+58|Governance; applications; projects
+59|ISMS; technical security; penetration tests
+60|Operations and continuity; third parties and cloud; compliance
+61|Integrative case studies
+62|The calendar (3/3)
+63|Parts V and VI · days 28 to 30
+64|Continuous audit and data analysis; auditing AI
+65|From audit to forensic evidence
+66|Auditology; measuring uncertainty; closing
+67|The ten NDAP SUKULU labs
+68|One hour each
+69|Lab
+70|Subject
+71|Risk map of LiZbiZ
+72|Access rights matrix of LiZbiZ
+73|Requested documents and samples
+74|Checking a decomposition of domain D
+75|Measuring, positioning and comparing domains
+76|Compliance of ANPP payments
+77|Substantive tests on data
+78|Infrastructure of the four centres
+79|Continuity of the core system of BANQUE SANAGA
+80|**Synthesis** of the three cases
+81|The tools of the course
+82|What you will meet again at every session
+83|Rate what one knows, and **say what one does not know**.
+84|Compliance, uncertainty, entropy: three measures instead of one rate.
+85|Decomposition
+86|From domain to trace, **under the bound of seven**.
+87|The assertion sheet
+88|Objective, criterion, question, risk, consequence.
+89|The observation
+90|Seven elements, **finding kept apart from analysis**.
+91|The fingerprint
+92|Each extraction has its letter and its SHA-256.
+93|Assessment
+94|Indicative, confirmed at the opening session
+95|Component
+96|Form
+97|Weight
+98|Continuous assessment
+99|In-class exercises, worksheets and NDAP SUKULU labs
+100|Project
+101|An audit modelled on an integrative case
+102|Final examination
+103|Synthesis case: plan, rate, conclude
+104|Day 1 · Forty-five questions
+105|A checklist that fails
+106|Finding, impression, opinion
+107|The three engagements of the course

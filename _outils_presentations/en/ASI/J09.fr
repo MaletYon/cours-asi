@@ -1,0 +1,112 @@
+1|Jour 9 / 30 · Séance de 2 heures
+2|Préparer et planifier la mission
+3|Que faut-il savoir avant d'auditer ?
+4|Partie II · Chapitre 8
+5|**Sept principes** guident l'auditeur selon l'ISO 19011:2018, dont l'approche fondée sur la preuve et…
+6|**La charte d'audit** fonde les pouvoirs et l'indépendance de l'audit…
+7|**Préparer, puis Planifier** ; Les Termes de Référence
+8|**Les Documents Sollicités** ; Prendre Connaissance du Système…
+9|**Évaluer a Priori et Choisir les Zones** ; Rédiger le Plan d'Audit
+10|Préparer et Planifier la Mission
+11|Rédiger les termes de référence d'une mission en répondant à quatre questions : quand, comment, par qui, avec quoi.
+12|Établir la liste des documents sollicités, et coter NEK ou NON un document absent selon le cas.
+13|Prendre connaissance d'un système d'information par couches, par strates documentaires et par niveaux d'interlocuteurs…
+14|Évaluer a priori le contrôle interne par un questionnaire et un test de cheminement.
+15|Travaux préparatoires
+16|Définition · Section 8.1
+17|diligences qui conduisent à la lettre de mission et à la constitution de l'équipe : analyse préalable des risques, termes de référence, ressources.
+18|Planification
+19|diligences qui préparent le terrain à partir de la lettre de mission : prise de connaissance, cartographie préliminaire des risques, décomposition de l'espace d'audit, plan d'audit.
+20|Les quatre questions des termes de référence
+21|Section 8.2
+22|Contenu
+23|Quand ?
+24|Période auditée, durée de la mission
+25|Janvier à avril 2026 ; huit semaines
+26|Comment ?
+27|Type d'audit, objectifs, périmètre, référentiels, points d'attention du commanditaire
+28|Audit d'application (stocks) et audit de sécurité (contrôle d'accès) ; COSO, ISO/IEC 27002
+29|Par qui ?
+30|Profils requis, auditeurs internes ou externes, absence de conflit d'intérêts
+31|Un chef de mission, un auditeur réseau et sécurité, un auditeur données (SQL)
+32|Avec quoi ?
+33|Moyens matériels, accès, budget
+34|Accès en lecture à la base, outil d'analyse de données, déplacements à Garoua et Bafoussam
+35|Les strates documentaires
+36|Section 8.3
+37|Strate
+38|Exemples
+39|Ce qu'ils révèlent
+40|Si absents
+41|1. Stratégique
+42|Schéma directeur, politique de sécurité, plan de continuité…
+43|L'engagement de la direction
+44|Gouvernance informelle, recommandations non suivies
+45|2. Organisationnelle
+46|Organigramme de la DSI, cartographie des applications et des…
+47|Qui fait quoi
+48|Responsabilités floues, cumuls de fonctions
+49|3. Opérationnelle
+50|Journaux d'incidents, de sauvegardes, de traitements ; inventaires
+51|Ce qui se fait réellement
+52|Impossible de distinguer le déclaré du réel
+53|Les Documents Sollicités
+54|Documents sollicités
+55|Sur 21 documents sollicités le 5 mai, au 22 mai et après une relance : 12 sont remis et conformes (OUI), 3 sont remis mais périmés (NON), 6 ne sont pas remis (NEK), dont le plan de continuité et la politique de sécurité.
+56|**Constatation.** µ ≈ 0,57 ; U ≈ 0,29 ; H ≈ 1,38 bit.
+57|**Analyse** (confiance moyenne). Avant tout test, plus d'un quart de l'information de base manque, et deux des documents manquants relèvent de la strate stratégique…
+58|Le SI de LiZbiZ lu en quatre couches
+59|Section 8.4
+60|Couche
+61|Ce qu'on documente
+62|1. Infrastructure
+63|Matériels, réseaux, hébergement, liaisons
+64|Quatre centres de données (Douala, Yaoundé, Garoua, Bafoussam), liaisons avec les douze agences
+65|2. Bases et intergiciels
+66|Systèmes de gestion de bases, interfaces, échanges
+67|Une base centrale, réplication vers les centres régionaux, interface avec la banque
+68|3. Applications
+69|Modules, paramétrages, contrôles automatisés
+70|Application intégrée : achats, stocks, ventes, comptabilité ; tableur parallèle à Garoua
+71|4. Données et accès
+72|Profils, droits, journaux, conservation
+73|Environ 150 comptes, matrice des droits, journaux d'administration non protégés
+74|Prise de connaissance
+75|Définition · Section 8.4
+76|ensemble des diligences par lesquelles l'auditeur acquiert, avant le terrain, une compréhension suffisante de l'organisation, de son système d'information, de ses processus et de ses risques pour définir un programme de travail pertinent…
+77|Évaluer a Priori et Choisir les Zones
+78|Opération LIZBIZ. Un cheminement de réception
+79|**Faits.** L'auditeur suit la commande CA-2026-0412 (200 ordinateurs portables, Douala) : bon de commande validé par le DAF le 6 février ; réception saisie par M…
+80|**Constatation.** Le rapprochement automatique commande, réception, facture existe et a fonctionné sur cette opération. En revanche, M…
+81|**Analyse.** Le contrôle de rapprochement est bien conçu et sera testé en efficacité ; le contrôle des ajustements, absent, est déjà un constat (Chapitre 6).
+82|Programme de travail de la mission LiZbiZ (extrait)
+83|Section 8.6
+84|Zone
+85|Tests principaux
+86|Stocks
+87|Ajustements par magasinier et par jour ; rapprochement réceptions et…
+88|Population complète (requêtes) ; inventaire sur 4 sites
+89|Auditeur données
+90|Domaine D
+91|Cycle de vie des comptes, revue des droits, comptes à privilèges…
+92|31 départs (population) ; 25 comptes à privilèges
+93|Auditeur sécurité
+94|Garoua
+95|Rapprochement tableur et application ; entretien du chef d'agence
+96|Toute l'année 2025
+97|Paiements (ajouté)
+98|Paiements sous le seuil, RIB partagés
+99|Population complète
+100|**La préparation produit la lettre de mission ; la planification l'exploite.**
+101|**Les termes de référence** répondent à quatre questions : quand, comment, par qui, avec quoi ; un objectif d'audit se vérifie.
+102|**Les documents se lisent par strates** : stratégique, organisationnelle, opérationnelle…
+103|**Un document absent** est coté NEK si l'on ne sait pas s'il existe, NON si son absence est établie alors que le critère l'exige.
+104|**La prise de connaissance** lit le SI en quatre couches, interroge par niveaux, et fait décrire plutôt que confirmer.
+105|Écrire des objectifs
+106|Réécrivez en objectifs vérifiables : (a) « Auditer la paie de l'ANPP » ; (b) « Voir si la banque est sécurisée » ; (c) « Contrôler le prestataire DIGICORE ».
+107|Chapitre 8, à relire avec ses exercices
+108|Préparer : chapitre 9
+109|Jour 10 · Décomposer l'espace d'audit
+110|Justifier la décomposition de l'espace d'audit par les limites de la…
+111|Décomposer un domaine selon le gabarit canonique à huit niveaux…
+112|Rédiger la fiche d'assertion d'un contrôle à plusieurs critères…

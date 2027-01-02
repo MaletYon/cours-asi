@@ -1,0 +1,414 @@
+% ============================================================================
+% File     : en/partie5/P05_C28_auditer_ia.tex
+% Title    : Auditing Artificial Intelligence, Auditing with It
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% Basis    : ACSI C20, taken up and developed for INF3226
+% ============================================================================
+% Sources: GCI course (MSN-2S3-MSI03), chapter 19 (AI governance, six risks,
+% impact ratio and 0.8 threshold presented as a signal without legal value in
+% Cameroon); ISO/IEC 42001:2023; NIST AI RMF 1.0 (four functions); UNESCO
+% Recommendation (2021); article A0 (hal-05701007), section "The challenge of
+% generative AI": cross-cutting tool for operationalising the pillars, not a
+% sixth pillar, revisable position. The "judicial evidence" section of ACSI
+% C20 is developed in Chapter 29. BANQUE SANAGA's microcredit scoring model:
+% built for this chapter.
+% ============================================================================
+
+\chapter{Auditing Artificial Intelligence, Auditing with It}
+\label{chap:audit-ia}
+\chaptermark{Auditing AI}
+
+\epigraph{%
+    ``A model that decides must be auditable.\\
+    A model that helps the auditor decides nothing.''%
+}{Course rule}
+
+\niveauChapitre{Expert}{%
+    Mastery of Chapter~\ref{chap:audit-continu} (data analysis) and of
+    Chapter~\ref{chap:audit-projets} (changes, release to production)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Identify, from the auditor's point of view, the risks of an AI system:
+          bias, explainability, drift.
+    \item Build the audit programme of a model, and measure a bias.
+    \item Assess the contribution and limits of generative AI in the engagement, and
+          set its rules of use.
+    \item Situate the AI frameworks: ISO/IEC~42001, NIST AI RMF, and the European AI
+          regulation as an example of regulation.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: who audits the machine, and with what?}
+% ============================================================================
+
+Since 2025, BANQUE SANAGA's branches have granted microcredit with the help of a
+scoring model provided by a service provider. The audit committee is worried:
+rejections seem more frequent in certain regions, and the default rate is rising. It
+asks Mrs~EKAMBI to audit the model.
+
+At LiZbiZ, a junior auditor of AUDIX CONSEIL summarised the company's forty
+procedures with a generative AI assistant.
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item What AI changes for the auditor (section~\ref{sec:c28-risques}).
+    \item The audit programme of a model (section~\ref{sec:c28-programme}).
+    \item Auditing with generative AI (section~\ref{sec:c28-avec}).
+\end{enumerate}
+
+\separateur
+
+% ============================================================================
+\section{What AI Changes for the Auditor}
+\label{sec:c28-risques}
+% ============================================================================
+
+The GCI course (MSN-2S3-MSI03, chapter~19) presents AI governance: its three traits
+(a system that learns from data, explains itself poorly and evolves), its six risks
+and its reference frameworks. The auditor draws three consequences from it.
+
+\begin{itemize}
+    \item \textbf{The rules are not written}: in a conventional application, the
+          criterion is in the code (a threshold, a calculation). In a model, it is
+          learned. The auditor does not read the rule; he observes the decisions.
+    \item \textbf{Control moves to data and monitoring}: provenance and
+          representativeness of training data, measurement of gaps between groups,
+          monitoring of performance in production.
+    \item \textbf{Each retraining is a change}: a retrained model is a new model,
+          which falls under change management and a new validation
+          (Chapter~\ref{chap:audit-projets}).
+\end{itemize}
+
+\begin{tableaucours}{L{3.6cm}L{2.0cm}L{6.6cm}}{%
+    \tableauHeader{Reference} &
+    \tableauHeader{Nature} &
+    \tableauHeader{Use for the auditor}
+}
+ISO/IEC 42001 (2023) & Certifiable standard & Requirements of an AI management system:
+criteria for an ISMS-type audit (Chapter~\ref{chap:audit-smsi})~\cite{iso42001_2023} \\
+NIST AI RMF 1.0 (2023) & Framework & Four functions: govern, map, measure, manage;
+a decomposition template~\cite{nist2023airmf} \\
+UNESCO (2021) & Recommendation & Principles: fairness, transparency and
+explainability, accountability, human oversight~\cite{unesco2021ethique} \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{28.1}{Three references for auditing an AI system}
+
+% ============================================================================
+\section{The Audit Programme of a Model}
+\label{sec:c28-programme}
+% ============================================================================
+
+\subsection{Five sub-domains}
+
+\begin{tableaucours}{cL{2.8cm}L{5.6cm}L{2.6cm}}{%
+    \tableauHeader{Code} &
+    \tableauHeader{Sub-domain} &
+    \tableauHeader{Controls} &
+    \tableauHeader{AI RMF}
+}
+AI.1 & Governance & Inventory of models; designated business owner; approval before
+use & Govern \\
+AI.2 & Data & Documented provenance and representativeness; lawfulness of processing
+(Law No.~2024/017, Chapter~\ref{chap:droit}) & Map \\
+AI.3 & Design and validation & Validation by a team independent of the designer;
+decision grounds communicable to the person concerned & Measure \\
+AI.4 & Bias and fairness & Periodic measurement of gaps between groups; review of
+variables correlated with a protected group & Measure \\
+AI.5 & Operation and drift & Performance monitored in production; retraining subject
+to change management; human recourse & Manage \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{28.2}{Decomposition of the audit of an AI system}
+
+\subsection{Measuring a bias, measuring a drift}
+
+The GCI course defines the \emph{impact ratio}: the rate of favourable decisions of
+the least favoured group, divided by that of the most favoured group. A practice
+stemming from United States employment law treats a ratio below~0.8 as suspect; this
+threshold has no legal value in Cameroon, it serves as a warning signal. Drift is
+measured by comparing the performance expected at validation with the performance
+observed in production.
+
+\begin{boxscenario}{Operation SANAGA. The scoring model}
+\textbf{The auditor's tests} on the 6,240~microcredit applications of the first half
+of~2026 (traced extract, Chapter~\ref{chap:preuve}).
+
+\medskip
+\textbf{Bias.} Acceptance rate of 42~\% in the branches of the North, against 70~\%
+in those of the Littoral: impact ratio $= 0.42 / 0.70 = 0.60$, below the warning
+threshold. Among the model's variables is the branch of filing, correlated with the
+region.
+
+\medskip
+\textbf{Drift.} The validation file expected a default rate of 6~\%; it reaches
+11~\% on loans granted since January. The model was retrained in December~2025 by the
+provider, without going through the bank's change management.
+
+\medskip
+\textbf{Analysis} (medium confidence). The gap between regions may partly reflect
+real differences in risk; only an analysis at equal risk, without the ``branch''
+variable, will allow a conclusion. The drift is established, and coincides with an
+uncontrolled retraining.
+\end{boxscenario}
+
+\begin{boxlecture}{Scoring model, SANAGA}
+Ten controls, two per sub-domain:
+
+\medskip
+\begin{tableaucours}{L{7.0cm}c}{%
+    \tableauHeader{Control} &
+    \tableauHeader{Rating}
+}
+AI.1 Model entered in the inventory & \OUI{} \\
+AI.1 Designated business owner & \NON{} \\
+AI.2 Data provenance documented & \OUI{} \\
+AI.2 Lawfulness of processing analysed & \NEK{} \\
+AI.3 Validation independent of the designer & \NON{} \\
+AI.3 Grounds for rejection communicated to the customer & \NON{} \\
+AI.4 Gaps between regions measured periodically & \NON{} \\
+AI.4 Correlated variables reviewed & \NEK{} \\
+AI.5 Default rate monitored every month & \OUI{} \\
+AI.5 Retraining subject to change management & \NON{} \\
+\end{tableaucours}
+
+\medskip
+\textbf{Finding.} $\mu = 0.30$; $U = 0.20$; $H \approx 1.49$~bits.
+
+\medskip
+\textbf{Analysis} (medium confidence). Opaque non-compliance: the bank monitors the
+default rate, but does not govern the model. The two \NEK{} concern documents the
+provider did not hand over; without a right to audit in the contract
+(Chapter~\ref{chap:audit-tiers}), the bank cannot obtain them alone. Recommendation:
+suspend the ``branch'' variable pending the analysis at equal risk, and subject every
+retraining to change management.
+
+\medskip
+\hfill\lecture{0.30}{0.20}{1.49}
+\end{boxlecture}
+
+% ============================================================================
+\section{An Example of AI Regulation}
+\label{sec:c28-regulation}
+% ============================================================================
+
+At the time of writing, Cameroon has no law specific to AI; automated decisions
+affecting persons fall notably under Law No.~2024/017 on personal data (to be
+verified). The European Union adopted in 2024 a regulation on artificial
+intelligence~\cite{ue2024aiact}, which illustrates a risk-based approach: certain
+practices are prohibited, ``high-risk'' systems (for example assessing the
+creditworthiness of persons) are subject to requirements of risk management, data
+quality, documentation, transparency and human oversight.
+
+\begin{boxinfo}
+\textbf{Why the Cameroonian auditor takes an interest.} BANQUE SANAGA's microcredit
+scoring model would be, in the European Union, a high-risk system. Without legal value
+in Cameroon, the regulation's requirements provide a mature list of criteria, which
+the auditor may propose as a voluntary framework, declaring it as such in the audit
+plan.
+\end{boxinfo}
+
+% ============================================================================
+\section{Auditing with Generative AI}
+\label{sec:c28-avec}
+% ============================================================================
+
+\subsection{A cross-cutting tool}
+
+Article A0 proposes treating generative AI as a \emph{cross-cutting tool} serving the
+pillars of auditology, and not as a sixth pillar: it increases the auditor's
+processing capacity and the rate of information reaching him, without changing the
+nature of what he seeks. The article holds this position to be revisable: the arrival
+of hybrid agents, human and artificial, is an open research
+subject~\cite{minka2026auditologie}.
+
+\begin{tableaucours}{L{3.4cm}L{4.4cm}L{4.4cm}}{%
+    \tableauHeader{Use} &
+    \tableauHeader{Contribution} &
+    \tableauHeader{Limit}
+}
+Summarising procedures & Saves time in getting acquainted & Invented statements; lost
+nuances \\
+Proposing SQL queries & Speeds up data tests & Wrong but plausible query; to be
+checked on a known case \\
+Writing drafts & Structure, style & Mixes finding and analysis; hasty
+characterisation \\
+Classifying tickets, comments & Handles large volumes & Classification not
+reproducible from one run to another \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{28.3}{Uses of generative AI in the engagement}
+
+\begin{boxscenario}{Operation LIZBIZ. The automatic summary}
+\textbf{Facts.} AUDIX CONSEIL checks, procedure in hand, 40~statements drawn from the
+summary produced by the assistant: 34 are accurate, 4 inaccurate, 2 unverifiable. One
+of the inaccuracies states that rights are reviewed every quarter; the procedure
+provides for an annual review.
+
+\medskip
+\textbf{Analysis} (high confidence). An auditor who had taken up the summary would
+have rated \OUI{} a control that does not exist. A statement by the assistant has the
+value of an oral declaration: at best, a lead (Chapter~\ref{chap:preuve}).
+\end{boxscenario}
+
+\begin{boxmetier}{IS auditor}
+\textbf{Using generative AI in an engagement}
+\begin{enumerate}
+    \item Submit no engagement data to an external service without the client's
+          written agreement: the auditor's secrecy (Chapter~\ref{chap:droit}) also
+          applies to what is sent to a tool.
+    \item Treat each output as a lead: every statement is checked on the source
+          document before being rated.
+    \item Test any proposed query or formula on a case whose result is known.
+    \item Record in the file the tool, its version, the request and the use made of
+          the result.
+    \item Never lift a \NEK{} on the strength of a tool output.
+\end{enumerate}
+\end{boxmetier}
+
+\begin{boxmetier}{Risk manager}
+\textbf{Keeping the inventory of AI models}
+\begin{enumerate}
+    \item List every model used in a decision affecting customers, employees or
+          accounts.
+    \item For each: business owner, supplier, data used, date of the last validation
+          and last retraining.
+    \item Rate each model on the common risk scale.
+    \item Require, in the contract of every model supplier, the right to audit and the
+          handing over of the validation file.
+\end{enumerate}
+\end{boxmetier}
+
+% ============================================================================
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{In a model, the rule is learned}: the auditor observes decisions,
+          data and monitoring.
+    \item \textbf{Five sub-domains}: governance, data, design and validation, bias and
+          fairness, operation and drift.
+    \item \textbf{The impact ratio} signals a bias without proving it; drift compares
+          expected and observed; a retraining is a change.
+    \item \textbf{Generative AI is a cross-cutting tool} (A0): its outputs are leads,
+          never evidence, and no engagement data is entrusted to it without
+          agreement.
+    \item \textbf{AI frameworks} (ISO/IEC~42001, NIST AI RMF) provide the criteria; an
+          AI regulation, such as the European one, classifies systems by level of
+          risk.
+\end{itemize}
+\end{boxresume}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~28.1. Attaching controls \niveaubase}]
+Attach each control to a sub-domain (AI.1 to AI.5).
+\begin{enumerate}[(a)]
+    \item A rejected customer may ask for his file to be examined by an employee.
+    \item The model was validated by a team that did not build it.
+    \item The training data cover the ten regions.
+    \item Each model has an owner within the business.
+    \item The acceptance rate is compared between regions every quarter.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~28.2. Bias and drift \niveaumoyen}]
+Over the second half-year, BANQUE SANAGA's model accepts 48~\% of applications in the
+North and 64~\% in the Littoral; the observed default rate is 9~\%.
+\begin{enumerate}[(a)]
+    \item Compute the impact ratio and compare it with the first half-year.
+    \item Can one conclude that the bias has disappeared? What else is needed?
+    \item Has the drift been corrected? Justify.
+    \item Which ratings of the ten controls would you change, and why?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~28.3. A charter for generative AI use \niveauexpert}]
+AUDIX CONSEIL wants a charter for the use of generative AI by its auditors.
+\begin{enumerate}[(a)]
+    \item Write its rules, drawing on the box ``Using generative AI in an
+          engagement''.
+    \item Which sections of Law No.~2010/012 underlie the rule on data entrusted to
+          an external service?
+    \item How can a ticket classification produced by a generative model be made
+          reproducible?
+    \item Discuss A0's position: is generative AI a tool, or does it change the
+          nature of the auditor?
+\end{enumerate}
+\end{boxexo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~28.4. The AI RMF functions \niveaubase}]
+Attach to the functions of the NIST AI RMF (govern, map, measure, manage): (a) the
+inventory of models; (b) computing the impact ratio; (c) the decision to suspend a
+drifting model; (d) designating a business owner.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~28.5. Drift \niveaumoyen}]
+BANQUE SANAGA's model expected 6~\% default; 11~\% is observed. Write the finding and
+the assertion sheet of the control ``model performance is monitored and deviations
+trigger a review''.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~28.6. Retraining \niveaumoyen}]
+The model was retrained in December~2025 outside change management. Why is this a
+finding? To which chapter of the course does the missing control belong?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~28.7. A suspect variable \niveaumoyen}]
+The ``branch'' variable is among the model's inputs. Explain how it can produce a
+regional bias without the region being a variable of the model, and what the auditor
+asks the supplier.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~28.8. A summary to verify \niveaumoyen}]
+Of 40~statements in the automatic summary of LiZbiZ's procedures, 34 are accurate,
+4 false and 2 unverifiable. Read this result with $\mu$, $U$ and $H$, and say what it
+implies for the use of the summary in the engagement.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~28.9. A voluntary framework \niveauexpert}]
+Propose, from the requirements for a high-risk system in the European regulation,
+five audit criteria for BANQUE SANAGA's scoring model, with their evidence. How do
+you declare it in the audit plan?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~28.10. Suspend the model? \niveauexpert}]
+The audit committee asks whether the model should be suspended. Write Mrs~EKAMBI's
+answer, separating what the audit establishes, what it cannot establish, and what
+belongs to management's decision.
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: say what AI changes for the auditor; decompose
+the audit of a model into five sub-domains; compute an impact ratio; spot a drift; set
+the rules of use of generative AI in an engagement; cite two AI frameworks.
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item ISO/IEC~42001:2023~\cite{iso42001_2023}.
+    \item NIST, AI RMF~1.0~\cite{nist2023airmf}.
+    \item Regulation (EU) 2024/1689~\cite{ue2024aiact}.
+    \item UNESCO, Recommendation on the Ethics of AI~\cite{unesco2021ethique}.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} Audit findings may one day become exhibits in judicial
+proceedings: those of LiZbiZ already interest the public prosecutor.
+Chapter~\ref{chap:audit-preuve} shows how an audit finding becomes evidence.
+\end{boxinfo}

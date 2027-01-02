@@ -1,0 +1,117 @@
+1|Jour 7 / 30 · Séance de 2 heures
+2|La fraude dans et par les SI
+3|Erreur ou fraude ?
+4|Partie I · Chapitre 6
+5|**Le processus ISO 31000** : contexte, appréciation (identifier, analyser, évaluer), traitement…
+6|**La cartographie** montre les priorités ; le plan de traitement les transforme en actions datées et…
+7|**Définir la Fraude** ; Pourquoi la Fraude Survient
+8|**Les Schémas de Fraude Assistés par…** ; Le Dispositif Anti-Fraude
+9|**Repérer la Fraude dans les Données** ; La Loi de Benford
+10|**Repérer la Dissimulation dans les Réponses** ; De l'Audit à l'Enquête
+11|Chapitre 6
+12|La Fraude dans et par les Systèmes d'Information
+13|Définir la fraude, la distinguer de l'erreur, et en classer les formes.
+14|Expliquer le triangle et le losange de la fraude, et les relier à l'interaction stratégique entre auditeur et audité.
+15|Classer les schémas de fraude assistés par l'informatique et leurs signaux dans les données.
+16|Écrire les requêtes de détection des principaux schémas et appliquer la loi de Benford, en connaissant ses limites.
+17|Concevoir un dispositif de gestion du risque de fraude selon le guide du COSO et de l'ACFE.
+18|Trois familles de fraude (classification usuelle de la profession)
+19|Section 6.1
+20|Détournement d'actifs
+21|Appropriation de biens ou de fonds de l'organisation
+22|Vol de marchandises masqué par un ajustement de stock
+23|Corruption
+24|Usage de sa fonction pour obtenir un avantage indu, souvent avec un tiers
+25|Commission versée par un transporteur pour être retenu
+26|Fraude à l'information financière
+27|Présentation trompeuse des états financiers
+28|Stock surévalué pour améliorer le résultat
+29|Fraude
+30|Définition · Section 6.1
+31|acte intentionnel, commis par une ou plusieurs personnes de l'organisation ou extérieures à elle, qui recourt à la tromperie pour obtenir un avantage indu ou causer un préjudice.
+32|Erreur
+33|inexactitude non intentionnelle (faute de saisie, mauvaise interprétation d'une règle, panne).
+34|Pourquoi la Fraude Survient
+35|Section 6.2
+36|Dans les années 1950, le criminologue Donald Cressey étudie des personnes condamnées pour détournement de fonds.
+37|L'auditeur et le contrôleur interne n'ont guère de prise sur la pression ni sur la rationalisation.
+38|L'auditologie pose que l'auditeur et l'audité poursuivent des intérêts distincts, et que leurs actions se comprennent comme des coups dans un jeu à…
+39|Schémas de fraude et signaux
+40|Section 6.3
+41|Schéma
+42|Vulnérabilité exploitée
+43|Signal dans les données
+44|Fournisseur fictif
+45|Cumul création du fournisseur et paiement
+46|Séparation des tâches, validation des nouveaux fournisseurs
+47|Coordonnées bancaires partagées avec un salarié, absence d'adresse
+48|Modification des coordonnées bancaires
+49|Données de référence modifiables sans validation
+50|Double validation, journal des modifications
+51|Changement de RIB suivi d'un paiement dans les jours suivants
+52|Fausse réception
+53|Cumul commande et réception
+54|Réception confirmée par une personne distincte
+55|Réception sans bon de transport, à l'heure de fermeture
+56|Ajustement de stock
+57|Cumul réception et ajustement
+58|Validation au-delà d'un seuil
+59|Ajustements concentrés en fin de mois, sans pièce
+60|Fractionnement
+61|Seuil de validation connu
+62|Contrôle des cumuls par fournisseur
+63|Paiements juste sous le seuil, répétés
+64|Compte dormant
+65|Comptes d'agents partis non désactivés
+66|Revue périodique des comptes
+67|Connexion après la date de départ
+68|Les cinq volets de la gestion du risque de fraude (d'après COSO et…
+69|Section 6.4
+70|Volet
+71|Contenu (reformulé)
+72|Gouvernance
+73|Une politique écrite de gestion du risque de fraude, portée par l'organe de gouvernance et la…
+74|Évaluation
+75|Une évaluation régulière et complète du risque de fraude, schéma par schéma
+76|Activités de contrôle
+77|Des contrôles préventifs et détectifs choisis pour les schémas identifiés
+78|Investigation et correction
+79|Un dispositif de signalement et une approche coordonnée des investigations et des mesures…
+80|Pilotage
+81|Des évaluations qui vérifient que les cinq volets fonctionnent…
+82|Repérer la Fraude dans les Données
+83|Opération LIZBIZ. Ce que disent les données
+84|**Tests réalisés** par AUDIX CONSEIL sur les extractions de l'application intégrée, pour 2025 et le premier trimestre 2026.
+85|**Constatation 1.** Le fournisseur « TRANSLOG SERVICES », créé en mars 2025 par Mme OWONA, a reçu 23 paiements de 4,9 millions FCFA chacun, soit 112,7 millions FCFA. Le seuil de double validation est de 5 millions…
+86|**Constatation 2.** À l'entrepôt de Douala, les ajustements négatifs de stock saisis par M. FOUDA s'élèvent à 148 millions FCFA, dont 71 % le dernier jour ouvré du mois. Aucun n'est appuyé par un procès-verbal d'inventaire.
+87|La Loi de Benford
+88|Section 6.6
+89|Chiffre
+90|Observés
+91|Part observée
+92|Part attendue
+93|Opération LIZBIZ. Le test du premier chiffre
+94|**Données.** Les 4 812 paiements fournisseurs de 2025 (fichier paiements_fournisseurs_2025.csv).
+95|**Constatation.** Khi-deux à 8 degrés de liberté : 10,4, inférieur à la valeur critique de 15,5 au seuil de 5 % ; écart absolu moyen (MAD) : 0,0035. La distribution est conforme à la loi de Benford.
+96|**Test des deux premiers chiffres.** Les montants commençant par « 49 » sont 60, pour 42,2 attendus. L'écart réduit vaut environ (60 - 42,2)/42,2 ≈ 2,7 : il est significatif, alors que la distribution globale reste conforme.
+97|Repérer la Dissimulation dans les Réponses
+98|Entrepôt de Douala
+99|Les mêmes dix questions sur la gestion du stock de Douala sont posées aux mêmes deux responsables, d'abord en auto-évaluation écrite, puis en entretien formel, après la découverte des ajustements.
+100|**Constatation.** Le taux de NEK passe de 5 % à 40 % lorsque l'enjeu augmente, pour les mêmes personnes et les mêmes questions.
+101|**Analyse** (confiance faible à moyenne). Une ignorance sincère ne devrait pas dépendre du contexte. Ce déplacement est un signal d'usage stratégique de NEK, pas une preuve : d'autres explications sont possibles…
+102|**La fraude est intentionnelle et se dissimule** ; c'est ce qui la distingue de l'erreur et ce qui lui donne des schémas…
+103|**Le triangle de la fraude** : pression, opportunité, rationalisation ; le losange y ajoute la capacité…
+104|**Les schémas assistés par l'informatique** exploitent des cumuls de droits, des données de référence non protégées…
+105|**La loi de Benford** oriente : le test des deux premiers chiffres est plus fin que celui du premier ; aucun des deux ne prouve.
+106|**Un programme anti-fraude** a cinq volets : gouvernance, évaluation, contrôles, investigation et correction, pilotage.
+107|Le triangle de TRANSLOG SERVICES
+108|Reprenez la constatation 1 de la section 6.5.
+109|Identifiez l'élément du losange de la fraude sur lequel LiZbiZ peut agir, et les contrôles correspondants.
+110|Rédigez la constatation de façon factuelle, sans qualification pénale.
+111|Proposez deux tests complémentaires qui confirmeraient ou infirmeraient le caractère fictif du fournisseur.
+112|Chapitre 6, à relire avec ses exercices
+113|Préparer : chapitre 7
+114|Jour 8 · La mission d'audit : principes et cycle
+115|Énoncer les sept principes de l'audit selon l'ISO 19011:2018 et les…
+116|Rédiger les rubriques d'une charte d'audit et d'une lettre de mission.
+117|Répartir les rôles dans une équipe d'audit et organiser la…

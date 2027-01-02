@@ -1,0 +1,450 @@
+% ============================================================================
+% File     : en/partie4/P04_C24_audit_tiers_nuage.tex
+% Title    : Auditing Third Parties and the Cloud
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% ============================================================================
+% Basis: ACSI C17 (service providers and cloud section; DIGICORE contract,
+% eight clauses 4/3/1) and ACSI C10 (DIGICORE's type 1 ISAE 3402 report:
+% 12 controls rated NEK, mu 0, U 1, H 0).
+% Sources: IAASB ISAE 3402; NIST SP 800-145 (definition of cloud
+% computing); ISO/IEC 27017:2015 and 27018:2019 (controls for the cloud and
+% personal data in the cloud); Cloud Security Alliance, Cloud Controls
+% Matrix v4; Law No. 2024/017 (personal data, to be checked in the Official
+% Gazette); COBAC R-2016/04.
+% New facts (LiZbiZ): operations provider for Garoua and Bafoussam since
+% September 2026 (cause of the rise in U of domain E).
+% Answer keys: corriges/Corr_C24.tex.
+% ============================================================================
+
+\chapter{Auditing Third Parties and the Cloud}
+\label{chap:audit-tiers}
+\chaptermark{Third parties and cloud}
+
+\epigraph{%
+    ``One outsources an activity.\\
+    One never outsources one's responsibility.''%
+}{Principle of outsourcing}
+
+\niveauChapitre{Intermediate}{%
+    Mastery of Chapters~\ref{chap:normes} (ISAE~3402),
+    \ref{chap:audit-smsi} (ISMS) and~\ref{chap:audit-continuite} (continuity)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Identify critical service providers and assess dependency.
+    \item Audit a service contract clause by clause.
+    \item Use an ISAE~3402 type~1 or~2 report, and its complementary controls.
+    \item Define the cloud service models and allocate responsibilities between
+          provider and client.
+    \item Verify data location and reversibility.
+    \item Keep a register of critical service providers.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: how does one audit what one cannot see?}
+% ============================================================================
+
+BANQUE SANAGA's core system is operated by DIGICORE AFRIQUE. Its e-mail has been a
+cloud service since 2025. At LiZbiZ, the Garoua and Bafoussam centres have been
+operated by a local provider since September~2026, and the uncertainty of the
+Operations domain has risen accordingly (Chapter~\ref{chap:suivi}). In all three
+cases, the auditor cannot enter the provider's premises and does not read its logs.
+How can one conclude?
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item Critical providers and dependency (section~\ref{sec:c24-critiques}).
+    \item Auditing a contract (section~\ref{sec:c24-contrat}).
+    \item Assurance reports (section~\ref{sec:c24-isae}).
+    \item The cloud and shared responsibility (section~\ref{sec:c24-nuage}).
+    \item Data location and reversibility (section~\ref{sec:c24-donnees}).
+\end{enumerate}
+
+\separateur
+
+% ============================================================================
+\section{Critical Providers}
+\label{sec:c24-critiques}
+% ============================================================================
+
+\subsection{Identifying them}
+
+\begin{boxdef}
+\termecle{Critical service provider}\index{critical service provider}: a provider
+whose failure would interrupt a critical service of the organisation, or expose
+sensitive data, beyond the risk appetite.
+\end{boxdef}
+
+For a CEMAC bank, the outsourcing of an essential activity remains covered by the
+internal control arrangements required by COBAC~\cite{cobac2016r04}: a provider's
+operational risk is a risk of the bank.
+
+\subsection{Assessing dependency}
+
+\begin{tableaucours}{L{3.2cm}L{4.8cm}L{4.2cm}}{%
+    \tableauHeader{Question} &
+    \tableauHeader{What it reveals} &
+    \tableauHeader{Example (SANAGA)}
+}
+Which service depends on it? & The impact of a failure & Core system: all
+activity \\
+Is there an alternative? & The possibility of switching & No known alternative \\
+In how long? & The duration of dependency & More than 12~months for a new
+provider \\
+Does the provider subcontract? & The real chain of actors & Unknown (clause
+absent) \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{24.1}{Assessing dependency on a service provider}
+
+% ============================================================================
+\section{Auditing a Contract}
+\label{sec:c24-contrat}
+% ============================================================================
+
+\subsection{The clauses}
+
+\begin{tableaucours}{L{4.0cm}L{8.2cm}}{%
+    \tableauHeader{Clause} &
+    \tableauHeader{What the auditor checks}
+}
+Service levels & Availability, deadlines, RTO and RPO aligned with the
+organisation's; measurement defined; penalties applied \\
+Right to audit & The organisation, its auditor and its regulator may audit the
+provider, or obtain an equivalent assurance report \\
+Security and incidents & Required controls; notification of incidents within a set
+time \\
+Data location & Known storage location, compatible with the personal data law
+(Chapter~\ref{chap:droit}) \\
+Further subcontracting & Use of other providers subject to agreement \\
+Reversibility & Return of data in a usable format, and exit assistance \\
+Provider's continuity & Tested continuity plan, whose results are communicated \\
+Confidentiality & Undertaking by the provider and its staff \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{24.2}{Clauses to audit in a service or cloud contract}
+
+\begin{boxscenario}{Operation SANAGA. The DIGICORE AFRIQUE contract}
+\textbf{Facts.} Mrs~EKAMBI reads the core system maintenance contract concluded with
+DIGICORE AFRIQUE. It provides for service levels and penalties, a confidentiality
+clause, data location in Douala and a provider continuity plan. It provides neither
+a right to audit, nor reversibility, nor any framework for further subcontracting.
+The annex on incident notification, referred to by the contract, was not provided.
+
+\medskip
+\textbf{Rating} of the eight clauses: 4~\OUI{}, 3~\NON{}, 1~\NEK{}.
+
+\medskip
+\textbf{Analysis} (high confidence). Without a right to audit, the bank depends on
+the report the provider chooses to produce: a type~1
+(section~\ref{sec:c24-isae}). Without reversibility, it cannot change provider
+without risk. The recommendation concerns an amendment, to be negotiated before
+renewal.
+\end{boxscenario}
+
+\begin{boxalert}
+\textbf{Typical violation.} Rating the service level clause \OUI{} because it
+exists, without checking that penalties were applied during the outage.
+
+\smallskip
+\textbf{Rule:} a clause is judged on its design (does it exist, is it measurable?)
+then on its execution (was it applied when it should have been?). After 72.5~hours of
+outage, the absence of any penalty claimed is a finding.
+\end{boxalert}
+
+% ============================================================================
+\section{Assurance Reports}
+\label{sec:c24-isae}
+% ============================================================================
+
+\subsection{Type 1 and type 2}
+
+A provider serving many clients cannot host each one's auditor. It has an
+independent auditor prepare a report on its own controls, under
+ISAE~3402~\cite{iaasb2011isae3402} (Chapter~\ref{chap:normes}).
+
+\begin{tableaucours}{L{2.4cm}L{5.0cm}L{4.8cm}}{%
+    \tableauHeader{Type} &
+    \tableauHeader{What it attests} &
+    \tableauHeader{Use for the client's auditor}
+}
+Type~1 & The description of controls and their design, at a date & Understand the
+arrangements; does not allow effectiveness to be rated \\
+Type~2 & Design and effectiveness of controls over a period (often 6 to 12 months) &
+Rate effectiveness over the period covered, subject to the exceptions reported \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{24.3}{ISAE~3402 type~1 and type~2 reports}
+
+\begin{boxlecture}{DIGICORE AFRIQUE's type 1 report}
+The report describes twelve controls and attests their design as at
+31~December~2025. It tests no execution.
+
+\medskip
+\textbf{Finding.} For the question ``did the control operate in 2026?'', the twelve
+controls are \NEK{}: $\mu = 0$; $U = 1$; $H = 0$.
+
+\medskip
+\textbf{Analysis} (high confidence). This is the limiting case of unanimous
+ignorance (Chapter~\ref{chap:conclure}): zero entropy reflects no certainty at all,
+but the complete absence of information on effectiveness. The bank must obtain a
+type~2 report, or a right to audit.
+
+\medskip
+\hfill\lecture{0.00}{1.00}{0.00}
+\end{boxlecture}
+
+\subsection{Complementary controls}
+
+Every ISAE~3402 report assumes that the client exercises certain controls on its
+side: for instance, reviewing every quarter the list of accounts the provider has
+opened for its staff. These \termecle{complementary controls}\index{complementary
+controls} remain to be tested at the client; without them, the most favourable report
+does not cover the risk.
+
+% ============================================================================
+\section{The Cloud and Shared Responsibility}
+\label{sec:c24-nuage}
+% ============================================================================
+
+\subsection{Three service models}
+
+NIST defines cloud computing by five characteristics (on-demand service, network
+access, resource pooling, elasticity, measured service) and three service
+models~\cite{nist2011sp800145}.
+
+\begin{tableaucours}{L{2.4cm}L{4.4cm}L{5.4cm}}{%
+    \tableauHeader{Model} &
+    \tableauHeader{The provider manages} &
+    \tableauHeader{The client remains responsible for}
+}
+IaaS (infrastructure) & Hardware, network, virtualisation & Systems, applications,
+data, accounts, security configuration \\
+PaaS (platform) & In addition: systems and middleware & Applications, data,
+accounts, settings \\
+SaaS (software) & In addition: the application & Data, accounts and rights,
+application security settings \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{24.4}{Service models and shared responsibility}
+
+Whatever the model, the client remains responsible for its data, its accounts and
+their rights. The auditor establishes, for each control, who is responsible for it; a
+control that each party believes to be the other's job is performed by no one.
+
+\subsection{Cloud frameworks}
+
+ISO/IEC~27017 complements ISO/IEC~27002 with cloud-specific
+controls~\cite{iso27017_2015}; ISO/IEC~27018 deals with the protection of personal
+data at a public cloud provider~\cite{iso27018_2019}. The Cloud Security Alliance
+publishes a control matrix, the \emph{Cloud Controls Matrix}, which specifies for each
+control the split between provider and client~\cite{csa2021ccm}.
+
+\begin{boxscenario}{Operation SANAGA. E-mail in the cloud}
+\textbf{Facts.} The bank's e-mail has been a cloud service (SaaS) since 2025. The
+provider produces a type~2 report on its infrastructure. The bank has never enabled
+two-factor authentication for its accounts, nor configured the retention of access
+logs.
+
+\medskip
+\textbf{Analysis} (high confidence). The provider's report is favourable, but it does
+not cover what falls to the bank: account management and configuration. Both
+controls are \NON{}, and they are the bank's responsibility.
+\end{boxscenario}
+
+% ============================================================================
+\section{Data Location and Reversibility}
+\label{sec:c24-donnees}
+% ============================================================================
+
+\subsection{Where are the data?}
+
+Law No.~2024/017 governs the processing and transfer of personal data; the
+conditions of a transfer outside Cameroon are to be checked in the text published in
+the Official Gazette. The auditor checks that the contract states the place of
+storage and processing, that this place is compatible with the law, and that the
+provider cannot change it without agreement.
+
+\subsection{Can one leave?}
+
+\begin{boxprocedure}
+\textbf{Auditing reversibility}
+\begin{enumerate}
+    \item Does the contract provide for the return of all data, in a documented and
+          usable format, within a set time?
+    \item Does it provide for assistance with takeover by another provider, and its
+          cost?
+    \item Is the destruction of data at the provider, after return, provided for and
+          certified?
+    \item Does a reversibility plan exist, and has it been tested, at least through a
+          partial return?
+\end{enumerate}
+\end{boxprocedure}
+
+\subsection{The register of critical providers}
+
+\begin{boxmetier}{Risk manager}
+\textbf{Keeping the register of critical providers}
+\begin{enumerate}
+    \item List the providers on which a critical service depends, and the service
+          concerned.
+    \item For each, note the clauses present, the latest assurance report received,
+          its type and period.
+    \item Assess dependency: is there a replacement solution, and in how long?
+    \item Enter in the risk register every critical provider without right to audit
+          or reversibility.
+    \item Review the register every year, and before each contract renewal.
+\end{enumerate}
+\end{boxmetier}
+
+\begin{boxmetier}{Compliance officer}
+\textbf{Checking data transfers.} The compliance officer keeps the list of processing
+operations entrusted to providers, with the place of storage and the basis for the
+transfer. A cloud provider that cannot say where the data are is a compliance risk,
+whatever its level of security.
+\end{boxmetier}
+
+\begin{boxscenario}{Operation LIZBIZ. The Garoua provider}
+\textbf{Facts.} Since September~2026, a provider has operated the Garoua and
+Bafoussam centres. The contract, three pages long, provides neither activity report,
+nor right to audit, nor incident notification.
+
+\medskip
+\textbf{Analysis} (high confidence). The rise in uncertainty of the Operations domain
+(from 0.30 to 0.40, Chapter~\ref{chap:suivi}) has its cause here: LiZbiZ outsourced
+operations without giving itself the means to know anything about them. The
+recommendation: an amendment (monthly report, right to audit, notification of
+incidents within 24~hours), and an internal contact in charge of monitoring the
+provider.
+\end{boxscenario}
+
+\begin{boxinfo}
+\textbf{What research says.} The first axiom of A0, partial
+observability~\cite{minka2026auditologie}, is here at its extreme: the client's
+auditor observes the provider only through what the contract entitles him to see. The
+rate $U$ directly measures the quality of that right: a contract without a right to
+audit mechanically produces \NEK{}.
+\end{boxinfo}
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{One outsources an activity, not one's responsibility}; a critical
+          provider is listed and the dependency on it assessed.
+    \item \textbf{A contract is audited clause by clause}, in design then in
+          execution.
+    \item \textbf{An ISAE~3402 type~1 report} says nothing about effectiveness;
+          type~2 covers a period; complementary controls remain to be tested at the
+          client.
+    \item \textbf{In the cloud}, responsibility is shared according to the model
+          (IaaS, PaaS, SaaS); the client remains responsible for its data, accounts
+          and configuration.
+    \item \textbf{Data location and reversibility} are checked in the contract and,
+          for reversibility, by a test.
+\end{itemize}
+\end{boxresume}
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: identify a critical provider; audit the eight
+clauses of a contract; say what a type~1 or~2 report is worth; allocate
+responsibilities according to the cloud model; audit reversibility; keep a provider
+register.
+\end{boxinfo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~24.1. Critical or not? \niveaubase}]
+Classify as critical or not, with justification: (a) LiZbiZ's office supplies
+vendor; (b) the host of the shipment tracking portal; (c) the data centre cleaning
+contractor; (d) the publisher of the integrated application.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~24.2. Rating a contract \niveaumoyen}]
+Rate the eight clauses of Table~24.2 for the Garoua provider's contract (scenario of
+section~\ref{sec:c24-donnees}), compute $\mu$, $U$ and $H$, and write the main
+recommendation.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~24.3. Type 1 or type 2 \niveaubase}]
+An ISAE~3402 type~2 report covers the period from 1~April to 30~September~2026 and
+reports an exception on change management. What can you rate for 2026, and what is
+missing?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~24.4. Complementary controls \niveaumoyen}]
+The e-mail provider's type~2 report lists three complementary controls expected of the
+client: account review, activation of two-factor authentication, log retention. How
+do you test them at the bank, and what rating do you give them according to the
+scenario of section~\ref{sec:c24-nuage}?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~24.5. Who is responsible? \niveaumoyen}]
+For a PaaS service hosting ANPP's payroll application, say who is responsible for:
+operating system patches; the rights of ANPP staff; encryption of data at rest
+(according to the contract); database backup; the application code.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~24.6. Unanimous ignorance \niveaumoyen}]
+Explain to the audit committee, in five lines, why the reading of DIGICORE's type~1
+report ($H = 0$) does not mean that ``everything is clear''.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~24.7. Penalties \niveaumoyen}]
+DIGICORE's contract provides for a penalty of 2~\% of the monthly fee per hour of
+unavailability beyond 4~hours, capped at 30~\%. Compute the penalty due for the
+March~2026 outage, and say what the fact that it was not claimed means to the
+auditor.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~24.8. Reversibility \niveaumoyen}]
+Draft the reversibility clause you recommend for the amendment to DIGICORE's
+contract, and the test that would verify it is applicable.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~24.9. A cloud for ANPP \niveauexpert}]
+ANPP is considering hosting the payslip consultation portal with a cloud service
+provider.
+\begin{enumerate}[(a)]
+    \item Draw up the list of controls and, for each, say whether it falls to the
+          provider or to ANPP.
+    \item Which clauses must the contract contain? Which are linked to Cameroonian
+          law?
+    \item The provider offers an ISAE~3402 type~1 report. What do you ask for, and
+          why?
+    \item How will the Audit Bench be able to audit this service?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~24.10. BANQUE SANAGA's register \niveauexpert}]
+Build BANQUE SANAGA's register of critical providers for three providers (DIGICORE,
+e-mail, card payments), with the columns of the procedure, and propose the two risks
+to be entered in the risk register.
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item IAASB, ISAE~3402~\cite{iaasb2011isae3402}.
+    \item NIST, SP~800-145~\cite{nist2011sp800145}: the definition of cloud
+          computing.
+    \item ISO/IEC~27017~\cite{iso27017_2015} and
+          ISO/IEC~27018~\cite{iso27018_2019}.
+    \item Cloud Security Alliance, \textit{Cloud Controls Matrix}~\cite{csa2021ccm}.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} Third parties often raise a compliance question: where are the
+data, and is the law complied with? Chapter~\ref{chap:audit-conformite} presents the
+compliance audit, a complete method, from the register of obligations to the report.
+\end{boxinfo}

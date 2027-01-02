@@ -1,0 +1,736 @@
+% ============================================================================
+% File     : en/partie1/P01_C05_gestion_des_risques.tex
+% Title    : Managing Information System Risks
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% ============================================================================
+% Basis: ACSI C03. Sources: ISO 31000:2018; ISO/IEC 27005 (2018, 2022); ANSSI
+% EBIOS Risk Manager (2018); CLUSIF MEHARI 2010; SEI OCTAVE Allegro (2007);
+% Freund and Jones (2014), FAIR; COSO ERM 2004 and 2017.
+% FAIR simulation of R8: seed 2026, 10,000 draws.
+% ============================================================================
+
+\chapter{Managing Information System Risks}
+\label{chap:gestion-risques}
+\chaptermark{Managing risks}
+
+\epigraph{%
+    ``A risk analysis method does not say what will happen.\\
+    It forces one to say what is known, and what is not.''%
+}{A risk manager's principle}
+
+\niveauChapitre{Fundamental to intermediate}{%
+    Mastery of Chapter~\ref{chap:risque} (concepts, scale, quantitative
+    measurement)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Describe the ISO~31000 risk management process and its application to
+          information security (ISO/IEC~27005).
+    \item Build a risk map and derive treatment priorities from it.
+    \item Choose and document a treatment option; write a treatment plan and
+          risk indicators.
+    \item Run the five workshops of the EBIOS Risk Manager method on a case.
+    \item Position MEHARI and OCTAVE Allegro, and state when to use them.
+    \item Carry out a FAIR analysis by Monte Carlo simulation, and read the
+          resulting loss distribution.
+    \item Audit an organisation's risk management arrangement.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: how to move from a list to a decision?}
+% ============================================================================
+
+Mrs~NKENG now has a register of eight rated risks (Chapter~\ref{chap:risque}).
+LiZbiZ's board of directors asks her three questions: ``What do we do first? How
+much does it cost? How will we know it works?'' A register answers none of the
+three. A process is needed, linking the assessment of risks to their treatment
+and monitoring, together with methods that structure the analysis.
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item The risk management process (section~\ref{sec:c05-processus}).
+    \item Mapping and treatment (section~\ref{sec:c05-carto}).
+    \item The EBIOS Risk Manager method (section~\ref{sec:c05-ebios}).
+    \item MEHARI and OCTAVE Allegro (section~\ref{sec:c05-autres}).
+    \item The FAIR method and simulation (section~\ref{sec:c05-fair}).
+    \item Auditing risk management (section~\ref{sec:c05-auditer}).
+\end{enumerate}
+
+\separateur
+
+% ============================================================================
+\section{The Risk Management Process}
+\label{sec:c05-processus}
+% ============================================================================
+
+\subsection{The ISO 31000 process}
+
+ISO~31000:2018 describes a looping process applicable to any
+risk~\cite{iso31000_2018}.
+
+\begin{enumerate}
+    \item \textbf{Establish the context}: scope, objectives, risk criteria
+          (scales, appetite).
+    \item \textbf{Assess the risks}, in three stages: \emph{identify} (which
+          risks?), \emph{analyse} (what likelihood, what impact?),
+          \emph{evaluate} (compare with appetite, decide priorities).
+    \item \textbf{Treat}: choose an option and implement it.
+    \item \textbf{Monitor and review}: follow risks, treatments, indicators.
+    \item \textbf{Communicate and consult}, at every stage.
+    \item \textbf{Record and report}: document the decisions.
+\end{enumerate}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\begin{tikzpicture}[
+    etape/.style={draw=CouleurPrimaire, fill=CouleurPrimaire!8, rounded corners,
+                  minimum width=3.2cm, minimum height=0.8cm, font=\small, align=center},
+    fleche/.style={-{Stealth}, thick, CouleurPrimaire}]
+\node[etape] (c) at (0,3) {Context and criteria};
+\node[etape] (a) at (0,1.8) {Assessment\\ \footnotesize identify, analyse, evaluate};
+\node[etape] (t) at (0,0.5) {Treatment};
+\node[etape] (s) at (0,-0.7) {Monitoring and review};
+\node[etape, minimum height=4.4cm, minimum width=2.4cm] (com) at (-3.6,1.15)
+     {Communication\\ and\\ consultation};
+\node[etape, minimum height=4.4cm, minimum width=2.4cm] (enr) at (3.6,1.15)
+     {Recording\\ and\\ reporting};
+\draw[fleche] (c) -- (a);
+\draw[fleche] (a) -- (t);
+\draw[fleche] (t) -- (s);
+\draw[fleche] (s.east) -- ++(0.5,0) |- (c.east);
+\end{tikzpicture}
+\end{center}
+\vspace{-0.4em}
+\legendefigure{5.1}{The risk management process (after ISO~31000:2018)}
+\end{minipage}
+
+\subsection{Information security: ISO/IEC 27005}
+
+ISO/IEC~27005 applies this process to information security risks, in support of
+the ISO/IEC~27001 security management system (Chapter~\ref{chap:audit-smsi}).
+The 2018 edition, held in the \texttt{Normes} folder~\cite{iso27005_2018}, has
+been replaced by the 2022 edition~\cite{iso27005_2022}, which allows two ways of
+identifying risks: starting from events and their consequences, or from assets,
+threats and vulnerabilities.
+
+\begin{boxinfo}
+\textbf{Check the edition.} An audit report always cites the edition of the
+standard applied. An organisation whose procedure refers to the 2018 edition is
+not at fault for that; it must only have decided, knowingly, to keep it or to
+migrate.
+\end{boxinfo}
+
+\subsection{Enterprise risk management: COSO ERM}
+
+COSO~ERM extends internal control to the management of risk across the whole
+enterprise. Its 2004 version has eight elements, from internal environment to
+monitoring~\cite{coso2004ermfr}; the 2017 version retains five components and
+integrates risk with strategy and performance~\cite{coso2017erm}. For the IS
+auditor, the main contribution is the requirement that IT risk be assessed
+\emph{with} the enterprise's other risks, on the same scale.
+
+% ============================================================================
+\section{Mapping and Treating}
+\label{sec:c05-carto}
+% ============================================================================
+
+\subsection{The likelihood × impact matrix}
+
+The \termecle{risk map}\index{risk map} represents each risk by its position in a
+likelihood × impact matrix. The colour zones express appetite: red, intolerable;
+orange, to be treated; green, accepted.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+\foreach \p in {1,...,4}{
+    \foreach \i in {1,...,4}{
+        \pgfmathtruncatemacro{\s}{\p*\i}
+        \ifnum\s>8 \def\coul{red!40}\else\ifnum\s>4 \def\coul{orange!40}\else\def\coul{green!30}\fi\fi
+        \fill[\coul] (\p-1,\i-1) rectangle (\p,\i);
+        \draw[white, thick] (\p-1,\i-1) rectangle (\p,\i);
+        \node[font=\tiny, color=gray] at (\p-0.85,\i-0.15) {\s};
+    }
+}
+\node[font=\scriptsize\bfseries] at (3.5,2.5) {R1};
+\node[font=\scriptsize\bfseries] at (2.5,2.5) {R2, R3};
+\node[font=\scriptsize\bfseries] at (1.5,3.5) {R5, R8};
+\node[font=\scriptsize\bfseries] at (0.5,3.5) {R4};
+\node[font=\scriptsize\bfseries] at (0.5,2.5) {R6};
+\node[font=\scriptsize\bfseries] at (1.5,1.5) {R7};
+\foreach \k in {1,...,4}{
+    \node[font=\scriptsize] at (\k-0.5,-0.25) {\k};
+    \node[font=\scriptsize] at (-0.25,\k-0.5) {\k};
+}
+\node[font=\small] at (2,-0.75) {Likelihood};
+\node[font=\small, rotate=90] at (-0.8,2) {Impact};
+\end{tikzpicture}
+\end{center}
+\vspace{-0.4em}
+\legendefigure{5.2}{Map of LiZbiZ's residual risks}
+\end{minipage}
+
+\medskip
+
+The map is read in three steps: risks in the red zone are treated first; risks
+of impact~4 remain under monitoring even in the green zone, because an error on
+their likelihood would be costly; and the gap between inherent and residual risk
+shows what the controls actually bring.
+
+\subsection{Four treatment options}
+
+\begin{tableaucours}{L{2.4cm}L{5.0cm}L{4.8cm}}{%
+    \tableauHeader{Option} &
+    \tableauHeader{Principle} &
+    \tableauHeader{LiZbiZ example}
+}
+Reduce & Add or strengthen controls & Separate receipt and adjustment (R1) \\
+Transfer & Insurance, outsourcing, without transferring responsibility & Cyber
+insurance policy for R8 \\
+Avoid & Give up the activity that creates the risk & Stop entering payments
+outside the application \\
+Accept & Within the limits of appetite, by a written decision & R6 residual~3,
+accepted by the management committee \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{5.1}{The treatment options}
+
+\begin{boxalert}
+\textbf{Typical violation.} Considering that a risk entrusted to a service
+provider ``is no longer ours''.
+
+\smallskip
+\textbf{Rule:} one transfers a financial consequence (insurance) or an execution
+(outsourcing), never responsibility. The principal remains accountable to his
+clients, his regulators and the law (Chapter~\ref{chap:audit-tiers}).
+\end{boxalert}
+
+\subsection{The treatment plan}
+
+\begin{boxprocedure}
+\textbf{The register and the treatment plan.} For an auditor to be able to rely
+on risk management, each treated risk states:
+\begin{itemize}
+    \item the risk, the objective threatened and its owner;
+    \item the inherent rating, with the justification of likelihood and impact;
+    \item the controls that reduce it, with the date and result of their last
+          test;
+    \item the residual rating and the treatment decision;
+    \item the actions of the plan, their owner, deadline and cost;
+    \item the target rating expected after the actions;
+    \item for an accepted risk, the written decision of the competent body.
+\end{itemize}
+\end{boxprocedure}
+
+\begin{tableaucours}{cL{4.2cm}L{2.6cm}L{1.8cm}cc}{%
+    \tableauHeader{Ref.} &
+    \tableauHeader{Action} &
+    \tableauHeader{Owner} &
+    \tableauHeader{Deadline} &
+    \tableauHeader{Res.} & \tableauHeader{Target}
+}
+R1 & Withdraw F4 from storekeepers; approval above 500~000 & Finance director &
+30/06/2026 & 12 & 6 \\
+R2 & Approval of supplier creations by the finance director & Finance director &
+30/06/2026 & 9 & 6 \\
+R3 & Leaver procedure, quarterly account review & HR manager and IT manager &
+31/05/2026 & 9 & 3 \\
+R5 & Monthly test restore & IT manager & 31/07/2026 & 8 & 4 \\
+R8 & Offline backups; patches within 30 days & IT manager & 30/09/2026 & 8 & 4
+\\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{5.2}{LiZbiZ treatment plan (extract)}
+
+\subsection{Risk indicators}
+
+\begin{boxdef}
+\termecle{Key risk indicator}\index{key risk indicator} (KRI): regular measure
+that signals that a risk is rising before it materialises. It bears on a cause or
+a vulnerability, not on the incident itself.
+\end{boxdef}
+
+\begin{tableaucours}{cL{5.2cm}L{3.0cm}L{2.8cm}}{%
+    \tableauHeader{Ref.} &
+    \tableauHeader{Indicator} &
+    \tableauHeader{Frequency} &
+    \tableauHeader{Alert threshold}
+}
+R1 & Amount of the month's negative adjustments, per warehouse & Monthly & over
+10~million \\
+R3 & Active accounts of agents gone for more than 48~h & Weekly & more than 0 \\
+R5 & Days since the last successful restore & Daily & over 35 \\
+R8 & Servers with a critical patch older than 30~days & Weekly & more than 0 \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{5.3}{LiZbiZ key risk indicators}
+
+\begin{boxscenario}{Operation SANAGA. Two registers, two scales}
+\textbf{Finding.} BANQUE SANAGA keeps a register of credit and market risks,
+rated 1 to 4, and the IT department a register of IT risks, rated 1 to 5 with
+other impact criteria.
+
+\medskip
+\textbf{Analysis} (high confidence). The board cannot compare an IT risk with a
+credit risk, and therefore cannot arbitrate. The March~2026 outage, rated ``3 out
+of 5'' by the IT department, never appeared among the bank's major risks. Rule:
+IT risk is an enterprise risk, to be rated on the common scale.
+\end{boxscenario}
+
+% ============================================================================
+\section{The EBIOS Risk Manager Method}
+\label{sec:c05-ebios}
+% ============================================================================
+
+\subsection{Overview}
+
+EBIOS Risk Manager is the method for assessing and treating digital risks
+published by the French National Cybersecurity Agency (ANSSI) in
+2018~\cite{anssi2018ebios}. It starts from the organisation's missions and from
+what an attacker may target, rather than from an inventory of vulnerabilities.
+It is organised into five workshops and two cycles: a strategic cycle, reviewed
+about every three years, and an operational cycle, reviewed every year.
+
+\begin{tableaucours}{cL{3.4cm}L{4.4cm}L{3.6cm}}{%
+    \tableauHeader{No.} &
+    \tableauHeader{Workshop} &
+    \tableauHeader{Question} &
+    \tableauHeader{Output}
+}
+1 & Scope and security baseline & What do we protect, and to which rules is the
+organisation already bound? & Business values, supporting assets, feared events,
+gaps against the baseline \\
+2 & Risk origins & Who could attack, and for what purpose? & Retained pairs of
+risk origin and target objective \\
+3 & Strategic scenarios & By what path, through the ecosystem? & Stakeholder map,
+strategic scenarios \\
+4 & Operational scenarios & By what technical modes of operation? & Operational
+scenarios and their likelihood \\
+5 & Risk treatment & What do we do, and what remains? & Treatment strategy,
+improvement plan, residual risks \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{5.4}{The five workshops of EBIOS Risk Manager}
+
+\subsection{The workshops applied to LiZbiZ}
+
+\begin{boxscenario}{Operation LIZBIZ. Workshop 1, scoping}
+\textbf{Mission retained.} Deliver to and bill clients on time.
+
+\textbf{Business values.} VM1 shipment tracking; VM2 billing; VM3 supplier
+payments.
+
+\textbf{Supporting assets.} The integrated application, the four data centres
+(Douala, Yaoundé, Garoua, Bafoussam), the inter-site network, e-mail.
+
+\textbf{Feared events.} ER1 billing unavailable for more than 3~days (critical
+severity); ER2 fraudulent payments (major severity); ER3 disclosure of client
+data (major severity, Law No.~2024/017).
+
+\textbf{Baseline.} Gaps noted against Law No.~2010/012 (system security) and the
+internal security policy, which does not exist.
+\end{boxscenario}
+
+\begin{boxscenario}{Operation LIZBIZ. Workshop 2, risk origins}
+\begin{tableaucours}{L{3.6cm}L{4.4cm}c}{%
+    \tableauHeader{Risk origin} &
+    \tableauHeader{Target objective} &
+    \tableauHeader{Retained}
+}
+Cybercriminal group & Ransom (encryption of servers) & Yes \\
+Employee or internal accomplice & Embezzlement through a fictitious supplier &
+Yes \\
+Former employee & Resale of client data & Yes \\
+Competitor & Spying on tariffs & No (weak motivation, weak resources) \\
+\end{tableaucours}
+\end{boxscenario}
+
+\begin{boxscenario}{Operation LIZBIZ. Workshops 3 and 4, a scenario}
+\textbf{Strategic scenario.} A cybercriminal group compromises the Garoua
+maintenance provider, who has remote access, then encrypts the billing servers
+(targets ER1).
+
+\textbf{Operational scenario.} Phishing of one of the provider's technicians;
+reuse of his remote access without two-factor authentication; privilege
+escalation on an unpatched server; disabling of backups reachable over the
+network; encryption.
+
+\textbf{Likelihood.} High: each step relies on an observed vulnerability
+(single-factor remote access, irregular patching, online backups).
+\end{boxscenario}
+
+\begin{boxscenario}{Operation LIZBIZ. Workshop 5, treatment}
+\textbf{Measures retained.} Two-factor authentication for all remote access;
+security clause and right to audit in the provider's contract; critical patches
+within 30~days; offline backups tested every month.
+
+\textbf{Residual risk.} ER1 moves from critical severity and high likelihood to
+critical severity and low likelihood: severity does not fall (an outage remains
+critical), only likelihood does. The residual risk is accepted by the management
+committee, with monitoring of indicators R5 and R8 of Table~5.3.
+\end{boxscenario}
+
+\begin{boxinfo}
+\textbf{What EBIOS adds to the register.} Mrs~NKENG's register rated R8
+(ransomware) from an overall judgement. EBIOS forces the attack path to be
+written, step by step; each step is an assumption the auditor can verify (is
+remote access single-factor? are the backups online?). A rating becomes a list of
+facts to check.
+\end{boxinfo}
+
+% ============================================================================
+\section{MEHARI and OCTAVE Allegro}
+\label{sec:c05-autres}
+% ============================================================================
+
+\subsection{MEHARI}
+
+MEHARI (\textit{Méthode harmonisée d'analyse de risques}, harmonised risk
+analysis method) is published by the French information security club
+(CLUSIF)~\cite{clusif2010mehari}. It relies on knowledge bases: a list of
+standard risk scenarios, and audit questionnaires on security services that
+measure the quality of the measures in place. The seriousness of a scenario is
+derived from its potentiality and impact, each modulated by the measured quality
+of the security services.
+
+\subsection{OCTAVE Allegro}
+
+OCTAVE Allegro is a streamlined method published by the Software Engineering
+Institute of Carnegie Mellon University~\cite{caralli2007octave}. It is centred
+on information assets and their ``containers'' (technical, physical, human), and
+designed to be run by a small internal team in a few workshops.
+
+\subsection{Choosing a method}
+
+\begin{tableaucours}{L{2.6cm}L{3.6cm}L{3.0cm}L{3.0cm}}{%
+    \tableauHeader{Method} &
+    \tableauHeader{Starting point} &
+    \tableauHeader{Result} &
+    \tableauHeader{Suited to}
+}
+EBIOS RM & Missions and attack scenarios & Scenarios, treatment plan &
+Organisation exposed to targeted attackers \\
+MEHARI & Scenario bases and questionnaires & Seriousness per scenario, quality of
+measures & Organisation wanting a complete, tooled diagnosis \\
+OCTAVE Allegro & Information assets & Risks per asset & Small team, first
+analysis \\
+FAIR & A loss scenario & Loss distribution in value & Investment decision \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{5.5}{Four methods and their uses}
+
+The methods combine: EBIOS or OCTAVE identify and structure the scenarios, FAIR
+quantifies those that call for a budget decision.
+
+% ============================================================================
+\section{The FAIR Method and Simulation}
+\label{sec:c05-fair}
+% ============================================================================
+
+\subsection{The FAIR decomposition}
+
+FAIR (\textit{Factor Analysis of Information Risk}) breaks risk down into factors
+that can be estimated~\cite{freund2014fair}.
+
+\begin{boxdef}
+\termecle{Loss event frequency}\index{FAIR} (LEF): number of loss events per
+year. $\text{LEF} = \text{TEF} \times V$, where TEF is the threat event frequency
+(frequency of attempts) and $V$ the vulnerability, the probability that an
+attempt succeeds.
+
+\medskip
+\termecle{Loss magnitude} (LM): loss caused by one event, primary (downtime,
+reconstruction, ransom) and secondary (fines, reputation, litigation).
+
+\medskip
+\textbf{Risk}: distribution of annual loss, resulting from LEF and LM.
+\end{boxdef}
+
+\subsection{Estimating each factor with an interval}
+
+\begin{boxscenario}{Operation LIZBIZ. R8 in factors}
+\textbf{Estimates} (IT department and AUDIX CONSEIL, 90~\% intervals, most
+likely value in brackets):
+\begin{itemize}
+    \item TEF: from 0.5 to 6 serious attempts per year (2);
+    \item $V$: from 2 to 15~\% (5~\%), given single-factor remote access and
+          irregular patching;
+    \item LM: from 100 to 900~million CFA francs per event (300), billing
+          downtime and reconstruction included.
+\end{itemize}
+\end{boxscenario}
+
+\subsection{Simulating}
+
+Multiplying the most likely values ($2 \times 0.05 \times 300 = 30$~million per
+year) gives a misleading figure: it ignores the spread of the intervals and the
+skewness of losses. Monte Carlo simulation draws at random, thousands of times, a
+value of each factor from its distribution, and derives the distribution of
+annual loss.
+
+\begin{boxoutils}{FAIR simulation in Python}
+\begin{lstlisting}[language=Python]
+import math, random
+random.seed(2026)                   # reproducibility of the result
+N, losses = 10_000, []
+for _ in range(N):
+    tef = random.triangular(0.5, 6.0, 2.0)    # attempts per year
+    v   = random.triangular(0.02, 0.15, 0.05) # success of an attempt
+    lef = tef * v                             # events per year
+    k, p, limit = 0, 1.0, math.exp(-lef)      # Poisson draw
+    while True:
+        p *= random.random()
+        if p <= limit: break
+        k += 1
+    losses.append(sum(random.triangular(100, 900, 300)
+                      for _ in range(k)))     # million CFA francs
+losses.sort()
+print(sum(losses) / N, losses[N // 2], losses[int(0.9 * N)])
+\end{lstlisting}
+\end{boxoutils}
+
+\begin{boxlecture}{Result of the R8 simulation}
+Over 10~000 simulated years (seed 2026):
+\begin{itemize}
+    \item mean annual loss: about 87~million CFA francs;
+    \item median: 0 (more than one year in two without an event);
+    \item probability of at least one event in the year: 17.6~\%;
+    \item 90\textsuperscript{th} percentile: about 417~million;
+          95\textsuperscript{th}: about 582~million;
+    \item probability of losing more than 500~million in the year: 7.3~\%.
+\end{itemize}
+
+\textbf{Analysis.} The mean (87~million) is almost three times the ``quick
+calculation'' of 30~million, because of the skewness of losses. The board can now
+reason in terms of exceedance probability: about one year in fourteen, LiZbiZ
+would lose more than 500~million. With the measures of workshop~5 (vulnerability
+brought down to 1 to 6~\%, loss to 40 to 300~million), the same simulation gives
+a mean of about 12~million and a practically zero probability of exceeding
+500~million.
+\end{boxlecture}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11cm, height=5.2cm,
+    xlabel={Annual loss $x$ (million CFA francs)},
+    ylabel={$P(\text{loss} > x)$},
+    xmin=0, xmax=900, ymin=0, ymax=0.2,
+    yticklabel style={/pgf/number format/fixed},
+    grid=major, grid style={gray!25}, font=\small]
+\addplot[thick, CouleurAccent, mark=*, mark size=1.5pt]
+    coordinates {(0,0.176) (200,0.166) (300,0.140) (417,0.100) (500,0.073) (582,0.050) (700,0.029) (900,0.011)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\vspace{-0.4em}
+\legendefigure{5.3}{Exceedance curve of R8 (points from the simulation)}
+\end{minipage}
+
+\begin{boxalert}
+\textbf{Typical violation.} Presenting the result of a simulation as a
+measurement, without saying where the intervals come from.
+
+\smallskip
+\textbf{Rule:} a FAIR result is only as good as its estimates. The report cites,
+for each factor, the source of the interval (incident data, calibrated expert
+judgement) and the seed of the simulation, so that a third party can redo it.
+\end{boxalert}
+
+% ============================================================================
+\section{Auditing Risk Management}
+\label{sec:c05-auditer}
+% ============================================================================
+
+The auditor does not have to redo the risk analysis: he judges whether the
+arrangement allows management to know and treat its risks.
+
+\begin{boxobjet}{The register is justified}
+\textbf{Objective.} Treatment priorities rest on well-founded ratings.
+
+\textbf{Criterion.} Each risk with a residual score of 9 or more carries a
+justification of likelihood and impact, and refers to the test report of the
+controls that reduce it (risk management procedure, ISO~31000 § 6.4).
+
+\textbf{Question.} Are the intolerable risks in the register justified and their
+controls tested?
+
+\textbf{Risk.} Management arbitrates on arbitrary ratings; a major risk remains
+underestimated.
+
+\textbf{Consequence.} Poorly allocated resources; unanticipated incident.
+
+\textbf{Test.} For each intolerable risk, reading of the justification and the
+test report; recalculation of the residual.
+
+\textbf{Evidence and trace.} Copy of the dated register, test reports,
+recalculation sheet.
+\end{boxobjet}
+
+\begin{boxprocedure}
+\textbf{Risk management audit programme (extract)}
+\begin{enumerate}
+    \item Obtain the procedure, the scale, the approved appetite and its date.
+    \item Verify that the scope covers IT risks, on the same scale as the other
+          risks.
+    \item For a sample of risks, verify the justification, the owner, the testing
+          of controls, the treatment decision.
+    \item Verify the progress of the treatment plan and the monitoring of
+          indicators.
+    \item Verify that an accepted risk was accepted by the competent body, in
+          writing.
+    \item Verify updating after the period's major incidents.
+\end{enumerate}
+\end{boxprocedure}
+
+\begin{boxmetier}{Risk manager}
+\textbf{Keeping a useful risk map}
+\begin{enumerate}
+    \item Have the rating scale and appetite approved by the board before any
+          rating.
+    \item Appoint an owner for each risk, at management level.
+    \item Reduce residual risk only on the basis of tested controls.
+    \item Update the map at least once a year, and after any major incident.
+    \item Present to the audit committee the risks in the red zone and the
+          acceptance decisions.
+\end{enumerate}
+\end{boxmetier}
+
+\begin{boxmetier}{CISO}
+\textbf{Feed EBIOS with facts.} The CISO provides each workshop with verifiable
+items: patch status, list of remote accesses, results of backup tests. An
+operational scenario that rests on an unverified assumption is marked as such.
+\end{boxmetier}
+
+\begin{boxinfo}
+\textbf{What the research says.} A risk analysis method produces ratings;
+auditology~\cite{minka2026auditologie} also asks what is known about each rating.
+FAIR intervals and the gaps between assessors (Chapter~\ref{chap:risque}) are two
+ways of making that knowledge visible, which the reading $\mu$, $U$, $H$ makes
+comparable from one domain to another.
+\end{boxinfo}
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{The ISO~31000 process}: context, assessment (identify, analyse,
+          evaluate), treatment, monitoring, with communication and recording at
+          each stage; ISO/IEC~27005 applies it to information security.
+    \item \textbf{The risk map} shows priorities; the treatment plan turns them
+          into dated and costed actions; key indicators signal a rising risk.
+    \item \textbf{Four options}: reduce, transfer, avoid, accept; responsibility
+          is not transferred.
+    \item \textbf{EBIOS Risk Manager}: five workshops, from scoping to treatment,
+          which turn a rating into a verifiable attack path.
+    \item \textbf{MEHARI} and \textbf{OCTAVE Allegro} offer a tooled or a
+          streamlined diagnosis; \textbf{FAIR} quantifies a scenario as a loss
+          distribution by simulation.
+    \item \textbf{Auditing risk management} means verifying justifications, tests,
+          decisions and follow-up, not redoing the analysis.
+\end{itemize}
+\end{boxresume}
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: draw the ISO~31000 process; name the five
+EBIOS workshops; write a key risk indicator; decompose a risk into FAIR factors;
+read an exceedance curve; write three steps of a risk management audit
+programme.
+\end{boxinfo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~5.1. The process \niveaubase}]
+For each of the following activities, state the stage of the ISO~31000 process to
+which it belongs: (a) the board sets the appetite; (b) three managers rate R8;
+(c) R1 is compared with the threshold of 9; (d) right F4 is withdrawn from the
+storekeepers; (e) the amount of negative adjustments is followed every month.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~5.2. Choosing an option \niveaubase}]
+Propose a justified treatment option for R4, R6 and R7 of LiZbiZ's register.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~5.3. Indicators \niveaumoyen}]
+Propose a key risk indicator, its frequency and its alert threshold for R2 and
+R6. Explain why ``number of fraud incidents'' is not a good key risk indicator.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~5.4. EBIOS workshop 2 \niveaumoyen}]
+For BANQUE SANAGA, propose four pairs of risk origin and target objective, and
+say which you retain, justifying by the motivation and resources of the origin.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~5.5. An operational scenario \niveaumoyen}]
+For LiZbiZ's feared event ER2 (fraudulent payments), write a strategic scenario
+and the corresponding operational scenario, in four steps. For each step, state
+the fact the auditor should verify.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~5.6. The quick calculation \niveaumoyen}]
+Explain why the product of the most likely values
+($2 \times 0.05 \times 300$) underestimates the mean loss of R8. Calculate the
+mean of each triangular distribution (the mean of the triangular distribution
+with parameters $a$, $b$, $c$ is $(a+b+c)/3$) and verify that their product is
+close to the simulation result.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~5.7. Reading a distribution \niveaumoyen}]
+LiZbiZ's board is considering cyber insurance that covers losses above
+200~million a year, capped at 1~billion, for a premium of 25~million. From the
+simulation result, what additional information do you request to advise the
+board? Which item of the simulation is most useful here?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~5.8. Auditing a register \niveaumoyen}]
+BANQUE SANAGA's register contains 64~risks, 9 of them IT. Write an assertion
+sheet for the control ``IT risks are rated on the bank's common scale'', then
+rate it from the finding of the scenario ``Two registers, two scales''.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~5.9. Choosing a method \niveauexpert}]
+The public agency ANPP wants to analyse the risks of its new payroll platform,
+with a team of three people and no consultancy budget. The Ministry of Finance
+requires a quantification of possible losses before funding a backup site. Which
+combination of methods do you recommend, and in what order? Justify.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~5.10. Simulation and decision \niveauexpert}]
+Modify the simulation of section~\ref{sec:c05-fair} to compare two measures: (A)
+two-factor authentication of remote access, which brings $V$ down to 1 to 6~\%
+(2~\%); (B) tested offline backups, which bring the loss per event down to 40 to
+300~million (100). Write the code, describe the expected result (without running
+it, reasoning on the means), and say which measure you would recommend if only
+one could be funded.
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item ANSSI, \textit{EBIOS Risk Manager}, the guide~\cite{anssi2018ebios}:
+          the complete method, with a case study.
+    \item J.~Freund and J.~Jones, \textit{Measuring and Managing Information
+          Risk: A FAIR Approach}~\cite{freund2014fair}: the reference for the
+          FAIR method.
+    \item ISO/IEC~27005:2022~\cite{iso27005_2022}: the process applied to
+          information security.
+    \item R.~Caralli et al., \textit{Introducing OCTAVE
+          Allegro}~\cite{caralli2007octave}: a light method, with its worksheets.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} Three of LiZbiZ's intolerable risks presuppose an intention:
+adjusting stock, paying fictitious suppliers, using the account of a departed
+agent. Chapter~\ref{chap:fraude} is devoted to fraud in and through information
+systems.
+\end{boxinfo}

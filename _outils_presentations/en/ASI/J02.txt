@@ -1,0 +1,164 @@
+1|Day 2 / 30 · 2-hour session
+2|Audit, control, give assurance
+3|What does one buy when paying for an audit?
+4|Part I · Chapter 1
+5|Recap of the previous session
+6|Day 1 · Opening · Forty-five questions
+7|**A report without working papers is not a report**: a conclusion must be traceable to a…
+8|**Audit, Control, Inspection, Advisory**; The Vocabulary of Audit
+9|**What Audit Guarantees, and What it does not…**; Who Audits? Internal, External, Public
+10|**Where IT Audit Comes From**; Classifying Engagements
+11|**The Cameroonian Framework at a Glance**; Audit as Uncertainty Reduction
+12|Chapter 1
+13|Audit, Control, Give Assurance
+14|Distinguish audit, control, inspection, advisory, certification and expert appraisal by the question asked…
+15|Use audit vocabulary correctly: criterion, evidence, finding, conclusion, opinion.
+16|Define reasonable and limited assurance, draft a conclusion in each of the two forms…
+17|Estimate, by a simple calculation, the risk of missing an anomaly when working on a sample.
+18|Situate internal, external and public audit, and apply the three lines model to an organisation.
+19|Six examination activities not to be confused
+20|Section 1.1
+21|Activity
+22|Question asked
+23|Who performs it
+24|Deliverable
+25|Audit
+26|Does the situation comply with the criteria…
+27|Auditor independent of the activity
+28|Report and reasoned opinion
+29|Control
+30|Is the current transaction correct?
+31|Operational staff, line management
+32|A transaction validated or rejected
+33|Inspection
+34|Is the rule complied with here and now?
+35|A supervisory authority
+36|Official record, possible sanction
+37|Advisory
+38|How to do better?
+39|Consultant, expert
+40|Recommendations, designed arrangement
+41|Certification
+42|Does the system satisfy the standard?
+43|Accredited body
+44|Certificate, for a set period
+45|Expert appraisal
+46|What happened technically?
+47|Appointed expert
+48|Expert report
+49|Definition · Section 1.1
+50|a methodical, independent and documented examination that compares a situation with criteria known in advance and leads to a reasoned, evidence-based opinion on that situation.
+51|an arrangement or action built into the organisation's operation to keep an activity under control as it goes (checking an entry, approving a payment, reconciling two accounts)…
+52|a one-off check that an object or transaction complies with a rule, often by a supervisory authority and often with a view to sanction.
+53|Audit criterion
+54|Definition · Section 1.2
+55|the reference requirement against which what is observed is compared: an internal procedure, a standard, a section of law, a contract.
+56|Audit evidence
+57|verifiable information, relevant to the criterion, on which the auditor bases the assessment (document, extraction, observation, corroborated answer).
+58|Audit finding
+59|the result of comparing evidence with the criterion: compliance, non-compliance or, in this course, inability to conclude (NEK).
+60|The Vocabulary of Audit
+61|Operation LIZBIZ. From criterion to opinion
+62|**Criterion.** Internal procedure: the account of a departed officer is disabled within 48 hours.
+63|**Evidence.** Extraction of departures signed by human resources, deactivation log, with their fingerprints (PT-14).
+64|**Finding.** Out of 31 departures, 19 accounts disabled within 48 hours, 7 later, 5 still active: NO.
+65|Two levels of assurance
+66|Section 1.3
+67|Reasonable assurance
+68|Limited assurance
+69|Work
+70|Extended tests of controls, tests on data
+71|Interviews, document review, analytical procedures
+72|Form of opinion
+73|Positive
+74|Negative
+75|Sample wording
+76|“In our opinion, the application's access controls operated effectively from January…
+77|“Nothing has come to our attention that leads us to believe the access controls have not…
+78|Cost and duration
+79|High
+80|Moderate
+81|Typical use
+82|Statutory audit of accounts, internal control audit
+83|Compliance review, preliminary examination
+84|Definition · Section 1.3
+85|a high but not absolute level of confidence that the auditor expresses in positive form (“we consider the arrangement effective”), after extended work.
+86|a lower level of confidence, expressed in negative form (“nothing has come to our attention suggesting that…”), after less extensive work such as a document review and interviews.
+87|The families of auditors
+88|Section 1.4
+89|Family
+90|Role
+91|Commissioned by
+92|Example
+93|Internal audit
+94|Assurance and advice on the control of operations
+95|Governing body (audit committee)
+96|Internal audit department of BANQUE SANAGA
+97|Statutory external audit
+98|Certification of accounts
+99|Members' meeting, the law
+100|The statutory auditor of LiZbiZ
+101|Contractual external audit
+102|One-off engagement on a defined subject
+103|Management
+104|AUDIX CONSEIL at LiZbiZ
+105|Certification audit
+106|Attestation of conformity with a management standard
+107|The organisation seeking certification
+108|ISO/IEC 27001 certification of a data centre
+109|Regulatory security audit
+110|Security audit required by law
+111|The law, the regulator
+112|Security audit under Law No. 2010/012
+113|Public audit
+114|Control of the use of public funds
+115|The law, the court
+116|The audit bench at ANPP
+117|Approaches to IT audit
+118|Section 1.5
+119|Approach
+120|Principle
+121|Limit
+122|Around the computer
+123|Inputs and outputs are reconciled without examining processing
+124|Blind to automated processing and to volumes
+125|Through the computer
+126|Programmed controls and processing logic are tested
+127|Requires technical skills
+128|With the computer
+129|Tools are used to analyse the whole data set (computer-assisted audit…
+130|Requires reliable extractions
+131|Four criteria for classifying an engagement
+132|Section 1.6
+133|Criterion
+134|Modalities
+135|Subject
+136|Governance, application, project, security, operations, continuity, third parties
+137|Access controls of the LiZbiZ application
+138|Objective
+139|Compliance (is the rule followed?), effectiveness (does the arrangement achieve its aim?)…
+140|Effectiveness of access controls
+141|Timing
+142|Ex ante (before implementation), in progress, ex post
+143|Ex post, on January-April 2026
+144|Level of assurance
+145|Reasonable, limited
+146|Reasonable
+147|**Audit, control, inspection, advisory, certification, expert appraisal** are six distinct activities…
+148|**Vocabulary**: criterion and evidence give a finding; findings give a conclusion…
+149|**Assurance is never absolute**: the auditor samples (probability of seeing nothing (1-t)^n), judges, does not see everything…
+150|**Reasonable assurance** (positive opinion, extended work) or **limited** (negative opinion, restricted work)…
+151|**Families of auditors**: internal, statutory or contractual external, certification, regulatory, public…
+152|The risk of not seeing
+153|20 minutes, in pairs
+154|A population of 6,000 goods issue notes contains an unknown proportion t of unsigned notes.
+155|Compute the probability of seeing no unsigned note in a random sample of 50 notes, if t = 3%.
+156|What sample size brings this probability below 5%, for t = 3%?
+157|The auditor draws 50 notes and finds none unsigned. Can they conclude that all notes are signed? What can they say?
+158|Why does the calculation assume the population is large compared with the sample? What happens if one draws 50 notes out of 60?
+159|Chapter 1, to reread with its exercises
+160|Prepare: chapter 2
+161|Day 3 · Major failures and the birth of IS audit
+162|Read a real case methodically: separate established facts…
+163|Distinguish a primary source from a secondary source…
+164|Analyse four documented cases (Enron, Société Générale…

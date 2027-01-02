@@ -1,0 +1,105 @@
+1|Day 6 / 30 · 2-hour session
+2|Managing IS risks
+3|How does one move from a list to a decision?
+4|Part I · Chapter 5
+5|**Risk is the effect of uncertainty on objectives**: it is written in three parts (cause, event…
+6|**The Risk Management Process**; Mapping and Treating
+7|**The EBIOS Risk Manager Method**; MEHARI and OCTAVE Allegro
+8|**The FAIR Method and Simulation**; Auditing Risk Management
+9|Chapter 5
+10|Managing Information Systems Risks
+11|Describe the ISO 31000 risk management process and its application to information security…
+12|Build a risk map and derive the treatment priorities.
+13|Choose and document a treatment option; write a treatment plan and risk indicators.
+14|Run the five workshops of the EBIOS Risk Manager method on a case.
+15|Situate MEHARI and OCTAVE Allegro, and say when to use them.
+16|The Risk Management Process
+17|Section 5.1
+18|ISO 31000:2018 describes an iterative process applicable to any risk.
+19|ISO/IEC 27005 applies this process to information security risks, serving the ISO/IEC 27001 information security management system…
+20|COSO ERM extends internal control to enterprise-wide risk management.
+21|The treatment options
+22|Section 5.2
+23|Option
+24|Reduce
+25|Add or strengthen controls
+26|Separate receipt and adjustment (R1)
+27|Transfer
+28|Insurance, outsourcing, without transferring responsibility
+29|Cyber insurance policy for R8
+30|Avoid
+31|Give up the activity that creates the risk
+32|Stop entering payments outside the application
+33|Accept
+34|Within appetite, by written decision
+35|R6 residual 3, accepted by the management committee
+36|Key risk indicator
+37|Definition · Section 5.2
+38|a regular measure signalling that a risk is rising before it materialises. It bears on a cause or vulnerability, not on the incident itself.
+39|The five workshops of EBIOS Risk Manager
+40|Section 5.3
+41|Workshop
+42|Output
+43|Framing and security baseline
+44|What is protected, and which rules is the organisation already…
+45|Business values, supporting assets, feared events, gaps against the baseline
+46|Risk sources
+47|Who could attack, and for what purpose?
+48|Retained risk source and target objective pairs
+49|Strategic scenarios
+50|By what path, through the ecosystem?
+51|Stakeholder map, strategic scenarios
+52|Operational scenarios
+53|By which technical methods?
+54|Operational scenarios and their likelihood
+55|Risk treatment
+56|What is done, and what remains?
+57|Treatment strategy, improvement plan, residual risks
+58|The EBIOS Risk Manager Method
+59|Operation LIZBIZ. Workshop 1, framing
+60|**Mission retained.** Deliver and invoice customers on time.
+61|**Business values.** VM1 shipment tracking; VM2 invoicing; VM3 supplier payments.
+62|**Supporting assets.** The integrated application, the four data centres (Douala, Yaounde, Garoua, Bafoussam), the inter-site network, e-mail.
+63|Four methods and their uses
+64|Section 5.4
+65|Method
+66|Starting point
+67|Suited to
+68|Missions and attack scenarios
+69|Scenarios, treatment plan
+70|Organisation exposed to targeted attackers
+71|Scenario bases and questionnaires
+72|Severity per scenario, quality of measures
+73|Organisation wanting a complete, tool-supported diagnosis
+74|OCTAVE Allegro
+75|Information assets
+76|Risks per asset
+77|Small team, first analysis
+78|A loss scenario
+79|Distribution of losses in money
+80|Investment decision
+81|Loss event frequency
+82|Definition · Section 5.5
+83|number of loss events per year. LEF = TEF × V, where TEF is the threat event frequency and V the vulnerability, the probability that an attempt succeeds.
+84|Loss magnitude
+85|loss caused by one event, primary (downtime, reconstruction, ransom) and secondary (fines, reputation, litigation).
+86|distribution of annual loss, resulting from LEF and LM.
+87|The FAIR Method and Simulation
+88|Operation LIZBIZ. R8 in factors
+89|**Estimates** (IT department and AUDIX CONSEIL, 90% intervals, most likely value in brackets): TEF: 0.5 to 6 serious attempts per year (2)…
+90|Auditing Risk Management
+91|Section 5.6
+92|The auditor does not have to redo the risk analysis: they judge whether the arrangement lets management know and treat its risks.
+93|**The ISO 31000 process**: context, assessment (identify, analyse, evaluate), treatment, monitoring…
+94|**The map** shows priorities; the treatment plan turns them into dated, costed actions…
+95|**Four options**: reduce, transfer, avoid, accept; responsibility cannot be transferred.
+96|**EBIOS Risk Manager**: five workshops, from framing to treatment, that turn a rating into a verifiable attack path.
+97|**MEHARI** and **OCTAVE Allegro** offer a tool-supported or lightweight diagnosis…
+98|Indicators
+99|Propose a key risk indicator, its frequency and alert threshold for R2 and R6. Explain why “number of fraud incidents” is not a good key risk indicator.
+100|Chapter 5, to reread with its exercises
+101|Prepare: chapter 6
+102|Day 7 · Fraud in and through information systems
+103|Define fraud, distinguish it from error…
+104|Explain the fraud triangle and diamond…
+105|Classify computer-assisted fraud schemes and their…

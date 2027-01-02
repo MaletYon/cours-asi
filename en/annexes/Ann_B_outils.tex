@@ -1,0 +1,101 @@
+%% ============================================================================
+%% File     : en/annexes/Ann_B_outils.tex
+%% Title    : Tool Reference
+%% Version  : 1.0 -- November 2026 (English version: January 2027)
+%% ============================================================================
+%% Tools actually used in the chapters and labs; commercial software names are
+%% examples, to be checked at the time of choice (Chapter 19).
+%% ============================================================================
+
+\chapter{Tool Reference}
+\label{ann:outils}
+
+This appendix gathers the tools used in the course and in the NDAP SUKULU labs.
+Commercial software names are examples: offerings change, and the choice is made
+according to the six criteria of Chapter~\ref{chap:audit-continu}.
+
+\section*{Integrity and evidence}
+
+\begin{tableaucours}{L{3.4cm}L{5.2cm}L{3.6cm}}{%
+    \tableauHeader{Tool} &
+    \tableauHeader{Use} &
+    \tableauHeader{Chapter, lab}
+}
+\texttt{sha256sum} & Compute and verify the hash of an extract
+(\texttt{sha256sum -c MANIFESTE\_SHA256.txt}) & Ch.~\ref{chap:preuve}; all labs \\
+Extraction letter & Source, query, date, volumes, hash &
+Ch.~\ref{chap:preuve}, ASI-LAB-07 \\
+Custody register & Every access to and handover of an exhibit &
+Ch.~\ref{chap:audit-preuve} \\
+\end{tableaucours}
+
+\section*{Data analysis}
+
+\begin{tableaucours}{L{3.4cm}L{5.2cm}L{3.6cm}}{%
+    \tableauHeader{Tool} &
+    \tableauHeader{Use} &
+    \tableauHeader{Chapter, lab}
+}
+Spreadsheet (LibreOffice Calc) & Filters, pivot tables, \texttt{COUNTIFS},
+\texttt{VLOOKUP}, normalisation of references & ASI-LAB-01 to ASI-LAB-10 \\
+SQL & Duplicates, balance, thresholds, sequences, reconciliations
+(\texttt{GROUP BY}, \texttt{HAVING}, \texttt{LEFT JOIN}) &
+Ch.~\ref{chap:audit-applications}, ASI-LAB-07 \\
+Scripting language (Python and its analysis libraries) & Reproducible tests on large
+volumes, monthly control, Benford's law, FAIR simulation &
+Ch.~\ref{chap:gestion-risques}, \ref{chap:fraude}, \ref{chap:audit-continu} \\
+Analysis software for auditors (for example ACL, IDEA) & Built-in tests, log of
+processing, without programming & Ch.~\ref{chap:audit-continu} \\
+\end{tableaucours}
+
+\section*{Engagement and risk management}
+
+\begin{tableaucours}{L{3.4cm}L{5.2cm}L{3.6cm}}{%
+    \tableauHeader{Tool} &
+    \tableauHeader{Use} &
+    \tableauHeader{Chapter, lab}
+}
+O4 workbook & Decomposition, assertion sheets, rating, $\mu$, $U$, $H$ &
+Ch.~\ref{chap:decomposition} to~\ref{chap:conclure}, ASI-LAB-04, ASI-LAB-05 \\
+Risk register & Probability, impact, score, appetite &
+Ch.~\ref{chap:risque}, ASI-LAB-01 \\
+Assessment methods (EBIOS RM, MEHARI, OCTAVE, FAIR) & Scenarios, workshops,
+quantification & Ch.~\ref{chap:gestion-risques} \\
+Statement of applicability & Controls included and excluded, justification &
+Ch.~\ref{chap:audit-smsi} \\
+Rights matrix & Incompatible pairs, accounts without holder &
+Ch.~\ref{chap:controle-interne}, ASI-LAB-02 \\
+Governance, risk and compliance platforms & Mapping, self-assessments, follow-up of
+recommendations & Ch.~\ref{chap:audit-continu} \\
+\end{tableaucours}
+
+\section*{Technical tests}
+
+\begin{tableaucours}{L{3.4cm}L{5.2cm}L{3.6cm}}{%
+    \tableauHeader{Tool} &
+    \tableauHeader{Use} &
+    \tableauHeader{Chapter, lab}
+}
+Configuration exports & Firewall rules, services, accounts, patches, logging &
+Ch.~\ref{chap:audit-technique}, ASI-LAB-08 \\
+Port and vulnerability scanners & Only after a signed authorisation note, within the
+agreed scope and window & Ch.~\ref{chap:audit-technique},
+\ref{chap:intrusion} \\
+Test frameworks (OWASP ASVS, Top~10, NIST SP~800-115, CVSS) & Build the test plan,
+rate severity & Ch.~\ref{chap:intrusion} \\
+CIS Benchmarks & Reference configurations of systems &
+Ch.~\ref{chap:audit-technique} \\
+\end{tableaucours}
+
+\begin{boxalert}
+\textbf{Reminder.} No scan is performed in the course labs: ASI-LAB-08 provides frozen
+exports. A technical test on a real system requires a written authorisation note (Law
+No.~2010/012, ss.~65, 69, 70 and~86; Chapter~\ref{chap:intrusion}).
+\end{boxalert}
+
+\section*{The NDAP SUKULU desktop}
+
+The labs run in a virtual analyst desktop. The documents are provided in
+\texttt{\textasciitilde/preuves}, read-only, with their hash manifest; a working copy
+is in \texttt{\textasciitilde/travail}. The desktop offers a terminal and an office
+suite. All terminal activity is logged.

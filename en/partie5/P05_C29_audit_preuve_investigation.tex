@@ -1,0 +1,385 @@
+% ============================================================================
+% File     : en/partie5/P05_C29_audit_preuve_investigation.tex
+% Title    : From Audit to Judicial Evidence
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% ============================================================================
+% Basis: ACSI C20, section "From the audit finding to judicial evidence"
+% (five-step procedure; PT-17 adjustments file handed to the public
+% prosecutor, "fraud" draft not handed over).
+% Sources: ISO/IEC 27037:2012 (identification, collection, acquisition,
+% preservation); Law No. 2010/012, ss. 52(3), 53(1) and (3), 55(1), official
+% text read on 06/11/2026; courses SEC4031 and SEC4052 (digital
+% investigation) for further study.
+% Answer keys: corriges/Corr_C29.tex.
+% ============================================================================
+
+\chapter{From Audit to Judicial Evidence}
+\label{chap:audit-preuve}
+\chaptermark{From audit to evidence}
+
+\epigraph{%
+    ``The auditor establishes facts for his client.\\
+    The judge decides on exhibits that others have preserved.''%
+}{Principle of the boundary}
+
+\niveauChapitre{Intermediate}{%
+    Mastery of Chapters~\ref{chap:fraude} (conduct when faced with indications),
+    \ref{chap:preuve} (integrity of extracts) and
+    \ref{chap:droit} (establishing is not characterising)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Distinguish audit evidence and judicial evidence, and their requirements.
+    \item Describe the four steps of handling digital evidence according to
+          ISO/IEC~27037.
+    \item Keep a chain of custody and an access register.
+    \item Know the procedural provisions of Law No.~2010/012 that concern the
+          auditor.
+    \item Hand over a file to a judicial authority, and know what must not be handed
+          over.
+    \item Situate the role of the judicial expert and that of the investigator.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: will the audit file hold up before a judge?}
+% ============================================================================
+
+AUDIX CONSEIL's findings on the Douala inventory adjustments and TRANSLOG SERVICES'
+payments were sent to the board, then, by the statutory auditor, to the public
+prosecutor. A judicial police officer asks the firm for its documents. Mr~BEYALA
+knows that his file was built for an audit, not for a trial: he must know what it is
+worth, how to hand it over, and where his role stops.
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item Audit evidence and judicial evidence (section~\ref{sec:c29-deux}).
+    \item The four steps of ISO/IEC~27037 (section~\ref{sec:c29-27037}).
+    \item The chain of custody (section~\ref{sec:c29-chaine}).
+    \item What Law No.~2010/012 says (section~\ref{sec:c29-loi}).
+    \item Handing over a file (section~\ref{sec:c29-remettre}).
+    \item Auditor, investigator, expert (section~\ref{sec:c29-roles}).
+\end{enumerate}
+
+\separateur
+
+% ============================================================================
+\section{Audit Evidence and Judicial Evidence}
+\label{sec:c29-deux}
+% ============================================================================
+
+\begin{tableaucours}{L{3.0cm}L{4.6cm}L{4.6cm}}{%
+    \tableauHeader{} &
+    \tableauHeader{Audit evidence} &
+    \tableauHeader{Judicial evidence}
+}
+Recipient & The client, the audit committee & The judge, the parties to the trial \\
+Requirement & Sufficient and appropriate for a conclusion
+(Chapter~\ref{chap:preuve}) & Admissible, intact, of established provenance, debated
+adversarially \\
+Challenge & The engagement's adversarial procedure & The defence, which has an
+interest in having the exhibit set aside \\
+Fatal defect & Insufficient evidence weakens the conclusion & A break in the chain of
+custody may get the exhibit set aside \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{29.1}{Audit evidence and judicial evidence}
+
+An audit finding can be relied upon if it can be defended before a third party
+(axiom~6). Judicial evidence must in addition convince a judge that the exhibit has
+not been altered since its collection, against a party with an interest in disputing
+it. Audit rules (hashes, extraction letters, working papers) are a good basis; they
+are not always enough.
+
+% ============================================================================
+\section{The Four Steps of ISO/IEC 27037}
+\label{sec:c29-27037}
+% ============================================================================
+
+ISO/IEC~27037 gives guidelines for handling digital evidence in four
+steps~\cite{iso27037_2012}.
+
+\begin{tableaucours}{L{2.6cm}L{5.0cm}L{4.6cm}}{%
+    \tableauHeader{Step} &
+    \tableauHeader{Principle} &
+    \tableauHeader{At AUDIX CONSEIL}
+}
+Identification & Recognise the media and data that may constitute evidence & Extract
+of adjustments, logs, e-mails \\
+Collection & Take physical media, when possible and legitimate & Not applicable: the
+auditor does not seize media \\
+Acquisition & Produce a faithful copy, verifiable by hash & Extraction letter,
+SHA-256 hash on receipt \\
+Preservation & Protect the copy against any alteration, and trace every access &
+Working copy, sealed original, register \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{29.2}{The four steps of ISO/IEC~27037}
+
+\begin{boxinfo}
+\textbf{What the auditor already does.} The extraction letter and hash of
+Chapter~\ref{chap:preuve} cover acquisition; the rule ``work on a copy'' covers part
+of preservation. What is often missing: the access register, which proves that no one
+has touched the original since extraction.
+\end{boxinfo}
+
+% ============================================================================
+\section{The Chain of Custody}
+\label{sec:c29-chaine}
+% ============================================================================
+
+\begin{boxdef}
+\termecle{Chain of custody}\index{chain of custody}: an uninterrupted series of
+records that traces, for each exhibit, who held it, when, where and for what purpose,
+from its collection or acquisition until its production in court.
+\end{boxdef}
+
+\begin{boxprocedure}
+\textbf{The custody register of an exhibit}
+\begin{itemize}
+    \item Exhibit identifier, description, source, date and time of acquisition,
+          initial hash;
+    \item place of storage of the original and of its copies;
+    \item each access: date, time, person, reason, hash verified before and after;
+    \item each handover: recipient, capacity, receipt.
+\end{itemize}
+\end{boxprocedure}
+
+\begin{boxalert}
+\textbf{Typical violation.} Opening the original of an extract ``just to check one
+line'', without recording it.
+
+\smallskip
+\textbf{Rule:} one works only on copies; the original is opened only to verify its
+hash, and each opening is entered in the register. An untraced opening is a breach
+the defence will exploit.
+\end{boxalert}
+
+% ============================================================================
+\section{What Law No. 2010/012 Says}
+\label{sec:c29-loi}
+% ============================================================================
+
+\begin{boxjuris}
+\textbf{\loicam{No.~2010/012}} (official English text)
+
+\medskip
+\textbf{Section~52(3)}: ``Criminal Investigation Officers and authorized officials of the Agency, may in the course of investigations, have access to means of transport, any professional premises, with the exception of private residences, with a view to seeking and recording offences, requesting the production of all professional documents and taking copies thereof and gathering any information and evidence, upon a summons or in situ.''
+
+\medskip
+\textbf{Section~53(1)}: ``Cybercriminal-related searches may concern data. Such data may be physical material or copies made in the presence of persons taking part in the search.''
+
+\medskip
+\textbf{Analysis.} The law entrusts the investigation to judicial police officers and
+authorised officers; it provides that they request the disclosure of professional
+documents and take copies of them. An audit firm receiving such a request answers
+within the framework set by procedure (form of the request, professional secrecy,
+legal advice: Chapter~\ref{chap:droit}). Section~55 further allows judicial
+authorities to require a qualified person to make encrypted data readable: this is an
+expert assignment, distinct from audit.
+\end{boxjuris}
+
+% ============================================================================
+\section{Handing Over a File}
+\label{sec:c29-remettre}
+% ============================================================================
+
+The auditor does not investigate: he preserves what he has, and hands it over. An
+auditor who ``completes'' the file by questioning suspects or extracting new data
+outside his engagement weakens the proceedings.
+
+\begin{boxprocedure}
+\textbf{Handing a finding to the judicial authority}
+\begin{enumerate}
+    \item \textbf{Freeze}: no longer modify the files concerned; make a working copy,
+          the original remaining intact.
+    \item \textbf{Prove integrity}: hash of each file, verified and recorded
+          (Chapter~\ref{chap:preuve}).
+    \item \textbf{Document provenance}: extraction letter (source, date, query,
+          parameters), working papers, observation.
+    \item \textbf{Keep the register}: each handover, each access, with date, person
+          and verified hash.
+    \item \textbf{Hand over}: to the authority requesting it, against receipt, without
+          comment characterising the facts (Chapter~\ref{chap:droit}).
+\end{enumerate}
+\end{boxprocedure}
+
+\begin{boxscenario}{Operation LIZBIZ. The adjustments file}
+The public prosecutor asks for the documents relating to the Douala inventory
+adjustments. AUDIX CONSEIL hands over the PT-17 extract and its hash, the extraction
+letter, the test working paper and the observation, with a register tracing each
+access since extraction. It does not hand over the junior auditor's draft that spoke
+of ``fraud'': it is not an engagement document, and it characterised the facts
+without being entitled to do so.
+\end{boxscenario}
+
+\begin{boxinfo}
+\textbf{And if the authority asks for everything?} The handover is a legal decision,
+taken with the firm's counsel: the auditor does not choose alone what he withholds.
+The course principle is to document precisely what is handed over, what is not and
+why, so that the decision can be reviewed.
+\end{boxinfo}
+
+% ============================================================================
+\section{Auditor, Investigator, Expert}
+\label{sec:c29-roles}
+% ============================================================================
+
+\begin{tableaucours}{L{2.6cm}L{3.6cm}L{3.0cm}L{3.0cm}}{%
+    \tableauHeader{Role} &
+    \tableauHeader{Mission} &
+    \tableauHeader{Principal} &
+    \tableauHeader{Powers}
+}
+Auditor & Assess and conclude on a subject matter, against criteria & The
+engagement's client & Those of the engagement letter \\
+Investigator & Search for and record offences & The judicial authority & Those of the
+code of criminal procedure and Law No.~2010/012 \\
+Judicial expert & Answer the judge's technical questions & The judge & Those given by
+the decision appointing him \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{29.3}{Three distinct roles}
+
+One person may exercise these roles at different times, never in the same case unless
+procedure allows it: an auditor who became the judicial expert on a file he audited
+would raise an independence problem (Chapter~\ref{chap:deontologie}). Digital
+investigation proper (media acquisition, memory analysis, timeline reconstruction) is
+the subject of courses SEC4031 and SEC4052.
+
+\begin{boxmetier}{IS auditor}
+\textbf{Building a file that may be used}
+\begin{enumerate}
+    \item Compute the hash of every extract on receipt, and note it in the extraction
+          letter.
+    \item Work on copies; seal the original.
+    \item Keep an access register as soon as a finding touches a possible
+          irregularity.
+    \item Separate finding and analysis, without criminal characterisation.
+    \item Withdraw from the investigation: hand over, do not investigate.
+\end{enumerate}
+\end{boxmetier}
+
+\begin{boxmetier}{Compliance officer}
+\textbf{Organising the response to authorities.} The compliance officer designates who
+receives requests from authorities, who decides on the handover (with legal counsel),
+and how it is traced. A request received by an isolated employee, without a
+procedure, is a risk for the organisation and for the evidence.
+\end{boxmetier}
+
+\begin{boxinfo}
+\textbf{What research says.} A0's axiom of enforceability finds here its hardest test:
+a party with an interest in setting the exhibit aside, and a judge who weighs its
+value~\cite{minka2026auditologie}. The discipline of audit (hash, provenance,
+separation of facts and analysis) prepares for this test, without exempting from the
+rules specific to procedure.
+\end{boxinfo}
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{Judicial evidence} adds to audit evidence admissibility, established
+          provenance and challenge by an opposing party.
+    \item \textbf{ISO/IEC~27037}: identification, collection, acquisition,
+          preservation.
+    \item \textbf{The chain of custody} traces every access and handover; a breach may
+          get the exhibit set aside.
+    \item \textbf{Law No.~2010/012} entrusts the investigation to judicial police
+          officers and authorised officers; the auditor responds within the
+          procedure, with legal counsel.
+    \item \textbf{The auditor preserves and hands over, he does not investigate}; the
+          judicial expert answers to the judge, in another assignment.
+\end{itemize}
+\end{boxresume}
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: distinguish audit evidence and judicial evidence;
+name the four steps of ISO/IEC~27037; keep a custody register; cite Sections~52
+and~53; hand over a file in five steps; distinguish auditor, investigator and expert.
+\end{boxinfo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~29.1. Audit or justice? \niveaubase}]
+For each item, say whether it suffices for an audit conclusion, and what it lacks for
+judicial proceedings: (a) an extract received by e-mail, with a hash computed three
+days later; (b) a screenshot of a log; (c) an extraction made in front of the auditor,
+with extraction letter and immediate hash.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~29.2. The steps \niveaubase}]
+Place in the steps of ISO/IEC~27037: (a) computing the hash of a copy; (b) spotting
+that a mail server contains useful exchanges; (c) placing the original on a sealed
+medium; (d) taking away a laptop under seal.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~29.3. The register \niveaumoyen}]
+Write the first five lines of the custody register of the PT-17 extract, from its
+acquisition to its handover to the public prosecutor.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~29.4. A breach \niveaumoyen}]
+The junior auditor opened the PT-17 original in a spreadsheet to ``check one line'',
+then closed it without saving. The register says nothing about it. What are the
+consequences, and what should be done now?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~29.5. What is not handed over \niveaumoyen}]
+Justify, item by item, handing over or not: the test working paper; the draft that
+speaks of ``fraud''; the team's internal e-mails; the observation after the auditee's
+response; the note to the client of 12~June.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~29.6. Section 52 \niveaumoyen}]
+An officer comes to the firm and asks for ``all the documents'' on LiZbiZ, without any
+writing. What does the partner check before answering, in view of Section~52 and the
+procedure? What does he record?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~29.7. Three roles \niveaubase}]
+Mr~BEYALA is asked to be judicial expert in the LiZbiZ case. May he accept? Justify by
+Table~29.3 and Chapter~\ref{chap:deontologie}.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~29.8. A file that will be used \niveaumoyen}]
+During the BANQUE SANAGA audit, Mrs~EKAMBI discovers that an employee modified a
+transfer after its approval. What does she do, from that moment, so that her documents
+can be used if a complaint is filed?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~29.9. The defence attacks \niveauexpert}]
+Defence counsel argues that the PT-17 extract could have been modified, since it was
+produced by the company itself. Write the answer that the documents of AUDIX CONSEIL's
+file allow, and say what would strengthen it.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~29.10. An internal procedure \niveauexpert}]
+Write for AUDIX CONSEIL a one-page internal procedure: ``What to do when an engagement
+reveals indications of an offence?'', from detection to handover, distinguishing the
+roles of the auditor, the engagement leader, the partner and legal counsel.
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item ISO/IEC~27037:2012~\cite{iso27037_2012}.
+    \item Law No.~2010/012~\cite{loi2010012}, Sections~52 to~59.
+    \item ENSPY courses SEC4031 (Introduction to Digital Investigation) and SEC4052
+          (Advanced Digital Investigation).
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} Part~\ref{part:avance} has shown the challenges of today's audit.
+Part~\ref{part:recherche} returns to the foundations: the research programme of
+auditology, then the measurement of uncertainty and strategy.
+\end{boxinfo}

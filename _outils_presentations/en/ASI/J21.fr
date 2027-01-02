@@ -1,0 +1,117 @@
+1|Jour 21 / 30 · Séance de 2 heures
+2|Auditer un SMSI
+3|La banque gère-t-elle sa sécurité, ou la subit-elle ?
+4|Partie IV · Chapitre 20
+5|**Cinq sous-domaines** : enjeux et besoins, planification et pilotage, qualité et méthode, tests et recette…
+6|**La mise en production est une décision** : critères écrits, organe compétent, écarts acceptés par écrit…
+7|**Trois Audits de Sécurité** ; L'ISO/IEC 27001, Clause par Clause
+8|**La Déclaration d'Applicabilité** ; Conduire l'Audit d'un SMSI
+9|**La Chaîne du SMSI de la BANQUE SANAGA** ; Rédiger un Écart
+10|Chapitre 20
+11|Auditer un Système de Management de la Sécurité
+12|Distinguer trois audits de sécurité : l'audit légal, l'audit d'un SMSI et l'audit technique.
+13|Lire l'ISO/IEC 27001 clause par clause et savoir quelle preuve demander pour chacune.
+14|Auditer une déclaration d'applicabilité et la justification des exclusions.
+15|Conduire un audit interne de SMSI selon l'ISO 19011 et l'ISO/IEC 27007, et distinguer les étapes d'une certification.
+16|Coter les maillons de la chaîne du SMSI et lire le résultat.
+17|Trois audits de sécurité
+18|Section 20.1
+19|Destinataire
+20|Audit de sécurité légal
+21|Loi n° 2010/012, art. 13 et 32
+22|Politique, mesures, procédures et moyens, au regard des risques
+23|Autorité compétente ; rapport confidentiel
+24|Audit d'un SMSI
+25|ISO/IEC 27001 (§ 9.2) et 27007 ; certification par un organisme…
+26|Le système de management : risques, mesures, amélioration
+27|Direction ; organisme de certification
+28|Audit technique
+29|Lettre de mission et note d'autorisation
+30|Configurations, vulnérabilités, flux, comptes
+31|Les clauses 4 à 10 de l'ISO/IEC 27001:2022 et leurs preuves
+32|Section 20.2
+33|Clause
+34|Exigence principale (reformulée)
+35|Preuve à demander
+36|Contexte
+37|Comprendre l'organisation, les parties intéressées…
+38|Déclaration de périmètre, analyse du contexte
+39|Leadership
+40|Engagement de la direction ; politique ; rôles
+41|Politique signée, nominations
+42|Apprécier et traiter les risques ; objectifs de sécurité
+43|Méthode et registre des risques, plan de traitement…
+44|Support
+45|Ressources, compétences, sensibilisation, communication, documentation
+46|Plan de formation, maîtrise des documents
+47|Fonctionnement
+48|Mettre en œuvre le traitement, réapprécier les risques
+49|Preuves d'exécution des mesures, mises à jour du registre
+50|Surveiller, mesurer, auditer (§ 9.2), revue de direction (§ 9.3)
+51|Indicateurs, programme et rapports d'audit interne…
+52|La Déclaration d'Applicabilité
+53|Section 20.3
+54|Exclusion (exemples)
+55|Justification donnée
+56|Justifiée ?
+57|Travail à distance
+58|Aucun télétravail autorisé
+59|Sécurité du développement
+60|« La banque ne développe pas »
+61|Test de sécurité dans le développement
+62|Idem
+63|Sécurité des services en nuage
+64|« Aucun service en nuage »
+65|Huit autres exclusions
+66|Activité absente, vérifiée
+67|Déclaration d'applicabilité
+68|Définition · Section 20.3
+69|document exigé par l'ISO/IEC 27001 qui liste les mesures de l'annexe A, indique pour chacune si elle est retenue ou exclue, justifie ce choix, et précise si la mesure est mise en œuvre.
+70|Audit interne et audit de certification d'un SMSI
+71|Section 20.4
+72|Audit interne (§ 9.2)
+73|Par qui
+74|L'organisation, ou un prestataire pour son compte
+75|Un organisme de certification accrédité (ISO/IEC 27006)
+76|Pour quoi
+77|Vérifier la conformité et l'efficacité, alimenter la revue de direction
+78|Délivrer, maintenir ou renouveler un certificat
+79|Rythme
+80|Programme planifié, au moins sur le cycle du certificat
+81|Étape 1 (revue documentaire), étape 2 (évaluation sur site)…
+82|Constats et actions correctives
+83|Non-conformités majeures ou mineures, décision de certification
+84|La Chaîne du SMSI de la BANQUE SANAGA
+85|Section 20.5
+86|Maillon
+87|Cote
+88|Périmètre
+89|Le périmètre est écrit et approuvé
+90|Les systèmes critiques y figurent (système central)
+91|La méthode d'appréciation est écrite
+92|Le registre est revu depuis la migration de 2026
+93|Traitement
+94|La déclaration d'applicabilité traite les 93 mesures
+95|Les exclusions sont justifiées
+96|Le SMSI du centre de données
+97|Mme EKAMBI cote douze contrôles répartis sur les cinq maillons de la chaîne.
+98|**Constatation.** 7 OUI, 2 NON, 3 NEK : µ ≈ 0,58 ; U = 0,25 ; H ≈ 1,38 bit.
+99|**Analyse** (confiance moyenne). Conformité opaque : le système est bien construit sur le papier, mais un quart des contrôles, tous dans les maillons « mesures » et « évaluation », ne peut pas être établi…
+100|Non-conformité majeure
+101|Définition · Section 20.6
+102|absence ou défaillance d'une exigence qui remet en cause la capacité du système à atteindre ses résultats (par exemple, aucune appréciation des risques, ou aucun audit interne). Elle empêche la certification tant qu'elle n'est pas corrigée.
+103|Non-conformité mineure
+104|défaillance ponctuelle qui ne remet pas en cause le système (une procédure non mise à jour, un compte rendu non signé).
+105|**Trois audits de sécurité** : légal, d'un SMSI, technique ; ils se complètent et partagent leurs preuves.
+106|**L'ISO/IEC 27001** a sept clauses d'exigences (4 à 10) et une annexe A de 93 mesures ; chaque clause a sa preuve.
+107|**Le SMSI est une chaîne** : périmètre, risques, traitement, mesures, évaluation…
+108|**La déclaration d'applicabilité** s'audite en complétude, justification et réalité ; la difficulté n'est pas une justification.
+109|**L'audit interne** échantillonne les mesures selon le risque, et les couvre toutes sur trois ans…
+110|Auditer une exclusion
+111|LiZbiZ prépare son propre SMSI et exclut la mesure sur la sécurité des fournisseurs, « car nos fournisseurs ne touchent pas au SI ». Or un prestataire installe et exploite les centres de Garoua et de Bafoussam…
+112|Chapitre 20, à relire avec ses exercices
+113|Préparer : chapitre 21
+114|Jour 22 · Auditer la sécurité technique
+115|Décomposer l'audit d'une infrastructure : segmentation, durcissement…
+116|Comparer les flux autorisés et les flux observés à partir d'un export…
+117|Vérifier un durcissement à partir d'un guide de configuration (CIS…

@@ -1,0 +1,515 @@
+% ============================================================================
+% File     : en/partie4/P04_C18_cas_integrateurs.tex
+% Title    : Integrative Case Studies
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% Basis    : ACSI C18, taken up and developed for INF3226
+% ============================================================================
+% Case chapter. No new notion. Takes up the figures established in chapters
+% 9 to 17 (LiZbiZ: domains A to E of May 2026, purchasing-payment cycle,
+% infrastructure; SANAGA: conflict of interest, COSO, HORIZON, continuity,
+% DIGICORE contract; ANPP: payments, portfolio). LiZbiZ second cycle
+% (November 2026): domain D taken from chapter 9 (18/1/1); domains A, B, C
+% and E built for this chapter. Structure inspired by the case chapter of the
+% GCI course (brief, investigation, revelations, summary, error grid, exam
+% simulation).
+% ============================================================================
+
+\chapter{Integrative Case Studies}
+\label{chap:cas-integrateurs}
+
+\epigraph{%
+    ``An audit is not judged by the length of the report,\\
+    but by what more the organisation knows the next day.''%
+}{Saying of audit committees}
+
+\niveauChapitre{Expert}{%
+    Mastery of Chapters~\ref{chap:audit-gouvernance}
+    to~\ref{chap:audit-continuite}, and of the method of
+    Chapters~\ref{chap:mission} to~\ref{chap:conclure}%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Conduct three complete engagements: LiZbiZ, BANQUE SANAGA and ANPP.
+    \item Position each domain according to $\mu$, $U$ and $H$, and derive the type
+          of recommendation.
+    \item Read an engagement over time: second cycle, divergence between cycles,
+          risk of regression.
+    \item Recognise the most frequent audit errors, and prepare for the exam.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{How to use this chapter}
+% ============================================================================
+
+This chapter presents no new notion. It gathers the findings established domain by
+domain in Part~\ref{part:pratique}, and asks for each organisation the client's
+question: \emph{what do we know, what do we not know, and what must be done first?}
+
+Each case follows four stages. The \textbf{brief} gives the request. The
+\textbf{guided investigation} points to the useful chapters. The \textbf{revelations}
+bring new facts that force the first judgement to be revised. The \textbf{summary}
+gives a reference answer. Work through each case before reading its summary. The lab
+ACSI-LAB-10 on NDAP SUKULU takes up the approach on the three files.
+
+\separateur
+
+% ============================================================================
+\section{The Common Method}
+\label{sec:c26-methode}
+% ============================================================================
+
+\subsection{From the quadrant to the recommendation}
+
+The region of a domain in the quadrant of Chapter~\ref{chap:conclure} says which
+\emph{type} of recommendation it calls for. The auditor does not recommend the same
+thing facing a known non-compliance and facing ignorance.
+
+\begin{tableaucours}{L{3.2cm}L{4.2cm}L{4.8cm}}{%
+    \tableauHeader{Region} &
+    \tableauHeader{Type of recommendation} &
+    \tableauHeader{Example}
+}
+Clear compliance & Maintain, monitor; treat the few \NON{} & LiZbiZ, domain~A \\
+Clear non-compliance & Correct: action plan, owners, deadlines & SANAGA, core system
+continuity \\
+Opaque compliance & Establish the evidence before concluding; priority alert, since
+the binary grid would have seen compliance there & LiZbiZ, domain~D in May~2026 \\
+Opaque non-compliance & Establish the evidence \emph{and} take protective measures on
+what is already known & LiZbiZ, domain~E \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{26.1}{Region of the quadrant and type of recommendation}
+
+Two rules complete this table. High entropy with low $U$ signals a disagreement
+between \OUI{} and \NON{}: one then looks for the sub-domain or site that stands
+apart, before recommending for the whole domain. And a recommendation treats the
+cause, established in the observation's analysis, never the mere symptom.
+
+\subsection{Prioritising}
+
+\begin{boxprocedure}
+\textbf{Prioritising the recommendations of an engagement.}
+\begin{enumerate}
+    \item Rank the domains by quadrant region.
+    \item Within each region, rank by risk severity (register of
+          Chapter~\ref{chap:risque}).
+    \item Put first the clear non-compliances on intolerable risks: they are known,
+          and their effects certain.
+    \item Put just after them the high-stakes opaque domains: each \NEK{} lifted may
+          reveal an intolerable risk.
+    \item For each recommendation, name an owner, a deadline and the evidence that
+          will establish its implementation.
+\end{enumerate}
+\end{boxprocedure}
+
+% ============================================================================
+\section{Case 1: LiZbiZ, Two Audit Cycles}
+\label{sec:c26-lizbiz}
+% ============================================================================
+
+\subsection{Initial brief}
+
+\begin{boxscenario}{Operation LIZBIZ. The June 2026 board}
+LiZbiZ's board of directors receives AUDIX CONSEIL's report. It asks for three
+things: a one-page overview, the list of the five priority actions, and the schedule
+of the follow-up audit.
+\end{boxscenario}
+
+\subsection{Guided investigation}
+
+\begin{enumerate}[(a)]
+    \item Gather the measures of the five domains (Chapter~\ref{chap:conclure}) and
+          locate them in the quadrant.
+    \item Add the two audits of Part~\ref{part:pratique}: the purchasing--payment
+          cycle (Chapter~\ref{chap:audit-applications}) and the infrastructure
+          (Chapter~\ref{chap:audit-technique}).
+    \item For each set, derive the type of recommendation.
+    \item Link the findings that have a common cause.
+\end{enumerate}
+
+\begin{boxlecture}{LiZbiZ, May 2026}
+\begin{tableaucours}{L{4.6cm}cccL{3.2cm}}{%
+    \tableauHeader{Set} &
+    \tableauHeader{$\mu$} & \tableauHeader{$U$} & \tableauHeader{$H$} &
+    \tableauHeader{Region}
+}
+A. IS governance & 0.80 & 0.05 & 0.88 & Clear compliance \\
+B. Backups & 0.67 & 0.08 & 1.19 & Clear compliance, high $H$ \\
+C. Inventory & 0.08 & 0.08 & 0.82 & Clear non-compliance \\
+D. Access control & 0.65 & 0.25 & 1.24 & Opaque compliance \\
+E. Operations & 0.40 & 0.30 & 1.57 & Opaque non-compliance \\
+Purchasing--payment (after tests) & 0.70 & 0.00 & 0.88 & Clear compliance \\
+Infrastructure (4 centres) & 0.40 & 0.15 & 1.46 & Clear non-compliance \\
+\end{tableaucours}
+
+\medskip
+\textbf{Analysis} (medium confidence). Three findings have a common cause: a single
+employee, Mr~KOUNOU, holds all the rights of the application
+(Chapter~\ref{chap:controle-interne}), governance depends on him (sub-domain A.5),
+and the Garoua and Bafoussam centres escape the baseline configuration. Domain~C is
+known and failing; domains~D and~E are first of all poorly known.
+
+\medskip
+\hfill\lecture{0.65}{0.25}{1.24}
+\end{boxlecture}
+
+\subsection{Progressive revelations}
+
+\begin{boxscenario}{Operation LIZBIZ. First revelation}
+The general manager asks for Mr~FOUDA's inventory adjustments and TRANSLOG SERVICES'
+invoice splitting to be removed from the report. Chapter~\ref{chap:droit} answers:
+AUDIX CONSEIL does not withdraw an established finding, and the statutory auditor, if
+he learns of it, remains bound by his obligations.
+\end{boxscenario}
+
+\begin{boxscenario}{Operation LIZBIZ. Second revelation}
+In November~2026, six months later, AUDIX CONSEIL goes through the same questions
+again. The IT manager has lost his administration rights; a new provider has operated
+the Garoua and Bafoussam centres since September.
+
+\medskip
+\begin{tableaucours}{L{2.6cm}ccccc}{%
+    \tableauHeader{Domain} &
+    \tableauHeader{May} & \tableauHeader{Nov.} &
+    \tableauHeader{$\mu$ Nov.} & \tableauHeader{$U$ Nov.} &
+    \tableauHeader{$H$ Nov.}
+}
+A (20) & 16/3/1 & 17/2/1 & 0.85 & 0.05 & 0.75 \\
+B (12) & 8/3/1 & 9/2/1 & 0.75 & 0.08 & 1.04 \\
+C (12) & 1/10/1 & 7/3/2 & 0.58 & 0.17 & 1.38 \\
+D (20) & 13/2/5 & 18/1/1 & 0.90 & 0.05 & 0.57 \\
+E (20) & 8/6/6 & 8/4/8 & 0.40 & 0.40 & 1.52 \\
+\end{tableaucours}
+\end{boxscenario}
+
+\begin{boxlecture}{The second cycle}
+\textbf{Finding.} Domains A to D improve; domain~D moves from opaque compliance to
+clear compliance, and the divergence between cycles there is about 0.26~bit
+(Chapter~\ref{chap:conclure}). Domain~C changes profoundly: the divergence there
+reaches about 1.37~bits. Domain~E, however, stays at $\mu = 0.40$, but $U$ goes from
+0.30 to 0.40: two \NON{} have become \NEK{}, and the divergence is only about
+0.05~bit.
+
+\medskip
+\textbf{Analysis} (medium confidence). The small divergence of domain~E hides a
+\emph{regression of knowledge}: the new provider does not hand over the operations
+reports, and what was known to be failing can no longer be observed. Divergence does
+not say in which direction the state changes; $U$ must be read with it. The risk of
+regression is real: a defect one no longer sees is not a corrected defect.
+
+\medskip
+\hfill\lecture{0.40}{0.40}{1.52}
+\end{boxlecture}
+
+\subsection{Summary and report}
+
+\begin{boxscenario}{Operation LIZBIZ. Five priorities}
+\begin{enumerate}
+    \item \textbf{Inventory (C, clear non-compliance)}: joint stock count of the four
+          warehouses; segregation of receiving and adjustment; follow-up of the
+          38~million not traced.
+    \item \textbf{Rights (D, opaque compliance)}: withdrawal of the IT manager's
+          administration rights; complete account review with human resources
+          documents.
+    \item \textbf{Operations (E, opaque non-compliance)}: obtain the reports of the
+          overnight jobs before concluding; protective measures on month-end jobs.
+    \item \textbf{Infrastructure}: baseline configuration imposed on Garoua and
+          Bafoussam, verified before any new commissioning.
+    \item \textbf{Purchasing--payment}: extended duplicate control, monitoring of the
+          zone below the 5~million threshold.
+\end{enumerate}
+\textbf{Follow-up audit}: November~2026, same questions, same criteria, so that the
+divergence between cycles can be interpreted.
+\end{boxscenario}
+
+% ============================================================================
+\section{Case 2: BANQUE SANAGA before COBAC}
+\label{sec:c26-sanaga}
+% ============================================================================
+
+\subsection{Initial brief}
+
+\begin{boxscenario}{Operation SANAGA. The report to COBAC}
+The audit committee must send COBAC the internal control assessment and the analysis
+of the outage. It asks Mrs~EKAMBI for a summary of her work, and a clear answer: were
+the arrangements able to prevent the outage, or to limit its effects?
+\end{boxscenario}
+
+\subsection{Guided investigation}
+
+\begin{enumerate}[(a)]
+    \item Is the auditor independent on all subjects? (Chapter~\ref{chap:normes})
+    \item Is internal control effective within the meaning of COSO?
+          (Chapter~\ref{chap:referentiels})
+    \item Were the governing bodies informed?
+          (Chapter~\ref{chap:audit-gouvernance})
+    \item Was the release to production decided according to the rules?
+          (Chapter~\ref{chap:audit-projets})
+    \item Could continuity meet its objectives? Is the service provider auditable?
+          (Chapter~\ref{chap:audit-continuite})
+\end{enumerate}
+
+\begin{boxlecture}{BANQUE SANAGA, April 2026}
+\begin{tableaucours}{L{4.6cm}cccL{3.2cm}}{%
+    \tableauHeader{Set} &
+    \tableauHeader{$\mu$} & \tableauHeader{$U$} & \tableauHeader{$H$} &
+    \tableauHeader{Region}
+}
+Changes (after third-party review) & 0.58 & 0.17 & 1.38 & Clear compliance \\
+COSO, 17 principles & 0.71 & 0.12 & 1.16 & Clear compliance, but not effective
+(COSO) \\
+HORIZON project & 0.35 & 0.10 & 1.34 & Clear non-compliance \\
+Core system continuity & 0.20 & 0.10 & 1.16 & Clear non-compliance \\
+DIGICORE contract (8 clauses) & 0.50 & 0.13 & 1.41 & Clear compliance, at the
+limit \\
+\end{tableaucours}
+
+\medskip
+\textbf{Analysis} (high confidence). The measures do not tell the whole story. COSO
+concludes ineffectiveness despite $\mu = 0.71$, because three principles are failing
+(9, 11 and~14), two of which bear directly on changes. The outage links three
+failures: a switchover decision taken outside the steering committee, incomplete
+acceptance testing, continuity unable to recover. None is primarily technical.
+
+\medskip
+\hfill\lecture{0.20}{0.10}{1.16}
+\end{boxlecture}
+
+\subsection{Progressive revelations}
+
+\begin{boxscenario}{Operation SANAGA. First revelation}
+The statutory auditor points out that DIGICORE AFRIQUE's ISAE~3402 report is type~1.
+For 2026, the provider's controls are therefore \NEK{}
+(Chapter~\ref{chap:normes}); without a right to audit in the contract, the bank cannot
+lift this uncertainty alone.
+\end{boxscenario}
+
+\begin{boxscenario}{Operation SANAGA. Second revelation}
+The IT department's postponement memo of 20~February was sent to the general manager,
+but never to the risk committee. The escalation channel, not the committee, is at
+fault (Chapter~\ref{chap:audit-gouvernance}).
+\end{boxscenario}
+
+\subsection{Summary and report}
+
+\begin{boxscenario}{Operation SANAGA. Answer to the audit committee}
+\textbf{Answer.} No: the arrangements could neither prevent the outage nor limit its
+effects. The switchover decision escaped the competent body; continuity described the
+old system.
+
+\medskip
+\textbf{Priorities.}
+\begin{enumerate}
+    \item Mandatory gate checklist and information of the audit committee before any
+          switchover of a critical system.
+    \item Update of the continuity plan and backup site, then a live test before the
+          end of the year.
+    \item Amendment to DIGICORE AFRIQUE's contract: right to audit, reversibility,
+          type~2 report.
+    \item Common risk rating scale, and escalation of IT risks to the risk committee.
+\end{enumerate}
+\textbf{Independence.} The review of the design controls of the change procedure
+remains entrusted to a third party.
+\end{boxscenario}
+
+% ============================================================================
+\section{Case 3: ANPP before the Audit Bench}
+\label{sec:c26-anpp}
+% ============================================================================
+
+\subsection{Initial brief}
+
+\begin{boxscenario}{Operation MEFOU. The draft report}
+Mr~NJOYA must write the Audit Bench's draft report on ANPP, and submit it for the
+general manager Mr~ESSOMBA's response. Two subjects dominate: the regularity of
+payments, and the drift of the IT master plan.
+\end{boxscenario}
+
+\subsection{Guided investigation}
+
+\begin{enumerate}[(a)]
+    \item Which criteria underlie the compliance audit?
+          (Chapters~\ref{chap:normes} and~\ref{chap:droit})
+    \item What does the sample of 40~payments show, before and after the extra time
+          granted? (Chapter~\ref{chap:droit}, ACSI-LAB-06)
+    \item What does the earned value of the three projects say?
+          (Chapter~\ref{chap:audit-projets})
+    \item What link is there between the payments to departed staff and access
+          control? (Chapter~\ref{chap:preuve})
+\end{enumerate}
+
+\begin{boxlecture}{ANPP, payments}
+\begin{tableaucours}{L{4.6cm}cccc}{%
+    \tableauHeader{Moment} &
+    \tableauHeader{Y/N/K} & \tableauHeader{$\mu$} & \tableauHeader{$U$} &
+    \tableauHeader{$H$}
+}
+Before the extra time & 29/6/5 & 0.73 & 0.13 & 1.12 \\
+After the extra time & 32/8/0 & 0.80 & 0.00 & 0.72 \\
+\end{tableaucours}
+
+\medskip
+\textbf{Analysis} (high confidence). The extra time lifted the uncertainty: three
+documents produced, two absences confirmed. The compliance rate rises, and the
+non-compliances go from six to eight, as in
+Chapter~\ref{chap:audit-applications}. Four payments to departed staff link the
+regularity of expenditure to access control: it is the same defect seen from two
+sides.
+
+\medskip
+\hfill\lecture{0.80}{0.00}{0.72}
+\end{boxlecture}
+
+\subsection{Progressive revelations}
+
+\begin{boxscenario}{Operation MEFOU. First revelation}
+The progress rates of the three projects are declared by the project owner, without
+accepted deliverables. The CPI of 0.55 is therefore itself an assertion: the report
+presents a range, and rates \NEK{} the unproven progress
+(Chapter~\ref{chap:audit-projets}).
+\end{boxscenario}
+
+\begin{boxscenario}{Operation MEFOU. Second revelation}
+In response, the general manager disputes the word ``irregular'' and asks that one
+write ``being regularised''. The magistrate maintains the finding of deviation from
+the criterion, quotes the response in the report, and leaves any follow-up to the
+court (Chapter~\ref{chap:droit}).
+\end{boxscenario}
+
+\subsection{Summary and report}
+
+\begin{boxscenario}{Operation MEFOU. Observations retained}
+\begin{enumerate}
+    \item \textbf{Payments}: eight non-compliant payments out of forty, four of which
+          to departed staff for CFA~francs 1,424,000; monthly reconciliation of the
+          payroll file with the personnel file.
+    \item \textbf{Accounts}: deactivation of departed staff's accounts as soon as the
+          departure is notified.
+    \item \textbf{IT master plan}: three projects with CPI below 1, final cost
+          estimated at about 17.4~billion; board arbitration on the six other
+          projects.
+\end{enumerate}
+\end{boxscenario}
+
+% ============================================================================
+\section{Grid of Audit Errors}
+\label{sec:c26-erreurs}
+% ============================================================================
+
+\begin{tableaucours}{L{5.0cm}L{2.2cm}L{5.0cm}}{%
+    \tableauHeader{Error} &
+    \tableauHeader{Chapter} &
+    \tableauHeader{Antidote}
+}
+Concluding on the compliance rate alone & \ref{chap:conclure} & $U$ first, $\mu$
+next, $H$ as a check \\
+Confusing \NEK{}, \NON{} and not applicable & \ref{chap:preuve} & Confirmed absence:
+\NON{}; unknown: \NEK{}; irrelevant: set aside \\
+Rating \OUI{} on an oral statement & \ref{chap:preuve} & No document, no \OUI{} \\
+Aggregating without reading sub-domains or sites & \ref{chap:decomposition},
+\ref{chap:audit-technique} & Rate by sub-domain and site before aggregating \\
+Judging a backup on its log & \ref{chap:audit-continuite} & Require a recent
+restoration \\
+Taking up an indicator without recalculating it & \ref{chap:audit-gouvernance} &
+Reproduce it from source data \\
+Auditing one's own work & \ref{chap:normes} & Declare it, have a third party review,
+rate \NEK{} meanwhile \\
+Quoting a legal text not read & \ref{chap:droit} & Quote only what has been read,
+flag the rest \\
+Characterising a finding as a criminal offence & \ref{chap:droit} & State the
+deviation from the criterion \\
+Changing framework during the engagement & \ref{chap:referentiels} & Client's written
+agreement \\
+Testing a system without authorisation & \ref{chap:audit-technique} & Signed
+authorisation memo before any test \\
+Recommending on the symptom & \ref{chap:conclure} & Treat the cause established in
+the analysis \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{26.2}{Twelve audit errors and their antidotes}
+
+% ============================================================================
+\section{Exam Simulation}
+\label{sec:c26-examen}
+% ============================================================================
+
+\begin{boxinfo}
+\textbf{Sample paper.} \emph{Duration: 3~hours. Authorised documents: none.
+Calculator allowed.}
+
+\medskip
+\textbf{Case} \textit{(fictitious, built for the exam)}. The COOPÉRATIVE CAFÉIÈRE DE
+L'OUEST (western coffee cooperative), in Dschang, buys coffee from 4,000~growers and
+pays them by bank transfer. Its collection and payment application is maintained by a
+service provider. An auditor rated the domain ``payments to growers'' (20~controls):
+9~\OUI{}, 3~\NON{}, 8~\NEK{}. The \NEK{} concern documents the provider did not hand
+over. The finance director, who designed the payment procedure, filled in the
+self-assessment grid himself: 19~\OUI{}, 1~\NON{}.
+
+\medskip
+\begin{enumerate}
+    \item \textbf{(4~points)} Compute $\mu$, $U$ and $H$ of the domain according to
+          the auditor's rating, and locate it in the quadrant. Compute the index
+          $\rho$ between the self-assessment and the auditor's rating, and interpret
+          it.
+    \item \textbf{(4~points)} What do you make of the self-assessment, in view of
+          independence and axiom~4?
+    \item \textbf{(4~points)} Decompose the domain into sub-domains according to the
+          input--processing--output model, and write the assertion sheet of the
+          control ``no grower is paid twice for the same delivery''.
+    \item \textbf{(4~points)} Propose three data tests, each with its query or
+          formula.
+    \item \textbf{(4~points)} Write a seven-element observation on the absence of a
+          right to audit at the provider, and a prioritised recommendation.
+\end{enumerate}
+\end{boxinfo}
+
+\begin{boxalert}
+\textbf{What the examiner expects.} Correct and commented calculations; a quadrant
+read with $U$ first; the distinction between displayed compliance and established
+knowledge; atomic assertion sheets; findings separated from analyses;
+recommendations that treat the cause. A paper concluding ``the domain is 45~\%
+compliant'' without mentioning the eight \NEK{} does not get a pass mark.
+\end{boxalert}
+
+% ============================================================================
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{The quadrant region} dictates the type of recommendation:
+          maintain, correct, establish the evidence, or both.
+    \item \textbf{Prioritise}: first the clear non-compliances on intolerable risks,
+          then the high-stakes opaque domains.
+    \item \textbf{Read over time}: divergence between cycles says a domain has
+          changed, $U$ says whether more or less is known about it; a defect one no
+          longer sees is not a corrected defect.
+    \item \textbf{Measures do not replace the rules of frameworks}: COSO may conclude
+          to the ineffectiveness of a domain in clear compliance.
+    \item \textbf{Twelve errors} recur from one case to another; each has its
+          antidote in the course.
+\end{itemize}
+\end{boxresume}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: move from a quadrant region to a type of
+recommendation; prioritise observations; conduct a complete engagement on one of the
+three cases; spot the audit errors of the grid; write within limited time.
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} Part~\ref{part:pratique} has put the method to the test of the
+three cases. Part~\ref{part:avance} addresses three challenges: continuous auditing
+and large-scale data analysis (Chapter~\ref{chap:audit-continu}), auditing
+artificial intelligence systems (Chapter~\ref{chap:audit-ia}), and the passage from
+audit to judicial evidence (Chapter~\ref{chap:audit-preuve}).
+\end{boxinfo}

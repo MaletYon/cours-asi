@@ -1,0 +1,115 @@
+1|Day 1 / 30 · 2-hour session
+2|Opening · Forty-five questions
+3|Prologue · Prologue
+4|25 min
+5|**What happened**; Why the checklist failed
+6|**The engagement redone**; The auditor's five reflexes
+7|**The course and its running case**
+8|20 min
+9|In-class **exercise**
+10|10 min
+11|**Key points**, homework
+12|Prologue
+13|Prologue: Forty-Five Questions
+14|Prologue: Forty-Five Questions and No Reliable Answer
+15|Reconstruct, from its traces, the timeline of an audit engagement that failed (operation LIZBIZ).
+16|Distinguish an impression, a finding and an audit opinion, and recognise each in a report.
+17|Identify the methodological flaws that strip a report of all probative value.
+18|Explain why a binary YES/NO checklist produces inconsistent answers on a partially…
+19|Identify the three states of knowledge of an answer and use the NEK (not enough knowledge) modality.
+20|What happened
+21|Section 0.1
+22|Date
+23|Event
+24|Document
+25|12 February 2026
+26|The director general asks by e-mail for an audit “of the whole information system”…
+27|E-mail from the DG
+28|16 February
+29|The team reuses a 45-question checklist used at another company…
+30|Checklist file, document properties
+31|17 February – 13 March
+32|Answers collected by telephone and e-mail; respondents' identity not recorded…
+33|Completed checklist (a single answer column)
+34|16 March
+35|Domain D (access control) shows contradictory answers…
+36|Internal team e-mail
+37|30 March
+38|Report delivered: access control “broadly under control”
+39|Report, version 1
+40|7 April
+41|The statutory auditor asks for the working papers: there are none
+42|E-mail from the audit firm
+43|Impression
+44|Definition · Section 0.1
+45|Definition
+46|a judgement formed without method or evidence, often from an interview, a visit or a rumour. It guides the investigation; it never enters a report.
+47|Finding of fact
+48|a verifiable fact, established by the auditor and supported by preserved evidence. A competent third party repeating the same steps on the same documents must reach the same result.
+49|Audit opinion
+50|a reasoned conclusion that the auditor draws from a set of findings, against a criterion known in advance, and for which they take responsibility.
+51|Why the checklist failed
+52|Section 0.2
+53|Question (domain D)
+54|IT manager
+55|Branch manager
+56|Garoua centre
+57|Are the accounts of departed staff disabled?
+58|Are access rights reviewed every quarter?
+59|Are administration account passwords changed?
+60|NEK answer
+61|Definition · Section 0.2
+62|a third response modality, distinct from YES and NO, declaring that the available information does not allow a conclusion. It is not an admission of failure: it is information about the organisation's state of knowledge.
+63|Trichotomous instrument
+64|a checklist in which each question admits the three answers YES, NO and NEK.
+65|Compliance rate
+66|Definition · Section 0.3
+67|Uncertainty rate
+68|Entropy
+69|dispersion of the answers, in bits, H = −Σ p(m) log₂ p(m), summed over m ∈ {YES, NO, NEK}, with 0 ≤ H ≤ log₂ 3 ≈ 1.585, with the convention 0 log₂ 0 = 0.
+70|The engagement redone
+71|Operation LIZBIZ. Testing D.2.1
+72|**Choice.** Departures are few (31 from January to April 2026): AUDIX CONSEIL tests the whole population rather than a sample…
+73|**Finding.** 31 departures; 19 accounts disabled within 48 hours; 7 disabled later; 5 still active on the test date.
+74|**Rating.** NO: the criterion is not met, and the evidence covers the whole population.
+75|The auditor's five reflexes
+76|Section 0.4
+77|Reflex
+78|What it prevents
+79|Chapter
+80|No audit without a written mandate
+81|An engagement with no objective or scope, whose … are then disputed
+82|The criterion before the finding
+83|Judging “under control” without knowing what would be compliant
+84|Evidence before conclusion
+85|Statements that no third party can verify
+86|The right to answer NEK
+87|Forced certainties, contradictions settled by vote
+88|Adversarial review before the report
+89|An auditee who discovers the conclusions and disputes them
+90|The course and its running case
+91|Section 0.5
+92|Case
+93|Situation
+94|Themes
+95|LiZbiZ (Douala)
+96|Logistics, four data centres, twelve branches; stock discrepancy and reservation of the…
+97|Method, internal control, fraud, applications, security
+98|BANQUE SANAGA (Douala)
+99|Commercial bank after a three-day failure of its core system
+100|Banking internal control (COBAC), changes, ISMS, continuity, third parties
+101|ANPP (Yaounde)
+102|Public payment agency, audited by the audit bench
+103|Public audit, compliance, projects
+104|Key points
+105|**A report without working papers is not a report**: a conclusion must be traceable to preserved evidence.
+106|**Impression, finding, opinion**: only the finding is a verifiable fact…
+107|**Four flaws** ruined the first engagement: no mandate, no criterion, no evidence…
+108|**A binary checklist forces ignorance** into YES or NO: it overstates compliance (ρ = U)…
+109|**The NEK answer** declares insufficient knowledge; it says where to look. It is not the same as “not applicable”.
+110|The prologue, to reread with its exercises
+111|Prepare: chapter 1
+112|Day 2 · Audit, control, give assurance
+113|Distinguish audit, control, inspection, advisory…
+114|Use audit vocabulary correctly: criterion, evidence…
+115|Define reasonable assurance and limited assurance…

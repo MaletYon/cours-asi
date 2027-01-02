@@ -1,0 +1,119 @@
+1|Day 10 / 30 · 2-hour session
+2|Decomposing the audit space
+3|Why did the 45-question checklist fail?
+4|Part II · Chapter 9
+5|**The terms of reference** answer four questions: when, how, by whom, with what…
+6|**Why Decompose**; The Canonical Template
+7|**The Assertion Sheet**; The Quality Rules
+8|**Decomposition in Workbook O4**; Application: LiZbiZ Domain D
+9|**The Limits of the Template**
+10|Chapter 9
+11|Decomposing the Audit Space
+12|Justify the decomposition of the audit space by the limits of working memory and the structure of systems…
+13|Decompose a domain using the eight-level canonical template: domain, sub-domain, process, activity, control…
+14|Draft the assertion sheet of a control with several criteria, and derive the control's rating.
+15|Apply the atomicity rule to objectives, criteria and questions.
+16|Check that a decomposition is exhaustive, non-redundant and respects the cognitive bound…
+17|Audit space
+18|Definition · Section 9.1
+19|the set of objects on which an engagement bears (processes, controls, data, traces), as delimited by the engagement letter.
+20|Decomposition
+21|hierarchical division of the audit space into nested levels, each element of a level being divided into elements of the level below.
+22|The levels of the canonical template
+23|Section 9.2
+24|Level
+25|Example (LiZbiZ domain D)
+26|Domain
+27|Audit field defined by the engagement letter
+28|Access control of the integrated application
+29|Sub-domain
+30|Large coherent set within the domain
+31|Account life cycle
+32|Process
+33|Sequence of activities producing a result
+34|Departure of an officer
+35|Elementary action of the process
+36|Withdrawal of access
+37|Arrangement that controls the activity
+38|Disabling the account within 48 hours
+39|Test
+40|Procedure by which the auditor checks the control
+41|Reconcile departures and active accounts
+42|The attributes of the assertion sheet
+43|Section 9.3
+44|Attribute
+45|What the control must guarantee
+46|In the infinitive: “To ensure that…”
+47|The verifiable condition defining compliance
+48|In the present tense: a single observable condition
+49|The question asked to rate the control
+50|Interrogative; answer YES, NO or NEK
+51|The state of non-compliance if the answer is NO
+52|The antithesis of the criterion
+53|Consequence
+54|The effect on the organisation if the risk materialises
+55|Financial, operational, regulatory
+56|The three conditions of a good decomposition
+57|Section 9.4
+58|Condition
+59|Meaning
+60|Flaw if missing
+61|Exhaustiveness
+62|The elements of a level fully cover their parent
+63|Part of the domain is not audited
+64|Non-redundancy
+65|Two elements of the same level do not overlap; each derives from a single parent
+66|Double counting, contradictory conclusions
+67|Cognitive bound
+68|No element has more than about seven children
+69|Unreadable checklist, elements forgotten
+70|The ten tabs of workbook O4
+71|Section 9.5
+72|Tab
+73|Instructions, conventions, rating rule
+74|Engagement reference, objectives, period, team
+75|Reading thresholds (µ, U), value lists
+76|List of domains and sub-domains, with their owner
+77|One line per control, over the eight levels; the assertion sheet is folded under the line…
+78|Persons interviewed, function, date
+79|Application: LiZbiZ Domain D
+80|Section 9.6
+81|Code
+82|Policy and organisation
+83|Access policy; roles; standard profiles; approval of requests; communication
+84|Arrival; change of function; departure; generic accounts; periodic review
+85|Authentication
+86|Passwords; two-factor authentication; lock-out; sessions; default accounts
+87|Privileged accounts
+88|Assignment; review; traced use; service accounts; emergency
+89|Logging and review
+90|Access logs; protection of logs; anomaly review; retention; alerts
+91|Operation LIZBIZ. Decomposing domain D
+92|AUDIX CONSEIL decomposes domain D (access control of the integrated application) into five sub-domains, each divided into at most five elements, i.e. 5 × 5 elements.
+93|**Check.** Each sub-domain has five processes, under the bound of seven. The five sub-domains cover the whole of the access control described in the engagement letter…
+94|Validity conditions and adaptations of the template
+95|Section 9.7
+96|Situation where it is missing
+97|Adaptation
+98|Sufficient richness
+99|A compliance audit that only checks the existence of documents
+100|Truncated template (domain, sub-domain, control, test)
+101|Semantic coherence
+102|A new domain without stable groupings (audit of an AI system)
+103|Provisional decomposition, reviewed at each engagement
+104|Bounded heterogeneity
+105|An engagement mixing security, finance and operational risks
+106|Several trees, one per domain
+107|**One decomposes because working memory is limited**: about seven elements per level…
+108|**The canonical template** has eight levels: domain, sub-domain, process, activity (what is audited), control, test, evidence…
+109|**The assertion sheet** gives each control an objective, one or more criteria, questions…
+110|**Atomicity** forbids “and” and “or” in the objective, criterion and question.
+111|**A good decomposition** is exhaustive, non-redundant, and respects the cognitive bound…
+112|A complete sheet
+113|Write the complete assertion sheet of control D.2.1 (disabling the accounts of departed officers within 48 hours), with two criteria, the test, the evidence and the trace.
+114|Chapter 9, to reread with its exercises
+115|Prepare: chapter 10
+116|Day 11 · Collecting evidence: YES, NO, NEK
+117|Justify the YES, NO or NEK response instrument and distinguish it from…
+118|Measure the forced-choice bias of a binary checklist.
+119|Classify evidence by source and reliability.

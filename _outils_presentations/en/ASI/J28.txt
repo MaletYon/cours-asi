@@ -1,0 +1,144 @@
+1|Day 28 / 30 · 2-hour session
+2|Continuous auditing · auditing AI
+3|Must one wait for the next engagement?
+4|Part V · Chapter 27 and Chapter 28
+5|**The quadrant region** dictates the type of recommendation: maintain, correct, establish the evidence…
+6|**Prioritise**: first clear non-compliance on intolerable risks…
+7|**Read over time**: divergence between cycles says a domain has changed…
+8|40 min
+9|**Continuous Auditing, Data Analytics and Tools**
+10|**Auditing Artificial Intelligence, Auditing with It**
+11|Chapter 27
+12|Continuous Auditing, Data Analytics and Tools
+13|Apply computer-assisted audit techniques reproducibly.
+14|Choose a tool by six criteria, including fit with the African context.
+15|Distinguish continuous control and continuous auditing, and design an arrangement for LiZbiZ.
+16|Present the adaptive audit grids of auditology theme T5.
+17|Basic CAATs tests
+18|Section 27.1
+19|What it looks for
+20|Duplicates
+21|The same transaction recorded twice
+22|LiZbiZ payments (Chapter 18, ACSI-LAB-07)
+23|Gaps and sequences
+24|Missing or repeated numbers
+25|Invoices, accounting documents
+26|File matching
+27|An item present in one file, absent from the other
+28|Departures and active accounts (D.2.1); payroll and staff (ACSI-LAB-06)
+29|Below-threshold zones
+30|Concentration just under an approval limit
+31|TRANSLOG SERVICES (Chapter 6)
+32|Stratification
+33|Distribution of amounts by band
+34|Choosing a targeted sample
+35|First digit
+36|Departure from the expected distribution of first digits
+37|Manually entered amounts
+38|Six criteria for choosing an audit tool
+39|Section 27.2
+40|1. Scope
+41|Data analytics, engagement and working paper management, governance and risk…
+42|2. Frameworks
+43|Does the tool integrate the frameworks used (COSO, COBIT, ISO/IEC 27001)…
+44|3. Learning
+45|Will the team be autonomous quickly? Individual tool or institutional platform?
+46|4. Cost
+47|Licences, training, maintenance; is there an academic or public offer?
+48|5. CAAT capabilities
+49|Formats imported, tests available, and above all a processing log for…
+50|6. African context
+51|Offline operation, reading exports from local software packages (for example the systems…
+52|Continuous control and continuous auditing
+53|Section 27.3
+54|Continuous auditing
+55|Who
+56|Management, internal control (first and second lines)
+57|Internal audit (third line)
+58|Detect and correct anomalies in transactions
+59|Give assurance on the operation of controls, continuously
+60|Each month, accounting examines potential duplicates
+61|Each month, audit checks that the duplicate review took place…
+62|From Continuous Control to Continuous Auditing
+63|Operation LIZBIZ. The monthly dashboard
+64|**AUDIX CONSEIL proposal**, from the engagement's tests: Potential duplicates (supplier, amount, normalised reference): internal control, monthly; alert from one case…
+65|A Control Dashboard in Python
+66|Section 27.4
+67|A continuous control is a program run each month on the month's data…
+68|**CAATs** work on whole populations: duplicates, sequences, matching, thresholds, stratification…
+69|**An analysis is evidence only if reproducible**: extraction and fingerprint, script, version, result.
+70|**Six criteria** guide the choice of a tool; free tools cover the basic tests, provided there is rigour.
+71|**Continuous control** belongs to management; **continuous auditing** checks that it works, without replacing it.
+72|**An adaptive grid** shifts effort towards uncertainty; its rule is written, explained…
+73|Chapter 28
+74|Auditing Artificial Intelligence, Auditing with It
+75|Who audits the machine, and with what?
+76|Identify, from the auditor's viewpoint, the risks of an AI system: bias, explainability, drift.
+77|Build a model's audit programme, and measure a bias.
+78|Assess the contribution and limits of generative AI in the engagement, and set its rules of use.
+79|Situate AI frameworks: ISO/IEC 42001, NIST AI RMF, and the European AI Act as an example of regulation.
+80|Three references for auditing an AI system
+81|Section 28.1
+82|Reference
+83|Use for the auditor
+84|Certifiable standard
+85|Requirements of an AI management system: criteria for an ISMS-type audit (Chapter…
+86|Framework
+87|Four functions: govern, map, measure, manage; a decomposition frame
+88|Recommendation
+89|Principles: fairness, transparency and explainability, accountability, human oversight
+90|Decomposition of an AI system audit
+91|Section 28.2
+92|Model inventory; designated business owner…
+93|Data
+94|Documented provenance and representativeness…
+95|Map
+96|Design and validation
+97|Validation by a team independent of the designer…
+98|Measure
+99|Bias and fairness
+100|Periodic measurement of gaps between groups…
+101|Operation and drift
+102|Performance monitored in production; retraining subject to change…
+103|Manage
+104|A Model's Audit Programme
+105|Operation SANAGA. The scoring model
+106|**The auditor's tests** on the 6,240 microcredit applications of the first half of 2026 (traced extraction, Chapter 10).
+107|**Bias.** Acceptance rate of 42% in the northern branches against 70% in those of the Littoral: impact ratio = 0.42 / 0.70 = 0.60, below the alert threshold…
+108|**Drift.** The validation file forecast a default rate of 6%; it reaches 11% on loans granted since January…
+109|An Example of AI Regulation
+110|Section 28.3
+111|Cameroon has, at the time of writing, no AI-specific law; automated decisions affecting people fall notably under…
+112|Uses of generative AI in the engagement
+113|Section 28.4
+114|Contribution
+115|Summarise procedures
+116|Time saved in the preliminary study
+117|Invented statements; lost nuances
+118|Suggest SQL queries
+119|Speeds up data tests
+120|Plausible but wrong query; to be checked on a known case
+121|Write drafts
+122|Structure, style
+123|Mixes finding and analysis; hasty characterisation
+124|Classify tickets, comments
+125|Handles large volumes
+126|Classification not reproducible from one run to another
+127|**In a model, the rule is learned**: the auditor observes decisions, data and oversight.
+128|**Five sub-domains**: governance, data, design and validation, bias and fairness, operation and drift.
+129|**The impact ratio** signals a bias without proving it; drift compares forecast and observed…
+130|**Generative AI is a cross-cutting tool** (A0): its outputs are leads, never evidence…
+131|**AI frameworks** (ISO/IEC 42001, NIST AI RMF) provide the criteria…
+132|Bias and drift
+133|In the second half, the BANQUE SANAGA model accepts 48% of applications in the North and 64% in the Littoral; the observed default rate is 9%.
+134|Compute the impact ratio and compare it with the first half.
+135|Can one conclude that the bias has disappeared? What more is needed?
+136|Is the drift corrected? Justify.
+137|Which ratings of the ten controls would you change, and why?
+138|Chapter 27, to reread with its exercises
+139|Chapter 28, to reread with its exercises
+140|Prepare: chapter 29
+141|Day 29 · From audit to judicial evidence
+142|Distinguish audit evidence and judicial evidence…
+143|Describe the four stages of handling digital evidence under…
+144|Keep a chain of custody and an access register.

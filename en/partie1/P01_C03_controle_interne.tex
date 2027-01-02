@@ -1,0 +1,1026 @@
+% ============================================================================
+% File     : en/partie1/P01_C03_controle_interne.tex
+% Title    : Internal Control and its Components
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% ============================================================================
+% Basis: ACSI C02 (LiZbiZ and SANAGA facts identical). Sources: COSO (2013),
+% paraphrased; COBAC Regulation R-2016/04, Articles 1 and 2; articles A0, A1.
+% ============================================================================
+
+\chapter{Internal Control and its Components}
+\label{chap:controle-interne}
+
+\epigraph{%
+    ``A control that leaves no trace\\
+    exists only in the procedure that describes it.''%
+}{An auditor's principle}
+
+\niveauChapitre{Fundamental}{%
+    Mastery of Chapter~\ref{chap:audit-auditologie} (audit, control, three
+    lines) and Chapter~\ref{chap:defaillances} (a control designed but not
+    operating)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Define internal control, its three categories of objectives and its
+          limits.
+    \item State the five components and seventeen principles of COSO~2013, and
+          illustrate each principle in an information system.
+    \item Classify a control by timing, mode of execution and scope; explain why
+          IT general controls condition application controls.
+    \item Apply segregation of duties to an access rights matrix, and detect
+          conflicts with an SQL query.
+    \item Design an arrangement using a complete risk and control matrix.
+    \item Assess the design and effectiveness of a manual and an automated
+          control, and rate the result \OUI{}, \NON{} or \NEK{}.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: where did the 186 million go?}
+% ============================================================================
+
+LiZbiZ's stock gap (Chapter~\ref{chap:prologue}) is not explained by a single
+act. AUDIX CONSEIL's first investigations show that, in the integrated
+application, the same storekeeper can record a receipt of goods \emph{and}
+adjust the stock after a stocktake. The IT manager holds all rights, including
+that of approving a payment. Nobody reviews these rights.
+
+No rule forbade these combinations: LiZbiZ never designed its internal control,
+which took shape as emergencies arose. The four affairs of
+Chapter~\ref{chap:defaillances} showed it: a control can exist on paper and
+prevent nothing. This chapter teaches how to recognise a designed arrangement,
+to design one oneself and to assess it.
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item The definition and objectives of internal control
+          (section~\ref{sec:c03-definition}).
+    \item The COSO~2013 framework, component by component
+          (section~\ref{sec:c03-coso}).
+    \item The classification of controls and IT general controls
+          (sections~\ref{sec:c03-types} and~\ref{sec:c03-itgc}).
+    \item Segregation of duties, with automatic detection of conflicts
+          (section~\ref{sec:c03-sod}).
+    \item Designing an arrangement (section~\ref{sec:c03-concevoir}).
+    \item Assessing a control and reading a domain
+          (section~\ref{sec:c03-evaluer}).
+    \item Internal control in CEMAC banks (section~\ref{sec:c03-cobac}).
+\end{enumerate}
+
+\separateur
+
+% ============================================================================
+\section{What is Internal Control?}
+\label{sec:c03-definition}
+% ============================================================================
+
+\subsection{Start from an example}
+
+At LiZbiZ, a supplier delivers 200~laptops to the Douala warehouse. Three things
+must be true for the accounts to reflect reality: the 200~computers were indeed
+ordered; they were indeed received; the invoice paid matches what was received.
+Each of these three assertions can be false, through error or fraud. Internal
+control is the set of arrangements that make these assertions reliable: an
+approved purchase order, a receiving note signed by someone other than the
+buyer, a matching of the invoice with the order and the receipt before payment.
+
+Nobody at LiZbiZ calls this ``internal control''. Yet it is what management
+expects when it signs the financial statements.
+
+\subsection{The COSO definition}
+
+The most widespread reference framework is that of \sigle{COSO}
+(\textit{Committee of Sponsoring Organizations of the Treadway Commission}),
+whose current version dates from 2013~\cite{coso2013ic}.
+
+\begin{boxdef}
+\termecle{Internal control}\index{internal control}: a process effected by the
+governing body, management and all personnel, designed to provide reasonable
+assurance regarding the achievement of objectives relating to operations,
+reporting and compliance.
+\end{boxdef}
+{\small\itshape Definition reworded after COSO~2013~\cite{coso2013ic}.}
+
+\medskip
+
+Four ideas are contained in this definition.
+\begin{enumerate}
+    \item \textbf{A process}, not a document: internal control lives in daily
+          operations. A procedures manual that nobody applies is not internal
+          control.
+    \item \textbf{Everybody's business}: it is carried by management and staff,
+          not only by the internal controller.
+    \item \textbf{Reasonable assurance}, never absolute
+          (Chapter~\ref{chap:audit-auditologie}): the cost of a control must not
+          exceed the risk it addresses.
+    \item \textbf{Objectives}: one does not control ``in general'', but with
+          precise objectives in view. Without an objective there is no risk, and
+          without a risk no control to justify.
+\end{enumerate}
+
+\subsection{Three categories of objectives}
+
+\begin{tableaucours}{L{2.8cm}L{5.0cm}L{4.4cm}}{%
+    \tableauHeader{Category} &
+    \tableauHeader{Question} &
+    \tableauHeader{LiZbiZ example}
+}
+Operations & Are activities effective and efficient, assets protected? & Recorded
+stock matches actual stock \\
+Reporting & Is financial and non-financial information reliable? & The financial
+statements reflect the value of stock \\
+Compliance & Are laws and regulations complied with? & Clients' personal data are
+protected (Law No.~2024/017) \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{3.1}{The objectives of internal control}
+
+\subsection{Assertions}
+
+A reporting objective breaks down into \termecle{assertions}%
+\index{assertion}, that is, management's implicit statements about the data. The
+auditor takes them as they are: each control protects one or more assertions.
+
+\begin{tableaucours}{L{2.8cm}L{5.4cm}L{4.0cm}}{%
+    \tableauHeader{Assertion} &
+    \tableauHeader{What it states} &
+    \tableauHeader{Typical control}
+}
+Occurrence & The recorded transactions took place & Receiving note signed by a
+third party \\
+Completeness & All transactions are recorded & Continuous numbering sequence of
+notes \\
+Accuracy & Amounts and quantities are correct & Three-way match: order, receipt,
+invoice \\
+Cut-off & The transaction is assigned to the right period & Control of year-end
+receipts \\
+Rights and obligations & The entity holds the asset or owes the debt & Contract,
+title deed \\
+Presentation & Information is properly classified and described & Review of
+statements by the finance department \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{3.2}{Assertions and the controls that protect them}
+
+\subsection{What internal control is not}
+
+\begin{itemize}
+    \item \textbf{It is not internal audit.} Internal control is performed by
+          operational staff (first line) and supervised by the risk and
+          compliance functions (second line); internal audit (third line)
+          assesses it (Chapter~\ref{chap:audit-auditologie}).
+    \item \textbf{It is not IT security}, even though part of the controls are
+          security measures. Internal control also covers ordering, accounting
+          and payroll.
+    \item \textbf{It is not a guarantee.} It reduces the likelihood and effect of
+          anomalies; it does not eliminate them
+          (section~\ref{sec:c03-limites}).
+\end{itemize}
+
+% ============================================================================
+\section{The COSO 2013 Framework}
+\label{sec:c03-coso}
+% ============================================================================
+
+\subsection{Five components, seventeen principles}
+
+COSO organises internal control into \textbf{five components}, detailed in
+\textbf{seventeen principles}. An arrangement is effective only if all five
+components are present, functioning and operating together: an excellent control
+activity does not compensate for a management that overrides it.
+
+\begin{tableaucours}{L{3.2cm}cL{8.0cm}}{%
+    \tableauHeader{Component} &
+    \tableauHeader{No.} &
+    \tableauHeader{Principle (reworded)}
+}
+Control environment & 1 & Demonstrate a commitment to integrity and ethics \\
+ & 2 & Have internal control overseen by a governing body independent of
+management \\
+ & 3 & Define structures, reporting lines, authorities and responsibilities \\
+ & 4 & Attract, develop and retain competent people \\
+ & 5 & Hold each person accountable for their control responsibilities \\
+Risk assessment & 6 & Set objectives clear enough to identify risks \\
+ & 7 & Identify and analyse the risks that threaten these objectives \\
+ & 8 & Consider fraud risk \\
+ & 9 & Identify and analyse significant changes \\
+Control activities & 10 & Select and deploy control activities that reduce risks
+\\
+ & 11 & Select and deploy general controls over technology \\
+ & 12 & Deploy controls through policies and procedures \\
+Information and communication & 13 & Generate and use relevant, quality
+information \\
+ & 14 & Communicate internally on internal control \\
+ & 15 & Communicate with third parties \\
+Monitoring & 16 & Conduct ongoing or separate evaluations \\
+ & 17 & Evaluate deficiencies and communicate them in time \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{3.3}{The components and principles of COSO~2013 (our wording)}
+
+\subsection{The principles seen from the information system}
+
+COSO is written for the whole organisation. The IS auditor reads it with one
+question: what does each principle require of the information system?
+Table~3.4 gives, for each principle, a piece of evidence that the auditor may
+request.
+
+\begin{tableaucours}{cL{5.6cm}L{6.0cm}}{%
+    \tableauHeader{No.} &
+    \tableauHeader{What the principle requires of the IS} &
+    \tableauHeader{Evidence the auditor may request}
+}
+1 & A signed acceptable use charter for IT resources & Charter, employees'
+acknowledgements of receipt \\
+2 & A committee that examines IT risks & Minutes of the audit or risk committee
+\\
+3 & Written roles for the IT department, CISO and application owners &
+Organisation chart, job descriptions, delegations \\
+4 & IT skills kept up to date & Training plan, certifications \\
+5 & Application owners who approve access rights & Signed access reviews \\
+6 & Quantified availability and security objectives & Service level commitments,
+security policy \\
+7 & An IT risk analysis & Risk register
+(Chapter~\ref{chap:gestion-risques}) \\
+8 & An analysis of possible frauds through the system & Fraud scenarios
+(Chapter~\ref{chap:fraude}) \\
+9 & Analysis of major changes (new system, migration) & Go-live decision file \\
+10 & Application controls within processes & Configuration, blocking controls \\
+11 & IT general controls & Management of access, changes, operations
+(section~\ref{sec:c03-itgc}) \\
+12 & Written and applied IT procedures & Procedures, evidence of execution \\
+13 & Reliable management data & Data quality rules \\
+14 & Internal communication on security & Campaigns, intranet \\
+15 & Reliable information exchanged with third parties & Contracts, exchange
+agreements \\
+16 & Continuous monitoring of controls & Dashboards, alerts
+(Chapter~\ref{chap:audit-continu}) \\
+17 & Follow-up of IT deficiencies & Action plan, follow-up of recommendations \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{3.4}{The seventeen principles and the information system}
+
+\begin{boxinfo}
+\textbf{Principle~11 directly concerns the IS auditor.} COSO requires general
+controls over technology to be selected and put in place: access, changes,
+operations. This is the core of IT general controls
+(section~\ref{sec:c03-itgc}).
+\end{boxinfo}
+
+\subsection{Present, functioning, integrated}
+
+COSO judges an arrangement effective when each component and each principle is
+\textbf{present} (designed), \textbf{functioning} (performed) and the five
+components \textbf{operate together}. A \termecle{major
+deficiency}\index{major deficiency} is a deficiency that significantly reduces
+the likelihood of achieving objectives; it precludes concluding that the
+arrangement is effective. Chapter~\ref{chap:referentiels} will apply this
+assessment to the seventeen principles at BANQUE SANAGA.
+
+\subsection{The LiZbiZ diagnosis}
+
+\begin{boxscenario}{Operation LIZBIZ. The five components}
+\textbf{Findings} (interviews and documents given to AUDIX CONSEIL):
+\begin{itemize}
+    \item \emph{Control environment}: no audit committee; approval authorities
+          are written nowhere.
+    \item \emph{Risk assessment}: no risk map; fraud risk has never been
+          examined.
+    \item \emph{Control activities}: controls exist in the branches, but vary from
+          one site to another.
+    \item \emph{Information and communication}: stocktake gaps reach management
+          only once a year.
+    \item \emph{Monitoring}: no evaluation of the arrangement since the company
+          was founded.
+\end{itemize}
+
+\textbf{Analysis} (medium confidence). Control activities cannot compensate for
+the absence of the other four components. The stock gap is the symptom of an
+arrangement that was never designed.
+\end{boxscenario}
+
+% ============================================================================
+\section{Classifying Controls}
+\label{sec:c03-types}
+% ============================================================================
+
+\subsection{By timing}
+
+\begin{boxdef}
+\termecle{Preventive control}\index{preventive control}: stops the anomaly from
+happening (mandatory approval before payment).
+
+\medskip
+\termecle{Detective control}\index{detective control}: spots the anomaly after
+the fact (monthly reconciliation of stock and stocktakes).
+
+\medskip
+\termecle{Corrective control}\index{corrective control}: corrects the anomaly and
+its effects (restoring a backup after a deletion).
+\end{boxdef}
+
+A sound arrangement combines all three. Prevention is preferable, because it
+avoids the damage; but it can be circumvented, and then only detection reveals
+the circumvention.
+
+\subsection{By mode of execution}
+
+A control may be \textbf{manual} (a signature on a release note),
+\textbf{automated} (the application refuses an unapproved stock adjustment) or
+\textbf{semi-automated}, that is, IT-dependent (the application produces a list
+of anomalies that a person examines).
+
+\begin{tableaucours}{L{2.8cm}L{4.6cm}L{4.8cm}}{%
+    \tableauHeader{Mode} &
+    \tableauHeader{Strengths} &
+    \tableauHeader{Weaknesses}
+}
+Manual & Human judgement, adaptable & Variable, forgotten in busy periods,
+evidence often missing \\
+Automated & Constant, exhaustive, fast & Only as good as the protection of the
+configuration; an error repeats at every transaction \\
+Semi-automated & Combines exhaustiveness and judgement & Depends both on the
+accuracy of the list and on the diligence of the person \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{3.5}{Modes of execution of a control}
+
+\subsection{By scope}
+
+\begin{boxdef}
+\termecle{IT general controls}\index{IT general controls} (\sigle{ITGC}):
+controls that apply to the environment in which applications are developed,
+operated and maintained: access management, change management, operations
+(backups, processing, incidents).
+
+\medskip
+\termecle{Application controls}\index{application controls}: controls built into
+an application that act on the processing of transactions: input controls (data
+validation), processing controls (accuracy of calculations) and output controls
+(completeness of reports).
+\end{boxdef}
+
+\begin{boxalert}
+\textbf{Typical violation.} The auditor observes that the application refuses
+any payment above the authorised ceiling, and concludes that the control is
+effective. Yet the IT manager can change the ceiling directly in the database,
+without a trace.
+
+\smallskip
+\textbf{Rule:} an application control is only as good as the general controls
+that protect it (access, changes). The auditor tests these first.
+\end{boxalert}
+
+% ============================================================================
+\section{IT General Controls}
+\label{sec:c03-itgc}
+% ============================================================================
+
+\subsection{Four families}
+
+General controls are grouped into four families, which recur in all frameworks
+(COBIT, ISO/IEC~27002, CHAI guide) under different names.
+
+\begin{tableaucours}{L{3.0cm}L{4.8cm}L{4.4cm}}{%
+    \tableauHeader{Family} &
+    \tableauHeader{Objective} &
+    \tableauHeader{Typical controls}
+}
+Access & Only authorised persons access programs and data, with only the
+necessary rights & Account creation and removal, access reviews, privileged
+accounts, authentication \\
+Changes & No change to a program or parameter goes into production without being
+requested, tested and approved & Request, testing, approval, separation of
+environments, release log \\
+Operations & Processing runs as planned and data are recoverable & Scheduling,
+backups, restores, incident management \\
+Development and acquisition & New systems meet control requirements &
+Requirements, acceptance testing, data migration
+(Chapter~\ref{chap:audit-projets}) \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{3.6}{The four families of IT general controls}
+
+\subsection{Why order matters}
+
+Suppose that LiZbiZ's application blocks payments above CFA~francs 5~million
+without a second signature. Three questions precede the conclusion that this
+control is effective:
+\begin{enumerate}
+    \item \textbf{Access}: who can change the 5~million threshold? If it is an
+          unreviewed administrator, the threshold can be raised the day before a
+          payment and lowered again the day after.
+    \item \textbf{Changes}: was the program that applies the threshold modified
+          during the period? An untested change may have disabled the rule.
+    \item \textbf{Operations}: do all payments go through the application, or are
+          some entered directly in online banking?
+\end{enumerate}
+If one of the three answers is unfavourable, the application control cannot be
+rated \OUI{}, even if it works on the transactions examined.
+
+\subsection{Testing an automated control}
+
+An automated control is tested differently from a manual one. As it executes
+identically at every transaction, a single well-chosen case is enough to
+establish that it works, \emph{provided} the general controls guarantee that it
+did not change during the period.
+
+\begin{boxprocedure}
+\textbf{Testing the double-signature threshold (automated control)}
+\begin{enumerate}
+    \item \textbf{Read the configuration}: timestamped screenshot or extract of
+          the parameter table, showing the threshold of CFA~francs 5~000~000.
+    \item \textbf{Check the history}: log of changes to the parameter over the
+          period (no change, or authorised and traced changes).
+    \item \textbf{Positive test}: in the test environment, enter a payment of
+          CFA~francs 5~000~001 with a single signature; observe the refusal.
+    \item \textbf{Negative test}: enter a payment of CFA~francs 4~999~999;
+          observe that it goes through with a single signature.
+    \item \textbf{Check completeness}: reconcile the total of the application's
+          payments with the total of the bank statements, to make sure that no
+          payment bypasses the application.
+    \item \textbf{Retain the evidence} (screenshots, extract, reconciliation) in
+          the working papers.
+\end{enumerate}
+\end{boxprocedure}
+
+\begin{boxinfo}
+\textbf{What the test does not say.} The threshold prevents a single payment
+above 5~million; it does not prevent twenty-three payments of 4.9~million to the
+same supplier. Chapter~\ref{chap:fraude} will show that this is exactly what
+happened at LiZbiZ.
+\end{boxinfo}
+
+% ============================================================================
+\section{Segregating Duties}
+\label{sec:c03-sod}
+% ============================================================================
+
+\subsection{The principle}
+
+\begin{boxdef}
+\termecle{Segregation of duties}\index{segregation of duties} (\sigle{SoD}): the
+distribution, among different people, of functions whose combination would allow
+an error or fraud to be committed and concealed. In principle four functions are
+separated: \emph{authorising} a transaction, \emph{recording} it,
+\emph{keeping custody} of the asset concerned, and \emph{checking}.
+
+\medskip
+\termecle{Four-eyes principle}\index{four-eyes principle}: every sensitive
+operation is performed by one person and approved by another.
+\end{boxdef}
+
+\subsection{LiZbiZ's access rights matrix}
+
+\begin{boxscenario}{Operation LIZBIZ. Who can do what?}
+AUDIX CONSEIL extracts from the integrated application the rights of six users
+over five sensitive functions: F1 create or modify a supplier; F2 enter a
+purchase order; F3 record a warehouse receipt; F4 adjust stock after a
+stocktake; F5 approve a supplier payment.
+
+\medskip
+\begin{tableaucours}{L{4.6cm}ccccc}{%
+    \tableauHeader{User (role)} &
+    \tableauHeader{F1} & \tableauHeader{F2} & \tableauHeader{F3} &
+    \tableauHeader{F4} & \tableauHeader{F5}
+}
+Mr~KOUNOU (IT manager) & × & × & × & × & × \\
+Mr~MBIDA (buyer) & × & × & & & \\
+Mr~FOUDA (storekeeper, Douala) & & & × & × & \\
+Mrs~OWONA (accountant) & × & & & & × \\
+Mr~NANGA (branch manager, Garoua) & & × & × & & \\
+Mrs~MBALLA (finance director) & & & & & × \\
+\end{tableaucours}
+
+\medskip
+\textbf{Incompatible pairs retained.} F1 and F5 (create a fictitious supplier,
+then pay it); F2 and F3 (order, then oneself attest a receipt that did not take
+place); F3 and F4 (record a receipt, then ``correct'' the stock to hide a
+shortfall); F2 and F5 (order, then pay one's own order).
+
+\medskip
+\textbf{Finding.} Four users out of six combine at least one incompatible pair:
+Mr~KOUNOU (all), Mr~FOUDA (F3 and F4), Mrs~OWONA (F1 and F5) and Mr~NANGA (F2
+and F3).
+
+\medskip
+\textbf{Analysis} (high confidence). The Douala storekeeper's combination of F3
+and F4 is enough to explain how a shortfall can disappear from the records. The
+IT manager's total accumulation is the most serious: he combines business rights
+and the technical power to change the rights themselves.
+\end{boxscenario}
+
+\subsection{Detecting conflicts with a query}
+
+With six users, the matrix can be read by eye. With LiZbiZ's 150~employees and
+the application's 40 or so functions, it no longer can. The auditor requests
+three extracts (users, rights, functions) and formalises the incompatible pairs
+in a table.
+
+\begin{boxoutils}{SQL query to detect conflicts}
+\begin{lstlisting}[language=SQL]
+-- droits(utilisateur, fonction) : extract from the application
+-- paires(f_a, f_b, motif)       : incompatible pairs, written by
+--                                 the auditor and approved
+SELECT d1.utilisateur, p.f_a, p.f_b, p.motif
+FROM   droits d1
+JOIN   droits d2 ON d1.utilisateur = d2.utilisateur
+JOIN   paires p  ON p.f_a = d1.fonction AND p.f_b = d2.fonction
+ORDER  BY d1.utilisateur, p.f_a;
+\end{lstlisting}
+(\texttt{droits} = rights, \texttt{paires} = pairs, \texttt{utilisateur} =
+user, \texttt{fonction} = function, \texttt{motif} = reason.) On the LiZbiZ
+matrix, with the four pairs retained, the query returns seven rows: four for
+Mr~KOUNOU, one for Mr~FOUDA, one for Mrs~OWONA, one for Mr~NANGA. Mr~MBIDA does
+not appear: his combination of F1 and F2 (create a supplier and order from it)
+is not a pair retained by the company, which the auditor may challenge.
+\end{boxoutils}
+
+\begin{boxalert}
+\textbf{Typical violation.} Running the query on the rights table alone, without
+checking that the extract is complete (disabled accounts, technical accounts,
+rights granted by a role rather than to the person).
+
+\smallskip
+\textbf{Rule:} an extract is reconciled with an independent total (the number of
+accounts shown by the administration tool) and is made in the auditor's presence
+or by a query he provides. Rights inherited from a role are ``unfolded'' before
+the analysis.
+\end{boxalert}
+
+\subsection{When duties cannot be segregated}
+
+In a small branch of three people, complete segregation is impossible. One then
+resorts to \termecle{compensating controls}\index{compensating control}: ex-post
+review by a person outside the branch, monthly reconciliation by head office,
+log of adjustments examined by the internal controller. A compensating control
+must be written, performed and traced, like any other control.
+
+\begin{boxmetier}{Internal controller}
+\textbf{Setting up stock control at LiZbiZ}
+\begin{enumerate}
+    \item Withdraw right F4 from Mr~FOUDA; entrust stock adjustments to a person
+          who does not handle receipts.
+    \item Make adjustments subject to approval (four eyes) above a threshold, for
+          example CFA~francs 500~000.
+    \item Withdraw all business rights from the IT manager; trace his
+          administrative access.
+    \item Introduce a monthly cycle count in each warehouse, with reconciliation
+          by head office.
+    \item Record everything in the risk and control matrix, and provide for a
+          quarterly access review.
+\end{enumerate}
+\end{boxmetier}
+
+% ============================================================================
+\section{Designing an Arrangement}
+\label{sec:c03-concevoir}
+% ============================================================================
+
+\subsection{Six steps}
+
+Setting up internal control means linking each risk to one or more controls, and
+organising the evidence of their execution.
+
+\begin{enumerate}
+    \item \textbf{Set the objectives} of the process (for example: recorded stock
+          is complete and accurate).
+    \item \textbf{Identify the risks} that threaten these objectives
+          (Chapter~\ref{chap:risque}).
+    \item \textbf{Describe the process} and its risk points.
+    \item \textbf{Choose the controls}: preventive first, detective as a
+          complement, automated where possible.
+    \item \textbf{Document} each control in a risk and control matrix.
+    \item \textbf{Test} then \textbf{monitor} the arrangement.
+\end{enumerate}
+
+\begin{boxprocedure}
+\textbf{The risk and control matrix.} For the arrangement to be auditable, each
+line of the matrix states:
+\begin{itemize}
+    \item the process, objective, assertion and risk addressed;
+    \item the control, its nature (preventive or detective, manual or automated)
+          and its frequency;
+    \item the person responsible for performing it;
+    \item \textbf{the evidence} left by each execution (signature, log, signed
+          report);
+    \item the date of the last assessment and its result.
+\end{itemize}
+A control without evidence of execution cannot be assessed: it must be
+redesigned.
+\end{boxprocedure}
+
+\subsection{A matrix for LiZbiZ's stock}
+
+Table~3.7 gives four lines of the matrix proposed by AUDIX CONSEIL for the stock
+management process.
+
+\begin{tableaucours}{L{2.6cm}L{3.2cm}L{2.6cm}L{3.8cm}}{%
+    \tableauHeader{Risk} &
+    \tableauHeader{Control} &
+    \tableauHeader{Nature, frequency} &
+    \tableauHeader{Owner and evidence}
+}
+Fictitious receipt (occurrence) & Receipt entered by a storekeeper distinct from
+the buyer & Preventive, automated, permanent & Rights configuration; quarterly
+review signed by the finance director \\
+Shortfall hidden by an adjustment (accuracy) & Adjustment above CFA~francs
+500~000 approved by the management controller & Preventive, automated, at each
+adjustment & Approval log in the application \\
+Split adjustments (accuracy) & Monthly review of adjustments by storekeeper and
+by day & Detective, semi-automated, monthly & Anomaly report annotated and signed
+by the internal controller \\
+Stock not counted (completeness) & Monthly cycle count, 1/12 of items per month &
+Detective, manual, monthly & Count sheets signed by two people, reconciliation by
+head office \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{3.7}{Extract from the stock risk and control matrix}
+
+\begin{boxinfo}
+\textbf{Why the third line.} The CFA~francs 500~000 threshold of the second line
+invites splitting: an adjustment of 1.2~million is cut into three of 400~000. The
+monthly review by storekeeper and by day is the detective control that offsets
+this known weakness of the preventive control. Designing an arrangement also
+means anticipating how one's own controls will be circumvented.
+\end{boxinfo}
+
+% ============================================================================
+\section{Assessing a Control}
+\label{sec:c03-evaluer}
+% ============================================================================
+
+\subsection{Design and effectiveness}
+
+The auditor assesses a control in two stages.
+
+\begin{tableaucours}{L{3.2cm}L{4.6cm}L{4.4cm}}{%
+    \tableauHeader{Assessment} &
+    \tableauHeader{Question} &
+    \tableauHeader{How}
+}
+Design & Would the control, if it works, reduce the risk? & Interview, reading of
+the procedure, walkthrough of one case \\
+Operating effectiveness & Did the control operate as intended throughout the
+period? & Test of a sample of executions and their evidence \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{3.8}{Two levels of assessment of a control}
+
+A badly designed control is ineffective, even if performed to the letter. A well
+designed control that is not performed protects against nothing.
+
+\begin{boxdef}
+\termecle{Walkthrough}\index{walkthrough}: following a real transaction from the
+start to the end of the process, examining at each step the document produced and
+the control exercised. It establishes that the auditor has understood the process
+and that the control exists as described; it is not enough to establish that it
+operated throughout the period.
+\end{boxdef}
+
+\subsection{How many executions to test?}
+
+The effectiveness of a manual control is tested on a sample whose size depends on
+the frequency of the control. Table~3.9 gives the indicative orders of magnitude
+used in this course; Chapter~\ref{chap:preuve} will give their statistical basis.
+
+\begin{tableaucours}{L{3.4cm}L{3.4cm}L{5.4cm}}{%
+    \tableauHeader{Control frequency} &
+    \tableauHeader{Executions per year} &
+    \tableauHeader{Indicative sample}
+}
+Annual & 1 & 1 \\
+Quarterly & 4 & 2 \\
+Monthly & 12 & 2 to 5 \\
+Weekly & 52 & 5 to 15 \\
+Daily & about 250 & 20 to 40 \\
+Several times a day & more than 250 & 25 to 60 \\
+Automated & & 1 positive and 1 negative case, if the general controls are
+effective \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{3.9}{Indicative sample sizes (course convention)}
+
+\subsection{\NON{} or \NEK{}?}
+
+Rating a control requires a distinction that binary auditing does not make.
+
+\begin{itemize}
+    \item \textbf{\NON{}}: the auditor establishes that the control does not meet
+          the criterion. For example, the criterion requires a traced approval of
+          each adjustment, and the extract shows unapproved adjustments.
+    \item \textbf{\NEK{}}: the available information does not allow a conclusion,
+          despite normal diligence. For example, the adjustment log was not
+          handed over, or two sources contradict each other and cannot be
+          settled.
+\end{itemize}
+
+\begin{boxalert}
+\textbf{Typical violation.} Rating \NEK{} a control whose criterion requires a
+trace, when the auditor has verified that no trace exists.
+
+\smallskip
+\textbf{Rule:} the absence of a trace required by the criterion is an
+established \NON{}. \NEK{} is reserved for the case where the auditor cannot
+know; it is always accompanied by a description of the work performed.
+\end{boxalert}
+
+\begin{boxobjet}{Approved stock adjustments}
+\textbf{Objective.} Stock adjustments reflect real stocktake differences.
+
+\textbf{Criterion.} Every adjustment above CFA~francs 500~000 is approved in the
+application by a person other than its author (risk and control matrix, line~2).
+
+\textbf{Question.} Does each adjustment of more than CFA~francs 500~000 in the
+period carry an approval by another person?
+
+\textbf{Risk.} A shortfall (theft, breakage, error) is erased from the records
+without examination.
+
+\textbf{Consequence.} Stock and profit are overstated; a fraud may continue
+unseen.
+
+\textbf{Test.} Extract all adjustments from January to April~2026; filter above
+the threshold; compare author and approver.
+
+\textbf{Evidence and trace.} Timestamped extract and its SHA-256 hash; query
+attached to the working papers.
+\end{boxobjet}
+
+\subsection{Reading a domain}
+
+\begin{boxlecture}{LiZbiZ stock controls}
+Twelve stock management controls are assessed over January to April~2026:
+1~\OUI{}, 10~\NON{}, 1~\NEK{}.
+
+\medskip
+\textbf{Finding.} $\mu = 1/12 \approx 0.08$; $U = 1/12 \approx 0.08$;
+$H \approx 0.82$~bits.
+
+\medskip
+\textbf{Analysis} (high confidence). Compliance is very low, but so is
+uncertainty: the organisation knows that its stock controls do not work. This is
+a \emph{known non-conformity}, which calls for direct fixes, unlike domain~D of
+the prologue ($H \approx 1.24$), where one first had to understand.
+
+\medskip
+\hfill\lecture{0.08}{0.08}{0.82}
+\end{boxlecture}
+
+\begin{boxinfo}
+\textbf{The calculation of $H$, set out.} With $p_{\OUI} = 1/12$,
+$p_{\NON} = 10/12$, $p_{\NEK} = 1/12$:
+\[
+H = -\tfrac{1}{12}\log_2\tfrac{1}{12} - \tfrac{10}{12}\log_2\tfrac{10}{12}
+    - \tfrac{1}{12}\log_2\tfrac{1}{12}
+  \approx 0.299 + 0.219 + 0.299 \approx 0.82~\text{bits.}
+\]
+The maximum, for three answers, is $\log_2 3 \approx 1.58$~bits.
+\end{boxinfo}
+
+\subsection{The limits of internal control}
+\label{sec:c03-limites}
+
+Even well designed, an arrangement gives only reasonable assurance. It may be
+defeated by collusion between several people, by a manager who overrides it, by
+an error of judgement, or because the cost of a control would exceed the risk it
+addresses. The auditor takes this into account by looking, beyond the controls,
+for signs that they have been circumvented (Chapter~\ref{chap:fraude}).
+
+% ============================================================================
+\section{Internal Control in Banks}
+\label{sec:c03-cobac}
+% ============================================================================
+
+For credit institutions in the CEMAC zone, internal control is not optional: it
+is a regulatory obligation~\cite{cobac2016r04}.
+
+\begin{boxjuris}
+\textbf{COBAC Regulation R-2016/04, Articles~1 and~2} (rendering from a text
+taken from an online regulatory database, to be collated with the official
+text):
+
+\medskip
+Article~1: \textit{this Regulation sets the minimum requirements for the internal
+control system that supervised institutions must implement.}
+
+\medskip
+Article~2, definition of operational risk: \textit{the risk of losses resulting
+from inadequate or failed internal processes, people and systems, or from
+external events.}
+
+\medskip
+\textbf{Analysis.} The failure of an IT system is, by definition, an operational
+risk that the bank's internal control arrangement must master. The IS auditor of
+a bank therefore tests IT controls under this regulation, and not only as a
+matter of good practice.
+\end{boxjuris}
+
+\begin{boxscenario}{Operation SANAGA. Internal control after the outage}
+\textbf{Facts.} After the three-day outage of March~2026, COBAC asks BANQUE
+SANAGA to demonstrate that its internal control arrangement covers information
+system risks.
+
+\medskip
+\textbf{Finding} (internal audit, Mrs~EKAMBI). The bank's risk and control matrix
+contains 214~controls, only 9~of which concern IT, and none change management.
+
+\medskip
+\textbf{Analysis} (high confidence). The risk that materialised, an uncontrolled
+change to the core system, was covered by no control: the flaw is one of design,
+not of execution. Chapter~\ref{chap:audit-continuite} will return to the audit of
+the bank's continuity.
+\end{boxscenario}
+
+\begin{boxmetier}{Risk manager}
+\textbf{Linking the risk register and the control matrix.} The risk manager of
+BANQUE SANAGA checks that each IT risk in his register refers to at least one
+line of the control matrix, and vice versa. A risk without a control is a design
+gap; a control without a risk is an unjustified cost.
+\end{boxmetier}
+
+\begin{boxmetier}{IS auditor}
+\textbf{Start with the general controls.} Before testing an application control
+at the bank, the auditor obtains the list of production releases over the period
+and the review of privileged accounts of the core system. Without them, no
+automated control can be rated \OUI{}.
+\end{boxmetier}
+
+\begin{boxinfo}
+\textbf{What the research says.} Article A0~\cite{minka2026auditologie} makes
+partial observability the first axiom of auditing: the auditor never sees the
+whole arrangement, he sees traces of it. The rule ``a required and missing trace
+gives \NON{}'' is its operational translation: the absence of a trace that should
+have existed is information, not ignorance.
+\end{boxinfo}
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{Internal control is a process}, carried by everyone, giving
+          reasonable assurance on operations, reporting and compliance; it
+          protects assertions.
+    \item \textbf{Five components, seventeen principles} (COSO~2013): control
+          activities are not enough without environment, risk assessment,
+          information and monitoring. Each principle has its translation in the
+          IS.
+    \item \textbf{A control is classified} by timing, mode and scope; general
+          controls (access, changes, operations, development) condition
+          application controls.
+    \item \textbf{An automated control} is tested on a positive and a negative
+          case, if the general controls are effective.
+    \item \textbf{Segregation of duties} forbids combining functions that would
+          allow committing and concealing; conflicts are detected by a query on
+          complete extracts; failing segregation, traced compensating controls.
+    \item \textbf{An arrangement is designed} in a risk and control matrix, where
+          every control leaves evidence.
+    \item \textbf{Assessing a control} means judging its design then its
+          effectiveness; the absence of a required trace is a \NON{}, not a
+          \NEK{}.
+\end{itemize}
+\end{boxresume}
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: cite the five COSO components; classify a
+control along three axes; name the four families of general controls; write the
+conflict detection query; fill in a line of a risk and control matrix;
+distinguish a \NON{} from a \NEK{}.
+\end{boxinfo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~3.1. Classifying controls \niveaubase}]
+Classify each of the following controls (preventive, detective or corrective;
+manual, automated or semi-automated; general or application).
+\begin{enumerate}[(a)]
+    \item The application refuses an invoice whose order number does not exist.
+    \item The IT manager reviews the list of privileged accounts every quarter.
+    \item The accountant reconciles the bank statement and the general ledger
+          every month.
+    \item A database backup is restored every month on a test server.
+    \item The application produces every Monday the list of the week's stock
+          adjustments, which the internal controller examines.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~3.2. Assertions \niveaubase}]
+For each of the following risks, state the assertion threatened and propose a
+control.
+\begin{enumerate}[(a)]
+    \item A delivery received on 2~January~2026 is recorded in December~2025.
+    \item An invoice is entered twice.
+    \item A sale is recorded without delivery.
+    \item A receipt is never entered.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~3.3. COSO and the IS \niveaumoyen}]
+For principles~3, 9, 11 and~16 of COSO, write an audit question bearing on the
+information system of BANQUE SANAGA, and the evidence you would request to
+answer it.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~3.4. Correcting the rights matrix \niveaumoyen}]
+Take LiZbiZ's rights matrix again (section~\ref{sec:c03-sod}).
+\begin{enumerate}[(a)]
+    \item Propose a new distribution of rights that removes all incompatible
+          pairs, without taking from anyone the rights needed for their job.
+    \item The Garoua branch has only three people. Propose two compensating
+          controls for Mr~NANGA's combination of F2 and F3.
+    \item Write the line of the risk and control matrix corresponding to one of
+          these controls.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~3.5. The conflict query \niveaumoyen}]
+The \texttt{droits} table is extracted from the application, but some rights are
+granted by a role: a table \texttt{roles(utilisateur, role)} and a table
+\texttt{role\_fonctions(role, fonction)}.
+\begin{enumerate}[(a)]
+    \item Write the query that produces the complete list of effective rights
+          (direct and inherited).
+    \item Modify the query of section~\ref{sec:c03-sod} so that it applies to
+          effective rights.
+    \item What check do you perform before running these queries?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~3.6. Testing an automated control \niveaumoyen}]
+LiZbiZ's application refuses a stock adjustment above CFA~francs 500~000 without
+approval.
+\begin{enumerate}[(a)]
+    \item Describe the design test and the effectiveness test.
+    \item The parameter log shows that the threshold was raised to CFA~francs
+          50~000~000 from 3 to 5~March~2026, then brought back to 500~000. No
+          change request exists. How do you rate the control over the period,
+          and why?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~3.7. \NON{} or \NEK{}? \niveaumoyen}]
+Rate each situation and justify.
+\begin{enumerate}[(a)]
+    \item The criterion requires a signed quarterly access review; the finance
+          director states that he did it, but can find no document.
+    \item The adjustment log is handed over, but stops on 15~March; the IT
+          department explains that it was ``purged''.
+    \item Two rights extracts, made two days apart, give different lists, with no
+          change recorded between them.
+    \item The control exists in no procedure, and nobody performs it.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~3.8. Reading a domain \niveaumoyen}]
+Sixteen LiZbiZ purchasing controls give 9~\OUI{}, 3~\NON{} and 4~\NEK{}. Compute
+$\mu$, $U$ and $H$ (set out the calculation), then compare with the stock
+controls. What approach do you recommend in each case?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~3.9. The BANQUE SANAGA arrangement \niveauexpert}]
+COBAC asks BANQUE SANAGA to complete its internal control arrangement over IT
+change management.
+\begin{enumerate}[(a)]
+    \item Identify three risks linked to changes to the core system.
+    \item For each, design a control, stating its nature, frequency, owner and
+          the evidence it leaves.
+    \item For one of these controls, write the design test and the effectiveness
+          test that internal audit will perform.
+    \item State in which case the auditor will have to rate the control \NEK{}
+          rather than \NON{}.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~3.10. Circumventing one's own control \niveauexpert}]
+For each of the four lines of Table~3.7, describe a way of circumventing the
+control, then the detective control that would reveal the circumvention.
+Conclude: can a risk and control matrix be ``complete''?
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item COSO, \textit{Internal Control -- Integrated Framework}
+          (2013)~\cite{coso2013ic}: the framework itself, with its points of focus
+          by principle.
+    \item COBAC, Regulation R-2016/04~\cite{cobac2016r04}: the requirements
+          applicable to CEMAC banks.
+    \item The CHAI IS audit guide~\cite{chai2014guide}: general control sheets
+          that can be used directly.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} A control is justified by the risk it addresses.
+Chapter~\ref{chap:risque} defines risk, teaches how to measure it and presents
+the audit risk model, the starting point of every audit plan.
+\end{boxinfo}

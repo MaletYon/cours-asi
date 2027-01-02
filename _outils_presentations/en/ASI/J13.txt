@@ -1,0 +1,91 @@
+1|Day 13 / 30 · 2-hour session
+2|Follow up: recommendations, cycles, maturity
+3|Six months later, what has changed?
+4|Part II · Chapter 12
+5|**Three measures**: µ (share of YES), U (share of NEK), H (dispersion)…
+6|**Following up Recommendations**; Comparing Two Cycles
+7|**Smoothing**; The Second LiZbiZ Cycle
+8|**Maturity and Capability**
+9|Follow up
+10|Organise follow-up of recommendations: statuses, evidence, indicators, follow-up audit.
+11|Compare two audit cycles by Kullback-Leibler divergence, know its properties and smooth it when a…
+12|Read the trajectory of a domain in the quadrant, and recognise a regression of knowledge.
+13|Convert a compliance rate into a maturity level, and distinguish it from COBIT capability.
+14|The statuses of a recommendation
+15|Section 12.1
+16|Status
+17|Evidence required
+18|Not started
+19|No action undertaken
+20|None
+21|In progress
+22|Action undertaken, not completed
+23|Dated plan, first deliverables
+24|Declared implemented
+25|The owner asserts it is complete
+26|Their written statement
+27|Verified
+28|The auditor has observed the implementation and its effect
+29|Auditor's test, working paper
+30|Risk accepted
+31|Management declines to act, in writing
+32|Decision of the competent body
+33|Following up Recommendations
+34|Operation LIZBIZ. Mrs NKENG's table
+35|**Facts.** Out of 18 recommendations, the table shows 14 “implemented”. AUDIX CONSEIL tests the 14: 9 are verified, 3 are partly implemented (for example…
+36|**Finding.** Declared implementation rate: 14/18 ≈ 78%; verified rate: 9/18 = 50%.
+37|**Analysis** (high confidence). The 28-point gap is the follow-up equivalent of the forced-choice bias (Chapter 10): an unverified statement overstates progress.
+38|The properties of the divergence
+39|Section 12.2
+40|Property
+41|Consequence for the auditor
+42|Positive or zero
+43|D_KL ≥ 0, zero if and only if the two distributions are identical (Gibbs inequality)
+44|Not symmetric
+45|D_KL(p‖q) ≠ D_KL(q‖p) in general: the course always measures the new cycle against…
+46|Undefined if q(m) = 0 < p(m)
+47|An answer absent in the first cycle and present in the second makes the divergence infinite: one…
+48|In bits
+49|With log₂, it is expressed in bits, like entropy
+50|Kullback-Leibler divergence
+51|Definition · Section 12.2
+52|for two distributions p (cycle t+1) and q (cycle t) over the answers {YES, NO, NEK}, D_KL(p ‖ q) = Σ p(m) log₂ p(m)/q(m).
+53|Smoothing
+54|Section 12.3
+55|In the first cycle, a question received 8 YES, 0 NO, 4 NEK; in the second, 10 YES, 2 NO, 0 NEK.
+56|A dummy unit is added to each answer of both cycles before computing proportions: (8+1, 0+1, 4+1) and (10+1, 2+1, 0+1).
+57|The Second LiZbiZ Cycle
+58|Five domains, two cycles
+59|**Findings.** C changed most: from clear non-compliance (µ = 0.08) to clear compliance (µ ≈ 0.58, U ≈ 0.17). The stock corrections had a measurable effect…
+60|**Analysis** (medium confidence). E's low divergence does not mean “nothing changed”: it hides a **regression of knowledge**, shown only by U. D_KL is no more read alone than H.
+61|Conversion of compliance rate into maturity level (convention of…
+62|Section 12.5
+63|Designation
+64|Descriptor
+65|0.90 and above
+66|Optimised
+67|Systematic continuous improvement
+68|Processes measured by indicators
+69|Defined
+70|Standardised and disseminated processes
+71|Managed
+72|Documented and repeatable practices
+73|Below 0.35
+74|Initial
+75|Ad hoc practices, depending on individuals
+76|**Follow-up** distinguishes declared from verified recommendations; a statement counts as NEK until tested…
+77|**Kullback-Leibler divergence** compares two cycles; it is positive, not symmetric…
+78|**The trajectory in the quadrant** says more than a figure: a low divergence may hide a regression of knowledge…
+79|**The maturity level** is a declared convention, undetermined for an opaque domain, and distinct from COBIT capability.
+80|A divergence
+81|In the “change management” domain, the internal audit of BANQUE SANAGA obtains 8 YES, 4 NO, 8 NEK in 2026, then 12 YES, 6 NO, 2 NEK in 2027.
+82|Compute µ, U and H for both cycles, and position the domain in the quadrant at each cycle.
+83|Compute the Kullback-Leibler divergence (show the calculation).
+84|Has the domain improved? Argue without limiting yourself to the compliance rate.
+85|What maturity level should be assigned in 2026 and in 2027?
+86|Chapter 12, to reread with its exercises
+87|Prepare: chapter 13
+88|Day 14 · Professional auditing standards
+89|Situate the five families of standards that frame IS audit…
+90|Present the IIA Global Internal Audit Standards (2024) and…
+91|Present ITAF (ISACA), then ISO 19011 and ISO/IEC 27007 and…

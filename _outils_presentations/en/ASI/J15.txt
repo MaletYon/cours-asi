@@ -1,0 +1,81 @@
+1|Day 15 / 30 · 2-hour session
+2|Control frameworks
+3|Against what does one judge?
+4|Part III · Chapter 14
+5|**Five families of standards**: internal audit (IIA), IS audit (ISACA), management systems (ISO)…
+6|**The IIA Global Standards (2024)** replace the 2017 IPPF: five domains, fifteen principles…
+7|**ITAF** frames IS audit in three series; its standards on assertions and criteria ground the…
+8|**Evaluating Internal Control with COSO**; COBIT: a Catalogue of Objectives of…
+9|**ISO/IEC 27001 and 27002: Security…**; NIST SP 800-53 and the CHAI Guide
+10|**Choosing an Engagement's Frameworks**
+11|Chapter 14
+12|Control Frameworks
+13|Use COSO 2013 as a framework for evaluating an internal control system.
+14|Use COBIT 2019, and COBIT 4.1 still cited in many files, as a catalogue of control objectives.
+15|Use ISO/IEC 27001 Annex A and ISO/IEC 27002 as a catalogue of security controls.
+16|Situate NIST SP 800-53 and the CHAI IS audit guide.
+17|Choose an engagement's frameworks, knowing that compliance with a standard is a choice of objective, not an axiom.
+18|Major deficiency
+19|Definition · Section 14.1
+20|a deficiency, or combination of deficiencies, that severely reduces the likelihood that the entity achieves its objectives. It exists notably when a relevant principle is not present and functioning…
+21|Evaluating Internal Control with COSO
+22|The 17 principles, SANAGA
+23|For the evaluation required by COBAC, Mrs EKAMBI rates each of the seventeen principles “present and functioning”: 12 YES, 3 NO, 2 NEK…
+24|**Finding.** µ ≈ 0.71; U ≈ 0.12; H ≈ 1.16 bits. Under the course quadrant, the domain is in clear compliance.
+25|**Analysis** (high confidence). Under COSO, the system is not effective: three principles are not present and functioning, which are three major deficiencies, and two other principles cannot be established…
+26|The five domains of COBIT 2019 (translated titles)
+27|Section 14.2
+28|Obj.
+29|Examples useful to the auditor
+30|Evaluate, direct and monitor
+31|EDM03, risk optimisation
+32|Align, plan and organise
+33|APO12, risk; APO13, security
+34|Build, acquire and implement
+35|BAI06, changes
+36|Deliver, service and support
+37|DSS04, continuity; DSS05, security services
+38|Monitor, evaluate and assess
+39|MEA02, internal control; MEA03, compliance; MEA04, assurance
+40|ISO/IEC 27001 and 27002: Security Controls
+41|Section 14.3
+42|ISO/IEC 27001 sets the requirements of an ISMS; its Annex A lists security controls, which ISO/IEC 27002 details and explains.
+43|Each control of the 2022 edition carries attributes: control type (preventive, detective, corrective), security properties…
+44|The six functions of NIST CSF 2.0
+45|Section 14.4
+46|Function
+47|Expected outcomes (reworded)
+48|Govern
+49|Strategy, roles, policy and oversight of cybersecurity risks (function added in…
+50|Identify
+51|Know the assets, risks, suppliers
+52|Protect
+53|Put protections in place (identities, data, platforms)
+54|Detect
+55|Spot events and anomalies
+56|Respond
+57|Handle a detected incident
+58|Recover
+59|Restore assets and operations
+60|Choosing an Engagement's Frameworks
+61|Domain D.3, two criteria
+62|In Chapter 9, the question of sub-domain D.3 (authentication), put to the four interviewees, is rated against LiZbiZ's internal policy: 4 YES out of 4 answers…
+63|**Finding.** The compliance rate goes from 1.00 to 0.50; the uncertainty rate stays nil.
+64|**Analysis** (high confidence). The framework moved µ, not U: the auditor's state of knowledge has not changed, only the target has…
+65|**COSO** evaluates a system: each principle present and functioning, components integrated…
+66|**COBIT 2019** (40 objectives, 5 domains) is a catalogue of practices; COBIT 4.1 (34 processes) remains widely cited…
+67|**ISO/IEC 27002:2022** details 93 controls in four themes; Annex A is not an audit checklist.
+68|**NIST SP 800-53** is a detailed catalogue; SP 800-53A gives assessment procedures (examine, interview, test).
+69|**The CHAI guide** proposes control points by audit theme.
+70|Concluding under COSO
+71|Take the reading “The 17 principles, SANAGA”.
+72|Why does a compliance rate of 0.71 not allow one to conclude that the system is effective?
+73|What documents would resolve the two NEK on principles 16 and 17?
+74|If these two NEK were resolved to YES, would the conclusion change? Justify.
+75|Write the conclusion of the evaluation for COBAC.
+76|Chapter 14, to reread with its exercises
+77|Prepare: chapter 15
+78|Day 16 · The Cameroonian and African legal framework
+79|Identify the audit and control obligations of…
+80|Situate the requirements of OHADA accounting law on…
+81|Situate public finance control: fiscal regime of…

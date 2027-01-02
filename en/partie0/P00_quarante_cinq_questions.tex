@@ -1,0 +1,1103 @@
+% ============================================================================
+% File     : en/partie0/P00_quarante_cinq_questions.tex
+% Title    : Prologue -- Forty-Five Questions and Not One Reliable Answer
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% ============================================================================
+% Case source: LizbiZ illustration of article A0, "Vers l'auditologie"
+% (HAL hal-05701007), section 4. A0 facts not to be changed. Facts shared
+% with ACSI (MSN-2S3-MSI05) must remain identical.
+% Exercise solutions: separate booklet.
+% ============================================================================
+
+\chapter[Prologue: Forty-Five Questions]{Prologue: Forty-Five Questions and Not One Reliable Answer}
+\label{chap:prologue}
+\chaptermark{Prologue}
+
+\epigraph{%
+    ``A checklist that forbids the answer \emph{I do not know}\\
+    does not remove ignorance: it disguises it as certainty.''%
+}{Thierry Minka, information systems auditor}
+
+\niveauChapitre{Introductory}{%
+    No audit prerequisite. You only need to be able to compute a proportion
+    and a logarithm. This prologue is read before any definition: it starts
+    from an engagement that failed.%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Reconstruct, from its traces, the timeline of an audit engagement
+          that failed (Operation LIZBIZ).
+    \item Distinguish an impression, a finding and an audit opinion, and
+          recognise each of them in a report.
+    \item Identify the method flaws that strip a report of any evidential
+          value.
+    \item Explain why a binary \OUI{}/\NON{} checklist produces incoherent
+          answers about a partially observable system, and estimate the bias
+          it introduces.
+    \item Identify the three states of knowledge behind an answer and use
+          the \NEK{} modality (not enough knowledge).
+    \item Compute, for a set of answers, the compliance rate~$\mu$, the
+          uncertainty rate~$U$ and the entropy~$H$, and know why one never
+          concludes on a single one of these measures.
+    \item State the auditor's five reflexes and the minimum content of a
+          working paper.
+    \item Situate the course: its method, its three cases, its six parts,
+          its fifteen practical sessions and the individual project.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Before we start: a report nobody would sign}
+% ============================================================================
+
+Douala, Tuesday 14~April~2026, 9~a.m. In the boardroom of
+LiZbiZ~SA\footnote{LiZbiZ, its managers, its service providers, the dates and
+the amounts in this case are fictitious. The audit mechanisms, the standards
+and the texts cited are accurate. The case takes up the illustration of the
+article \emph{Vers l'auditologie}~\cite{minka2026auditologie}, whose data are
+preserved.}, the management committee has before it a twenty-eight-page audit
+report. It was commissioned two months earlier, as a matter of urgency.
+Nobody around the table is willing to sign it.
+
+LiZbiZ is a logistics company. It stores, carries and delivers goods on behalf
+of its clients, importers and distributors, throughout the country. Its
+business rests entirely on an integrated application that the branches use to
+record warehouse receipts, prepare shipments, invoice and pay suppliers.
+
+\begin{tableaucours}{L{4.0cm}L{8.2cm}}{%
+    \tableauHeader{Item} &
+    \tableauHeader{Description}
+}
+Business & Logistics: warehousing, transport and delivery on behalf of
+clients \\
+Locations & Head office in Douala; twelve regional branches \\
+IT & Four data centres (Douala, Yaoundé, Garoua, Bafoussam); one integrated
+application shared by all branches \\
+Application functions & Stock and warehouses; shipments; invoicing;
+purchasing and supplier payments \\
+Volume (financial year 2025) & 18\,340 shipments delivered; 4\,812 supplier
+payments \\
+Management & Mr~ETEME, chief executive officer; Mrs~NKENG, internal
+controller; Mr~KOUNOU, IT manager \\
+Statutory auditor & NDONGO \& ASSOCIÉS \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{P.1}{LiZbiZ identity sheet}
+
+The engagement arose from two warnings. The annual warehouse stocktake revealed
+a gap of \textbf{CFA~francs 186~million} between the stock recorded in the
+application and the stock physically counted. The statutory auditor then
+qualified the certification of the accounts on inventories: he had been unable
+to satisfy himself that the figure in the balance sheet was fairly stated. The
+chief executive then asked for an audit ``of the whole information system, and
+quickly''.
+
+The internal audit team worked with a checklist of \textbf{45~questions} spread
+over \textbf{5~domains}, to be ticked YES or NO. Answers were collected from the
+IT manager, the branch managers and the heads of the data centres. The report
+concludes that access control over the application is ``broadly under control''.
+
+The statutory auditor asked for the working papers. There are none. The IT
+manager disputes two conclusions. Three branch managers state that they were
+never asked about the points attributed to them. The committee refuses to
+approve the report.
+
+\medskip
+
+This prologue reconstructs that failure, looks for its causes, then follows the
+engagement that took over from it. From it, it draws the reflexes that
+structure the whole course. It assumes no prior knowledge: the notions are
+named here and defined precisely in the chapters that follow.
+
+\begin{boxalert}
+\textbf{Typical violation.} Concluding ``broadly under control'' on a domain
+where respondents contradict one another, without having noted who answered
+what, or on what evidence.
+
+\smallskip
+\textbf{Rule:} an audit conclusion that cannot be traced to retained evidence is
+not a conclusion: it is a personal opinion.
+\end{boxalert}
+
+\separateur
+
+% ============================================================================
+\section{What happened}
+\label{sec:pro-chronologie}
+% ============================================================================
+
+\subsection{Reconstruct before judging}
+
+An engineer analysing a failure does not start by looking for a culprit: he
+reconstructs the sequence of events from the logs. The auditor does the same
+with an engagement that failed. He gathers the available traces (emails,
+successive versions of the report, minutes, working files) and puts them in
+order. He retains only what a trace attests; what he is told without any trace
+remains a statement, to be verified.
+
+Mrs~NKENG, the internal controller, drew up the timeline in Table~P.2 after the
+committee's refusal. Each line is tied to a document.
+
+\begin{tableaucours}{L{2.4cm}L{6.6cm}L{3.2cm}}{%
+    \tableauHeader{Date} &
+    \tableauHeader{Event} &
+    \tableauHeader{Document}
+}
+12 February 2026 & The chief executive asks by email for an audit ``of the
+whole information system'', with no objectives, scope or framework & CEO
+email \\
+16 February & The team reuses a 45-question checklist used in another company,
+in 5 domains (A to E) & Checklist file, document properties \\
+17 February -- 13 March & Answers collected by telephone and email; the
+identity of respondents is not noted question by question & Completed
+checklist (a single answer column) \\
+16 March & Domain D (access control) shows contradictory answers; the team
+keeps the majority answer & Internal team email \\
+30 March & Report delivered: access control ``broadly under control'' &
+Report, version 1 \\
+7 April & The statutory auditor asks for the working papers: none exist &
+Email from the firm \\
+9 April & The IT manager disputes two conclusions in writing & Note by
+Mr~KOUNOU \\
+14 April & The management committee refuses to approve the report & Committee
+minutes \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{P.2}{Timeline of the first engagement (reconstructed by the
+internal controller)}
+
+This timeline contains only facts. It does not yet say why the engagement
+failed: that is the analysis, which comes next and must be kept separate from
+the facts. This discipline, separating what is established from what is
+inferred from it, is the first one the auditor learns.
+
+\subsection{Impression, finding, opinion}
+
+The twenty-eight-page report mixes three kinds of statement, which must always
+be told apart.
+
+\begin{boxdef}
+\termecle{Impression}\index{impression}: a judgement formed with no method or
+evidence, often from an interview, a visit or a rumour. It guides the
+investigation; it never goes into a report.
+
+\medskip
+\termecle{Finding}\index{finding}: a verifiable fact, established by the auditor
+and supported by retained evidence. A competent third party who repeats the
+same procedure on the same documents should reach the same result.
+
+\medskip
+\termecle{Audit opinion}\index{audit opinion}: a reasoned conclusion that the
+auditor draws from a set of findings, against a criterion known in advance, and
+for which he takes responsibility.
+\end{boxdef}
+
+The simplest test to tell them apart comes down to two questions. Can a third
+party repeat the procedure and find the same thing? If not, it is an
+impression. If so, does the statement report a fact, or a judgement on a set of
+facts against a criterion? The fact is a finding, the judgement an opinion.
+
+\begin{boxscenario}{Operation LIZBIZ. The report}
+\textbf{Extracts from the first report} (version of 30~March), annotated by
+Mrs~NKENG.
+
+\medskip
+\begin{tableaucours}{L{6.6cm}L{5.6cm}}{%
+    \tableauHeader{Extract} &
+    \tableauHeader{Annotation}
+}
+``The IT teams are motivated and competent.'' & Impression: no procedure, no
+evidence \\
+``9 questions out of 10 in domain A receive a positive answer.'' & Apparently a
+finding; but we do not know who answered, or on what document \\
+``Access control is broadly under control.'' & Presented as an opinion; no
+criterion, no finding retained \\
+``Backups are performed daily.'' & Statement by the IT manager, repeated
+without verification \\
+\end{tableaucours}
+
+\medskip
+\textbf{Analysis} (high confidence). No statement in the report is a finding in
+the strict sense: no answer is tied to a respondent, a date or a document. The
+report is not false; it is \emph{unverifiable}, which, for an audit report,
+amounts to the same thing.
+\end{boxscenario}
+
+\subsection{Four method flaws}
+
+Analysis of the engagement brings out four flaws. The first three are classic
+errors of method; the fourth goes deeper, and it is the one on which this
+course is founded.
+
+\begin{enumerate}
+    \item \textbf{No mandate.} An email is not an engagement letter. Without
+          objectives, the team did not know what the audit had to demonstrate;
+          without a scope, it did not know where to stop; without a framework,
+          it did not know what to compare against
+          (Chapter~\ref{chap:planifier}).
+    \item \textbf{No criterion.} The checklist comes from another company. Its
+          questions do not say what would be ``compliant'' at LiZbiZ: ``are
+          access rights reviewed regularly?'' sets neither the frequency, nor
+          the person responsible, nor the expected trace
+          (Chapter~\ref{chap:decomposition}).
+    \item \textbf{No evidence.} The answers are tied neither to respondents,
+          nor to documents, nor to system traces. No third party can repeat the
+          procedure (Chapter~\ref{chap:preuve}).
+    \item \textbf{An unsuitable instrument.} Even if handled carefully, with a
+          mandate, criteria and evidence, the checklist would have failed on
+          domain~D, because it forces a YES or NO answer when the honest answer
+          is ``I do not know'' (section~\ref{sec:pro-grille}).
+\end{enumerate}
+
+Table~P.3 ties each of these flaws to the professional principle it breaches.
+The standards cited will be presented in Chapter~\ref{chap:normes}; here it is
+enough to note that the faults of the first engagement are not mere
+clumsiness, but failures to follow written rules.
+
+\begin{tableaucours}{L{3.2cm}L{4.6cm}L{4.4cm}}{%
+    \tableauHeader{Flaw} &
+    \tableauHeader{Principle breached} &
+    \tableauHeader{Source}
+}
+No mandate & An engagement has objectives, a scope and criteria defined before
+it starts & ISO~19011~\cite{iso19011_2018}; IIA Standards~\cite{iia2024gias} \\
+No criterion & The opinion is formed against audit criteria known in advance &
+ISO~19011 \\
+No evidence & Evidence-based approach: a conclusion rests on verifiable
+information & ISO~19011 (evidence-based approach principle) \\
+Unsuitable instrument & Ignorance must be able to be declared, measured and
+addressed & A0 and A1~\cite{minka2026auditologie,minka2026nek} \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{P.3}{The four flaws of the first engagement and the principles
+they breach}
+
+% ============================================================================
+\section{Why the checklist failed}
+\label{sec:pro-grille}
+% ============================================================================
+
+\subsection{Answers that contradict one another}
+
+Table~P.4 reproduces three questions from domain~D (access control), as three
+people answered them during the first engagement.
+
+\begin{tableaucours}{L{5.6cm}ccc}{%
+    \tableauHeader{Question (domain D)} &
+    \tableauHeader{IT manager} &
+    \tableauHeader{Branch manager} &
+    \tableauHeader{Garoua centre}
+}
+Are the accounts of departed staff disabled? & YES & NO & YES \\
+Are access rights reviewed every quarter? & YES & NO & NO \\
+Are administrator account passwords changed? & YES & YES & NO \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{P.4}{Three questions from domain D and their binary answers
+(extract)}
+
+Who is lying? Probably nobody. Each answers from where they stand:
+\begin{itemize}
+    \item the IT manager answers for the \emph{procedure} he wrote: it provides
+          for accounts to be disabled, so he answers YES;
+    \item the branch manager answers for what he \emph{sees} in his branch: a
+          former storekeeper was still able to log in last month, so he answers
+          NO;
+    \item the head of the Garoua centre answers for his \emph{site}, on the
+          strength of what he has been told.
+\end{itemize}
+Asked later, several of them admit that they \emph{did not really know}. The
+checklist left them only YES or NO: they chose the answer that seemed most
+likely, or most comfortable.
+
+\subsection{Three states, two boxes}
+
+An audit answer can express three states of knowledge: the respondent
+\emph{knows} that the control is in place; he \emph{knows} that it is not; or
+he \emph{does not know}. A binary checklist offers only two boxes. The third
+state is then forced into one of them, at random or by calculation. This is the
+starting observation of the article on which the course instrument is
+founded~\cite{minka2026nek}.
+
+\begin{boxdef}
+\termecle{NEK answer}\index{NEK (answer)} (\textit{Not Enough Knowledge}): a
+third answer modality, distinct from \OUI{} and \NON{}, which states that the
+available information does not allow a conclusion. It is not an admission of
+failure: it is information about the organisation's state of knowledge.
+
+\medskip
+\termecle{Trichotomous instrument}\index{trichotomous instrument}: a checklist
+in which every question allows the three answers \OUI{}, \NON{} and \NEK{}.
+\end{boxdef}
+
+\begin{boxalert}
+\textbf{Typical violation.} Confusing \NEK{} with ``not applicable''. A question
+is not applicable when the control does not apply (a branch without a warehouse
+has no stocktake); it receives \NEK{} when the control applies but we do not
+know whether it works.
+
+\smallskip
+\textbf{Rule:} \NEK{} describes the state of knowledge; ``not applicable''
+describes the scope. A question that is not applicable is removed from the
+calculations; a \NEK{} answer enters them, and carries weight.
+\end{boxalert}
+
+The contradictory answers in domain~D are therefore not noise to be removed by
+keeping the majority. They signal that the organisation itself does not know
+whether its access controls work. That is precisely what an auditor has to
+discover, and what the binary checklist was hiding.
+
+\begin{boiteRemarque}{Is it reasonable to keep the majority answer?}
+No. A majority of YES may come from respondents who describe the written
+procedure without having seen it applied. A minority answer may come from the
+only respondent who looked at reality. An audit does not vote: it looks for
+evidence. A vote also hides the most useful question: \emph{why} do the answers
+diverge? Here, because the procedure exists at head office and is not applied
+in the branches: that is a far more valuable finding than any majority.
+\end{boiteRemarque}
+
+\subsection{What does the forced box cost?}
+
+The effect of the binary checklist can be estimated. During the second
+engagement (section~\ref{sec:pro-reprise}), the same four people answered the
+five questions of domain~D twice: first with the binary checklist of the first
+engagement, then with the trichotomous checklist.
+
+\begin{tableaucours}{L{4.4cm}cccc}{%
+    \tableauHeader{Checklist} &
+    \tableauHeader{\OUI{}} & \tableauHeader{\NON{}} & \tableauHeader{\NEK{}} &
+    \tableauHeader{Total}
+}
+Binary (YES or NO) & 16 & 4 & · & 20 \\
+Trichotomous (YES, NO or NEK) & 13 & 2 & 5 & 20 \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{P.5}{Domain D, same questions, same respondents, two
+checklists}
+
+With the binary checklist, the share of \OUI{} is $\hat\mu^{B} = 16/20 = 0.80$.
+With the trichotomous checklist, it is $\mu^{T} = 13/20 = 0.65$. Article A1
+calls the difference the \emph{bias reduction index}~\cite{minka2026nek}:
+\[
+    \rho = \hat\mu^{B} - \mu^{T} = 0.80 - 0.65 = 0.15.
+\]
+The binary checklist overstated the compliance of the domain by fifteen points.
+
+Where do these fifteen points come from? The five respondents who, with the
+trichotomous checklist, state that they do not know had, with the binary
+checklist, to pick a box. Three picked YES, two picked NO.
+If we write $U$ for the share of \NEK{} answers and $\pi$ for the share of
+those who do not know but pick YES when forced to choose, and if informed
+respondents give the same answer with both checklists, then
+\[
+    \hat\mu^{B} = \mu^{T} + \pi\, U
+    \qquad\text{so}\qquad
+    \rho = \pi\, U = \frac{3}{5} \times 0.25 = 0.15.
+\]
+This small identity, set out for the example, says the essential: the bias of
+the binary checklist is all the stronger when there is much ignorance (large
+$U$) and when those who do not know lean towards the comfortable answer ($\pi$
+close to~1). And in an audit, the comfortable answer is almost always YES.
+
+\begin{boxinfo}
+\textbf{Why is YES the comfortable answer?} Answering NO means reporting a
+failure for which one may be held responsible. Answering YES costs nothing at
+the time. This is not dishonesty: it is a rational answer to a situation in
+which one is questioned by someone who could hold the answer against you.
+Auditology makes it an axiom, the \emph{strategic interaction} between auditor
+and auditee, studied in Chapters~\ref{chap:fraude}
+and~\ref{chap:incertitude}.
+\end{boxinfo}
+
+% ============================================================================
+\section{The engagement taken up again}
+\label{sec:pro-reprise}
+% ============================================================================
+
+In May~2026, the management committee entrusts a second engagement to the firm
+AUDIX CONSEIL. The engagement manager, Mr~BEYALA, obtains a signed engagement
+letter this time: objectives, scope (the four data centres and the twelve
+branches), frameworks (the internal access management procedure, supplemented
+by ISO/IEC~27002), deliverables and schedule. He keeps domain~D as the priority
+target and applies the approach that this course teaches. The results described
+below are those of the illustration in the article \emph{Vers
+l'auditologie}~\cite{minka2026auditologie}.
+
+\subsection{Five decisions of method}
+
+\begin{enumerate}
+    \item \textbf{Add the \NEK{} modality.} Every question now allows three
+          answers, and every \NEK{} is justified.
+    \item \textbf{Measure uncertainty.} For domain~D, the team computes the
+          entropy of the answers: about \textbf{1.2~bits}, out of a maximum of
+          $\log_2 3 \approx 1.585$~bits. This signals high opacity: the
+          organisation does not know what it does about access. It remains to
+          be seen whether this ignorance is sincere or calculated.
+    \item \textbf{Decompose the domain.} Domain~D is cut into $5 \times 5$
+          sub-elements, so that no level requires the auditor to hold more than
+          seven items in mind at once.
+    \item \textbf{Compare answering contexts.} Answers given in a formal
+          interview, where the stakes are high, differ markedly from those of
+          self-assessment, where the stakes are low: some respondents use
+          \NEK{} strategically.
+    \item \textbf{Look over time.} From three previous audit cycles, an
+          estimate of how domain~D is evolving gives a \textbf{35~\%}
+          probability of regression within 18~months.
+\end{enumerate}
+
+Decisions~1 to~3 belong to the method taught in Part~II; decisions~4 and~5 open
+onto research presented in Part~VI. The prologue concentrates on the first
+three.
+
+\subsection{Three measures for reading a domain}
+
+Chapter~\ref{chap:conclure} will define three measures that accompany the whole
+course. They are computed on a set of \OUI{}, \NON{} and \NEK{} answers; we
+write $p(\OUI)$, $p(\NON)$ and $p(\NEK)$ for their shares.
+
+\begin{boxdef}
+\termecle{Compliance rate}\index{compliance rate}: $\mu = p(\OUI)$.
+
+\medskip
+\termecle{Uncertainty rate}\index{uncertainty rate}: $U = p(\NEK)$.
+
+\medskip
+\termecle{Entropy}\index{entropy}: dispersion of the answers, in bits,
+\[
+    H = -\sum_{m \in \{\OUI, \NON, \NEK\}} p(m) \log_2 p(m),
+    \qquad 0 \leq H \leq \log_2 3 \approx 1.585,
+\]
+with the convention $0 \log_2 0 = 0$.
+\end{boxdef}
+
+Entropy comes from Shannon's information theory~\cite{shannon1948}. It is zero
+when all the answers are identical, and reaches its maximum when the three
+answers are equally represented. It is measured in bits: one bit is the
+information provided by the answer to a question with two equally likely
+outcomes.
+
+\begin{boxlecture}{Domain D, second pass}
+Five questions from domain~D are put to four people: 20 answers, of which
+13~\OUI{}, 2~\NON{} and 5~\NEK{}.
+
+\medskip
+\textbf{Finding.} $\mu = 13/20 = 0.65$; share of \NON{}~$= 0.10$;
+$U = 5/20 = 0.25$. The entropy is
+\[
+    H = -(0.65\log_2 0.65 + 0.10\log_2 0.10 + 0.25\log_2 0.25)
+    \approx 0.404 + 0.332 + 0.500 \approx 1.24~\text{bits}.
+\]
+
+\textbf{Analysis} (medium confidence). With 65~\% of \OUI{}, a binary checklist
+would have concluded that the domain was rather compliant. But a quarter of the
+answers state that they do not know, and the entropy is high: no conclusion can
+be drawn. The apparent compliance is \emph{opaque}: this is what the article
+\emph{Vers l'auditologie} calls an \emph{unknown non-conformity}, which first
+calls for investigation and clarification of processes, before any technical
+fix (Chapter~\ref{chap:conclure}).
+
+\medskip
+\hfill\lecture{0.65}{0.25}{1.24}
+\end{boxlecture}
+
+For an engineer, these calculations are automated in a few lines. The following
+Python program is the one used in the practical sessions; it will be taken up
+and completed in Chapter~\ref{chap:conclure}.
+
+\begin{lstlisting}[language=Python]
+from math import log2
+
+def measures(yes, no, nek):
+    """Compliance rate mu, uncertainty rate U, entropy H (bits)."""
+    n = yes + no + nek
+    shares = [yes / n, no / n, nek / n]
+    h = -sum(p * log2(p) for p in shares if p > 0)   # 0 log 0 = 0
+    return yes / n, nek / n, h
+
+mu, u, h = measures(13, 2, 5)
+print(f"mu = {mu:.2f}  U = {u:.2f}  H = {h:.2f} bit")
+# mu = 0.65  U = 0.25  H = 1.24 bit
+\end{lstlisting}
+
+\begin{boxinfo}
+\textbf{A rule to remember from now on.} One never concludes on a single
+measure. Zero entropy may mean certainty, but also unanimous ignorance: if all
+respondents answer \NEK{}, the entropy is zero and yet nobody knows anything
+($U = 1$). Chapter~\ref{chap:conclure} will draw from this the decision rule of
+the course: $U$ first, $\mu$ next, $H$ as a check.
+\end{boxinfo}
+
+\subsection{Locating the uncertainty}
+
+A global measure says there is a problem; it does not say where. Mr~BEYALA's
+third decision, decomposing the domain, answers that question. Domain~D is cut
+into five sub-domains, and one question per sub-domain is put to the four
+people.
+
+\begin{tableaucours}{cL{4.2cm}cccc}{%
+    \tableauHeader{Code} &
+    \tableauHeader{Sub-domain} &
+    \tableauHeader{\OUI{}/\NON{}/\NEK{}} &
+    \tableauHeader{$\mu$} & \tableauHeader{$U$} & \tableauHeader{$H$}
+}
+D.1 & Policy and organisation & 4 / 0 / 0 & 1.00 & 0.00 & 0.00 \\
+D.2 & Account life cycle & 1 / 1 / 2 & 0.25 & 0.50 & 1.50 \\
+D.3 & Authentication & 4 / 0 / 0 & 1.00 & 0.00 & 0.00 \\
+D.4 & Privileged accounts & 2 / 0 / 2 & 0.50 & 0.50 & 1.00 \\
+D.5 & Logging and review & 2 / 1 / 1 & 0.50 & 0.25 & 1.50 \\
+\textbf{D} & \textbf{Overall} & \textbf{13 / 2 / 5} & \textbf{0.65} &
+\textbf{0.25} & \textbf{1.24} \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{P.6}{Domain D broken down into five sub-domains}
+
+Read as a single block, the domain looked uniformly opaque. Decomposed, it
+shows that policy (D.1) and authentication (D.3) are known and compliant, and
+that all the uncertainty is concentrated in three sub-domains: account life
+cycle (D.2), privileged accounts (D.4) and logs (D.5). That is where the tests
+must be directed. Decomposition taught nothing new about the organisation; it
+told the auditor \emph{where to look}.
+
+\subsection{From NEK to NO: testing control D.2.1}
+
+Chapter~\ref{chap:decomposition} will teach the canonical eight-level
+decomposition template: domain, sub-domain, process, activity, control, test,
+evidence, trace. Each control there carries an \emph{assertion sheet}, which
+says what the auditor asserts and how he will verify it. Here is the one for
+the most uncertain control of sub-domain D.2.
+
+\begin{boxobjet}{D.2.1 · Accounts of departed staff}
+\textbf{Position in the template:} domain D (access control) $\rightarrow$
+sub-domain D.2 (account life cycle) $\rightarrow$ ``staff departure'' process
+$\rightarrow$ ``access removal'' activity $\rightarrow$ control D.2.1.
+
+\textbf{Objective:} make sure that no departed staff member keeps access to the
+integrated application.
+
+\textbf{Criterion:} the account of a departed staff member is disabled within
+48~hours of the departure date recorded by human resources.
+
+\textbf{Question:} was the account of every staff member who left during the
+period disabled within 48~hours? Answer \OUI{}, \NON{} or \NEK{}.
+
+\textbf{Test:} reconcile the list of departures for the period with the list of
+active accounts, then compare the dates.
+
+\textbf{Evidence and trace:} extract of departures signed by human resources;
+extract of active accounts, with its hash; application log of account
+disablements.
+
+\textbf{Risk:} a departed staff member uses the account to view or alter data,
+for example to conceal a stock gap.
+
+\textbf{Consequence:} undetected losses, the statutory auditor's qualification
+renewed, breach of the obligation to secure clients' personal data.
+\end{boxobjet}
+
+Three things stand out. The question has a single condition: it can be answered
+without hesitation. The expected evidence is named \emph{before} the test: the
+auditor knows what he must obtain. And the \NEK{} answer is provided for: if
+human resources cannot supply the list of departures, the auditor answers
+neither YES nor NO; he notes that it cannot be known, and records it.
+
+On D.2, respondents were divided: one YES, one NO, two NEK. The statements did
+not make it possible to decide. The test does.
+
+\begin{boxscenario}{Operation LIZBIZ. Testing D.2.1}
+\textbf{Choice.} Departures are few (31 from January to April 2026): AUDIX
+CONSEIL tests the whole population rather than a sample, reconciling the list
+of departures supplied by human resources with the application log of account
+disablements.
+
+\medskip
+\textbf{Finding.} 31~departures; 19 accounts disabled within 48~hours;
+7 disabled later; 5 still active at the date of the test.
+
+\medskip
+\textbf{Rating.} \NON{}: the criterion is not met, and the evidence is
+established on the whole population.
+
+\medskip
+\textbf{Analysis} (high confidence). The respondents' two \NEK{} answers were
+not a weakness of the inquiry: they indicated exactly where knowledge was
+lacking. The test turned an uncertainty into a \emph{known} non-conformity,
+which calls for a precise fix.
+\end{boxscenario}
+
+The test is recorded in a working paper. Chapter~\ref{chap:preuve} will give
+its full form; here are the essentials.
+
+\begin{boxprocedure}
+\textbf{PT-14 · Test of control D.2.1}
+
+\smallskip
+\begin{tableaucours}{L{3.4cm}L{8.6cm}}{%
+    \tableauHeader{Heading} &
+    \tableauHeader{Content}
+}
+Engagement, domain & LiZbiZ, second engagement; domain D, control D.2.1 \\
+Criterion & Internal access management procedure: disablement within
+48~hours \\
+Population & Departures from 1~January to 30~April 2026: 31 staff members
+(signed HR extract) \\
+Method & Full reconciliation of departures with the disablement log \\
+Documents & HR extract; extract of active accounts and log, with their SHA-256
+hashes \\
+Result & 19 within 48~h; 7 late; 5 still active \\
+Rating & \NON{} \\
+Performed by, reviewed by & Team auditor; Mr~BEYALA, engagement manager \\
+\end{tableaucours}
+\end{boxprocedure}
+\subsection{Two non-conformities, two remedies}
+
+The report of the second engagement distinguishes two situations that the
+binary checklist merged.
+
+\begin{tableaucours}{L{3.6cm}L{4.0cm}L{4.6cm}}{%
+    \tableauHeader{Situation} &
+    \tableauHeader{Signature} &
+    \tableauHeader{Remedy}
+}
+Known non-conformity & Low entropy, high non-conformity & Technical fixes,
+stronger controls \\
+Unknown non-conformity & High entropy & Training, clarification of processes,
+further investigation \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{P.7}{Two types of non-conformity
+(after~\cite{minka2026auditologie})}
+
+Six months later, in November~2026, the entropy of domain~D has fallen to about
+\textbf{0.6~bits}: the same questions give 18~\OUI{}, 1~\NON{} and 1~\NEK{}.
+The organisation now knows what it does about access. In the domain where
+entropy was low, compliance rose from \textbf{52~\%} to \textbf{84~\%}.
+Chapter~\ref{chap:suivi} will show how to compare two audit cycles rigorously.
+
+% ============================================================================
+\section{The auditor's five reflexes}
+\label{sec:pro-reflexes}
+% ============================================================================
+
+The failure of the first engagement and the success of the second come down to
+five reflexes. Each is the subject of at least one chapter of the course.
+
+\begin{tableaucours}{cL{4.2cm}L{6.0cm}c}{%
+    \tableauHeader{No.} &
+    \tableauHeader{Reflex} &
+    \tableauHeader{What it prevents} &
+    \tableauHeader{Chapter}
+}
+1 & No audit without a written mandate & An engagement with no objective or
+scope, whose conclusions are later disputed & \ref{chap:planifier} \\
+2 & The criterion before the finding & Judging something ``under control''
+without knowing what would be compliant & \ref{chap:decomposition} \\
+3 & The evidence before the conclusion & Assertions that no third party can
+verify & \ref{chap:preuve} \\
+4 & The right to answer \NEK{} & Forced certainties, contradictions settled by
+a vote & \ref{chap:preuve} \\
+5 & The adversarial review before the report & An auditee who discovers the
+conclusions and disputes them & \ref{chap:mission} \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{P.8}{The auditor's five reflexes}
+
+The fifth reflex deserves a word, because the first engagement ignored it. The
+\termecle{adversarial review}\index{adversarial review} (the French
+\emph{contradictoire}) consists in presenting each finding to the auditee
+\emph{before} the report, collecting the response and recording it. The auditee
+may produce a document the auditor did not have, or explain a cause. During the
+second engagement, Mr~KOUNOU thus indicated that human resources did not notify
+him of departures: the cause of the D.2.1 failure was not IT negligence, but the
+absence of an information channel. The recommendation was changed accordingly.
+
+\begin{boxprocedure}
+\textbf{The minimum content of a working paper.} For an audit answer to support
+a finding, the working paper that carries it states at least:
+\begin{itemize}
+    \item the question asked and the control to which it relates;
+    \item the identity and role of the respondent, the date and the method of
+          collection (interview, email, observation);
+    \item the answer \OUI{}, \NON{} or \NEK{}, and the evidence supporting it
+          (document, extract, observation);
+    \item for a \NEK{}, the reason why it cannot be known;
+    \item the reference of the retained evidence, and its hash if it is a file;
+    \item the name of the auditor who collected the answer, and of the
+          reviewer.
+\end{itemize}
+\end{boxprocedure}
+
+\subsection{What this prologue says to each profession}
+
+The course prepares for six professions. Each reads the LiZbiZ affair in its own
+way.
+
+\begin{boxmetier}{IS auditor}
+\textbf{Taking over a disputed engagement}
+\begin{enumerate}
+    \item Obtain a written mandate: objectives, scope, frameworks,
+          deliverables, schedule.
+    \item Do not reuse the answers of the first engagement: they are tied to no
+          evidence.
+    \item Decompose the disputed domain first, then write one assertion sheet
+          per control.
+    \item Accept and document \NEK{} answers: they say where to look.
+    \item Present the findings to the auditee before the report, and record the
+          responses.
+\end{enumerate}
+\end{boxmetier}
+
+\begin{boxmetier}{Internal controller}
+\textbf{What Mrs~NKENG takes away}
+
+The internal controller does not audit: she designs the controls and keeps them
+alive. The affair shows her that a written control (the disablement procedure)
+is not an applied control, and that a control with no trace (no record of
+access reviews) cannot be demonstrated. She adds to her plan the automatic
+notification of departures and the retention of review minutes
+(Chapter~\ref{chap:controle-interne}).
+\end{boxmetier}
+
+\begin{boxmetier}{Security auditor}
+\textbf{A test rather than a statement}
+
+Reconciling departures with active accounts is a technical test, which the
+security auditor knows how to run on extracts and logs. He also knows that an
+extract is evidence only if its source and integrity can be established: hence
+the SHA-256 hash in PT-14 (Chapters~\ref{chap:preuve}
+and~\ref{chap:audit-technique}).
+\end{boxmetier}
+
+\begin{boxmetier}{CISO}
+\textbf{The sponsor who ought to know}
+
+The chief information security officer is the one who should have known whether
+the accounts of departed staff were disabled. A \NEK{} on D.2 is a signal to
+him: his own monitoring arrangements do not give him the information. He
+receives the report, discusses the findings and owns the action plan
+(Chapter~\ref{chap:audit-smsi}).
+\end{boxmetier}
+
+\begin{boxmetier}{Risk manager}
+\textbf{From the register to reality}
+
+LiZbiZ's risk register already ranked the use of a departed employee's account
+among the intolerable risks. The risk manager learns that this risk was not
+merely possible: five accounts were still open. The audit provides the missing
+data for rating the residual risk (Chapters~\ref{chap:risque}
+and~\ref{chap:gestion-risques}).
+\end{boxmetier}
+
+\begin{boxmetier}{Compliance officer}
+\textbf{A legal obligation at stake}
+
+An active account belonging to a departed employee gives access to clients'
+personal data. The compliance officer sees a possible breach of the obligation
+to secure these data, within the meaning of the Cameroonian law on the
+protection of personal data, and a question for the next compliance audit
+(Chapters~\ref{chap:droit} and~\ref{chap:audit-conformite}).
+\end{boxmetier}
+
+% ============================================================================
+\section{The course and its running thread}
+\label{sec:pro-cours}
+% ============================================================================
+
+\subsection{A method, a discipline}
+
+This course teaches a method for conducting an information systems audit
+engagement, presented in full over the chapters. It is the operational
+instantiation, for the practitioner, of the research programme of
+\termecle{auditology}\index{auditology}: an applied science of the reduction of
+uncertainty in information systems
+auditing~\cite{minka2026auditologie}. Its \OUI{}~/ \NON{}~/ \NEK{} answer
+instrument and its measures are those of article~\cite{minka2026nek}.
+
+\begin{boxinfo}
+\textbf{What the research says.} The article \emph{Vers l'auditologie} (A0)
+states six axioms, among them \emph{partial observability}: the auditor never
+sees the whole system, he sees traces of it. The article on epistemic
+uncertainty (A1) derives from them the trichotomous instrument, its measures and
+a validation protocol. The course relies on these two deposited texts, and on
+published work in information theory, game theory and cognitive psychology;
+Part~VI returns to them (Chapters~\ref{chap:auditologie}
+and~\ref{chap:incertitude}).
+\end{boxinfo}
+
+\subsection{Three cases}
+
+Three fictitious organisations accompany the course, from the prologue to the
+integrative case studies.
+
+\begin{tableaucours}{L{3.0cm}L{5.4cm}L{3.8cm}}{%
+    \tableauHeader{Case} &
+    \tableauHeader{Situation} &
+    \tableauHeader{Themes}
+}
+LiZbiZ (Douala) & Logistics, four data centres, twelve branches; stock gap and
+statutory auditor's qualification & Method, internal control, fraud,
+applications, security \\
+BANQUE SANAGA (Douala) & Commercial bank after a three-day outage of its core
+system & Banking internal control (COBAC), changes, ISMS, continuity, third
+parties \\
+ANPP (Yaoundé) & Public payment agency, audited by the audit court & Public
+audit, compliance, projects \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{P.9}{The three running cases}
+
+\subsection{The pathway}
+
+The course follows the engagement cycle, then applies it to the major areas of
+information systems auditing.
+
+\begin{tableaucours}{L{3.6cm}cL{7.0cm}}{%
+    \tableauHeader{Part} &
+    \tableauHeader{Chapters} &
+    \tableauHeader{Question addressed}
+}
+I. Foundations & 1 to 6 & What is auditing? What is a control, a risk, a
+fraud? \\
+II. Engagement method & 7 to 12 & How is an engagement conducted, from the
+engagement letter to follow-up? \\
+III. Normative framework & 13 to 16 & Which standards, which frameworks, which
+law, which ethics? \\
+IV. Audit practice & 17 to 26 & How does one audit governance, applications,
+projects, security, continuity, third parties, compliance? \\
+V. Advanced challenges & 27 to 29 & Continuous auditing, artificial
+intelligence, moving to judicial evidence \\
+VI. Research & 30 to 32 & Auditology, its measures and its open questions \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{P.10}{The six parts of the course}
+
+\subsection{Lectures, practical sessions, project}
+
+The course has 90~hours: 50~hours of lectures, 30~hours of practical sessions
+and 10~hours of tutorials.
+
+\begin{itemize}
+    \item \textbf{The fifteen practical sessions} (two hours each) take place on
+          NDAP SUKULU, under the code \codeUE. Each applies one chapter to the
+          documents of one of the three cases: access rights matrix, risk
+          analysis, fraud detection, audit plan, decomposition, sampling,
+          measures, compliance, SQL queries, ISMS, network configuration,
+          penetration test, continuity, cloud, synthesis. The user guide gives
+          the list.
+    \item \textbf{The individual project} occupies the tutorials. Each student
+          conducts a complete engagement alone in a dedicated virtual
+          environment containing failures to be discovered. There are four
+          milestones: scoping, decomposition, execution, reporting. The
+          prologue is its model: the second LiZbiZ engagement is exactly what
+          is expected.
+    \item \textbf{The end-of-chapter exercises} are graded (\niveaubase{}
+          application, \niveaumoyen{} analysis, \niveauexpert{} expert). Their
+          explained and annotated solutions are gathered in a separate booklet:
+          first search, then check.
+\end{itemize}
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this prologue:}
+\begin{itemize}
+    \item \textbf{A report without working papers is not a report}: a
+          conclusion must be traceable to retained evidence.
+    \item \textbf{Impression, finding, opinion}: only the finding is a
+          verifiable fact; the opinion rests on findings and a criterion known
+          in advance.
+    \item \textbf{Four flaws} ruined the first engagement: no mandate, no
+          criterion, no evidence, an instrument that forbids saying ``I do not
+          know''.
+    \item \textbf{A binary checklist forces ignorance} into YES or NO: it
+          overstates compliance ($\rho = \pi U$), and its contradictions are a
+          signal, not noise.
+    \item \textbf{The \NEK{} answer} declares insufficient knowledge; it says
+          where to look. It is not to be confused with ``not applicable''.
+    \item \textbf{Three measures}, $\mu$, $U$ and $H$, read a set of answers;
+          one never concludes on a single one.
+    \item \textbf{Decomposing locates uncertainty}; \textbf{testing reduces
+          it}: the NEK on D.2 became a proven NO.
+    \item \textbf{Five reflexes}: written mandate, criterion before finding,
+          evidence before conclusion, right to \NEK{}, adversarial review before
+          the report.
+\end{itemize}
+\end{boxresume}
+
+\begin{boxinfo}
+\textbf{Checkpoints.} You have understood this prologue if you can:
+\begin{itemize}
+    \item classify a statement from a report as impression, finding or opinion,
+          and justify it;
+    \item say why the majority of answers does not settle an audit question;
+    \item compute $\mu$, $U$ and $H$ for 13, 2 and 5 answers, without a
+          calculator for the first two;
+    \item explain why $H = 0$ is not enough to conclude;
+    \item list the minimum headings of a working paper.
+\end{itemize}
+\end{boxinfo}
+
+% ============================================================================
+\section*{Exercises}
+% ============================================================================
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~P.1. Impression, finding or opinion? \niveaubase}]
+Classify each of the following sentences and justify in one line.
+\begin{enumerate}[(a)]
+    \item ``The IT manager seemed very competent to us.''
+    \item ``Of the 31 staff who left between January and April 2026, 5 still had
+          an active account at the date of the test (PT-14, extract and hash
+          attached).''
+    \item ``Access security is satisfactory.''
+    \item ``Against the internal procedure (disablement within 48~hours), the
+          account disablement control is not effective.''
+    \item ``According to the Garoua branch manager, passwords are never
+          changed.''
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~P.2. Three measures \niveaubase}]
+Compute $\mu$, $U$ and $H$ for each of the following sets of answers, then say
+in one sentence what each set means.
+\begin{enumerate}[(a)]
+    \item 20~\OUI{}, 0~\NON{}, 0~\NEK{}.
+    \item 0~\OUI{}, 0~\NON{}, 20~\NEK{}.
+    \item 7~\OUI{}, 7~\NON{}, 6~\NEK{}.
+    \item 1~\OUI{}, 1~\NON{}, 2~\NEK{} (sub-domain D.2).
+\end{enumerate}
+Which of these sets shows that zero entropy is not enough to conclude?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~P.3. Rewrite three questions \niveaumoyen}]
+Take the three questions of Table~P.4.
+\begin{enumerate}[(a)]
+    \item For each, state the implicit criterion and rewrite it so that it
+          contains only one verifiable condition.
+    \item State, for each, the evidence that would allow an answer of \OUI{} or
+          \NON{}.
+    \item Describe a situation in which the auditor should answer \NEK{}, and
+          what he does then.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~P.4. The cost of the forced box \niveaumoyen}]
+In another company, 40 answers on a domain give, with a trichotomous checklist,
+18~\OUI{}, 10~\NON{} and 12~\NEK{}.
+\begin{enumerate}[(a)]
+    \item Compute $\mu^{T}$ and $U$.
+    \item With a binary checklist, assume that informed respondents answer the
+          same way and that 90~\% of those who do not know pick YES. Compute
+          $\hat\mu^{B}$ and $\rho$.
+    \item Management requires at least 70~\% positive answers to declare a
+          domain ``under control''. What does it conclude with each checklist?
+          What do you think?
+    \item For what value of $\pi$ do the two checklists give the same
+          compliance rate? Why is this situation unlikely in an audit?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~P.5. The traces of the timeline \niveaumoyen}]
+Take Table~P.2.
+\begin{enumerate}[(a)]
+    \item For each event, state whether the document cited is enough to
+          establish it, or whether a further document is needed.
+    \item Identify, in the timeline, the moment at which each of the four method
+          flaws occurred.
+    \item Which event should have triggered the suspension of the engagement,
+          and what should have been done then?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~P.6. Writing a working paper \niveaumoyen}]
+On 22~May 2026, you question Mr~KOUNOU about the quarterly review of
+administrator accounts. He replies: ``It is done, but I do not have the minutes
+at hand; they are with the security officer, who is on leave until 10~June.''
+\begin{enumerate}[(a)]
+    \item What answer do you record? Justify.
+    \item Write the corresponding working paper, with all the minimum headings.
+    \item What do you do on 10~June? What ratings are then possible, and on what
+          conditions?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~P.7. Programming the measures \niveaumoyen}]
+The second engagement read LiZbiZ's five domains: A~(16, 3, 1), B~(8, 3, 1),
+C~(1, 10, 1), D~(13, 2, 5) and E~(8, 6, 6), as numbers of \OUI{}, \NON{} and
+\NEK{} answers.
+\begin{enumerate}[(a)]
+    \item Using the prologue's \texttt{measures} function, compute $\mu$, $U$
+          and $H$ for each domain.
+    \item Rank the domains by decreasing $U$, then by increasing $\mu$. Do the
+          two rankings coincide?
+    \item Modify the function so that it accepts a fourth argument, the number
+          of questions that are not applicable, and leaves it out of the
+          calculations. Why must it not be added to the \NEK{} answers?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~P.8. Vote or investigate? \niveaumoyen}]
+On the question ``are the backups of the Bafoussam centre tested every
+month?'', five people answer: YES (IT manager), YES (centre manager), YES
+(technician), NO (maintenance provider), NEK (internal controller).
+\begin{enumerate}[(a)]
+    \item What would a team that keeps the majority conclude?
+    \item Which is the most informative answer, and why?
+    \item Propose the test that settles the matter, the expected evidence and
+          the trace sought.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~P.9. Designing the domain D checklist \niveauexpert}]
+Drawing on Table~P.6, write a trichotomous checklist of five questions, one per
+sub-domain of domain~D.
+\begin{enumerate}[(a)]
+    \item Each question is atomic and bears on a criterion that you state, with
+          its source.
+    \item For each question, state the expected evidence and what would justify
+          a \NEK{} answer.
+    \item Explain why a single question per sub-domain is not enough to conclude
+          on that sub-domain, and what else would need to be done.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~P.10. The note to the chief executive \niveauexpert}]
+Mr~ETEME asks you why he should pay for a second engagement.
+\begin{enumerate}[(a)]
+    \item Write a one-page note explaining, without jargon, why the first report
+          cannot be approved.
+    \item Explain why 65~\% of \OUI{} answers on domain~D do not allow one to
+          conclude that the domain is under control.
+    \item Propose the content of the engagement letter for the second
+          engagement: objectives, scope, frameworks, deliverables, schedule.
+    \item State what the statutory auditor will expect from this second
+          engagement in order to lift his qualification.
+\end{enumerate}
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item The article \emph{Vers l'auditologie}~\cite{minka2026auditologie},
+          section~4, presents the LiZbiZ illustration from which this prologue
+          is drawn.
+    \item The article on epistemic uncertainty~\cite{minka2026nek} defines the
+          trichotomous instrument, its measures and the index $\rho$.
+    \item Standard ISO~19011~\cite{iso19011_2018}, clause~4, sets out the
+          principles of auditing, including the evidence-based approach.
+    \item Shannon's founding article~\cite{shannon1948} defines entropy; its
+          first part reads without difficulty.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} The prologue has shown an engagement that fails and one
+that succeeds. Before learning the method, we must define what an audit is,
+what it guarantees and what it does not.
+Chapter~\ref{chap:audit-auditologie} lays these foundations and presents
+auditing as a reduction of uncertainty.
+\end{boxinfo}

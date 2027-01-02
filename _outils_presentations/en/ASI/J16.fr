@@ -1,0 +1,136 @@
+1|Jour 16 / 30 · Séance de 2 heures
+2|Le cadre juridique camerounais et africain
+3|Que doit l'auditeur à la loi ?
+4|Partie III · Chapitre 15
+5|**COBIT 2019** (40 objectifs, 5 domaines) est un catalogue de pratiques…
+6|**Panorama des Textes** ; La Loi sur la Cybersécurité
+7|**La Réglementation Bancaire de la CEMAC** ; Le Droit OHADA
+8|**Le Contrôle des Finances Publiques** ; Transformer un Texte en Critères
+9|**Responsabilité et Secret de l'Auditeur**
+10|Chapitre 15
+11|Le Cadre Juridique Camerounais et Africain
+12|Identifier les obligations d'audit et de contrôle du droit camerounais et africain : loi n° 2010/012…
+13|Situer les exigences du droit comptable OHADA sur la comptabilité informatisée et l'archivage…
+14|Situer le contrôle des finances publiques : régime financier de l'État, Chambre des comptes…
+15|Analyser la responsabilité de l'auditeur, son secret professionnel et la limite entre constat d'audit et qualification…
+16|Les textes qui encadrent l'audit des SI au Cameroun…
+17|Section 15.1
+18|Texte
+19|Assujettis
+20|Ce qu'il impose à l'audit
+21|Vérification
+22|Loi n° 2010/012 (cybersécurité)
+23|Opérateurs, exploitants de SI, autorités de certification
+24|Audit de sécurité obligatoire ; secret des auditeurs…
+25|Texte officiel lu
+26|Règlement COBAC R-2016/04
+27|Établissements de crédit de la CEMAC
+28|Dispositif de contrôle interne, dont le risque informatique
+29|Art. 1 et 2 relevés
+30|AUSCGIE révisé (2014)
+31|Sociétés commerciales
+32|Commissaire aux comptes ; comité d'audit des sociétés cotées
+33|Présenté, à vérifier
+34|Acte uniforme sur le droit comptable (2017)
+35|Entités qui tiennent une comptabilité OHADA
+36|Organisation comptable, comptabilité informatisée, conservation
+37|Loi n° 2010/013 (communications électroniques)
+38|Opérateurs et fournisseurs de services de communications électroniques
+39|Obligations des opérateurs, confidentialité des communications
+40|Loi n° 2018/012 (régime financier)
+41|État et entités publiques
+42|Contrôle interne, responsables de programme
+43|D'après le MINFI
+44|Obligations de la loi n° 2010/012 et critères d'audit correspondants
+45|Section 15.2
+46|Art.
+47|Obligation (texte officiel, résumé)
+48|Prendre les mesures techniques et administratives de sécurité…
+49|Un processus de gestion des risques de sécurité existe et fonctionne
+50|26 (2) et (3)
+51|Mettre en place des mécanismes contre les atteintes à la disponibilité, l'intégrité…
+52|Les mécanismes existent ; le visa de l'Agence est au dossier
+53|Conserver les données de connexion et de trafic pendant dix ans
+54|La politique de conservation couvre dix ans
+55|Installer des mécanismes de surveillance du contrôle d'accès aux données
+56|Les accès aux données sont journalisés et surveillés
+57|Évaluer et réviser les systèmes de sécurité selon l'évolution des technologies
+58|Une revue périodique est tracée
+59|La Loi sur la Cybersécurité
+60|Article 29, LiZbiZ
+61|AUDIX CONSEIL ajoute au domaine D quatre contrôles tirés de la loi : visa de l'Agence sur les mécanismes de sécurité (art. 26, al. 3), conservation des journaux de connexion pendant dix ans (art. 29, al…
+62|**Constatation.** µ = 0,25 ; U = 0,25 ; H = 1,50 bit.
+63|**Analyse** (confiance moyenne). Non-conformité opaque sur un petit ensemble. Les deux NON sont des constats légaux : le rapport cite l'article…
+64|La Réglementation Bancaire de la CEMAC
+65|Section 15.3
+66|Les établissements de crédit de la CEMAC sont soumis au règlement COBAC R-2016/04 relatif au contrôle interne.
+67|Pour l'auditeur, le règlement fournit le cadre ; le COSO fournit la méthode d'évaluation, et COBIT ou l'ISO/IEC 27002 les critères informatiques.
+68|Le Droit OHADA
+69|Section 15.4
+70|L'Acte uniforme relatif au droit des sociétés commerciales et du groupement d'intérêt économique (AUSCGIE), révisé le 30 janvier 2014…
+71|L'Acte révisé rend en outre obligatoire, dans les sociétés cotées, un comité d'audit chargé notamment du suivi de l'efficacité des systèmes de…
+72|AUDIX CONSEIL, auditeur contractuel, n'a pas cette obligation de révélation : il remet son rapport à son commanditaire, selon la lettre de mission.
+73|L'Acte uniforme relatif au droit comptable et à l'information financière, adopté en 2017, fixe l'organisation comptable des entités de l'espace OHADA.
+74|Les organes de contrôle, par type
+75|Section 15.5
+76|Type et organe
+77|Contrôle des SI
+78|Administratif : CONSUPE
+79|Institution supérieure de contrôle, audit externe (décret n° 2013/287)
+80|Explicite
+81|Administratif : ANTIC
+82|Audit de sécurité (loi n° 2010/012, art. 32)
+83|Explicite (sécurité)
+84|Administratif : contrôle interne, audit interne, inspections
+85|Maîtrise et contrôle dans l'administration
+86|Déduit
+87|Parlementaire : Assemblée nationale et Sénat
+88|Action gouvernementale et exécution des lois de finances
+89|Juridictionnel : Chambre des comptes
+90|Contrôle et jugement des comptes
+91|Qui répond de l'audit des SI ?
+92|Degré
+93|Organes
+94|Portée
+95|Directe
+96|Tout le champ des systèmes
+97|La sécurité
+98|Indirecte
+99|Chambre des comptes, Parlement
+100|Comptes et dépense appuyés sur les systèmes
+101|Contrôle et audit internes, inspections, protection des données
+102|Maîtrise des risques et des traitements
+103|Nulle
+104|Contrôleur financier, CDBF
+105|Usage des systèmes ou des constats
+106|Le Contrôle des Finances Publiques
+107|Paiements de l'ANPP
+108|M. NJOYA examine un échantillon aléatoire de 40 paiements de l'ANPP au regard de quatre critères : pièce justificative au dossier, bénéficiaire en activité, ordonnateur distinct du comptable, visa du contrôle financier…
+109|Résultat : 29 OUI ; 6 NON, dont 4 paiements à des agents partis dont les comptes restaient actifs ; 5 NEK, dont la pièce n'est pas au dossier communiqué, l'agence affirmant qu'elle se trouve aux archives.
+110|**Constatation.** µ ≈ 0,73 ; U ≈ 0,13 ; H ≈ 1,12 bit.
+111|Transformer un Texte en Critères
+112|Opération MEFOU. Un article, trois critères
+113|**Texte** (régime financier, présenté d'après le cours ; à vérifier dans le texte officiel) : la dépense publique passe par l'engagement, la liquidation, l'ordonnancement et le paiement…
+114|**Critères tirés par M. NJOYA.** (1) Chaque paiement est précédé d'un ordonnancement daté ; (2) l'ordonnateur et le comptable d'un même paiement sont deux personnes différentes…
+115|**Constatation** (40 paiements, Chapitre 25). Un paiement a le même agent pour ordonnateur et pour comptable : le critère (2) est NON pour ce paiement, quel que soit le résultat des deux autres.
+116|Responsabilité et Secret de l'Auditeur
+117|Section 15.7
+118|L'auditeur contractuel s'engage, dans sa lettre de mission, à conduire ses travaux selon les normes qu'il déclare.
+119|Le secret couvre les failles constatées, les données consultées et le rapport lui-même.
+120|**La loi n° 2010/012** définit l'audit de sécurité, le rend obligatoire et annuel pour les assujettis (art…
+121|**Elle protège l'audit** : secret des auditeurs (art. 14), sanctions de la divulgation et de l'obstruction (art. 61).
+122|**Le règlement COBAC R-2016/04** fait de la défaillance informatique un risque opérationnel…
+123|**Le droit OHADA** organise le commissaire aux comptes, tenu de révéler les faits délictueux, et le comité d'audit…
+124|**Le contrôle public** est administratif, parlementaire et juridictionnel. Le CONSUPE répond de l'audit des SI pour tout le champ, l'ANTIC pour la sécurité.
+125|Rédiger un constat légal
+126|Reprenez la lecture « Article 29, LiZbiZ ».
+127|Rédigez l'observation relative à la conservation des journaux, en sept éléments (Chapitre 11).
+128|Quelle pièce lèverait le NEK sur le visa de l'Agence ?
+129|Si le DSI refuse de la produire, quelle conséquence juridique cela a-t-il dans le cadre d'un audit de sécurité légal ?
+130|Proposez une recommandation réaliste sur la conservation, en tenant compte de la loi sur les données personnelles.
+131|Chapitre 15, à relire avec ses exercices
+132|Préparer : chapitre 16
+133|Jour 17 · Déontologie et profession de l'auditeur
+134|Énoncer les principes déontologiques communs aux codes de l'IIA…
+135|Reconnaître les cinq menaces sur l'indépendance et choisir une…
+136|Résoudre un dilemme déontologique par une méthode écrite.

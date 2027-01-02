@@ -1,0 +1,122 @@
+1|Jour 5 / 30 · Séance de 2 heures
+2|Le risque, notions et mesure
+3|Lequel est le plus grave ?
+4|Partie I · Chapitre 4
+5|**Le contrôle interne est un processus**, porté par tous, qui donne une assurance raisonnable sur les…
+6|**Cinq composantes, dix-sept principes** (COSO 2013) : les activités de contrôle ne suffisent pas sans…
+7|**Un contrôle se classe** selon le moment, le mode et la portée…
+8|**Définir le Risque** ; Risque et Incertitude de l'Auditeur
+9|**La Mesure Qualitative** ; Les Limites des Matrices de Risque
+10|**La Mesure Quantitative** ; Les Risques de l'Audit
+11|Chapitre 4
+12|Le Risque, Notions et Mesure
+13|Définir le risque, la menace, la vulnérabilité, le risque inhérent, le risque résiduel, l'appétence et la tolérance.
+14|Distinguer le risque, qui porte sur les objectifs de l'organisation, de l'incertitude épistémique…
+15|Coter un risque en probabilité et en impact sur une échelle commune, et connaître les limites d'une matrice de risque.
+16|Mesurer un risque en valeur monétaire (perte unitaire, fréquence annuelle…
+17|Appliquer le modèle du risque d'audit pour dimensionner les travaux…
+18|Risque
+19|Définition · Section 4.1
+20|effet de l'incertitude sur les objectifs. L'effet est un écart, positif ou négatif, par rapport à ce qui est attendu. On décrit un risque par ses sources, les événements possibles, leurs conséquences et leur vraisemblance.
+21|Risque et incertitude épistémique
+22|Section 4.2
+23|Incertitude épistémique
+24|Porte sur
+25|Les événements futurs qui affectent les objectifs de l'organisation
+26|Ce que l'auditeur (ou l'organisation) sait de l'état actuel du système
+27|Nature
+28|En partie aléatoire : même parfaitement informé, on ne sait pas si la panne aura lieu
+29|Réductible : plus de preuves réduisent l'ignorance
+30|Se mesure par
+31|Probabilité et impact
+32|Taux d'incertitude U et entropie H des réponses
+33|Le centre de Garoua peut tomber en panne
+34|Personne ne sait si le groupe électrogène a été testé
+35|Risque et Incertitude de l'Auditeur
+36|Gestion des risques de LiZbiZ
+37|AUDIX CONSEIL pose dix questions sur le dispositif de gestion des risques (existence d'une liste, d'une échelle, d'un responsable, d'un suivi…) à la direction et aux responsables de site : 2 OUI, 3 NON, 5 NEK.
+38|**Constatation.** µ = 0,20 ; U = 0,50 ; H ≈ 1,49 bit.
+39|**Analyse** (confiance élevée). La moitié des réponses déclare ne pas savoir : l'organisation ignore largement comment ses risques sont gérés. Avant de coter quoi que ce soit, il faut établir qui est responsable de quel risque…
+40|Échelles de cotation (convention du cours)
+41|Section 4.3
+42|Niv.
+43|Probabilité (sur un an)
+44|Impact
+45|Rare
+46|Mineur : perte inférieure à 5 millions FCFA, interruption de moins de 4 heures
+47|Possible
+48|Modéré : de 5 à 50 millions FCFA, interruption de moins de 24 heures
+49|Probable
+50|Majeur : de 50 à 500 millions FCFA, interruption de 1 à 3 jours…
+51|Quasi certain
+52|Critique : plus de 500 millions FCFA, interruption de plus de 3 jours, sanction d'un régulateur
+53|La Mesure Qualitative
+54|Opération LIZBIZ. Huit risques cotés
+55|Mme NKENG réunit les responsables et établit le registre suivant. La colonne « Maîtrise » indique de combien de niveaux les contrôles testés abaissent la probabilité.
+56|**Appétence fixée par le conseil.** Un score résiduel de 9 ou plus est intolérable et doit être traité sans délai ; de 5 à 8, il est traité dans l'année ; de 1 à 4, il est accepté sous surveillance.
+57|**Constatation.** Trois risques sont intolérables (R1, R2, R3), deux sont à traiter dans l'année (R5, R8), trois sont acceptés (R4, R6, R7).
+58|Cinq limites des matrices de risque
+59|Section 4.4
+60|Illustration
+61|Résolution faible
+62|Un risque à 6 millions et un risque à 49 millions ont le même impact 2…
+63|Inversion possible
+64|Deux risques de même score (8) peuvent avoir des pertes attendues très différentes : P2 × I4…
+65|Échelle ordinale
+66|Le produit de deux rangs (2 × 4) n'est pas une grandeur : un score de 8 n'est pas « deux fois…
+67|Corrélations ignorées
+68|Deux risques notés séparément peuvent se réaliser ensemble (le rançongiciel et la perte des…
+69|Biais des évaluateurs
+70|Optimisme du propriétaire du risque, ancrage sur le dernier incident
+71|Mesure qualitative et mesure quantitative
+72|Section 4.5
+73|Qualitatif
+74|Quantitatif
+75|Données requises
+76|Jugements d'experts
+77|Coûts, fréquences, durées
+78|Résultat
+79|Rangs, zones de couleur
+80|Montants, distributions de pertes
+81|Agrégation
+82|Impossible au sens strict
+83|Possible (somme des pertes attendues, simulation)
+84|Usage
+85|Premier tri, dialogue avec les métiers
+86|Arbitrage budgétaire, décision sur un contrôle coûteux
+87|Perte unitaire
+88|Définition · Section 4.5
+89|perte causée par une occurrence de l'événement, SLE = valeur de l'actif × facteur d'exposition.
+90|Fréquence annuelle
+91|nombre moyen d'occurrences par an (0,25 signifie une fois en quatre ans).
+92|Perte annuelle attendue
+93|Du risque de détection aux travaux
+94|Section 4.6
+95|RD admissible
+96|Nature des travaux
+97|Étendue
+98|Élevé (plus de 0,5)
+99|Tests des contrôles, procédures analytiques
+100|Échantillons réduits, revue globale
+101|Moyen (0,2 à 0,5)
+102|Tests des contrôles et tests directs ciblés
+103|Échantillons standards (Chapitre 10)
+104|Faible (moins de 0,2)
+105|Tests directs étendus, analyse de toute la population
+106|Extraction complète, requêtes sur toutes les opérations
+107|**Le risque est l'effet de l'incertitude sur les objectifs** : on l'écrit en trois parties (cause, événement, conséquence).
+108|**Inhérent, résiduel, appétence, tolérance** : le résiduel ne tient compte que des contrôles testés…
+109|**Risque et incertitude épistémique** ne se confondent pas.
+110|**La mesure qualitative** trie ; elle a des limites (faible résolution, échelle ordinale, corrélations ignorées)…
+111|**La mesure quantitative** (SLE, ARO, ALE) chiffre le risque et la valeur d'un contrôle ; on estime par intervalles.
+112|Après les contrôles
+113|LiZbiZ met en place les contrôles proposés au Chapitre 3. Les tests montrent qu'ils abaissent de deux niveaux la probabilité de R1 et de R3, et d'un niveau celle de R2.
+114|Recalculez les scores résiduels de R1, R2 et R3.
+115|Quels risques restent à traiter dans l'année ?
+116|Pourquoi faut-il attendre les tests avant de mettre à jour le registre ?
+117|Chapitre 4, à relire avec ses exercices
+118|Préparer : chapitre 5
+119|Jour 6 · Gérer les risques des SI
+120|Décrire le processus de management des risques de l'ISO 31000 et son…
+121|Construire une cartographie des risques et en déduire les priorités…
+122|Choisir et documenter une option de traitement…

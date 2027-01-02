@@ -1,0 +1,92 @@
+1|Day 26 / 30 · 2-hour session
+2|Auditing compliance
+3|Does ANPP comply with the expenditure rules?
+4|Part IV · Chapter 25
+5|**One outsources an activity, not one's responsibility**; a critical provider is listed and its dependency…
+6|**What a Compliance Audit is**; The ISSAI 4000 Method
+7|**The Register of Obligations**; Concluding on Compliance
+8|**ANPP Payments**; Compliance with Data Law…
+9|Chapter 25
+10|Auditing Compliance
+11|Define compliance audit, its three-party relationship and its two levels of assurance.
+12|Conduct a compliance audit under ISSAI 4000, from planning to report.
+13|Formulate a compliance conclusion or opinion, qualified or unqualified.
+14|Audit compliance with personal data law.
+15|Reasonable assurance and limited assurance
+16|Section 25.1
+17|Assurance
+18|Form of conclusion
+19|Extensive tests, sufficient evidence for an opinion
+20|“In all material respects, the payments comply…”
+21|Limited
+22|Reduced work (analytics, interviews)
+23|“Nothing has come to our attention that causes us to believe the payments do not comply…”
+24|Definition · Section 25.1
+25|an independent assessment of the extent to which a subject matter (an activity, transactions, information) complies, in all material respects, with the criteria applicable to it: laws, regulations, contracts, internal rules.
+26|The phases of a compliance audit (according to ISSAI 4000 and IDI)
+27|Section 25.2
+28|Steps
+29|Course tool
+30|Understand the entity and its internal control; identify subject matter and criteria…
+31|Engagement letter, register of obligations, decomposition, assertion sheets
+32|Gather evidence (tests on sample or population); assess deviations
+33|YES, NO, NEK rating; working papers
+34|Conclusion or opinion; findings; responses of the responsible party; recommendations
+35|Reading µ, U, H; seven-element observation
+36|Materiality threshold
+37|Definition · Section 25.2
+38|the level above which a non-compliance, alone or in aggregate, would influence the decision of intended users. It may be quantitative (an amount) or qualitative (a serious offence is material whatever its amount).
+39|Forms of compliance conclusion and the course reading
+40|Section 25.4
+41|When
+42|Course reading
+43|Unqualified
+44|No material non-compliance
+45|Qualified
+46|Material but confined non-compliance, or partial scope limitation
+47|Clear compliance with high µ but material NO; or localised U
+48|Adverse
+49|Material and pervasive non-compliance
+50|Disclaimer
+51|Insufficient evidence on a material part
+52|Opaque domain (high U)
+53|ANPP Payments
+54|Operation MEFOU. Mr NJOYA's conclusion
+55|“Based on the work performed on a random sample of 40 payments of the 2025 financial year, and except for the matters described below, ANPP's payments comply, in all material respects…
+56|Themes of a personal data law compliance audit (to be…
+57|Section 25.6
+58|Inventory of processing
+59|Are personal data processing operations listed?
+60|Record of processing
+61|Purpose and basis
+62|Does each processing operation have a purpose and a basis?
+63|Record, information notices
+64|Minimisation and retention
+65|Is only what is necessary collected, for a set period?
+66|Forms, purge rules
+67|Security
+68|Are security measures appropriate to the risk?
+69|Technical controls (Chapter 21)
+70|Data subjects' rights
+71|Are access and rectification requests handled?
+72|Request register
+73|Breaches
+74|Are breaches detected, notified and documented?
+75|Breach register
+76|Compliance with Personal Data Law
+77|Operation LIZBIZ. Customer data
+78|**Facts.** LiZbiZ processes the data of 12,000 customers (identity, telephone, delivery addresses). There is no record of processing; the tracking portal has a critical flaw (Chapter 22)…
+79|**Analysis** (medium confidence). Of the seven themes, three are clearly deficient (inventory, security, processors); the others cannot be judged without a record (NEK)…
+80|**Compliance audit** assesses adherence to applicable criteria, in a three-party relationship…
+81|**The ISSAI 4000 method**: planning (criteria, risks, thresholds), execution (evidence), report (conclusion, responses…
+82|**The register of obligations** writes each obligation atomically, with its owner, control and evidence.
+83|**The conclusion** is unqualified, qualified, adverse or disclaimed; quantitative and qualitative thresholds set it.
+84|**NEK measures scope limitation**; a sample is not projected without a method.
+85|The threshold
+86|The 40 payments tested total FCFA 186 million. Compute the quantitative threshold used by Mr NJOYA. Do the FCFA 1,424,000 paid to departed officers exceed it? Why is the qualification nevertheless…
+87|Chapter 25, to reread with its exercises
+88|Prepare: chapter 26
+89|Day 27 · Integrative case studies
+90|Conduct three complete engagements: LiZbiZ…
+91|Position each domain by µ, U and H…
+92|Read an engagement over time: second cycle…

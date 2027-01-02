@@ -1,0 +1,126 @@
+1|Day 14 / 30 · 2-hour session
+2|Professional auditing standards
+3|Under which standard does one work?
+4|Part III · Chapter 13
+5|**Follow-up** distinguishes declared from verified recommendations…
+6|**The trajectory in the quadrant** says more than a figure: a low divergence may hide a regression…
+7|**The Map of Standards**; Internal Audit: the Global Standards…
+8|**IS Audit: ITAF**; Auditing Management Systems
+9|**Statutory Audit: ISA 315 and ISAE 3402**; Public Audit: INTOSAI
+10|**The Course Method and the Standards**; Ethics and Independence
+11|Chapter 13
+12|Professional Auditing Standards
+13|Situate the five families of standards that frame IS audit, and say which applies to a given engagement.
+14|Present the IIA Global Internal Audit Standards (2024) and their lineage from the 2017 IPPF.
+15|Present ITAF (ISACA), then ISO 19011 and ISO/IEC 27007 and 27006 for auditing management systems.
+16|Situate the statutory audit standards (ISA 315 revised, ISAE 3402) and those of public audit (ISSAI, GUID 5100).
+17|Analyse a conflict of interest situation, and show that independence follows from axioms 4 and 6 of auditology.
+18|The five families of IS audit standards
+19|Section 13.1
+20|Issuer
+21|Main texts
+22|In our cases
+23|Global Standards (2024); IPPF (2017)
+24|Mrs EKAMBI, BANQUE SANAGA
+25|IS audit
+26|ITAF (2020); Code of ethics
+27|Management systems
+28|ISO 19011; ISO/IEC 27007 and 27006
+29|Internal audit of an ISMS; certification
+30|Statutory audit
+31|ISA standards; ISAE 3402
+32|Statutory auditor of BANQUE SANAGA
+33|Audit bench, audit of ANPP
+34|Professional auditing standard
+35|Definition · Section 13.1
+36|a set of requirements, issued by a professional or standard-setting organisation, framing the conduct of an audit, the competence and ethics of the auditor and the form of the conclusions…
+37|The five domains of the Global Internal Audit Standards (2024…
+38|Section 13.2
+39|Dom.
+40|Title
+41|Princ.
+42|Content (our summary)
+43|Purpose of internal auditing
+44|What internal audit brings to the organisation
+45|Ethics and professionalism
+46|Integrity, objectivity, competence, due professional care…
+47|Governing the internal audit function
+48|Mandate from the board, independent positioning…
+49|Managing the internal audit function
+50|Strategy, resources, communication, quality
+51|Performing engagements
+52|Planning, conduct, communication of conclusions and follow-up of…
+53|The three series of ITAF standards (4th edition, our translation)
+54|Section 13.3
+55|Series
+56|Standards (translated titles)
+57|In this course
+58|1000, general standards
+59|Audit charter; organisational independence; objectivity; reasonable expectation…
+60|Chapter 7; assertion sheet and criterion (Chapter 9)
+61|1200, performance standards
+62|Risk assessment; scheduling; engagement planning…
+63|Chapters 8, 10 and 6
+64|1400, reporting standards
+65|Reporting; follow-up
+66|The three parties of management system auditing
+67|Section 13.4
+68|Who audits whom?
+69|First party
+70|The organisation audits itself (internal audit)
+71|The internal ISMS audit required by ISO/IEC 27001 (§ 9.2)
+72|Second party
+73|A customer audits its supplier
+74|BANQUE SANAGA audits DIGICORE AFRIQUE under its contract
+75|Third party
+76|An independent accredited body audits in order to certify
+77|ISO/IEC 27001 certification of a data centre
+78|ISAE 3402 report
+79|Definition · Section 13.5
+80|an assurance report on the controls of a service organisation, intended for its customers and their auditors.
+81|Type 1
+82|the description of the system and the design of controls, at a given date.
+83|Type 2
+84|the same, plus the effectiveness of controls over a period, with the tests performed and their results.
+85|Statutory Audit: ISA 315 and ISAE 3402
+86|The DIGICORE AFRIQUE report
+87|DIGICORE AFRIQUE gives BANQUE SANAGA a type 1 report, dated 31 December 2025, on twelve controls of its core system maintenance service. The statutory auditor wants to conclude on the 2026 financial year.
+88|**Finding.** The report establishes the design of the twelve controls at a date; it says nothing of their operation in 2026.
+89|**Analysis** (high confidence). For effectiveness in 2026, the twelve controls are NEK: the report is not wrong, it is silent…
+90|The course method and the normative requirements
+91|Section 13.7
+92|Step of the method
+93|Normative requirement
+94|Engagement letter, criteria
+95|Objectives, scope and criteria defined before fieldwork
+96|IIA (domain V); ISSAI 4000; ISO 19011
+97|Decomposition, assertion sheet
+98|Identify the subject matter, criteria and assertions
+99|ITAF (standards on assertions and criteria)
+100|YES, NO, NEK rating
+101|Sufficient and appropriate evidence; scope limitation reported
+102|Documentation allowing a third party to redo the reasoning
+103|Communication of findings and management responses
+104|Follow-up
+105|Follow-up of management actions or risk acceptance
+106|IIA (domain V)
+107|Compliance audit
+108|Definition · Section 13.7
+109|an audit assessing whether the activities, transactions and information of a public entity comply, in all material respects, with the authorities governing it (laws, regulations, decisions, policies and agreed terms)…
+110|**Five families of standards**: internal audit (IIA), IS audit (ISACA), management systems (ISO), statutory audit (IAASB)…
+111|**The IIA Global Standards (2024)** replace the 2017 IPPF: five domains, fifteen principles, fifty-two standards.
+112|**ITAF** frames IS audit in three series; its standards on assertions and criteria ground the assertion sheet.
+113|**ISO/IEC 27007** guides ISMS audit; ISO/IEC 27006 frames certification bodies…
+114|**A type 1 ISAE 3402 report** says nothing of effectiveness; only type 2 covers a period.
+115|Reading an ISAE 3402 report
+116|In June 2026, DIGICORE AFRIQUE provides a type 2 report covering 1 January to 31 March 2026. Out of twelve controls, the service auditor notes one deviation on the emergency change control…
+117|What part of the 2026 financial year does the report cover?
+118|How does the statutory auditor cover the rest of the year?
+119|What rating should be given to the emergency change control, and to the three complementary controls before any test at the bank…
+120|The emergency change control is at the heart of the March 2026 failure. What consequence do you draw for Mrs EKAMBI's engagement?
+121|Chapter 13, to reread with its exercises
+122|Prepare: chapter 14
+123|Day 15 · Control frameworks
+124|Use COSO 2013 as a framework for evaluating an internal control…
+125|Use COBIT 2019, and COBIT 4.1 still cited in many…
+126|Use ISO/IEC 27001 Annex A and ISO/IEC 27002 as…

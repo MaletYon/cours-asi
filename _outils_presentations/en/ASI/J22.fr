@@ -1,0 +1,81 @@
+1|Jour 22 / 30 · Séance de 2 heures
+2|Auditer la sécurité technique
+3|Ce qui est écrit est-il configuré ?
+4|Partie IV · Chapitre 21
+5|**L'ISO/IEC 27001** a sept clauses d'exigences (4 à 10) et une annexe A de 93 mesures…
+6|**Décomposer l'Audit de l'Infrastructure** ; La Segmentation : Flux Autorisés…
+7|**Le Durcissement et les Protocoles** ; Vulnérabilités et Correctifs
+8|**La Journalisation** ; Quatre Centres, une Même Politique
+9|Chapitre 21
+10|Auditer la Sécurité Technique de l'Infrastructure
+11|Décomposer l'audit d'une infrastructure : segmentation, durcissement, protocoles, vulnérabilités et correctifs…
+12|Comparer les flux autorisés et les flux observés à partir d'un export de pare-feu.
+13|Vérifier un durcissement à partir d'un guide de configuration (CIS Benchmarks) et de commandes système.
+14|Auditer la gestion des vulnérabilités et des correctifs, et lire un score CVSS.
+15|Vérifier la journalisation centralisée.
+16|Décomposition de l'audit de l'infrastructure (numéros de l'édition…
+17|Section 21.1
+18|Contrôle clé
+19|Architecture et segmentation
+20|Seuls les flux autorisés par la matrice de flux traversent les zones
+21|Durcissement
+22|Aucun compte par défaut actif avec son mot de passe d'origine
+23|Protocoles
+24|Aucun protocole d'administration ou de transfert en clair
+25|Vulnérabilités et correctifs
+26|Les correctifs critiques sont appliqués dans le délai de la politique
+27|Journalisation et surveillance
+28|Les équipements envoient leurs journaux à un point central surveillé
+29|La Segmentation : Flux Autorisés, Flux Observés
+30|Section 21.2
+31|La segmentation se vérifie en comparant deux matrices : celle des flux que la politique autorise entre zones…
+32|Dans cet exemple, deux flux non autorisés sont ouverts : de la DMZ vers les postes (un serveur web compromis pourrait atteindre les utilisateurs par…
+33|Définition · Section 21.3
+34|réduction de la surface d'attaque d'un système par sa configuration : services inutiles arrêtés, comptes par défaut supprimés ou modifiés, paramètres de sécurité activés.
+35|Gravités CVSS et délais de correction (les délais sont ceux de la…
+36|Section 21.4
+37|Gravité
+38|Note de base
+39|Délai de correction (politique de LiZbiZ)
+40|Critique
+41|30 jours (7 jours si exploitée activement)
+42|30 jours
+43|90 jours
+44|Faible
+45|À la prochaine maintenance
+46|Définition · Section 21.4
+47|système de notation de la gravité des vulnérabilités, de 0 à 10, publié par le FIRST. La note de base combine le vecteur d'attaque (réseau, adjacent, local, physique), la complexité, les privilèges requis, l'interaction de l'utilisateur…
+48|Auditer la journalisation
+49|Section 21.5
+50|Cote si absente
+51|Les équipements envoient-ils leurs journaux ?
+52|Configuration de l'envoi ; présence des journaux au point central
+53|Les journaux sont-ils protégés ?
+54|Droits sur le point central, empreintes
+55|Sont-ils surveillés ?
+56|Règles d'alerte, traces de traitement des alertes
+57|NON si aucune règle ; NEK si non montré
+58|Sont-ils conservés assez longtemps ?
+59|Plus ancien journal disponible, politique de conservation
+60|Quatre Centres, une Même Politique
+61|Les quatre centres de LiZbiZ
+62|AUDIX CONSEIL cote, pour chaque centre, le contrôle clé de chacun des cinq sous-domaines, d'après les exports de configuration remis par la DSI.
+63|**Constatation.** Ensemble : µ = 0,40 ; U = 0,15 ; H ≈ 1,46 bit. Douala et Yaoundé ont chacun un écart ; Garoua et Bafoussam n'appliquent pratiquement pas la politique…
+64|**Analyse** (confiance moyenne). Non-conformité claire pour l'ensemble, mais la cause est localisée : selon la DSI, les centres de Garoua et de Bafoussam ont été installés par un prestataire…
+65|**Cinq sous-domaines d'infrastructure** : segmentation, durcissement, protocoles, vulnérabilités, journalisation.
+66|**La segmentation se prouve** en comparant flux autorisés et flux observés, en lisant les règles dans leur ordre.
+67|**Le durcissement se mesure** contre une configuration de référence (CIS Benchmarks)…
+68|**Les correctifs** se jugent sur un délai lié à la gravité CVSS, écrit dans la politique ; une date inconnue est NEK.
+69|**Les journaux** valent s'ils sont centralisés, protégés, surveillés et conservés.
+70|Matrice de flux
+71|La politique de LiZbiZ autorise : Internet vers DMZ en 443 ; DMZ vers applicatif en 8443 ; utilisateurs vers applicatif en 8443 ; administration vers toutes les zones en 22…
+72|Dressez la matrice des flux autorisés et observés.
+73|Classez les écarts par gravité, en justifiant.
+74|Quelle cote retenir pour IN.1 et pour IN.3 à Bafoussam ?
+75|Rédigez la constatation de l'observation la plus grave.
+76|Chapitre 21, à relire avec ses exercices
+77|Préparer : chapitre 22
+78|Jour 23 · Tests d'intrusion et audit de code
+79|Distinguer le scan de vulnérabilités, le test d'intrusion et l'audit…
+80|Connaître les articles de la loi n° 2010/012 qui rendent…
+81|Décrire les phases d'un test d'intrusion et ses modalités (boîte…

@@ -1,0 +1,93 @@
+1|Day 24 / 30 · 2-hour session
+2|Auditing operations and continuity
+3|Could the bank have resumed in four hours?
+4|Part IV · Chapter 23
+5|**A test** follows four phases (planning, discovery, attack, report), in black box…
+6|**Decomposing the Operations Audit**; Auditing Backups
+7|**Recovery Objectives, in Figures**; Auditing Continuity under ISO 22301
+8|**The BANQUE SANAGA Arrangements**
+9|Chapter 23
+10|Auditing Operations and Continuity
+11|Decompose the audit of operations: running, backups and restores, support, IT assets, maintenance.
+12|Audit backups by a day-by-day reconciliation, then by their restores.
+13|Compute and interpret the gaps between RTO, RPO and observed durations.
+14|Audit a business continuity plan under ISO 22301: impact analysis, objectives, strategy, plan, exercises, review.
+15|Attend a restore test and draw evidence from it.
+16|Decomposition of the operations audit
+17|Section 23.1
+18|Scheduled and monitored processing; alerts raised in real time…
+19|Backups and restores
+20|Backups matching needs; reports checked…
+21|Service desk; tickets classified and escalated…
+22|IT assets
+23|Hardware and software inventory; licences…
+24|Maintenance
+25|Maintenance contracts for critical hardware and for…
+26|Auditing backups
+27|Section 23.2
+28|Did all scheduled backups take place?
+29|Backup log, backup plan
+30|Reconcile planned and executed day by day
+31|Are failures handled?
+32|Tickets, reports
+33|For each failure, find the action and its date
+34|Are media moved off site?
+35|Dispatch slips
+36|Reconcile the off-site dates
+37|Can one restore, and how long does it take?
+38|Restore reports
+39|Compare the observed duration with the RTO
+40|Auditing Backups
+41|Operation SANAGA. The first quarter of 2026
+42|**Data.** 90 days from 1 January to 31 March 2026; 88 log lines; 84 successful backups.
+43|**Findings.** Two days without a line (14 February and 8 March); four failures, one of which, on 27 February, without a ticket. Success rate: 84/90 ≈ 93%, against a 98% threshold set by the procedure.
+44|**Analysis** (high confidence). The control “successful daily backups” is NO. The missing 8 March backup is that of the eve of the outage: the 15-minute RPO could not in any case have been met by…
+45|Definition · Section 23.3
+46|the duration beyond which the interruption of a service endangers the organisation.
+47|the target duration to restore the service after an interruption; it must be less than the MTPD.
+48|the maximum acceptable data loss, expressed as a duration: the data of the last minutes or hours that may be lost.
+49|Continuity exercises
+50|Section 23.4
+51|Exercise
+52|What it proves
+53|Tabletop review
+54|Those responsible walk through the plan on a scenario, around a table
+55|That the plan is understood and consistent
+56|Partial technical test
+57|A system is restored on the backup site
+58|That restoration is possible, and how long it takes
+59|Planned real switchover
+60|A service is run from the backup site
+61|That recovery meets the RTO
+62|Unannounced exercise
+63|Triggered without notice
+64|That the organisation reacts without preparation
+65|The BANQUE SANAGA Arrangements
+66|Section 23.5
+67|Impact analysis reviewed since 2022
+68|RTO and RPO set and approved
+69|Plan up to date with the current core system
+70|Backup site at the production version
+71|Plan tested within the year
+72|RTO met at the last incident
+73|Continuity, core system
+74|Mrs EKAMBI rates ten continuity controls of the core system, from the 2022 plan, the backup logs of the first quarter 2026, the 2025 restore reports and the outage timeline.
+75|**Finding.** µ = 0.20; U = 0.10; H ≈ 1.16 bits. The service was unavailable for 72.5 hours against a 4-hour RTO. Over the 90 days of the first quarter, 84 backups succeeded (93%)…
+76|**Analysis** (high confidence). Clear non-compliance: the bank could not meet its objectives. The objectives existed, the means no longer matched the system: the plan and the Bonaberi backup site described…
+77|**Five operations sub-domains**: running, backups and restores, support, IT assets, maintenance.
+78|**Backups** are reconciled day by day (a missing backup leaves no failure)…
+79|**RTO, RPO, MTPD**: one measures the gap between objective and observation; RPO cannot be judged with a daily backup.
+80|**Continuity is a chain** (ISO 22301): impact analysis, objectives, strategy and means, plan, exercises, review.
+81|**A plan describing the old system** does not protect the new one: every major change triggers its review.
+82|RTO and RPO
+83|During a restore test of the BANQUE SANAGA core system, restoration starts at 09:00 and the service is usable at 14:10…
+84|Is the 4-hour RTO met? Compute the gap.
+85|Why does this test not allow the 15-minute RPO to be judged?
+86|What arrangement does a 15-minute RPO presuppose, and how is it audited?
+87|Rate the control “RTO met in test” and write the finding.
+88|Chapter 23, to reread with its exercises
+89|Prepare: chapter 24
+90|Day 25 · Auditing third parties and the cloud
+91|Identify critical providers and assess dependency.
+92|Audit a service contract clause by clause.
+93|Use an ISAE 3402 type 1 or 2 report…

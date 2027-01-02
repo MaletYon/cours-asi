@@ -1,0 +1,144 @@
+1|Jour 28 / 30 · Séance de 2 heures
+2|Audit continu · auditer l'IA
+3|Faut-il attendre la prochaine mission ?
+4|Partie V · Chapitre 27 et Chapitre 28
+5|**La région du quadrant** dicte le type de recommandation : maintenir, corriger, établir la preuve…
+6|**Prioriser** : d'abord les non-conformités claires sur des risques intolérables…
+7|**Lire dans le temps** : la divergence entre cycles dit qu'un domaine a changé…
+8|40 min
+9|**Audit Continu, Analyse de Données et Outils**
+10|**Auditer l'Intelligence Artificielle, Auditer avec Elle**
+11|Chapitre 27
+12|Audit Continu, Analyse de Données et Outils
+13|Appliquer les techniques d'audit assistées par ordinateur, de façon reproductible.
+14|Choisir un outil selon six critères, dont l'adaptation au contexte africain.
+15|Distinguer contrôle continu et audit continu, et concevoir un dispositif pour LiZbiZ.
+16|Présenter les grilles d'audit adaptatives de la thématique T5 de l'auditologie.
+17|Tests de base des TAAO
+18|Section 27.1
+19|Ce qu'il cherche
+20|Doublons
+21|Une même opération enregistrée deux fois
+22|Paiements de LiZbiZ (Chapitre 18, ACSI-LAB-07)
+23|Trous et séquences
+24|Numéros manquants ou répétés
+25|Factures, pièces comptables
+26|Rapprochement de fichiers
+27|Un élément présent dans un fichier, absent de l'autre
+28|Départs et comptes actifs (D.2.1) ; paie et personnel (ACSI-LAB-06)
+29|Zones sous un seuil
+30|Concentration juste sous une limite de validation
+31|TRANSLOG SERVICES (Chapitre 6)
+32|Stratification
+33|Répartition des montants par tranches
+34|Choix d'un échantillon ciblé
+35|Premier chiffre
+36|Écart à la distribution attendue des premiers chiffres
+37|Montants saisis à la main
+38|Six critères de choix d'un outil d'audit
+39|Section 27.2
+40|1. Périmètre
+41|Analyse de données, gestion de la mission et papiers de travail, gouvernance et risques…
+42|2. Référentiels
+43|L'outil intègre-t-il les cadres utilisés (COSO, COBIT, ISO/IEC 27001)…
+44|3. Apprentissage
+45|L'équipe sera-t-elle autonome rapidement ? Outil individuel ou plateforme institutionnelle ?
+46|4. Coût
+47|Licences, formation, maintenance ; existe-t-il une offre académique ou publique ?
+48|5. Capacités TAAO
+49|Formats importés, tests disponibles, et surtout journal des traitements pour la…
+50|6. Contexte africain
+51|Fonctionnement hors ligne, lecture des exports des progiciels locaux (par exemple les systèmes…
+52|Contrôle continu et audit continu
+53|Section 27.3
+54|Audit continu
+55|Qui
+56|Le management, le contrôle interne (première et deuxième lignes)
+57|L'audit interne (troisième ligne)
+58|Détecter et corriger les anomalies des opérations
+59|Donner une assurance sur le fonctionnement des contrôles, en continu
+60|Chaque mois, la comptabilité examine les doublons potentiels
+61|Chaque mois, l'audit vérifie que l'examen des doublons a eu lieu…
+62|Du Contrôle Continu à l'Audit Continu
+63|Opération LIZBIZ. Le tableau de bord mensuel
+64|**Proposition d'AUDIX CONSEIL**, à partir des tests de la mission : Doublons potentiels (fournisseur, montant, référence normalisée) : contrôle interne, chaque mois ; alerte dès un cas…
+65|Un Tableau de Bord de Contrôle en Python
+66|Section 27.4
+67|Un contrôle continu est un programme qui s'exécute chaque mois sur les données du mois…
+68|**Les TAAO** travaillent sur des populations entières : doublons, séquences, rapprochements, seuils, stratification…
+69|**Une analyse n'est une preuve que reproductible** : extraction et empreinte, script, version, résultat.
+70|**Six critères** guident le choix d'un outil ; les outils libres couvrent les tests de base, à condition de rigueur.
+71|**Le contrôle continu** appartient au management ; **l'audit continu** vérifie qu'il fonctionne, sans s'y substituer.
+72|**Une grille adaptative** déplace l'effort vers l'incertitude ; sa règle est écrite, expliquée…
+73|Chapitre 28
+74|Auditer l'Intelligence Artificielle, Auditer avec Elle
+75|Qui audite la machine, et avec quoi ?
+76|Identifier, du point de vue de l'auditeur, les risques d'un système d'IA : biais, explicabilité, dérive.
+77|Construire le programme d'audit d'un modèle, et mesurer un biais.
+78|Évaluer l'apport et les limites de l'IA générative dans la mission, et fixer ses règles d'usage.
+79|Situer les cadres de l'IA : ISO/IEC 42001, NIST AI RMF, et le règlement européen sur l'IA comme exemple de régulation.
+80|Trois références pour auditer un système d'IA
+81|Section 28.1
+82|Référence
+83|Usage pour l'auditeur
+84|Norme certifiable
+85|Exigences d'un système de management de l'IA : critères pour un audit de type SMSI (Chapitre…
+86|Cadre
+87|Quatre fonctions : gouverner, cartographier, mesurer, gérer ; trame de décomposition
+88|Recommandation
+89|Principes : équité, transparence et explicabilité, responsabilité, surveillance humaine
+90|Décomposition de l'audit d'un système d'IA
+91|Section 28.2
+92|Inventaire des modèles ; propriétaire métier désigné…
+93|Données
+94|Provenance et représentativité documentées…
+95|Cartographier
+96|Conception et validation
+97|Validation par une équipe indépendante du concepteur…
+98|Mesurer
+99|Biais et équité
+100|Mesure périodique des écarts entre groupes…
+101|Exploitation et dérive
+102|Performance suivie en production ; réentraînement soumis à la gestion…
+103|Gérer
+104|Le Programme d'Audit d'un Modèle
+105|Opération SANAGA. Le modèle de notation
+106|**Tests de l'auditrice** sur les 6 240 demandes de microcrédit du premier semestre 2026 (extraction tracée, Chapitre 10).
+107|**Biais.** Taux d'acceptation de 42 % dans les agences du Nord, contre 70 % dans celles du Littoral : ratio d'impact = 0,42 / 0,70 = 0,60, sous le seuil d'alerte…
+108|**Dérive.** Le dossier de validation prévoyait un taux de défaut de 6 % ; il atteint 11 % sur les crédits accordés depuis janvier…
+109|Un Exemple de Régulation de l'IA
+110|Section 28.3
+111|Le Cameroun n'a pas, à la date de rédaction, de loi propre à l'IA ; les décisions automatisées qui touchent des personnes relèvent notamment de la…
+112|Usages de l'IA générative dans la mission
+113|Section 28.4
+114|Apport
+115|Résumer des procédures
+116|Gain de temps en prise de connaissance
+117|Affirmations inventées ; nuances perdues
+118|Proposer des requêtes SQL
+119|Accélère les tests sur données
+120|Requête fausse mais plausible ; à vérifier sur un cas connu
+121|Rédiger des brouillons
+122|Structure, style
+123|Mélange constat et analyse ; qualification hâtive
+124|Classer des tickets, des commentaires
+125|Traite de grands volumes
+126|Classement non reproductible d'une exécution à l'autre
+127|**Dans un modèle, la règle est apprise** : l'auditeur observe les décisions, les données et la surveillance.
+128|**Cinq sous-domaines** : gouvernance, données, conception et validation, biais et équité, exploitation et dérive.
+129|**Le ratio d'impact** signale un biais, sans le prouver ; la dérive compare le prévu et le constaté…
+130|**L'IA générative est un outil transversal** (A0) : ses sorties sont des pistes, jamais des preuves…
+131|**Les cadres de l'IA** (ISO/IEC 42001, NIST AI RMF) fournissent les critères…
+132|Biais et dérive
+133|Sur le second semestre, le modèle de la BANQUE SANAGA accepte 48 % des demandes dans le Nord et 64 % dans le Littoral ; le taux de défaut constaté est de 9 %.
+134|Calculez le ratio d'impact et comparez-le au premier semestre.
+135|Peut-on conclure que le biais a disparu ? Que faut-il de plus ?
+136|La dérive est-elle corrigée ? Justifiez.
+137|Quelles cotations des dix contrôles changeriez-vous, et pourquoi ?
+138|Chapitre 27, à relire avec ses exercices
+139|Chapitre 28, à relire avec ses exercices
+140|Préparer : chapitre 29
+141|Jour 29 · De l'audit à la preuve judiciaire
+142|Distinguer la preuve d'audit et la preuve judiciaire…
+143|Décrire les quatre étapes de traitement d'une preuve numérique selon…
+144|Tenir une chaîne de conservation et un registre des accès.

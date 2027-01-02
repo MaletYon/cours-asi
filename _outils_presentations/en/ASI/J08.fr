@@ -1,0 +1,132 @@
+1|Jour 8 / 30 · Séance de 2 heures
+2|La mission d'audit : principes et cycle
+3|Comment ne pas refaire la première mission ?
+4|Partie II · Chapitre 7
+5|**La fraude est intentionnelle et se dissimule** ; c'est ce qui la distingue de l'erreur et ce qui lui donne…
+6|**Le triangle de la fraude** : pression, opportunité, rationalisation…
+7|**Les schémas assistés par l'informatique** exploitent des cumuls de droits…
+8|**Les Principes de l'Audit** ; Charte d'Audit et Lettre de Mission
+9|**L'Équipe et ses Responsabilités** ; Le Cycle de la Mission
+10|**La Boîte à Outils de la Méthode** ; Les Papiers de Travail
+11|**Le Contradictoire**
+12|Chapitre 7
+13|La Mission d'Audit : Principes et Cycle
+14|Énoncer les sept principes de l'audit selon l'ISO 19011:2018 et les illustrer.
+15|Répartir les rôles dans une équipe d'audit et organiser la supervision.
+16|Décrire les cinq phases de la mission, leurs entrées et leurs livrables, et y situer les dix outils O0 à O9.
+17|Tenir des papiers de travail référencés et revus.
+18|Les sept principes de l'audit selon l'ISO 19011:2018 (notre…
+19|Section 7.1
+20|Sens (reformulé)
+21|Chez LiZbiZ
+22|Intégrité
+23|Honnêteté, diligence, responsabilité
+24|Ne pas taire un constat qui gêne la direction
+25|Présentation impartiale
+26|Rendre compte avec exactitude et fidélité
+27|Ne pas grossir un risque mineur, ne pas minimiser un risque majeur
+28|Conscience professionnelle
+29|Diligence et jugement proportionnés à l'enjeu
+30|Ne pas lancer un test de charge à l'heure de pointe
+31|Confidentialité
+32|Protéger l'information obtenue
+33|Ne pas divulguer les failles constatées
+34|Indépendance
+35|Impartialité, absence de conflit d'intérêts
+36|Ne pas auditer l'application qu'on a conçue
+37|Approche fondée sur la preuve
+38|Des conclusions vérifiables, appuyées sur un échantillon adapté
+39|Une capture, une extraction, pas un ouï-dire
+40|Les rubriques d'une charte d'audit
+41|Section 7.2
+42|Rubrique
+43|Contenu attendu
+44|Mission
+45|Finalité de l'audit (assurance et conseil), périmètre de l'organisation couvert
+46|Rattachement
+47|Rattachement fonctionnel au comité d'audit ou au conseil…
+48|Pouvoirs
+49|Accès sans restriction aux personnes, aux documents, aux biens et aux systèmes…
+50|Absence de responsabilité opérationnelle, déclaration annuelle d'indépendance…
+51|Responsabilités
+52|Plan annuel fondé sur les risques, rapports, suivi des recommandations, normes appliquées
+53|Relations
+54|Avec le commissaire aux comptes, les régulateurs, les prestataires d'audit
+55|Charte d'audit
+56|Définition · Section 7.2
+57|document approuvé par l'organe de gouvernance, qui fixe la mission de l'audit, ses pouvoirs (accès aux personnes, aux documents et aux systèmes), son rattachement, son indépendance et ses responsabilités.
+58|Les rôles dans une équipe d'audit
+59|Section 7.3
+60|Chez AUDIX CONSEIL
+61|Associé signataire
+62|Accepte la mission, signe le rapport, répond de la qualité devant le client
+63|L'associée du cabinet, Mme TCHOUA
+64|Chef de mission
+65|Planifie, répartit les travaux, revoit les papiers de travail, conduit le contradictoire
+66|Auditeur
+67|Exécute les tests, tient les papiers de travail, rédige les projets d'observation
+68|Deux auditeurs seniors, un junior
+69|Expert
+70|Apporte une compétence technique (réseau, base de données)…
+71|Un ingénieur réseau pour les centres de données
+72|Les phases de la mission
+73|Section 7.4
+74|Phase
+75|Activités principales
+76|0. Préparation
+77|Mandat, termes de référence, documents sollicités, équipe
+78|Chapitre 8
+79|1. Planification
+80|Prise de connaissance, cartographie préliminaire des risques…
+81|Chapitres 8 et 9
+82|2. Exécution
+83|Entretiens, tests, cotation OUI, NON ou NEK, papiers de travail
+84|Chapitre 10
+85|3. Rapport
+86|Calcul de µ, U, H, observations, contradictoire, rapport
+87|Chapitre 11
+88|4. Suivi
+89|Suivi des recommandations, préparation du cycle suivant
+90|Chapitre 12
+91|Le Cycle de la Mission
+92|Opération LIZBIZ. Le calendrier de la seconde mission
+93|**Analyse** (confiance élevée). Le calendrier réserve trois semaines au rapport et au contradictoire : c'est le temps nécessaire pour que les conclusions soient discutées, et donc opposables.
+94|Les outils O0 à O9
+95|Section 7.5
+96|Outil
+97|Nom
+98|Aide-mémoire du cycle
+99|Toutes
+100|Entrées, activités et livrables de chaque phase
+101|Fiche technique de la mission
+102|Présentation de la mission : objectifs, acteurs, référentiels
+103|Termes de référence
+104|Objectifs, périmètre, équipe, livrables, calendrier
+105|Liste des documents sollicités
+106|Documents attendus, priorité, interlocuteur…
+107|Classeur d'aide à l'audit
+108|Décomposition selon le gabarit canonique, fiches d'assertion…
+109|Guide d'entretien
+110|Questions issues des fiches d'assertion, classées par interlocuteur
+111|Papiers de travail
+112|Définition · Section 7.6
+113|ensemble des documents établis ou obtenus par l'auditeur pendant la mission, qui décrivent les travaux réalisés, les preuves recueillies et les conclusions tirées…
+114|Contradictoire
+115|Définition · Section 7.7
+116|principe selon lequel l'audité prend connaissance des constats qui le concernent et peut y répondre, avant que le rapport ne soit définitif ; ses réponses sont consignées et, le cas échéant, reproduites dans le rapport.
+117|**Sept principes** guident l'auditeur selon l'ISO 19011:2018, dont l'approche fondée sur la preuve et l'approche par les risques.
+118|**La charte d'audit** fonde les pouvoirs et l'indépendance de l'audit ; elle est approuvée par l'organe de gouvernance…
+119|**L'équipe** répartit les rôles ; chaque papier de travail est revu par un plus expérimenté…
+120|**Cinq phases** : préparation, planification, exécution, rapport, suivi ; chacune a ses conditions d'entrée et de sortie.
+121|**Dix outils** (O0 à O9) outillent le cycle ; le classeur O4 porte la décomposition, la cotation et les mesures.
+122|La charte d'audit de LiZbiZ
+123|LiZbiZ veut créer une fonction d'audit interne.
+124|Rédigez les six rubriques de sa charte d'audit.
+125|À qui la directrice de l'audit doit-elle être rattachée, et pourquoi ?
+126|Quels pouvoirs d'accès faut-il prévoir pour auditer l'application intégrée et les quatre centres de données ?
+127|Chapitre 7, à relire avec ses exercices
+128|Préparer : chapitre 8
+129|Jour 9 · Préparer et planifier la mission
+130|Distinguer les travaux préparatoires de la planification.
+131|Rédiger les termes de référence d'une mission en répondant à quatre…
+132|Établir la liste des documents sollicités…

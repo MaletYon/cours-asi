@@ -1,0 +1,489 @@
+% ============================================================================
+% File     : en/partie5/P05_C27_audit_continu_outils.tex
+% Title    : Continuous Auditing, Data Analysis and Tools
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% Basis    : ACSI C19, taken up and developed for INF3226
+% ============================================================================
+% Sources: appendix "audit automation and assistance tools" of the author's
+% Audit_SI course (six selection criteria, tool families, decision tree),
+% taken up and stripped of commercial names (offers and vendors to be checked
+% at the time of choice); INTOSAI GUID 5100; article A0 (hal-05701007),
+% theme T5 "adaptive instrumentation" and status of generative AI; decision of
+% 06/11/2026: no reference to an unpublished tool or article (ARKAN removed).
+% In the bibliography. Benford's law: classical result, presented as a
+% detection test, without evidential value.
+% ============================================================================
+
+\chapter{Continuous Auditing, Data Analysis and Tools}
+\label{chap:audit-continu}
+\chaptermark{Continuous auditing and tools}
+
+\epigraph{%
+    ``The tool widens what the auditor can look at.\\
+    It does not tell him what he must see.''%
+}{Saying of data analysts}
+
+\niveauChapitre{Expert}{%
+    Mastery of Chapter~\ref{chap:audit-applications} (data tests) and of
+    Chapter~\ref{chap:preuve} (extractions and evidence)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Apply computer-assisted audit techniques reproducibly.
+    \item Choose a tool according to six criteria, including suitability for the
+          African context.
+    \item Distinguish continuous monitoring and continuous auditing, and design an
+          arrangement for LiZbiZ.
+    \item Present the adaptive audit grids of theme T5 of auditology.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: must one wait for the next engagement?}
+% ============================================================================
+
+In Chapter~\ref{chap:audit-applications}, AUDIX CONSEIL discovered, on the 2025 data,
+six duplicates, one invoice split and fourteen unbilled shipments. LiZbiZ's board
+asks a legitimate question: ``Why learn this once a year? Can we not see it every
+month?''
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item Computer-assisted audit techniques (section~\ref{sec:c27-taao}).
+    \item Choosing a tool (section~\ref{sec:c27-outils}).
+    \item From continuous monitoring to continuous auditing
+          (section~\ref{sec:c27-continu}).
+    \item A control dashboard in Python (section~\ref{sec:c27-code}).
+    \item Adaptive audit grids (section~\ref{sec:c27-adaptatif}).
+\end{enumerate}
+
+\separateur
+
+% ============================================================================
+\section{Computer-Assisted Audit Techniques}
+\label{sec:c27-taao}
+% ============================================================================
+
+\subsection{A whole population, a reproducible procedure}
+
+Computer-assisted audit techniques (\sigle{CAATs}) apply tests to data files:
+sorting, filtering, joining, grouping, searching for duplicates, sequence gaps,
+differences between files. INTOSAI's GUID~5100 (§~6.10) lists their uses (log
+analysis, exception reports, file comparison, stratification, sampling, duplicates,
+gaps) and three advantages: analysis of large volumes, repeatability of tests, and
+time-stamped documentation of tests and results~\cite{intosai2019guid5100}.
+
+\begin{tableaucours}{L{3.6cm}L{4.6cm}L{4.0cm}}{%
+    \tableauHeader{Test} &
+    \tableauHeader{What it looks for} &
+    \tableauHeader{In this course}
+}
+Duplicates & The same transaction recorded twice & LiZbiZ payments
+(Chapter~\ref{chap:audit-applications}, ACSI-LAB-07) \\
+Gaps and sequences & Missing or repeated numbers & Invoices, accounting vouchers \\
+File reconciliation & An item present in one file, absent from the other &
+Departures and active accounts (D.2.1); payroll and personnel (ACSI-LAB-06) \\
+Zones below a threshold & Concentration just below an approval limit & TRANSLOG
+SERVICES (Chapter~\ref{chap:fraude}) \\
+Stratification & Distribution of amounts by bands & Choosing a targeted sample \\
+First digit & Deviation from the expected distribution of first digits & Manually
+entered amounts \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{27.1}{Basic CAAT tests}
+
+\subsection{The first-digit test}
+
+In many sets of natural amounts spanning several orders of magnitude, the first
+significant digit $d$ is not uniform: it approximately follows Benford's law,
+\[
+    P(d) = \log_{10}\!\left(1 + \frac{1}{d}\right),
+    \qquad P(1) \approx 30.1~\%, \quad P(9) \approx 4.6~\%.
+\]
+A marked excess of amounts beginning with 4, like TRANSLOG SERVICES' 4.9~million,
+draws attention. The test guides the search; it proves nothing. It does not apply to
+amounts set by a rule (grid salaries, tariffs), nor to small sets.
+
+\subsection{Making an analysis reproducible}
+
+A data analysis is evidence only if a third party can redo it and obtain the same
+result (axiom~6). The auditor therefore keeps the complete chain: the extract and its
+hash (Chapter~\ref{chap:preuve}), the script or sequence of steps, the version of the
+tool, and the result.
+
+\begin{boxmetier}{IS auditor}
+\textbf{Making a data analysis reproducible}
+\begin{enumerate}
+    \item Never work on the original extract: make a copy, and verify its hash before
+          each session.
+    \item Write the processing in a script, or record it step by step, rather than
+          modifying the data by hand.
+    \item Note the version of the tool, and the parameters of each test (thresholds,
+          matching keys, normalisations).
+    \item Keep the result with its hash and execution date.
+    \item Have a colleague redo a test before writing the observation.
+\end{enumerate}
+\end{boxmetier}
+
+% ============================================================================
+\section{Choosing a Tool}
+\label{sec:c27-outils}
+% ============================================================================
+
+\subsection{Six criteria}
+
+\begin{tableaucours}{L{3.4cm}L{8.8cm}}{%
+    \tableauHeader{Criterion} &
+    \tableauHeader{Questions}
+}
+1. Scope & Data analysis, engagement management and working papers, governance and
+risk, continuous monitoring, extraction from difficult formats: which must be
+covered? \\
+2. Frameworks & Does the tool embed the frameworks used (COSO, COBIT,
+ISO/IEC~27001), or must they be configured? \\
+3. Learning & Will the team be autonomous quickly? Individual tool or institutional
+platform? \\
+4. Cost & Licences, training, maintenance; is there an academic or public offer? \\
+5. CAAT capabilities & Formats imported, tests available, and above all a processing
+log for reproducibility \\
+6. African context & Offline operation, reading exports from local software packages
+(for example public payroll systems), sustainable cost per seat for a public
+institution \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{27.2}{Six criteria for choosing an audit tool}
+
+\subsection{Three families}
+
+\begin{itemize}
+    \item \textbf{Data analysis software for auditors}, such as ACL or IDEA:
+          interface without programming, processing log, built-in tests; high cost
+          per seat.
+    \item \textbf{Open tools}: SQL, spreadsheet, Python with its analysis libraries;
+          zero cost, great flexibility, but programming skills and documentation
+          discipline.
+    \item \textbf{Governance, risk and compliance platforms}: risk mapping,
+          self-assessments, follow-up of recommendations; they serve to steer, less
+          to analyse.
+\end{itemize}
+Vendors and offers change quickly: the names cited here are examples, to be checked
+at the time of choice.
+
+\begin{boxinfo}
+\textbf{A reasoned choice for an African public institution.} For a team without a
+licence budget, the combination of a spreadsheet, SQL and a scripting language covers
+the tests of Table~27.1, works offline and reads text exports. Lab ACSI-LAB-07 showed
+this on 4,812~payments with a simple spreadsheet. The investment then goes into
+training and the discipline of reproducibility, not into licences.
+\end{boxinfo}
+
+% ============================================================================
+\section{From Continuous Monitoring to Continuous Auditing}
+\label{sec:c27-continu}
+% ============================================================================
+
+\subsection{Two arrangements, two owners}
+
+\begin{tableaucours}{L{2.8cm}L{4.6cm}L{4.8cm}}{%
+    \tableauHeader{} &
+    \tableauHeader{Continuous monitoring} &
+    \tableauHeader{Continuous auditing}
+}
+Who & Management, internal control (first and second lines) & Internal audit (third
+line) \\
+Purpose & Detect and correct anomalies in operations & Give assurance on the
+functioning of controls, continuously \\
+Example & Every month, accounting examines potential duplicates & Every month, audit
+checks that the duplicate review took place, and redoes it on a sample \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{27.3}{Continuous monitoring and continuous auditing}
+
+Continuous auditing does not replace continuous monitoring: if audit alone watches
+operations, it becomes itself a control, and loses its independence
+(Chapter~\ref{chap:normes}).
+
+\subsection{LiZbiZ's arrangement}
+
+\begin{boxscenario}{Operation LIZBIZ. The monthly dashboard}
+\textbf{AUDIX CONSEIL's proposal}, from the engagement's tests:
+\begin{itemize}
+    \item \emph{Potential duplicates} (supplier, amount, normalised reference):
+          internal control, every month; alert from one case.
+    \item \emph{Payments between 4.5 and 5~million}: treasury and internal control,
+          every month; alert beyond three for the same supplier.
+    \item \emph{Shipments delivered without invoice}: sales department, every week;
+          alert from one case older than seven days.
+    \item \emph{Active accounts of departed staff}: IT department and human
+          resources, every week; alert from one case.
+\end{itemize}
+\textbf{Role of internal audit}: every quarter, check that each alert received a
+traced follow-up, and redo one test on a month drawn at random.
+\end{boxscenario}
+
+\begin{boxmetier}{Internal controller}
+\textbf{Keeping a continuous monitoring indicator}
+\begin{enumerate}
+    \item Write the indicator's rule: data, test, alert threshold, frequency.
+    \item Run the test on the scheduled date, even when nothing is expected.
+    \item Treat each alert: explanation, correction or escalation, with its date.
+    \item Keep the history of runs and follow-ups: this is the evidence the auditor
+          will ask for.
+\end{enumerate}
+\end{boxmetier}
+
+% ============================================================================
+\section{A Control Dashboard in Python}
+\label{sec:c27-code}
+% ============================================================================
+
+A continuous monitoring control is a programme that runs every month on the month's
+data, applies the tests of the previous chapters and produces a list of anomalies,
+reviewed by a person. The following programme combines three tests on payments; it
+runs on the monthly extract, whose hash it first verifies.
+
+\begin{boxoutils}{Three monthly tests on payments}
+\begin{lstlisting}[language=Python]
+import hashlib, re, pandas as pd
+
+def empreinte(chemin):          # file hash
+    return hashlib.sha256(open(chemin, "rb").read()).hexdigest()
+
+def controle_mensuel(chemin, empreinte_attendue, seuil=5_000_000):
+    assert empreinte(chemin) == empreinte_attendue, "extract modified"
+    p = pd.read_csv(chemin, sep=";")
+    p["ref"] = p["ref_facture"].str.upper().map(
+        lambda s: re.sub(r"[^A-Z0-9]", "", s))
+    anomalies = []
+    # 1. duplicates after normalisation
+    d = p[p.duplicated(["id_fournisseur", "ref", "montant_fcfa"], keep=False)]
+    anomalies += [("doublon", r.id_paiement) for r in d.itertuples()]
+    # 2. payments just below the threshold, at least 3 per supplier
+    s = p[(p.montant_fcfa >= 0.9 * seuil) & (p.montant_fcfa < seuil)]
+    for f, g in s.groupby("id_fournisseur"):
+        if len(g) >= 3:
+            anomalies += [("sous_seuil", i) for i in g.id_paiement]
+    # 3. payment entered and approved by the same person
+    m = p[p.saisi_par == p.valide_par]
+    anomalies += [("auto_validation", i) for i in m.id_paiement]
+    return pd.DataFrame(anomalies, columns=["test", "id_paiement"])
+\end{lstlisting}
+(\texttt{fournisseur} = supplier, \texttt{montant} = amount, \texttt{doublon} =
+duplicate, \texttt{sous\_seuil} = below threshold, \texttt{saisi\_par} = entered by,
+\texttt{valide\_par} = approved by.)
+\end{boxoutils}
+
+\begin{boxalert}
+\textbf{Typical violation.} Letting a continuous monitoring control run whose output
+no one reads, or whose alerts are ``closed'' without analysis.
+
+\smallskip
+\textbf{Rule:} a continuous monitoring control is a semi-automated control
+(Chapter~\ref{chap:controle-interne}): the list is automatic, the review is human and
+traced. The auditor tests both: the programme (is it the one that was validated?) and
+the review (does each alert have a follow-up?).
+\end{boxalert}
+
+% ============================================================================
+\section{Adaptive Audit Grids}
+\label{sec:c27-adaptatif}
+% ============================================================================
+
+\subsection{Theme T5 of auditology}
+
+Article A0 describes six research themes. The fifth, \emph{adaptive
+instrumentation}, aims at a tool that produces audit grids adapted to the
+organisation's profile, integrates the course measures ($\mu$, $U$, $H$, divergence
+between cycles) and interfaces with frameworks~\cite{minka2026auditologie}. Its
+research question is direct: how can one design an audit that adapts to the answers
+it receives? The course presents its principle, which rests on established
+techniques: the adaptive questionnaire, which chooses the next question according to
+the answers already received, is a long-standing procedure of measurement in
+psychometrics and education~\cite{wainer2000cat}.
+
+\begin{boxdef}
+\termecle{Adaptive grid}\index{adaptive grid}: a grid whose subsequent questions
+depend on the answers already obtained: audit effort moves towards the sub-domains
+where uncertainty remains highest, instead of being spread equally.
+\end{boxdef}
+
+\subsection{An illustration}
+
+\begin{boxlecture}{Domain D, adapted grid}
+In Chapter~\ref{chap:decomposition}, the twenty questions of domain~D were spread
+equally: four per sub-domain. For the next cycle, AUDIX CONSEIL applies a simple
+rule, by way of illustration: at least two questions per sub-domain, and the
+remaining ten allocated according to the observed uncertainty rate.
+
+\medskip
+\begin{tableaucours}{L{3.6cm}cccc}{%
+    \tableauHeader{Sub-domain} &
+    \tableauHeader{Y/N/K} & \tableauHeader{$U$} & \tableauHeader{$H$} &
+    \tableauHeader{Questions}
+}
+D.1 Policy & 4/0/0 & 0.00 & 0.00 & 2 \\
+D.2 Life cycle & 1/1/2 & 0.50 & 1.50 & 2 + 4 = 6 \\
+D.3 Authentication & 4/0/0 & 0.00 & 0.00 & 2 \\
+D.4 Privileges & 2/0/2 & 0.50 & 1.00 & 2 + 4 = 6 \\
+D.5 Logging & 2/1/1 & 0.25 & 1.50 & 2 + 2 = 4 \\
+Total & & & & 20 \\
+\end{tableaucours}
+
+\medskip
+\textbf{Analysis} (medium confidence). At constant effort, the grid questions D.2 and
+D.4 three times more than D.1 and D.3, where nothing remained uncertain. The minimum
+of two questions per sub-domain prevents a stable domain from ceasing to be observed:
+this is the regression risk of Chapter~\ref{chap:cas-integrateurs}. The rule itself is
+a hypothesis to be tested: auditology asks to verify, over several cycles, that it
+reduces uncertainty faster than a fixed grid.
+
+\medskip
+\hfill\lecture{0.65}{0.25}{1.24}
+\end{boxlecture}
+
+\begin{boxalert}
+\textbf{Typical violation.} Letting a tool alone choose the questions of an
+engagement, without the auditor being able to explain why a sub-domain was neglected.
+
+\smallskip
+\textbf{Rule:} the adaptation rule is written in the audit plan, discussed with the
+client, and each sub-domain keeps a minimum of observation. A grid the auditor cannot
+explain cannot be relied upon.
+\end{boxalert}
+
+% ============================================================================
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{CAATs} work on whole populations: duplicates, sequences,
+          reconciliations, thresholds, stratification, first digit.
+    \item \textbf{An analysis is evidence only if reproducible}: extract and hash,
+          script, version, result.
+    \item \textbf{Six criteria} guide the choice of a tool; open tools cover the
+          basic tests, provided there is rigour.
+    \item \textbf{Continuous monitoring} belongs to management; \textbf{continuous
+          auditing} checks that it works, without substituting for it.
+    \item \textbf{An adaptive grid} moves effort towards uncertainty; its rule is
+          written, explained, and keeps a minimum of observation everywhere.
+    \item \textbf{A continuous monitoring control} is a validated programme, which
+          verifies the hash of its data, and a traced human review.
+\end{itemize}
+\end{boxresume}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~27.1. Which test? \niveaubase}]
+Indicate the test of Table~27.1 suited to each question.
+\begin{enumerate}[(a)]
+    \item Have sales invoices been deleted?
+    \item Are departed staff still paid?
+    \item Does a supplier receive many payments just below the double-approval
+          threshold?
+    \item Do the manually entered expense amounts look natural?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~27.2. Choosing a tool for ANPP \niveaumoyen}]
+The Audit Bench wants to equip three magistrates to audit ANPP's payroll files,
+exported as text, in premises where the connection is intermittent.
+\begin{enumerate}[(a)]
+    \item Apply the six criteria and propose a solution.
+    \item Which reproducibility rules do you impose on the magistrates?
+    \item Which test of the chosen tool takes up ACSI-LAB-06?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~27.3. An adaptive grid for domain E \niveauexpert}]
+LiZbiZ's domain~E (operations) has four sub-domains of five questions, rated in
+November~2026: E.1 5/0/0; E.2 1/2/2; E.3 1/1/3; E.4 1/1/3.
+\begin{enumerate}[(a)]
+    \item Compute $U$ and $H$ of each sub-domain.
+    \item Allocate twenty questions for the next cycle, with the rule of the reading
+          ``Domain D, adapted grid''.
+    \item Propose another rule, based on $H$, and compare.
+    \item How would you verify, over several cycles, that one rule is better than the
+          other?
+\end{enumerate}
+\end{boxexo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~27.4. Monitoring or continuous auditing? \niveaubase}]
+For each arrangement, say whether it is continuous monitoring or continuous auditing,
+and who is responsible for it: (a) the chief financial officer receives every Monday
+the list of payments below the threshold; (b) internal audit analyses all closing
+entries every quarter; (c) the chief information security officer receives an alert at
+each creation of an administration account.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~27.5. Reading the programme \niveaumoyen}]
+In the programme of section~\ref{sec:c27-code}, what is the first line of the function
+for? What happens if an employee modifies the extract before it is processed? What
+weakness remains if the expected hash is provided by the same person who produces the
+extract?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~27.6. Adding a test \niveaumoyen}]
+Add to the programme a fourth test: payments to a supplier created less than 30~days
+earlier. Write the code, assuming a table \texttt{fournisseurs} with a column
+\texttt{date\_creation}.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~27.7. Auditing a continuous control \niveaumoyen}]
+Write the assertion sheet of the control ``the alerts of the monthly payment control
+are analysed and closed with justification'', and the auditor's test.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~27.8. Benford continuously \niveaumoyen}]
+The chief financial officer proposes adding a monthly Benford test on payments. With
+about 400~payments per month, what is this test worth (Chapter~\ref{chap:fraude})?
+What do you propose instead?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~27.9. Choosing a tool \niveauexpert}]
+BANQUE SANAGA hesitates between commercial data analysis software, in-house
+development in Python and the spreadsheet. Apply the chapter's six criteria and
+recommend a solution for internal audit.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~27.10. An adaptive grid \niveauexpert}]
+For a hypothetical domain of five sub-domains ($U = 0.40$ overall), allocate
+20~questions among them with the chapter's rule (at least two per sub-domain, the others
+according to $U$), from the following $U$ rates: 0.10; 0.60; 0.50; 0.20; 0.60.
+Justify.
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: define a computer-assisted audit technique; make
+an analysis reproducible; choose a tool according to six criteria; distinguish
+continuous monitoring and continuous auditing; read and complete a monthly control
+programme; allocate an adaptive grid.
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item INTOSAI, GUID~5100~\cite{intosai2019guid5100}.
+    \item M.~Nigrini~\cite{nigrini2012benford}: data analysis for auditing and fraud
+          detection.
+    \item H.~Wainer (ed.), \textit{Computerized Adaptive
+          Testing}~\cite{wainer2000cat}: the adaptive questionnaire.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} Analysis tools are now enriched with artificial intelligence
+models, and organisations deploy them in their own processes.
+Chapter~\ref{chap:audit-ia} deals with both sides of the question: auditing AI, and
+auditing with it.
+\end{boxinfo}

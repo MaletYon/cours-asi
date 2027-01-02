@@ -1,0 +1,578 @@
+% ============================================================================
+% File     : en/partie4/P04_C18_audit_applications_donnees.tex
+% Title    : Auditing an Application in Service
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% Basis    : ACSI C14, taken up and developed for INF3226
+% ============================================================================
+% Sources: CHAI IS audit guide (2014), sheet 3.4 "Audit of IT applications in
+% service" (two aims: reliability and security / effectiveness and performance;
+% control points on inputs, rejects, processing, outputs, interfaces,
+% sensitive data, audit trail), paraphrased; "application" lab of the author's
+% Audit_SI course (SQL tests: duplicates, journal balance, approval
+% threshold), taken up and aligned (OUI/NON/NEK, seven-element observation).
+% TRANSLOG SERVICES facts taken from chapter 4.
+% Table and column names are kept as in the course database.
+% ============================================================================
+
+\chapter{Auditing an Application in Service}
+\label{chap:audit-applications}
+\chaptermark{Auditing an application}
+
+\epigraph{%
+    ``The programmed control says what the application should do.\\
+    The data say what it did.''%
+}{Saying of data auditors}
+
+\niveauChapitre{Intermediate}{%
+    Mastery of Chapter~\ref{chap:controle-interne} (application controls), of
+    Chapter~\ref{chap:preuve} (evidence and extractions) and of
+    Chapter~\ref{chap:conclure} (observation)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Distinguish the reliability audit and the effectiveness audit of an
+          application.
+    \item Decompose the audit of an application according to the
+          input-processing-output model, completed with interfaces and standing
+          data.
+    \item Test an application control, after checking the general controls that
+          protect it.
+    \item Perform substantive tests on the data: duplicates, journal balance,
+          thresholds, sequences, reconciliations.
+    \item Write the observation of an application audit.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: does the application do what people think it does?}
+% ============================================================================
+
+LiZbiZ's integrated application manages shipments, warehousing, invoicing and
+accounting. The chief financial officer, Mrs~MBALLA, assures that ``the system
+blocks everything'': duplicates, amounts above CFA~francs 5~million without double
+approval, invoices without shipment. Chapter~\ref{chap:fraude} nevertheless showed
+23~payments of CFA~francs 4.9~million to the same supplier.
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item Decomposing the audit of an application
+          (section~\ref{sec:c18-decomposer}).
+    \item Testing application controls (section~\ref{sec:c18-controles}).
+    \item Input controls, in detail (section~\ref{sec:c18-entrees}).
+    \item Querying the data (section~\ref{sec:c18-donnees}).
+    \item Analysing the data in Python (section~\ref{sec:c18-python}).
+    \item Writing the observations (section~\ref{sec:c18-observations}).
+\end{enumerate}
+
+\separateur
+
+% ============================================================================
+\section{Decomposing the Audit of an Application}
+\label{sec:c18-decomposer}
+% ============================================================================
+
+\subsection{Two aims}
+
+The CHAI guide distinguishes two aims~\cite{chai2014guide}:
+\begin{itemize}
+    \item the \textbf{reliability and security} audit, which assesses the internal
+          control of the application and the validity of the data it processes and
+          returns;
+    \item the \textbf{effectiveness and performance} audit, which assesses its
+          adequacy to needs, its contribution to value, its profitability and its
+          durability.
+\end{itemize}
+This chapter deals mainly with the first. The second joins project audit
+(Chapter~\ref{chap:audit-projets}). One signal links them, however: when users keep
+spreadsheets alongside the application, it is often because it does not meet their
+needs, and those spreadsheets escape all its controls.
+
+\subsection{Inputs, processing, outputs, interfaces, parameters}
+
+An application receives data, processes them and produces results. Each stage
+carries its risks and its controls. Two elements complete this classical model:
+\emph{interfaces}, through which data pass from one module or application to
+another, and \emph{standing data and parameters} (supplier records, price scales,
+thresholds), a single change to which alters the processing of thousands of
+transactions.
+
+\begin{tableaucours}{cL{2.8cm}L{4.4cm}L{4.0cm}}{%
+    \tableauHeader{Code} &
+    \tableauHeader{Sub-domain} &
+    \tableauHeader{Risks} &
+    \tableauHeader{Expected controls}
+}
+AP.1 & Inputs & Erroneous, incomplete, duplicate or unauthorised entry & Format and
+reasonableness checks; duplicate detection; authorisation; rejects retained and
+recycled \\
+AP.2 & Processing & Wrong calculation, incomplete processing, unbalanced entry &
+Automatic balancing of entries; end-of-day control totals; batch processing
+reports \\
+AP.3 & Outputs & Incomplete report, sent to the wrong person & Document sequence;
+controlled approval and distribution of reports \\
+AP.4 & Interfaces & Data lost or altered between modules & Reconciliation of volumes
+and amounts between modules; same controls for files as for manual entry \\
+AP.5 & Standing data and parameters & Fictitious supplier, altered threshold &
+Creation of third parties under dual control; audit trail of parameters (author,
+date, value before and after) \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{18.1}{Decomposition of the audit of the purchase-to-pay cycle (after
+sheet 3.4 of the CHAI guide)}
+
+Access rights, the sixth part of the CHAI guide for an application, fall under
+domain~D (Chapter~\ref{chap:decomposition}) and the rights matrix
+(Chapter~\ref{chap:controle-interne}, ACSI-LAB-02): they are not counted again
+here, but their consequences are drawn.
+
+% ============================================================================
+\section{Testing Application Controls}
+\label{sec:c18-controles}
+% ============================================================================
+
+\subsection{General controls first}
+
+Chapter~\ref{chap:controle-interne} established it: an application control is worth
+something only if the general controls that protect it are effective. Before testing
+the blocking of payments above 5~million, the auditor checks who can change this
+threshold, and whether the change leaves a trace. At LiZbiZ, the threshold is
+stored in a parameter table that Mr~KOUNOU can modify directly, and that table has
+no audit trail.
+
+\subsection{Three ways of testing a programmed control}
+
+\begin{tableaucours}{L{2.8cm}L{5.2cm}L{4.2cm}}{%
+    \tableauHeader{Test} &
+    \tableauHeader{Principle} &
+    \tableauHeader{Example at LiZbiZ}
+}
+Inspection of the configuration (DOC) & Read the control's configuration in the
+application & The double approval threshold is CFA~francs 5,000,000 \\
+Re-performance (TEST) & Enter a test transaction, in an acceptance environment,
+which must be rejected & A payment of 5.1~million is blocked without a second
+signature \\
+Data test (TEST) & Search production data for the transactions that the control
+should have prevented & Payments approved by a single person above the threshold;
+payments just below the threshold \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{18.2}{Testing a programmed control}
+
+The first two tests establish that the control is \emph{designed} and \emph{in
+place} today. Only the third says whether it \emph{operated} over the period, since
+a parameter may have been changed and then restored. That is why the data test is
+the most probative.
+
+\begin{boxalert}
+\textbf{Typical violation.} Re-performing a control in production, with a real
+transaction, ``to see''.
+
+\smallskip
+\textbf{Rule:} re-performance is done in an acceptance environment, with written
+authorisation, with a configuration identical to production (checked). In
+production, the auditor reads and extracts; he does not enter data.
+\end{boxalert}
+
+% ============================================================================
+\section{Input Controls, in Detail}
+\label{sec:c18-entrees}
+% ============================================================================
+
+Most anomalies arise at data entry. Input controls fall into six types, which the
+auditor recognises in the configuration.
+
+\begin{tableaucours}{L{3.0cm}L{4.6cm}L{4.6cm}}{%
+    \tableauHeader{Type} &
+    \tableauHeader{Principle} &
+    \tableauHeader{Example (LiZbiZ purchases)}
+}
+Format & The field respects a syntax & The bank account identifier has the expected
+length and check key \\
+Range & The value is within bounds & Quantity ordered between 1 and 10,000 \\
+Existence & The value refers to reference data & The supplier exists and is not
+blocked \\
+Consistency & Two fields are compatible & Invoice date later than order date \\
+Uniqueness & No duplicate & Supplier and invoice number pair unique (after
+normalisation) \\
+Control total & A calculated total is compared with an entered total & Total of a
+batch of invoices compared with the transmittal slip \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{18.3}{The six types of input controls}
+
+\begin{boxalert}
+\textbf{Typical violation.} Observing that the application refuses an exact
+duplicate of an invoice number, and concluding that duplicates are impossible.
+
+\smallskip
+\textbf{Rule:} a uniqueness control is worth something only on normalised data.
+``FA-102'', ``FA102'' and ``fa 102'' are three values for the application, a single
+invoice for the supplier: LiZbiZ's six duplicates (CFA~francs 31.4~million) prove
+it.
+\end{boxalert}
+
+% ============================================================================
+\section{Querying the Data}
+\label{sec:c18-donnees}
+% ============================================================================
+
+\subsection{Computer-assisted audit techniques}
+
+Substantive data tests bear on the whole population, not on a sample: they remove
+sampling risk (Chapter~\ref{chap:preuve}). They rest on a traced extraction, with
+letter and hash. Chapter~\ref{chap:audit-continu} will present the tools; here are
+the five basic tests, in SQL, on the tables \texttt{PAIEMENT} (payments),
+\texttt{ECRITURE} (accounting entries) and \texttt{EXPEDITION} (shipments) of a
+copy of the database.
+
+\paragraph{Duplicates.} The same supplier, the same amount, the same invoice, paid
+twice.
+\begin{lstlisting}[language=SQL]
+SELECT id_fournisseur, montant, ref_facture, COUNT(*) AS nb
+FROM PAIEMENT
+GROUP BY id_fournisseur, montant, ref_facture
+HAVING COUNT(*) > 1;
+\end{lstlisting}
+
+The application control often compares the exact reference. A variant (``FA-102''
+then ``FA102'') gets through: the auditor therefore normalises the references
+(upper case, without spaces or hyphens) before grouping.
+
+\paragraph{Journal balance.} Total debits equal total credits, per document and per
+journal.
+\begin{lstlisting}[language=SQL]
+SELECT code_journal, num_piece, SUM(debit) AS d, SUM(credit) AS c
+FROM ECRITURE
+GROUP BY code_journal, num_piece
+HAVING SUM(debit) <> SUM(credit);
+\end{lstlisting}
+
+\paragraph{Thresholds.} Transactions above the threshold approved by a single
+person, and transactions concentrated just below the threshold.
+\begin{lstlisting}[language=SQL]
+SELECT id_fournisseur, COUNT(*) AS nb, SUM(montant) AS total
+FROM PAIEMENT
+WHERE montant >= 4500000 AND montant < 5000000
+GROUP BY id_fournisseur
+ORDER BY nb DESC;
+\end{lstlisting}
+
+\paragraph{Sequences.} Invoice numbers missing or duplicated in the sequence.
+
+\paragraph{Reconciliations between modules.} Does each delivered shipment have an
+invoice? This is the test of the interface between shipping and invoicing.
+\begin{lstlisting}[language=SQL]
+SELECT e.num_expedition, e.date_livraison
+FROM EXPEDITION e
+LEFT JOIN FACTURE f ON f.num_expedition = e.num_expedition
+WHERE e.statut = 'LIVREE' AND f.num_facture IS NULL;
+\end{lstlisting}
+
+\subsection{What LiZbiZ's data say}
+
+\begin{boxscenario}{Operation LIZBIZ. The five tests for 2025}
+\textbf{Population.} 4,812~supplier payments, 61,240~entry lines, 18,340~delivered
+shipments (extraction of 15~May~2026, hash in working paper PT-21).
+
+\medskip
+\textbf{Results.}
+\begin{itemize}
+    \item \emph{Duplicates}: 6~payments made twice, for CFA~francs 31.4~million,
+          all with an invoice reference written in two ways.
+    \item \emph{Balance}: no unbalanced document.
+    \item \emph{Thresholds}: 41~payments between 4.5 and 5~million, of which 23 to
+          the single supplier TRANSLOG SERVICES (Chapter~\ref{chap:fraude}); no
+          payment above the threshold without a second signature.
+    \item \emph{Sequences}: invoice numbering is continuous.
+    \item \emph{Reconciliation}: 14~shipments delivered without invoice, for
+          estimated turnover of CFA~francs 9.8~million.
+\end{itemize}
+
+\medskip
+\textbf{Analysis} (high confidence on the facts, medium on the causes). The
+threshold control operated in the strict sense: no payment exceeded it without a
+second signature. It was circumvented by splitting. The duplicate control exists,
+but it is too narrow. The shipping-invoicing interface loses transactions.
+\end{boxscenario}
+
+\subsection{Tests lift uncertainty}
+
+\begin{boxlecture}{Purchase-to-pay cycle}
+Before the data tests, AUDIX CONSEIL rated the twenty controls of the cycle (AP.1 to
+AP.5) by inspection and interviews: 12~\OUI{}, 3~\NON{}, 5~\NEK{}. The five \NEK{}
+concerned what only the data could establish: the effective detection of
+duplicates, the balance of entries, the continuity of sequences, the completeness of
+the shipping-invoicing interface and the audit trail of parameters.
+
+\medskip
+\begin{tableaucours}{L{4.0cm}cccccc}{%
+    \tableauHeader{Moment} &
+    \tableauHeader{\OUI{}} & \tableauHeader{\NON{}} & \tableauHeader{\NEK{}} &
+    \tableauHeader{$\mu$} & \tableauHeader{$U$} & \tableauHeader{$H$}
+}
+Inspection and interviews & 12 & 3 & 5 & 0.60 & 0.25 & 1.35 \\
+After the data tests & 14 & 6 & 0 & 0.70 & 0.00 & 0.88 \\
+\end{tableaucours}
+
+\medskip
+\textbf{Finding.} Two \NEK{} are lifted into \OUI{} (balance, sequences) and three
+into \NON{} (duplicates, interface, audit trail of parameters).
+
+\medskip
+\textbf{Analysis} (high confidence). The data tests moved the cycle from opaque
+compliance to clear compliance, with six known non-compliances. The compliance rate
+rose \emph{and} the number of \NON{} doubled: this is what lifting uncertainty
+produces.
+
+\medskip
+\hfill\lecture{0.70}{0.00}{0.88}
+\end{boxlecture}
+
+% ============================================================================
+\section{Analysing the Data in Python}
+\label{sec:c18-python}
+% ============================================================================
+
+SQL is enough for most tests. Python becomes useful when values have to be
+normalised, several files chained or a chart produced. The \texttt{pandas} library
+handles tables like a database.
+
+\begin{boxoutils}{Duplicates after normalisation, in Python}
+\begin{lstlisting}[language=Python]
+import pandas as pd, re
+p = pd.read_csv("paiements_fournisseurs_2025.csv", sep=";")
+# normalise the invoice number: upper case, no space or hyphen
+p["ref_norm"] = p["ref_facture"].str.upper().map(
+    lambda s: re.sub(r"[^A-Z0-9]", "", s))
+cle = ["id_fournisseur", "ref_norm", "montant_fcfa"]
+doublons = p[p.duplicated(cle, keep=False)].sort_values(cle)
+print(len(doublons) // 2, doublons["montant_fcfa"].sum() // 2)
+\end{lstlisting}
+\end{boxoutils}
+
+\begin{boxoutils}{Sequence breaks, in SQL}
+\begin{lstlisting}[language=SQL]
+-- goods receipt numbers missing from the sequence
+SELECT numero + 1 AS debut_trou,
+       suivant - 1 AS fin_trou
+FROM (SELECT numero,
+             LEAD(numero) OVER (ORDER BY numero) AS suivant
+      FROM   receptions)
+WHERE suivant - numero > 1;
+\end{lstlisting}
+\end{boxoutils}
+
+\begin{boxprocedure}
+\textbf{Making an analysis reproducible}
+\begin{enumerate}
+    \item Compute the hash of the files received before opening them
+          (Chapter~\ref{chap:preuve}).
+    \item Write the analysis in a script, not through manual operations in a
+          spreadsheet.
+    \item Keep the script, its version, and its output in the working papers.
+    \item Check the control totals: the number of lines and the total amount read
+          must equal those of the extraction letter.
+\end{enumerate}
+\end{boxprocedure}
+
+% ============================================================================
+\section{Writing the Observations}
+\label{sec:c18-observations}
+% ============================================================================
+
+An application audit observation links a fact drawn from the data to a failing
+control, and the recommendation bears on the control, not only on the transactions
+discovered. Recovering the 31.4~million is not enough: the next duplicate must be
+blocked.
+
+\begin{boxobjet}{AP.1.3: Observation}
+\textbf{1. Standard:} LiZbiZ supplier payment procedure: ``an invoice may be paid
+only once''; programmed duplicate detection control.
+
+\textbf{2. Finding:} out of 4,812~payments in 2025, 6 invoices were paid twice, for
+CFA~francs 31.4~million. In all six cases, the invoice reference was entered in two
+ways (``FA-102'' and ``FA102''). Test on the whole population, working paper PT-22.
+Rating \NON{}.
+
+\textbf{3. Risks:} undue payment; financial loss; use of the defect to divert
+funds.
+
+\textbf{4. Auditee's response:} the chief financial officer states, on 3~June~2026,
+that four of the six duplicates were recovered by credit note in 2025; documents
+provided.
+
+\textbf{5. Analysis} (high confidence): the control compares the exact reference. It
+does not normalise the entry and does not compare supplier, amount and date. The
+recovery of four duplicates shows that the defect was known to accounting, without
+being escalated.
+
+\textbf{6. Conclusion:} the duplicate detection control is not effective. Two
+payments, CFA~francs 10.6~million, remain to be recovered.
+
+\textbf{7. Recommendations:} normalise references before comparison and block any
+payment of the same supplier and same amount within 60~days without specific
+approval; monthly review of potential duplicates by internal control; recovery of
+the two remaining payments.
+\end{boxobjet}
+
+\begin{boxmetier}{Internal controller}
+\textbf{Installing data tests in permanent control}
+\begin{enumerate}
+    \item Obtain read-only access to a copy of the database, refreshed every month.
+    \item Schedule the five basic tests: duplicates, balance, thresholds,
+          sequences, reconciliations.
+    \item Set for each test an alert threshold and a recipient.
+    \item Document each anomaly: explanation, correction, or escalation.
+    \item Hand the results to the auditor: they become evidence of the operation of
+          permanent control.
+\end{enumerate}
+\end{boxmetier}
+
+\begin{boxmetier}{Statutory auditor}
+\textbf{Making use of the IS auditor's tests}
+\begin{enumerate}
+    \item Check the extraction: source, date, hash, completeness reconciled with
+          the accounting totals.
+    \item Take up the unrecovered duplicates and the uninvoiced shipments in the
+          evaluation of misstatements.
+    \item Assess whether the splitting of TRANSLOG SERVICES payments calls for the
+          work described in Chapter~\ref{chap:droit}.
+\end{enumerate}
+\end{boxmetier}
+
+% ============================================================================
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{Two aims}: reliability and security, effectiveness and
+          performance; a parallel spreadsheet is a signal for both.
+    \item \textbf{Five sub-domains}: inputs, processing, outputs, interfaces,
+          standing data and parameters; access rights fall under domain~D.
+    \item \textbf{General controls first}: a threshold that can be changed without
+          trace protects nothing.
+    \item \textbf{Inspection and re-performance} show that a control is in place;
+          only the data test says that it operated.
+    \item \textbf{Five basic tests}: duplicates, balance, thresholds, sequences,
+          reconciliations between modules.
+    \item \textbf{Data tests lift uncertainty}: the compliance rate may rise while
+          the \NON{} increase.
+    \item \textbf{Input controls} (format, range, existence, consistency,
+          uniqueness, total) are tested on normalised data; a data analysis is a
+          retained script, not a spreadsheet manipulation.
+\end{itemize}
+\end{boxresume}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~18.1. Attaching controls \niveaubase}]
+Attach each control to a sub-domain (AP.1 to AP.5).
+\begin{enumerate}[(a)]
+    \item Rejected invoices are retained and recycled within five days.
+    \item Every supplier creation is approved by a second person.
+    \item End-of-day totals are reconciled with the journal.
+    \item Payment reports are sent only to the treasury.
+    \item The number of invoices sent by the invoicing module is reconciled with
+          the number received by accounting.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~18.2. Writing the queries \niveaumoyen}]
+On LiZbiZ's tables \texttt{PAIEMENT} and \texttt{FOURNISSEUR} (suppliers):
+\begin{enumerate}[(a)]
+    \item Write the query that finds payments above 5~million approved by the same
+          person who entered them.
+    \item Write the query that finds suppliers whose bank details are identical to
+          those of an employee.
+    \item Why must invoice references be normalised before looking for duplicates?
+    \item Which rating should be retained for the duplicate control if the
+          extraction covers only nine months of the financial year?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~18.3. The shipping-invoicing interface \niveauexpert}]
+Take up the result: 14~shipments delivered without invoice, CFA~francs 9.8~million.
+\begin{enumerate}[(a)]
+    \item Write the observation in seven elements.
+    \item Which hypotheses on the cause must be checked (technical defect,
+          undocumented free shipments, fraud), and with what evidence?
+    \item Propose a permanent control of the interface, and its assertion sheet.
+    \item Which indicator would track the effectiveness of this control?
+\end{enumerate}
+\end{boxexo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~18.4. Types of controls \niveaubase}]
+Classify according to Table~18.3: (a) refusal of an invoice dated 2027; (b) refusal
+of an unknown supplier; (c) refusal of a bank account identifier of 20~characters
+instead of 23; (d) comparison of the total of a batch with its transmittal slip.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~18.5. A query to write \niveaumoyen}]
+Write the query that lists invoices paid without a corresponding goods receipt
+(tables \texttt{factures}, \texttt{receptions}, \texttt{paiements}). Which false
+positives do you expect (services, down payments)?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~18.6. Normalising \niveaumoyen}]
+Explain why the normalisation in the Python script finds duplicates that the
+application does not see. What inverse risk does it create (two different invoices
+made identical)? How can it be ruled out?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~18.7. The sequence \niveaumoyen}]
+The sequence break query finds a gap of 12 numbers in December. What do you do
+before concluding? Which legitimate explanations may there be?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~18.8. The parameters \niveaumoyen}]
+The double approval threshold of 5~million is stored in a parameter table. Write the
+assertion sheet of the control ``the threshold is changed only through an authorised
+procedure'' and the associated test.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~18.9. Reproducibility \niveauexpert}]
+An auditor found the 41~payments between 4.5 and 5~million by a filter in a
+spreadsheet, without keeping the filtered file. The auditee challenges the figure.
+What should have been kept, and how do you redo the test in an opposable way?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~18.10. Invoices without shipment \niveauexpert}]
+Out of 18,377~shipments, 37 are cancelled and 14 delivered without invoice, for
+CFA~francs 9.8~million. Write the observation in seven elements and propose an
+application control that would prevent the case.
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: decompose an application into inputs,
+processing, outputs, interfaces and parameters; test a programmed control; classify
+an input control; write the duplicate, threshold and sequence queries; make an
+analysis reproducible.
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item INTOSAI, GUID~5100~\cite{intosai2019guid5100}: computer-assisted audit
+          techniques.
+    \item The CHAI guide~\cite{chai2014guide}: the ``applications in service''
+          sheets.
+    \item M.~Nigrini~\cite{nigrini2012benford}: data analysis for auditing.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} An application in service was first a project.
+Chapter~\ref{chap:audit-projets} audits IT projects: stakes, steering, tests, going
+live, and the signals of a drifting project.
+\end{boxinfo}

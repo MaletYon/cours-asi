@@ -1,0 +1,504 @@
+% ============================================================================
+% File     : en/partie6/P06_C21_auditologie_axiomes_piliers.tex
+% Title    : Auditology: Object, Axioms and Pillars
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% Basis    : ACSI C21, taken up and developed for INF3226
+% ============================================================================
+% Single source for the framework: article A0 (hal-05701007, preprint of
+% 22/07/2026), French version: definitions of the audit mission and of
+% auditology, six ontological axioms (statements taken up, A0's numbering and
+% titles), "what is not an axiom", four propositions, five pillars and their
+% falsifiable predictions, interactions between pillars, design science,
+% Lakatosian commitment (seventh, methodological axiom), falsifiability
+% matrix, "what auditology is not", LizbiZ mini-case (H ~ 1.2; 5 x 5;
+% strategic use of NEK; 35 % probability of regression at 18 months; H ~ 0.6
+% six months later). Classical references copied from A0's bibliography.
+% Axiom environment: global counter, used here only, so that numbering 1 to 7
+% coincides with A0's.
+% ============================================================================
+
+\chapter{Auditology: Object, Axioms and Pillars}
+\label{chap:auditologie}
+\chaptermark{Auditology}
+
+\epigraph{%
+    ``The profession says how to audit.\\
+    Science seeks why it works, or fails.''%
+}{After article A0}
+
+\niveauChapitre{Research}{%
+    Mastery of Chapter~\ref{chap:conclure} (measures $\mu$, $U$, $H$, divergence)
+    and of Chapter~\ref{chap:decomposition} (canonical template)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Define the auditological mission
+          $\langle \mathcal{S}, \mathcal{A}, \mathcal{I}, \mathcal{G},
+          \mathcal{T} \rangle$ and auditology.
+    \item State the six ontological axioms, and what is not an axiom.
+    \item Present the five pillars and their falsifiable predictions.
+    \item Situate the course method as an operational instantiation of the
+          programme, within a framework of design science and Lakatosian
+          falsifiability.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: why this method?}
+% ============================================================================
+
+Throughout the course, AUDIX CONSEIL made choices that were not self-evident:
+admitting the \NEK{} answer, decomposing each domain under the bound of seven,
+reading three measures instead of one rate, comparing two cycles, treating
+independence as a condition of enforceability.
+Chapter~\ref{chap:audit-auditologie} announced that these choices followed from
+axioms. This chapter presents them for their own sake, as article A0 formulates
+them~\cite{minka2026auditologie}.
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item The object: the auditological mission (section~\ref{sec:c30-objet}).
+    \item Six ontological axioms (section~\ref{sec:c30-axiomes}).
+    \item Four consequences, four practices (section~\ref{sec:c30-propositions}).
+    \item The five pillars (section~\ref{sec:c30-piliers}).
+    \item The method: design science and falsifiability
+          (section~\ref{sec:c30-methode}).
+\end{enumerate}
+
+\begin{boiteRemarque}{What this chapter is, and is not}
+It sets out a research programme deposited as a preprint, not established knowledge.
+The axioms and pillars form a framework; the predictions that follow from them remain
+to be tested. Chapter~\ref{chap:incertitude} distinguishes what is established by
+published work, what is deposited as a preprint, and what remains to be validated.
+\end{boiteRemarque}
+
+\separateur
+
+% ============================================================================
+\section{The Object: the Auditological Mission}
+\label{sec:c30-objet}
+% ============================================================================
+
+Article A0 starts from an observation: IS auditing has methods, frameworks and an
+instrumental literature, but no axiomatic foundation and no unified measurement space
+for its central object, the reduction of uncertainty. It proposes to rebuild it as
+\emph{auditology}.
+
+\begin{boxdef}
+\termecle{Auditological mission}\index{auditological mission} (A0): a quintuple
+$\mathcal{M} = \langle \mathcal{S}, \mathcal{A}, \mathcal{I},
+\mathcal{G}, \mathcal{T} \rangle$, where
+\begin{itemize}
+    \item $\mathcal{S}$ is the \emph{audited system}, a socio-technical whole of
+          agents, artefacts, information flows and institutional arrangements;
+    \item $\mathcal{A}$ is the \emph{cognitive architecture} of the auditor or audit
+          collective, subject to constraints of processing, memory and attention;
+    \item $\mathcal{I}$ is the \emph{information channel} through which evidence on
+          $\mathcal{S}$ reaches $\mathcal{A}$;
+    \item $\mathcal{G}$ is the \emph{strategic structure} of the interaction between
+          the auditor, the auditee and third parties;
+    \item $\mathcal{T}$ is the \emph{temporal trajectory} of the system across
+          successive engagements.
+\end{itemize}
+
+\medskip
+\termecle{Auditology}\index{auditology}: the applied science of reducing uncertainty
+in auditological missions.
+\end{boxdef}
+
+\begin{tableaucours}{cL{4.0cm}L{8.0cm}}{%
+    \tableauHeader{} &
+    \tableauHeader{Component} &
+    \tableauHeader{In the LiZbiZ engagement}
+}
+$\mathcal{S}$ & Audited system & LiZbiZ: four data centres, twelve branches, the
+integrated application, its staff and procedures \\
+$\mathcal{A}$ & Cognitive architecture & AUDIX CONSEIL's team, its method, its tools
+O0 to O9 \\
+$\mathcal{I}$ & Information channel & Interviews, requested documents, extracts,
+tests; what gets through and what does not \\
+$\mathcal{G}$ & Strategic structure & General management, IT manager, storekeeper,
+statutory auditor, auditors \\
+$\mathcal{T}$ & Trajectory & May~2026, November~2026, and the following cycles \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{30.1}{The LiZbiZ engagement as an auditological mission}
+
+% ============================================================================
+\section{Six Ontological Axioms}
+\label{sec:c30-axiomes}
+% ============================================================================
+
+Article A0 lays down six axioms that constrain every auditological mission. Their
+numbering is that of the article, and the course has followed it since
+Chapter~\ref{chap:audit-auditologie}. The statements below take up those of A0.
+
+\begin{axiome}[Partial observability]
+For any non-degenerate audited system $\mathcal{S}$, the auditor has access only to a
+strict subset of the relevant states of $\mathcal{S}$, and this subset is itself
+partially opaque.
+\end{axiome}
+
+\begin{axiome}[Bounded cognition of agents]
+The auditor and the auditee are cognitively bounded agents, in the sense of Simon,
+Miller and Kahneman~\cite{simon1957,miller1956,kahneman2011}.
+\end{axiome}
+
+\begin{axiome}[Measurability of epistemic uncertainty]
+The epistemic uncertainty of $\mathcal{A}$ concerning specific propositions about
+$\mathcal{S}$ admits a quantitative measure, definable by informational entropy and
+its generalisations.
+\end{axiome}
+
+\begin{axiome}[Strategic interaction]
+The auditor and the auditee have distinct utility functions, and their actions are, in
+general, better modelled as moves in a game of imperfect and asymmetric information.
+\end{axiome}
+
+\begin{axiome}[Temporal individuation]
+The audited system $\mathcal{S}$ evolves over time, and its trajectory is path
+dependent: the state at engagement $n+1$ depends on the state at $n$ and on the
+interventions triggered by that earlier engagement.
+\end{axiome}
+
+\begin{axiome}[Enforceability]
+Every conclusion produced by an auditological mission must, in principle, be
+defensible before a third party with legitimate authority to challenge it.
+\end{axiome}
+
+\subsection{What is not an axiom}
+
+A0 explicitly rejects three candidates. The course has met them.
+\begin{itemize}
+    \item \textbf{Independence} is not an axiom, but a theorem, derivable from
+          axioms~4 and~6 (Chapter~\ref{chap:normes}).
+    \item \textbf{Compliance with a framework} (COBIT, ISO/IEC~27001) is a choice of
+          objective function (Chapter~\ref{chap:referentiels}).
+    \item \textbf{Materiality} is a parameter derived from enforceability.
+\end{itemize}
+
+% ============================================================================
+\section{Four Consequences, Four Practices}
+\label{sec:c30-propositions}
+% ============================================================================
+
+A0 draws four propositions from them. Each grounds a practice of the course.
+
+\begin{proposition}[Explicit ignorance modality]
+Under axioms~1, 2, 3 and~4, any valid audit response instrument must include an
+explicit modality for ``insufficient knowledge'' (\NEK{}), distinct from \OUI{} and
+from \NON{}.
+\end{proposition}
+
+\begin{proposition}[Hierarchical decomposition]
+Under axioms~2 and~6, any instrument covering a non-trivial audit space must be
+organised as a hierarchical decomposition, whose depth is calibrated on the auditor's
+working memory (bound $7 \pm 2$).
+\end{proposition}
+
+\begin{proposition}[Longitudinal metrics]
+Under axiom~5 and the commitment to falsifiability, the conclusions of an engagement
+can be tested empirically only through longitudinal observation.
+\end{proposition}
+
+\begin{proposition}[Reflexivity]
+Under axioms~4 and~6, the act of auditing is itself a constituent of the trajectory of
+the audited system, and cannot be modelled as an external observation.
+\end{proposition}
+
+\begin{tableaucours}{L{3.4cm}L{2.4cm}L{6.4cm}}{%
+    \tableauHeader{Proposition} &
+    \tableauHeader{Axioms} &
+    \tableauHeader{In the course}
+}
+\NEK{} modality & 1, 2, 3, 4 & \OUI{}/\NON{}/\NEK{} instrument
+(Chapter~\ref{chap:preuve}), measures $\mu$, $U$, $H$
+(Chapter~\ref{chap:conclure}) \\
+Decomposition & 2, 6 & Canonical template and assertion sheet
+(Chapter~\ref{chap:decomposition}) \\
+Longitudinal & 5, and falsifiability & Divergence between cycles, LiZbiZ second cycle
+(Chapters~\ref{chap:conclure} and~\ref{chap:cas-integrateurs}) \\
+Reflexivity & 4, 6 & Follow-up of recommendations modifies the system
+(Chapter~\ref{chap:mission}); domain~E changes observability when the provider
+changes \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{30.2}{From the axioms to the practices of the course}
+
+% ============================================================================
+\section{The Five Pillars}
+\label{sec:c30-piliers}
+% ============================================================================
+
+The axioms say what a mission is; the pillars bring the theories that allow it to be
+modelled. A0 retains five, each with a formalism and a falsifiable prediction.
+
+\begin{tableaucours}{L{2.4cm}L{3.0cm}L{3.2cm}L{3.6cm}}{%
+    \tableauHeader{Pillar} &
+    \tableauHeader{Anchoring} &
+    \tableauHeader{Formalism} &
+    \tableauHeader{Falsifiable prediction}
+}
+1. Bounded cognition & Miller, Simon, Kahneman~\cite{miller1956,simon1957,kahneman2011}
+& $\mathcal{A} = \langle K, W, \tau \rangle$, $|W| \le k \approx 7$ & Grids with more
+than nine simultaneous dimensions produce more inconsistencies and omissions \\
+2. Information theory & Shannon; Kullback and
+Leibler~\cite{shannon1948,kullback1951} & Entropy $H \le \log_2 3$; mutual information
+$I(X;Y)$ & The compliance-and-entropy diagnosis predicts better than the compliance
+rate alone \\
+3. Game theory & von~Neumann, Nash,
+Harsanyi~\cite{vonneumann1944,nash1951,harsanyi1967} & Bayesian game
+$\langle N, (A_i), (\Theta_i), (u_i), p \rangle$ & Incentive-compatible instruments
+reduce concealment \\
+4. Dynamical systems & Markov chains~\cite{norris1998}, topological data analysis &
+Levels $m_n \in \{1, \dots, 5\}^D$, transition matrix $P$ & Transition-matrix
+forecasts beat naive persistence at 12--24 months \\
+5. Critical realist ontology & Bhaskar, Simondon,
+Latour~\cite{bhaskar1975,simondon1958,latour2005} & Strata of the real, the actual,
+the empirical & Socio-material frameworks obtain more recommendations implemented \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{30.3}{The five pillars of auditology (after A0)}
+
+\begin{boxinfo}
+\textbf{What the course used from each pillar.} The bound of seven and decomposition
+(pillar~1); $H$, $U$ and divergence (pillar~2); the index $\rho$, the strategic use of
+\NEK{} and independence (pillar~3); the reading in cycles and the regression risk
+(pillar~4); the place of people, procedures and artefacts in each finding, for example
+the shared account of the Garoua warehouse (pillar~5).
+\end{boxinfo}
+
+The pillars are not independent. According to A0, information theory presupposes
+bounded cognition, game theory presupposes informational measurement, dynamical
+systems presuppose time-indexed equilibria, and ontology underlies the other four.
+Each pillar is necessary; their joint sufficiency is a working hypothesis. A0 also
+notes a practical limit of pillar~4: topological analysis becomes impracticable beyond
+about ten dimensions, hence first applications limited to eight dimensions at most.
+
+% ============================================================================
+\section{The Method: Design Science and Falsifiability}
+\label{sec:c30-methode}
+% ============================================================================
+
+\subsection{A design science}
+
+Auditology produces artefacts: instruments, metrics, grids, software. A0 places it in
+design science research: one builds an artefact, evaluates it in its environment
+(relevance cycle), grounds it in the knowledge base (rigour cycle), and starts
+again~\cite{hevner2004design}. The method of this course is the \emph{operational,
+practitioner-oriented instantiation} of this programme: the \OUI{}/\NON{}/\NEK{}
+instrument, the canonical template, the O4 workbook and the NDAP SUKULU labs are
+artefacts, and each student cohort takes part in their evaluation.
+
+\subsection{A hard core and a protective belt}
+
+A0 adopts Lakatos's sophisticated falsificationism~\cite{lakatos1970}. The six axioms
+and five pillars form a \emph{hard core}, which is not directly tested. The auxiliary
+hypotheses, measurement procedures and predictions form the \emph{protective belt},
+which is.
+
+\begin{axiome}[Falsifiability as a methodological commitment]
+Every specific claim generated by auditology must be stated in a form such that
+empirical results could, in principle, refute it. The refutation of a protective belt
+assertion does not refute the hard core; it triggers a revision of the belt.
+\end{axiome}
+
+\begin{tableaucours}{L{2.8cm}L{4.6cm}L{4.8cm}}{%
+    \tableauHeader{Pillar} &
+    \tableauHeader{Testable prediction} &
+    \tableauHeader{Refutation condition}
+}
+Bounded cognition & Grids beyond the bound produce more errors & No significant
+difference in a controlled experiment \\
+Information & Compliance and entropy predict better than compliance alone & Equal or
+lower predictive validity \\
+Games & Incentive-compatible instruments reduce concealment & No drop in the strategic
+use index \\
+Dynamics & The transition matrix beats naive persistence & No predictive
+advantage \\
+Critical realism & Socio-material frameworks get recommendations better applied & No
+observable difference \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{30.4}{Falsifiability matrix (after A0)}
+
+\subsection{What auditology is not}
+
+A0 states four refusals: auditology is not \emph{normative} (it does not prescribe the
+``good audit''), nor \emph{critical} (it does not invalidate existing frameworks), nor
+\emph{one more framework} (its pillars are theoretical), nor \emph{an ideology} (its
+propositions are falsifiable). That is why this course taught together the standards
+of the profession (Part~\ref{part:normatif}) and their auditological reading.
+
+\begin{boxlecture}{LiZbiZ, prediction and finding}
+A0's mini-case describes LiZbiZ's domain~D: entropy of about 1.2~bits, decomposition
+into $5 \times 5$ sub-elements, strategic use of \NEK{} (different answers in formal
+interview and self-assessment), and, from a transition matrix estimated over three
+cycles, a regression probability of 35~\% within eighteen months. Six months later,
+the domain's entropy is about 0.6~bit.
+
+\medskip
+\textbf{Finding.} The course finds these values again: $H \approx 1.24$ in May~2026,
+$H \approx 0.57$ in November (Chapter~\ref{chap:conclure}).
+
+\medskip
+\textbf{Analysis} (medium confidence). The improvement is real, but the regression
+prediction has not yet been tested: it will be by the following cycles. This is
+exactly the form of a protective belt claim: dated, quantified, refutable. Domain~E,
+which lost observability in the second cycle (Chapter~\ref{chap:cas-integrateurs}),
+recalls that the trajectory cannot be read on a single domain.
+
+\medskip
+\hfill\lecture{0.90}{0.05}{0.57}
+\end{boxlecture}
+
+\begin{boxmetier}{IS auditor}
+\textbf{What auditology changes from the next engagement}
+\begin{enumerate}
+    \item Admit \NEK{}, and document it (axioms~1 and~3).
+    \item Decompose before questioning (axiom~2).
+    \item Ask, for each answer, who had an interest in giving it (axiom~4).
+    \item Plan the next cycle from the first report (axiom~5).
+    \item Write each conclusion as if a third party were going to challenge it
+          (axiom~6).
+\end{enumerate}
+\end{boxmetier}
+
+% ============================================================================
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{The auditological mission} is a quintuple
+          $\langle \mathcal{S}, \mathcal{A}, \mathcal{I}, \mathcal{G},
+          \mathcal{T} \rangle$; auditology is the applied science of reducing
+          uncertainty in these missions.
+    \item \textbf{Six ontological axioms}: partial observability, bounded cognition,
+          measurability, strategic interaction, temporal individuation,
+          enforceability; a seventh, methodological one: falsifiability.
+    \item \textbf{Not axioms}: independence (a theorem), compliance (a choice of
+          objective), materiality (a parameter).
+    \item \textbf{Four propositions} ground \NEK{}, decomposition, longitudinal
+          measures and reflexivity.
+    \item \textbf{Five pillars}: bounded cognition, information, games, dynamical
+          systems, critical realist ontology; each with a refutable prediction.
+    \item \textbf{The course method} is an instantiation, for the practitioner, of a
+          design science programme.
+\end{itemize}
+\end{boxresume}
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: state the six axioms and the falsifiability
+axiom; say why independence, compliance and materiality are not axioms; link each
+proposition to a practice of the course; name the five pillars and their prediction;
+distinguish hard core and protective belt.
+\end{boxinfo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~30.1. From practice to axiom \niveaubase}]
+Indicate the axiom that grounds each practice.
+\begin{enumerate}[(a)]
+    \item Rating \NEK{} a document not handed over whose existence is unknown.
+    \item Holding the auditee's response stage and keeping the response.
+    \item Comparing a self-assessment and a formal interview.
+    \item Planning a follow-up audit with the same questions.
+    \item Limiting to seven the number of children of an element of the
+          decomposition.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~30.2. Proving a proposition \niveaumoyen}]
+\begin{enumerate}[(a)]
+    \item Using axioms~1 to~4, explain why a \OUI{}/\NON{} grid produces a
+          forced-choice bias, and why the index $\rho$ measures it
+          (Chapter~\ref{chap:preuve}).
+    \item Explain why independence is deduced from axioms~4 and~6.
+    \item Why can compliance with a framework not be an axiom? Rely on the reading
+          ``Domain D.3, two criteria'' of Chapter~\ref{chap:referentiels}.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~30.3. Formulating a refutable prediction \niveauexpert}]
+You have LiZbiZ's two cycles (Chapter~\ref{chap:cas-integrateurs}) and can conduct two
+more.
+\begin{enumerate}[(a)]
+    \item Formulate, for domain~E, a dated and quantified prediction, attached to a
+          pillar.
+    \item State the refutation condition.
+    \item Describe the protocol: questions, criteria, schedule, data to keep.
+    \item If the prediction is refuted, what is revised: the hard core or the
+          protective belt? Justify.
+\end{enumerate}
+\end{boxexo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~30.4. What is not an axiom \niveaubase}]
+For independence, compliance with a framework and materiality, say what they are
+according to A0 (theorem, choice of objective, parameter) and where they are deduced
+from.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~30.5. Recognising a pillar \niveaumoyen}]
+Attach to a pillar each observation on LiZbiZ: (a) domain~E's grid is reduced to seven
+sub-domains; (b) domain~E moves from \NEK{} to \NON{} between two cycles; (c) the
+provider answers \NEK{} to high-stakes questions; (d) the shared account of the Garoua
+warehouse mixes a person, a procedure and an artefact; (e) the diagnosis uses $H$ in
+addition to $\mu$.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~30.6. Hard core and belt \niveaumoyen}]
+A study shows that grids of twelve dimensions do not produce more inconsistencies than
+grids of seven. What is refuted? What is revised, and what is kept? Rely on Lakatos.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~30.7. A design science artefact \niveaumoyen}]
+Describe the O4 workbook as an artefact in the sense of design science: its
+environment (relevance cycle), its knowledge base (rigour cycle), and its evaluation
+(design cycle).
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~30.8. Reflexivity \niveaumoyen}]
+Show, on LiZbiZ's domain~E, that the audit of the first cycle modified the audited
+system. What consequence does this have for interpreting the divergence between the
+two cycles?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~30.9. Is it refutable? \niveauexpert}]
+A colleague argues that auditology is not a science, because no result could refute
+its axioms. Answer by distinguishing Popper's position from Lakatos's, and by citing a
+protective belt prediction.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~30.10. What auditology adds \niveauexpert}]
+Compare professional standards (Chapter~\ref{chap:normes}) and auditology: what do the
+former say, what does the latter seek? Give two practices of the course that standards
+do not impose and that auditology justifies, and one limit of auditology.
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item Article A0~\cite{minka2026auditologie}.
+    \item I.~Lakatos on research programmes~\cite{lakatos1970}.
+    \item A.~Hevner et al. on design science~\cite{hevner2004design}.
+    \item H.~Simon on bounded rationality~\cite{simon1957}.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} The axioms require measuring; the pillars say with what.
+Chapter~\ref{chap:incertitude} deepens the trichotomous instrument and its metrics,
+then links it to published work on strategy and on the expression of measurement
+uncertainty.
+\end{boxinfo}

@@ -1,0 +1,524 @@
+% ============================================================================
+% File     : en/partie2/P02_C12_suivre_cycles_maturite.tex
+% Title    : Following Up: Recommendations, Cycles and Maturity
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% ============================================================================
+% Basis: ACSI C09 and C18. Sources: A1 (D_KL between cycles); Kullback and
+% Leibler (1951); Cover and Thomas (2006); Laplace smoothing; CMMI for the
+% five-level scale; IIA (2024) for follow-up of recommendations.
+% ============================================================================
+
+\chapter[Following Up]{Following Up: Recommendations, Cycles and Maturity}
+\label{chap:suivi}
+\chaptermark{Follow-up, cycles, maturity}
+
+\epigraph{%
+    ``A recommendation not followed up\\
+    is an assurance lost.''%
+}{The follow-up rule}
+
+\niveauChapitre{Intermediate}{%
+    Mastery of Chapter~\ref{chap:conclure} (measures, quadrant, observation,
+    report)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Organise the follow-up of recommendations: statuses, evidence,
+          indicators, follow-up audit.
+    \item Treat a rejected recommendation as an accepted risk.
+    \item Compare two audit cycles by the Kullback-Leibler divergence, know its
+          properties and smooth it when an answer is absent from a cycle.
+    \item Read the trajectory of a domain in the quadrant, and recognise a
+          regression of knowledge.
+    \item Convert a compliance rate into a maturity level, and distinguish it from
+          COBIT capability.
+    \item Conduct LiZbiZ's second audit cycle.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: six months on, what has changed?}
+% ============================================================================
+
+In November~2026, AUDIX CONSEIL returns to LiZbiZ. The chief executive states that
+``everything has been corrected''. Mrs~NKENG's follow-up table shows 14
+recommendations out of 18 as ``implemented''. Mr~BEYALA has two questions: are
+these recommendations really implemented, and has the system changed? The first
+belongs to follow-up; the second, to the comparison of cycles.
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item Following up recommendations (section~\ref{sec:c12-suivi}).
+    \item Comparing two cycles: the Kullback-Leibler divergence
+          (section~\ref{sec:c12-dkl}).
+    \item Smoothing (section~\ref{sec:c12-lissage}).
+    \item LiZbiZ's second cycle (section~\ref{sec:c12-lizbiz}).
+    \item Maturity (section~\ref{sec:c12-maturite}).
+\end{enumerate}
+
+\separateur
+
+% ============================================================================
+\section{Following Up Recommendations}
+\label{sec:c12-suivi}
+% ============================================================================
+
+\subsection{The follow-up table}
+
+The follow-up table states, for each recommendation, its priority, owner,
+deadline, status and the document that proves its implementation. The IIA's Global
+Standards make follow-up a responsibility of the audit function, which must make
+sure that actions have been taken or that management has accepted the risk of not
+acting~\cite{iia2024gias}.
+
+\begin{tableaucours}{L{2.8cm}L{5.0cm}L{4.4cm}}{%
+    \tableauHeader{Status} &
+    \tableauHeader{Definition} &
+    \tableauHeader{Evidence required}
+}
+Not started & No action taken & None \\
+In progress & Action begun, not completed & Dated plan, first deliverables \\
+Declared implemented & The owner states he has completed it & His written
+statement \\
+Verified & The auditor has observed the implementation and its effect & Auditor's
+test, working paper \\
+Risk accepted & Management decides in writing not to act & Decision of the
+competent body \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{12.1}{The statuses of a recommendation}
+
+\begin{boxalert}
+\textbf{Typical violation.} Counting as ``implemented'' the recommendations that
+their owners declare completed.
+
+\smallskip
+\textbf{Rule:} a declaration of implementation is a statement: it is worth \NEK{}
+until the auditor has tested. The table distinguishes ``declared'' and
+``verified''.
+\end{boxalert}
+
+\begin{boxscenario}{Operation LIZBIZ. Mrs~NKENG's table}
+\textbf{Facts.} Out of 18~recommendations, the table gives 14 as ``implemented''.
+AUDIX CONSEIL tests the 14: 9 are verified, 3 are partially implemented (for
+example, the quarterly account review was done once, then abandoned), 2 have no
+document.
+
+\medskip
+\textbf{Finding.} Declared implementation rate: $14/18 \approx 78~\%$; verified
+rate: $9/18 = 50~\%$.
+
+\medskip
+\textbf{Analysis} (high confidence). The 28-point gap is the follow-up equivalent
+of the forced-choice bias (Chapter~\ref{chap:preuve}): an unverified statement
+overestimates progress.
+\end{boxscenario}
+
+\subsection{The follow-up audit}
+
+\begin{boxprocedure}
+\textbf{Testing a recommendation declared implemented}
+\begin{enumerate}
+    \item Re-read the original observation: the cause, not only the symptom.
+    \item Obtain the implementation document (procedure, configuration, record).
+    \item Test effectiveness over the period elapsed since implementation, as for
+          a new control (Chapter~\ref{chap:preuve}).
+    \item Check that the cause has disappeared: the D.2.1 recommendation targeted
+          the notification of departures, not merely the disabling of the five
+          accounts.
+    \item Update the status (verified, partial, not verified) and the rating of
+          the control concerned.
+\end{enumerate}
+\end{boxprocedure}
+
+\subsection{A rejected recommendation}
+
+Management may reject a recommendation: that is its right. But the rejection must
+be written, reasoned, and taken by the body that sets risk appetite
+(Chapter~\ref{chap:risque}). It becomes a decision to accept a risk; it is entered
+in the register and presented to the audit committee. The auditor does not
+``close'' a rejected recommendation without this record.
+
+% ============================================================================
+\section{Comparing Two Cycles}
+\label{sec:c12-dkl}
+% ============================================================================
+
+\subsection{Why the compliance rate is not enough}
+
+An audit does not stop at the report: the system changes, and the next engagement
+must say whether it has improved. The compliance rate alone may remain stable while
+the state of knowledge changes. \emph{Distributions} of answers must be compared.
+
+\subsection{The Kullback-Leibler divergence}
+
+\begin{boxdef}
+\termecle{Kullback-Leibler divergence}\index{Kullback-Leibler divergence}: for two
+distributions $p$ (cycle $t+1$) and $q$ (cycle $t$) over the answers $\{\OUI,
+\NON, \NEK\}$~\cite{kullback1951,minka2026nek},
+\[
+    D_{\mathrm{KL}}(p \,\|\, q) =
+    \sum_{m} p(m) \log_2 \frac{p(m)}{q(m)}.
+\]
+\end{boxdef}
+
+\begin{tableaucours}{L{3.4cm}L{8.8cm}}{%
+    \tableauHeader{Property} &
+    \tableauHeader{Consequence for the auditor}
+}
+Positive or zero & $D_{\mathrm{KL}} \ge 0$, zero if and only if the two
+distributions are identical (Gibbs' inequality~\cite{cover2006elements}) \\
+Not symmetric & $D_{\mathrm{KL}}(p\|q) \ne D_{\mathrm{KL}}(q\|p)$ in general: the
+course always measures the new cycle against the old one \\
+Undefined if $q(m) = 0 < p(m)$ & An answer absent from the first cycle and present
+in the second makes the divergence infinite: one smooths
+(section~\ref{sec:c12-lissage}) \\
+In bits & With $\log_2$, it is expressed in bits, like entropy \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{12.2}{The properties of the divergence}
+
+\begin{boxscenario}{Operation LIZBIZ. Domain D six months later}
+\textbf{Facts.} In May~2026, domain~D gave 13~\OUI{}, 2~\NON{}, 5~\NEK{}. In
+November~2026, after the corrections, the same questions give 18~\OUI{}, 1~\NON{},
+1~\NEK{}.
+
+\medskip
+\textbf{Calculation.} $H$ falls from about 1.24 to 0.57~bit, which matches the
+value of about 0.6~bit reported by article A0. The divergence between the two
+cycles is
+\[
+    0.90\log_2\frac{0.90}{0.65} + 0.05\log_2\frac{0.05}{0.10} +
+    0.05\log_2\frac{0.05}{0.25} \approx 0.423 - 0.050 - 0.116
+    \approx 0.26~\text{bit}.
+\]
+
+\textbf{Analysis} (medium confidence). The domain has changed region: from opaque
+compliance to clear compliance. The divergence confirms it.
+\end{boxscenario}
+
+\begin{boiteRemarque}{And if compliance does not move?}
+Suppose a question whose compliance stays at 0.60 over two cycles, but whose
+\NEK{} fall from 0.30 to 0.05 in favour of the \NON{} (from 0.10 to 0.35). The
+compliance rate sees nothing; the divergence is about 0.50~bit. The organisation
+now knows what it did not: it is real progress, even if it reveals
+non-compliances.
+\end{boiteRemarque}
+
+\begin{boxoutils}{Calculating the divergence}
+\begin{lstlisting}[language=Python]
+from math import log2
+def dkl(new, old, smoothing=0):
+    a = [x + smoothing for x in new]
+    b = [x + smoothing for x in old]
+    p = [x / sum(a) for x in a]
+    q = [x / sum(b) for x in b]
+    return sum(pi * log2(pi / qi) for pi, qi in zip(p, q) if pi > 0)
+
+print(round(dkl([18, 1, 1], [13, 2, 5]), 3))     # 0.256
+print(round(dkl([18, 1, 1], [13, 2, 5], 1), 3))  # 0.175 (smoothed)
+\end{lstlisting}
+\end{boxoutils}
+
+% ============================================================================
+\section{Smoothing}
+\label{sec:c12-lissage}
+% ============================================================================
+
+\subsection{The zero problem}
+
+In the first cycle, a question received 8~\OUI{}, 0~\NON{}, 4~\NEK{}; in the
+second, 10~\OUI{}, 2~\NON{}, 0~\NEK{}. The \NON{} term is
+$p(\NON)\log_2(p(\NON)/0)$: the divergence is infinite. This does not mean that
+the change is infinite; it means that the small sample of the first cycle observed
+no \NON{} although it was possible.
+
+\subsection{Laplace smoothing}
+
+One fictitious unit is added to each answer of both cycles before calculating the
+proportions: $(8+1, 0+1, 4+1)$ and $(10+1, 2+1, 0+1)$. The divergence becomes
+finite (about 0.37~bit). Smoothing slightly reduces all divergences (D falls from
+0.256 to 0.175~bit), all the more as the numbers are small; that is the price of
+comparability.
+
+\begin{boxalert}
+\textbf{Typical violation.} Smoothing some comparisons and not others, then ranking
+domains by divergence.
+
+\smallskip
+\textbf{Rule:} the same smoothing is applied to all the comparisons of an
+engagement, and it is written in the audit plan (PARAMÈTRES tab of workbook O4).
+Otherwise, the divergences are not comparable.
+\end{boxalert}
+
+% ============================================================================
+\section{LiZbiZ's Second Cycle}
+\label{sec:c12-lizbiz}
+% ============================================================================
+
+\begin{boxlecture}{Five domains, two cycles}
+\begin{tableaucours}{L{2.8cm}cccccc}{%
+    \tableauHeader{Domain} &
+    \tableauHeader{May} & \tableauHeader{Nov.} &
+    \tableauHeader{$U$ May} & \tableauHeader{$U$ Nov.} &
+    \tableauHeader{$D_{\mathrm{KL}}$} & \tableauHeader{Smoothed}
+}
+A. Governance & 16/3/1 & 17/2/1 & 0.05 & 0.05 & 0.016 & 0.010 \\
+B. Backups & 8/3/1 & 9/2/1 & 0.08 & 0.08 & 0.030 & 0.018 \\
+C. Stock & 1/10/1 & 7/3/2 & 0.08 & 0.17 & 1.370 & 0.794 \\
+D. Access & 13/2/5 & 18/1/1 & 0.25 & 0.05 & 0.256 & 0.175 \\
+E. Operations & 8/6/6 & 8/4/8 & 0.30 & 0.40 & 0.049 & 0.036 \\
+\end{tableaucours}
+
+\medskip
+\textbf{Findings.}
+\begin{itemize}
+    \item \emph{C} changed most: from clear non-compliance ($\mu = 0.08$) to clear
+          compliance ($\mu \approx 0.58$, $U \approx 0.17$). The corrections to
+          stock had a measurable effect.
+    \item \emph{D} moves from opaque compliance to clear compliance.
+    \item \emph{E} changed little in divergence (0.05), but its uncertainty
+          \emph{increased}: $U$ rises from 0.30 to 0.40. A new provider has been
+          running operations in Garoua and Bafoussam since September~2026, and the
+          site managers no longer know what it does.
+    \item \emph{A} and \emph{B} are stable.
+\end{itemize}
+
+\medskip
+\textbf{Analysis} (medium confidence). The low divergence of E does not mean
+``nothing has changed'': it masks a \textbf{regression of knowledge}, which only
+$U$ shows. One no more reads $D_{\mathrm{KL}}$ alone than one reads $H$ alone.
+\end{boxlecture}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\fill[green!18] (3,0) rectangle (6,2);
+\fill[red!15] (0,0) rectangle (3,2);
+\fill[orange!25] (3,2) rectangle (6,5);
+\fill[orange!15] (0,2) rectangle (3,5);
+\draw[thick, color=CouleurPrimaire] (0,0) rectangle (6,5);
+\draw[dashed] (3,0) -- (3,5); \draw[dashed] (0,2) -- (6,2);
+\draw[-{Stealth}, very thick, CouleurAccent] (0.5,0.8) -- (3.5,1.7) node[above, font=\scriptsize\bfseries] {C};
+\draw[-{Stealth}, very thick, CouleurAccent] (3.9,2.5) -- (5.4,0.5) node[right, font=\scriptsize\bfseries] {D};
+\draw[-{Stealth}, very thick, red!70!black] (2.4,3.0) -- (2.4,4.0) node[above, font=\scriptsize\bfseries] {E};
+\node[font=\small] at (3,-0.5) {Compliance rate $\mu$ (0 to 1)};
+\node[font=\small, rotate=90] at (-0.5,2.5) {$U \times 10$};
+\end{tikzpicture}
+\end{center}
+\vspace{-0.4em}
+\legendefigure{12.1}{Trajectories of three domains between May and
+November~2026}
+\end{minipage}
+
+\begin{boxmetier}{IS auditor}
+\textbf{Preparing a second cycle}
+\begin{enumerate}
+    \item Take up the same decomposition and the same questions: otherwise, the
+          distributions are not comparable.
+    \item Question the same respondents as far as possible, and note those who
+          have changed.
+    \item Fix the smoothing before the fieldwork.
+    \item Read each domain by $\mu$, $U$, $H$ and $D_{\mathrm{KL}}$, and draw its
+          trajectory in the quadrant.
+    \item Report any rise in $U$: it is a loss of knowledge, often due to a change
+          of organisation or provider.
+\end{enumerate}
+\end{boxmetier}
+
+% ============================================================================
+\section{Maturity and Capability}
+\label{sec:c12-maturite}
+% ============================================================================
+
+Managements like to summarise a domain by a level from 1 to 5. The course proposes
+a conversion of the compliance rate into a maturity level, on the five-level scale
+of the CMMI model. It is a \textbf{declared teaching rule}, and not a standard.
+
+\begin{tableaucours}{L{2.8cm}cL{3.0cm}L{4.6cm}}{%
+    \tableauHeader{$\mu$} &
+    \tableauHeader{Level} &
+    \tableauHeader{Name} &
+    \tableauHeader{Descriptor}
+}
+0.90 and above & 5 & Optimising & Systematic continuous improvement \\
+0.75 to 0.90 & 4 & Quantitatively managed & Processes measured by indicators \\
+0.55 to 0.75 & 3 & Defined & Standardised and disseminated processes \\
+0.35 to 0.55 & 2 & Managed & Documented and repeatable practices \\
+Below 0.35 & 1 & Initial & Ad hoc practices, dependent on individuals \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{12.3}{Conversion of the compliance rate into a maturity level
+(course convention)}
+
+Two rules frame this conversion:
+\begin{itemize}
+    \item \textbf{No level for an opaque domain.} If $U \geq 0.20$, the level is
+          \emph{undetermined}: a level calculated on unknown answers would be
+          misleading. In May, at LiZbiZ, domains D and E have no level; A is at
+          level~4, B at level~3, C at level~1. In November, D reaches level~5, C
+          level~3, A level~4, B level~4 ($\mu = 0.75$); E remains undetermined.
+    \item \textbf{It is not COBIT capability.} Course GCI (MSN-2S3-MSI03) assesses
+          the \emph{capability} of a COBIT process by levels of activities, with
+          the F/L/P/N scale and the rule of ISO/IEC~33000. The maturity level of
+          this course measures the observed compliance of a domain. The two scales
+          answer different questions and do not convert into each other.
+\end{itemize}
+
+\begin{boxalert}
+\textbf{Typical violation.} Announcing to the board that ``access control has
+moved from level 3 to level 5'' without saying that in May the level was
+undetermined.
+
+\smallskip
+\textbf{Rule:} a progression of level is meaningful only if both levels are
+determined. In May, D was opaque: one says it has moved from ``undetermined'' to
+``5''.
+\end{boxalert}
+
+\begin{boxmetier}{Internal controller}
+\textbf{Maintaining follow-up between two audits.} Mrs~NKENG now distinguishes, in
+her table, ``declared'' and ``verified'' recommendations. She herself tests a
+sample of the declarations every quarter, and presents both rates to the audit
+committee.
+\end{boxmetier}
+
+\begin{boxmetier}{Compliance officer}
+\textbf{Following up recommendations with legal force.} Recommendations linked to
+Law No.~2024/017 (data protection) or to the COBAC regulation have a deadline that
+does not depend on management. The compliance officer isolates them in the table
+and raises the alarm as soon as a legal deadline is threatened.
+\end{boxmetier}
+
+\begin{boxinfo}
+\textbf{What the research says.} Article A1~\cite{minka2026nek} proposes the
+Kullback-Leibler divergence to compare two audit cycles, and the axiom of temporal
+individuation of A0~\cite{minka2026auditologie} states that the state of the system
+at one cycle depends on the interventions of the previous cycle. The statistical
+study of trajectories over many cycles remains open; this chapter confines itself
+to the comparison of two cycles, which rests on established
+results~\cite{kullback1951,cover2006elements}.
+\end{boxinfo}
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{Follow-up} distinguishes declared and verified recommendations; a
+          statement is worth \NEK{} until tested; a rejection is a risk accepted
+          in writing.
+    \item \textbf{The Kullback-Leibler divergence} compares two cycles; it is
+          positive, not symmetric, and infinite if an absent answer appears: one
+          smooths, always in the same way.
+    \item \textbf{The trajectory in the quadrant} says more than a figure: a low
+          divergence may hide a regression of knowledge, which only $U$ reveals.
+    \item \textbf{The maturity level} is a declared convention, undetermined for an
+          opaque domain, and distinct from COBIT capability.
+\end{itemize}
+\end{boxresume}
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: distinguish ``declared'' and ``verified'';
+calculate a divergence, with and without smoothing; explain why it can be
+infinite; draw a trajectory in the quadrant; assign a maturity level or declare it
+undetermined.
+\end{boxinfo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~12.1. Statuses \niveaubase}]
+Assign a status from Table~12.1 to each of the following recommendations: (a) the
+HR director writes that notification of departures is in place; (b) the auditor
+has tested the notification on the 12 departures of October, all handled within
+48~hours; (c) the board has decided in writing not to fund the Garoua backup site;
+(d) no document exists on the cycle count.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~12.2. The two rates \niveaubase}]
+Out of 25~recommendations, 20 are declared implemented; the auditor verifies 12,
+finds 4 partial and 4 without documents. Calculate both rates and write the
+sentence of the follow-up report.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~12.3. A divergence \niveaumoyen}]
+On the domain ``change management'', BANQUE SANAGA's internal audit obtains
+8~\OUI{}, 4~\NON{}, 8~\NEK{} in 2026, then 12~\OUI{}, 6~\NON{}, 2~\NEK{} in 2027.
+\begin{enumerate}[(a)]
+    \item Calculate $\mu$, $U$ and $H$ for both cycles, and place the domain in the
+          quadrant at each cycle.
+    \item Calculate the Kullback-Leibler divergence (set out the calculation).
+    \item Has the domain improved? Argue without limiting yourself to the
+          compliance rate.
+    \item What maturity level should be assigned in 2026 and in 2027?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~12.4. Not symmetric \niveaumoyen}]
+Calculate $D_{\mathrm{KL}}$ for domain~D in both directions (November relative to
+May, and May relative to November). Why does the course fix a direction?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~12.5. The zero \niveaumoyen}]
+Take up the example of section~\ref{sec:c12-lissage} (8/0/4 then 10/2/0). Calculate
+the smoothed divergence (adding one unit), setting out the calculation. What would
+it become with a smoothing of 0.5?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~12.6. The regression \niveaumoyen}]
+Explain to LiZbiZ's chief executive, in five lines, why domain~E ``has not moved''
+according to the divergence but has deteriorated according to the auditor. What
+recommendation do you make?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~12.7. Constancy without progress? \niveaumoyen}]
+Check by calculation the example of the remark ``And if compliance does not
+move?'' ($0.60/0.10/0.30$ then $0.60/0.35/0.05$).
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~12.8. Maturity \niveaubase}]
+Assign a maturity level, or declare it undetermined, for: (a) $\mu = 0.82$, $U =
+0.10$; (b) $\mu = 0.82$, $U = 0.25$; (c) $\mu = 0.30$, $U = 0.05$. Why does (b)
+have no level, although its compliance is the same as (a)?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~12.9. The follow-up audit \niveauexpert}]
+The recommendation ``quarterly review of privileged accounts'' is declared
+implemented. Write the working paper of the follow-up audit: objective, period,
+test, evidence, verification criterion, rating, and what changes in sheet D.4.2.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~12.10. The second cycle report \niveauexpert}]
+Write the one-page summary of LiZbiZ's second cycle report: change by domain
+(region, maturity level, divergence), verified implementation rate, reporting of
+the regression in domain~E, new priorities.
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item S.~Kullback and R.~Leibler, \textit{On Information and
+          Sufficiency}~\cite{kullback1951}: the article that defines the
+          divergence.
+    \item T.~Cover and J.~Thomas, \textit{Elements of Information
+          Theory}~\cite{cover2006elements}: the properties of the divergence,
+          proved.
+    \item IIA, Global Internal Audit Standards~\cite{iia2024gias}: follow-up of
+          recommendations.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} Part~\ref{part:methode} has given the method, from
+preparation to follow-up. Part~\ref{part:normatif} presents its framework: the
+professional standards that govern it, the frameworks that provide its criteria,
+Cameroonian and African law, and professional ethics. Chapter~\ref{chap:normes}
+opens that part.
+\end{boxinfo}

@@ -1,0 +1,104 @@
+1|Day 23 / 30 · 2-hour session
+2|Penetration testing and code audit
+3|Could an attacker get in?
+4|Part IV · Chapter 22
+5|**Five infrastructure sub-domains**: segmentation, hardening, protocols, vulnerabilities…
+6|**Segmentation is proved** by comparing authorised and observed flows…
+7|**Three Techniques**; The Legal Framework and Authorisation
+8|**Conducting a Penetration Test**; The OWASP Frameworks
+9|**Code Audit**; The Report and its Audit
+10|Chapter 22
+11|Penetration Testing and Code Audit
+12|Distinguish vulnerability scanning, penetration testing and code audit.
+13|Know the sections of Law No. 2010/012 that make written authorisation indispensable…
+14|Describe the phases of a penetration test and its modes (black, grey, white box).
+15|Use the OWASP Top 10 and OWASP ASVS as audit frameworks for a web application.
+16|Distinguish static analysis, dynamic analysis and manual code review.
+17|Scan, penetration test, code audit
+18|Section 22.1
+19|Technique
+20|What it establishes
+21|Vulnerability scan
+22|An automated tool comparing versions and configurations with a…
+23|A list of probable weaknesses
+24|False positives; does not prove exploitation
+25|Penetration test
+26|A tester exploits weaknesses, chains them…
+27|A demonstrated attack path
+28|Point in time; limited to scope and time
+29|Code audit
+30|Reading the source code, tool-assisted or manual
+31|Defects at source, including those a test does not see
+32|Requires the code and developer skills
+33|The Legal Framework and Authorisation
+34|Section 22.2
+35|A tester materially performs acts that the law punishes when done without right.
+36|The phases of a penetration test (according to NIST SP 800-115)
+37|Section 22.3
+38|Activities
+39|Record to keep
+40|Scope, rules of engagement, authorisation, contacts
+41|Signed authorisation note
+42|Discovery
+43|Inventory of targets, services, versions; vulnerability analysis
+44|Raw tool outputs, time-stamped, with fingerprints
+45|Attack
+46|Controlled exploitation, privilege escalation, pivoting to other systems…
+47|Minute-by-minute logbook, screenshots
+48|Report
+49|Findings, evidence, severity, recommendations
+50|Report, annexes, destruction of data obtained
+51|Conducting a Penetration Test
+52|Operation LIZBIZ. The tracking portal test
+53|**Framework.** Grey-box test of the shipment tracking portal (one test customer account), 8 to 12 June 2026, 8 p.m. to 6 a.m., on an isolated production copy; note signed by the general manager and by the host…
+54|**Findings** (tester's report, evidence in annex). **Critical**: SQL injection in the tracking number parameter; demonstrated extraction of ten dummy records from the customer table (CVSS 9.8)…
+55|**Analysis** (high confidence). The answer to the board is yes: an external attacker with a free customer account can reach customer data…
+56|The OWASP Top 10 (2021) and the LiZbiZ portal
+57|Section 22.4
+58|Category (2021)
+59|Example on the LiZbiZ portal
+60|Broken access control
+61|Viewing another customer's shipment
+62|Cryptographic failures
+63|Obsolete unsalted hashing
+64|Injection
+65|SQL injection on the tracking number
+66|Insecure design
+67|No threat model
+68|Security misconfiguration
+69|Detailed error messages
+70|Vulnerable and outdated components
+71|Obsolete JavaScript library
+72|Three code audit approaches
+73|Section 22.5
+74|Strengths and limits
+75|Static analysis (SAST)
+76|A tool reads the code without running it and flags dangerous patterns
+77|Exhaustive, fast; many false positives
+78|Dynamic analysis (DAST)
+79|A tool tests the running application from outside
+80|Finds what is exploitable; does not say where the defect is
+81|Manual review
+82|An experienced developer reads the sensitive parts (authentication, access, queries)
+83|Understands business logic; costly
+84|The Report and its Audit
+85|The LiZbiZ portal after the test
+86|AUDIX CONSEIL rates eight ASVS requirements (level 2) on the portal, from the report and a code review of the tracking functions.
+87|**Finding.** 3 YES (encrypted transport headers, separation of environments, no default account), 4 NO (parameterised queries, object-level access control, password storage, up-to-date components)…
+88|**Analysis** (high confidence). Clear non-compliance: the portal does not meet basic requirements. The priority is the critical flaw, fixed at source, then verified by a new test.
+89|**Scan, penetration test, code audit**: sort, demonstrate, explain at source.
+90|**Law No. 2010/012** (sec. 65, 69, 70, 86) makes written authorisation indispensable…
+91|**A test** follows four phases (planning, discovery, attack, report), in black, grey or white box.
+92|**The OWASP Top 10** raises awareness; **ASVS** provides verifiable requirements, at three levels.
+93|**Code audit** combines static and dynamic analysis and manual review; a fix is verified at source.
+94|The authorisation note
+95|AUDIX CONSEIL must run a vulnerability scan of LiZbiZ's four centres. The Garoua centre is hosted by a local contractor.
+96|Draft the authorisation note.
+97|Who must sign it for Garoua, and why?
+98|The IT director proposes adding a “load test” of the application. What do you answer, in view of section 70?
+99|Chapter 22, to reread with its exercises
+100|Prepare: chapter 23
+101|Day 24 · Auditing operations and continuity
+102|Decompose the audit of operations: running…
+103|Audit backups by a day-by-day reconciliation…
+104|Compute and interpret the gaps between RTO…

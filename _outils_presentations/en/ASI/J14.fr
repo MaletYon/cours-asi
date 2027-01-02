@@ -1,0 +1,126 @@
+1|Jour 14 / 30 · Séance de 2 heures
+2|Les normes professionnelles de l'audit
+3|Selon quelle norme travaille-t-on ?
+4|Partie III · Chapitre 13
+5|**Le suivi** distingue les recommandations déclarées et vérifiées…
+6|**La trajectoire dans le quadrant** dit plus qu'un chiffre : une divergence faible peut cacher une régression…
+7|**La Carte des Normes** ; L'Audit Interne : les Normes Mondiales…
+8|**L'Audit des SI : ITAF** ; L'Audit des Systèmes de Management
+9|**L'Audit Légal : ISA 315 et ISAE 3402** ; L'Audit Public : INTOSAI
+10|**La Méthode du Cours et les Normes** ; Déontologie et Indépendance
+11|Chapitre 13
+12|Les Normes Professionnelles de l'Audit
+13|Situer les cinq familles de normes qui encadrent l'audit des SI, et dire laquelle s'applique à une mission donnée.
+14|Présenter les Normes mondiales d'audit interne de l'IIA (2024) et leur filiation avec le CRIPP de 2017.
+15|Présenter ITAF (ISACA), puis l'ISO 19011 et les ISO/IEC 27007 et 27006 pour l'audit des systèmes de management.
+16|Situer les normes de l'audit légal (ISA 315 révisée, ISAE 3402) et celles de l'audit public (ISSAI, GUID 5100).
+17|Analyser une situation de conflit d'intérêts, et montrer que l'indépendance découle des axiomes 4 et 6 de l'auditologie.
+18|Les cinq familles de normes de l'audit des SI
+19|Section 13.1
+20|Émetteur
+21|Textes principaux
+22|Dans nos cas
+23|Normes mondiales (2024) ; CRIPP (2017)
+24|Mme EKAMBI, BANQUE SANAGA
+25|Audit des SI
+26|ITAF (2020) ; Code de déontologie
+27|Systèmes de management
+28|ISO 19011 ; ISO/IEC 27007 et 27006
+29|Audit interne d'un SMSI ; certification
+30|Audit légal
+31|Normes ISA ; norme ISAE 3402
+32|Commissaire aux comptes de la BANQUE SANAGA
+33|Chambre des comptes, audit de l'ANPP
+34|Norme professionnelle d'audit
+35|Définition · Section 13.1
+36|ensemble d'exigences, émis par une organisation professionnelle ou normative, qui encadre la conduite d'un audit, la compétence et l'éthique de l'auditeur, ainsi que la forme de ses conclusions…
+37|Les cinq domaines des Normes mondiales d'audit interne (2024…
+38|Section 13.2
+39|Dom.
+40|Intitulé
+41|Princ.
+42|Contenu (notre résumé)
+43|Raison d'être de l'audit interne
+44|Ce que l'audit interne apporte à l'organisation
+45|Éthique et professionnalisme
+46|Intégrité, objectivité, compétence, conscience professionnelle…
+47|Gouvernance de la fonction d'audit interne
+48|Mandat donné par le conseil, positionnement indépendant…
+49|Management de la fonction d'audit interne
+50|Stratégie, ressources, communication, qualité
+51|Réalisation des missions
+52|Planification, conduite, communication des conclusions et suivi des…
+53|Les trois séries de normes d'ITAF (4e édition, notre traduction)
+54|Section 13.3
+55|Série
+56|Normes (intitulés traduits)
+57|Dans ce cours
+58|1000, normes générales
+59|Charte d'audit ; indépendance organisationnelle ; objectivité ; attente raisonnable…
+60|Chapitre 7 ; fiche d'assertion et critère (Chapitre 9)
+61|1200, normes de réalisation
+62|Évaluation des risques ; programmation ; planification de la mission…
+63|Chapitres 8, 10 et 6
+64|1400, normes de rapport
+65|Rapport ; suivi
+66|Les trois parties de l'audit des systèmes de management
+67|Section 13.4
+68|Qui audite qui ?
+69|Première partie
+70|L'organisation s'audite elle-même (audit interne)
+71|L'audit interne du SMSI exigé par l'ISO/IEC 27001 (§ 9.2)
+72|Seconde partie
+73|Un client audite son fournisseur
+74|La BANQUE SANAGA audite DIGICORE AFRIQUE, en vertu de son contrat
+75|Tierce partie
+76|Un organisme indépendant, accrédité, audite pour certifier
+77|La certification ISO/IEC 27001 d'un centre de données
+78|Rapport ISAE 3402
+79|Définition · Section 13.5
+80|rapport d'assurance sur les contrôles d'une société de services, destiné à ses clients et à leurs auditeurs.
+81|Type 1
+82|la description du système et la conception des contrôles, à une date donnée.
+83|Type 2
+84|la même chose, plus l'efficacité des contrôles sur une période, avec les tests réalisés et leurs résultats.
+85|L'Audit Légal : ISA 315 et ISAE 3402
+86|Le rapport de DIGICORE AFRIQUE
+87|DIGICORE AFRIQUE remet à la BANQUE SANAGA un rapport de type 1, daté du 31 décembre 2025, sur douze contrôles de son service de maintenance du système central. Le commissaire aux comptes veut conclure sur l'exercice 2026.
+88|**Constatation.** Le rapport établit la conception des douze contrôles à une date ; il ne dit rien de leur fonctionnement en 2026.
+89|**Analyse** (confiance élevée). Pour l'efficacité en 2026, les douze contrôles sont NEK : le rapport n'est pas faux, il est muet…
+90|La méthode du cours et les exigences normatives
+91|Section 13.7
+92|Étape de la méthode
+93|Exigence normative
+94|Lettre de mission, critères
+95|Objectifs, périmètre et critères définis avant le terrain
+96|IIA (domaine V) ; ISSAI 4000 ; ISO 19011
+97|Décomposition, fiche d'assertion
+98|Identifier l'objet, les critères et les assertions
+99|ITAF (normes sur les assertions et les critères)
+100|Cotation OUI, NON, NEK
+101|Preuves suffisantes et appropriées ; limitation d'étendue signalée
+102|Documentation permettant à un tiers de refaire le raisonnement
+103|Communication des constats et des réponses de la direction
+104|Suivi
+105|Suivi des actions de la direction ou de l'acceptation du risque
+106|IIA (domaine V)
+107|Audit de conformité
+108|Définition · Section 13.7
+109|audit qui évalue si les activités, les transactions et les informations d'une entité publique sont conformes, dans tous leurs aspects significatifs, aux autorités qui la régissent (lois, règlements, décisions, politiques et conditions convenues)…
+110|**Cinq familles de normes** : audit interne (IIA), audit des SI (ISACA), systèmes de management (ISO), audit légal (IAASB)…
+111|**Les Normes mondiales de l'IIA (2024)** remplacent le CRIPP de 2017 : cinq domaines, quinze principes, cinquante-deux normes.
+112|**ITAF** encadre l'audit des SI en trois séries ; ses normes sur les assertions et les critères fondent la fiche d'assertion.
+113|**L'ISO/IEC 27007** guide l'audit d'un SMSI ; l'ISO/IEC 27006 encadre les organismes de certification…
+114|**Un rapport ISAE 3402** de type 1 ne dit rien de l'efficacité ; seul le type 2 couvre une période.
+115|Lire un rapport ISAE 3402
+116|DIGICORE AFRIQUE remet en juin 2026 un rapport de type 2 couvrant la période du 1er janvier au 31 mars 2026. Sur douze contrôles, l'auditeur du prestataire relève un écart sur le contrôle des changements d'urgence…
+117|Quelle partie de l'exercice 2026 le rapport couvre-t-il ?
+118|Comment le commissaire aux comptes couvre-t-il le reste de l'exercice ?
+119|Quelle cotation retenir pour le contrôle des changements d'urgence, et pour les trois contrôles complémentaires avant tout test à la banque…
+120|Le contrôle des changements d'urgence est au cœur de la panne de mars 2026. Quelle conséquence en tirez-vous pour la mission de Mme EKAMBI ?
+121|Chapitre 13, à relire avec ses exercices
+122|Préparer : chapitre 14
+123|Jour 15 · Les référentiels de contrôle
+124|Utiliser le COSO 2013 comme cadre d'évaluation d'un dispositif de…
+125|Utiliser COBIT 2019, et COBIT 4.1 encore cité dans de nombreux…
+126|Utiliser l'annexe A de l'ISO/IEC 27001 et l'ISO/IEC 27002 comme…

@@ -1,0 +1,94 @@
+1|Jour 17 / 30 · Séance de 2 heures
+2|Déontologie et profession de l'auditeur
+3|Que faire quand le client a raison de vouloir autre chose ?
+4|Partie III · Chapitre 16
+5|**Elle protège l'audit** : secret des auditeurs (art. 14), sanctions de la divulgation et de l'obstruction…
+6|**Les Codes de la Profession** ; L'Indépendance et ses Menaces
+7|**Résoudre un Dilemme** ; La Responsabilité de l'Auditeur
+8|**Certifications et Compétence** ; Le Marché de l'Audit
+9|Chapitre 16
+10|Déontologie et Profession de l'Auditeur
+11|Énoncer les principes déontologiques communs aux codes de l'IIA, de l'ISACA et de l'IESBA.
+12|Reconnaître les cinq menaces sur l'indépendance et choisir une sauvegarde adaptée.
+13|Distinguer les responsabilités civile, pénale et disciplinaire de l'auditeur.
+14|Situer les certifications professionnelles de l'audit des SI et leurs obligations de formation continue.
+15|Trois codes de déontologie
+16|Section 16.1
+17|Qui y est tenu
+18|Principes (reformulés)
+19|IIA, Normes mondiales, domaine II
+20|Auditeurs internes, membres et certifiés de l'IIA
+21|Intégrité, objectivité, compétence, diligence professionnelle, confidentialité
+22|ISACA, code de déontologie
+23|Certifiés et membres de l'ISACA (CISA, CISM, CRISC…)
+24|Soutenir les normes, agir avec diligence et intégrité, servir l'intérêt des parties…
+25|IESBA, code international
+26|Professionnels comptables, dont les commissaires aux comptes
+27|Intégrité, objectivité, compétence et diligence, confidentialité, comportement professionnel
+28|Menaces sur l'indépendance et sauvegardes
+29|Section 16.2
+30|Menace
+31|Sauvegarde
+32|Intérêt personnel
+33|Honoraires futurs promis par M. ETEME
+34|Refus explicite ; information de l'associé ; plafonnement de la part d'un client dans le…
+35|Autorévision
+36|AUDIX CONSEIL audite les profils qu'il a conçus
+37|Confier l'audit à une autre équipe ou un autre cabinet
+38|Représentation
+39|L'auditeur défend la position du client devant la COBAC
+40|Refuser le rôle de défenseur pendant une mission d'assurance
+41|Familiarité
+42|Même chef de mission depuis huit ans chez le même client
+43|Rotation des responsables de mission
+44|Intimidation
+45|Menace de rompre le contrat si le constat reste
+46|Escalade au comité d'audit ; trace écrite
+47|Indépendance de fait
+48|Définition · Section 16.2
+49|état d'esprit qui permet de formuler une conclusion sans être influencé.
+50|Indépendance apparente
+51|absence de circonstances qui conduiraient un tiers informé à douter de l'indépendance de fait.
+52|Résoudre un Dilemme
+53|Opération LIZBIZ. Retirer deux constats ?
+54|**Faits.** Appel du DG le 12 juin : demande de retrait de deux observations majeures, et promesse de missions futures. M. BEYALA consigne l'appel dans une note le jour même.
+55|**Principes et menaces.** Intégrité (ne pas taire un fait important) ; objectivité ; menaces d'intérêt personnel (missions promises) et d'intimidation implicite.
+56|**Parties.** Le DG ; le conseil d'administration, commanditaire ultime ; le commissaire aux comptes ; les investisseurs de la levée de fonds, qui se fieront aux comptes.
+57|Les trois responsabilités de l'auditeur (principes généraux…
+58|Section 16.4
+59|Responsabilité
+60|Fondement
+61|Civile
+62|Faute dans l'exécution du contrat ou envers un tiers, causant un préjudice
+63|Un investisseur perd de l'argent sur la foi d'un rapport qui a omis un constat connu
+64|Pénale
+65|Infraction (complicité, faux, violation du secret professionnel)
+66|Un auditeur divulgue les failles d'un client à un concurrent
+67|Disciplinaire
+68|Manquement au code d'un ordre ou d'une association professionnelle
+69|Retrait de la certification CISA pour violation du code de l'ISACA
+70|Les principales certifications de l'audit et de la sécurité des SI
+71|Section 16.5
+72|Organisme
+73|Audit, contrôle et assurance des SI
+74|Management de la sécurité de l'information
+75|Risques informatiques et contrôles
+76|Gouvernance des SI
+77|Protection des données dès la conception
+78|Le Marché de l'Audit
+79|Opération SANAGA. L'appel d'offres
+80|**Faits.** Pour son audit de sécurité annuel, la BANQUE SANAGA reçoit trois offres : 18, 32 et 35 millions FCFA. L'offre la moins chère prévoit 6 jours de terrain pour un système central, 40 agences et un prestataire.
+81|**Analyse** (confiance moyenne). Six jours ne permettent ni de tester les contrôles généraux du système central, ni d'examiner le prestataire : l'offre ne peut produire que des déclarations…
+82|**Trois codes** (IIA, ISACA, IESBA) convergent sur l'intégrité, l'objectivité, la compétence, la diligence et la confidentialité.
+83|**L'indépendance** est de fait et d'apparence ; cinq menaces (intérêt personnel, autorévision, représentation, familiarité…
+84|**La déontologie est une condition de la preuve** : un auditeur dépendant produit des conclusions contestables…
+85|**Un dilemme se résout par écrit**, en six étapes, avec consultation.
+86|**L'auditeur engage sa responsabilité** civile, pénale et disciplinaire ; son dossier est sa défense.
+87|Fait ou apparence
+88|Mme EKAMBI a travaillé à la DSI de la BANQUE SANAGA jusqu'en 2024. Elle affirme n'avoir eu aucun rôle dans la migration de 2026…
+89|Chapitre 16, à relire avec ses exercices
+90|Préparer : chapitre 17
+91|Jour 18 · Auditer la gouvernance et la fonction informatique
+92|Décomposer l'audit de la fonction informatique en sous-domaines…
+93|Distinguer, pour chaque document de gouvernance…
+94|Évaluer les organes de gouvernance des SI à partir de la trace de…

@@ -1,0 +1,124 @@
+1|Day 20 / 30 · 2-hour session
+2|Auditing IT projects
+3|When should one have looked?
+4|Part IV · Chapter 19
+5|**Two aims**: reliability and security, effectiveness and performance…
+6|**Decomposing a Project Audit**; Auditing the Go-Live
+7|**Spotting and Measuring Drift**; The Development Function and Contracts
+8|**Auditing an IT Contract**
+9|Chapter 19
+10|Auditing IT Projects
+11|Distinguish the audit of a project, of the development function and of an application in service.
+12|Audit the go-live decision: criteria, body, rollback.
+13|Identify the signals of a drifting project, and measure them by earned value.
+14|Situate the control points of the development function and of IT contracts.
+15|Decomposition of a project audit
+16|Section 19.1
+17|Controls (according to the CHAI guide)
+18|Stakes and needs
+19|Opportunity and value study; compared scenarios…
+20|Planning and steering
+21|Revised project plan; project risk analysis…
+22|Quality and method
+23|Method applied; quality assurance plan…
+24|Testing and acceptance
+25|Test plan; acceptance by the business owner; record…
+26|Go-live
+27|Written go-live criteria; decision by the competent body…
+28|Auditing the Go-Live
+29|Section 19.2
+30|PR.1 Stakes and needs
+31|PR.2 Planning and steering
+32|PR.3 Quality and method
+33|PR.4 Testing and acceptance
+34|PR.5 Go-live
+35|HORIZON project
+36|HORIZON project, ex post
+37|Mrs EKAMBI rates ex post the twenty controls of the HORIZON project, from the timeline of course GCI: acceptance at 63% of scenarios on 20 February; last steering committee meeting in November 2025…
+38|**Finding.** µ = 0.35; U = 0.10; H ≈ 1.34 bits. The four PR.5 controls are NO. The two NEK concern the independence of quality control and the data migration tests…
+39|**Analysis** (high confidence). Clear non-compliance, concentrated in steering and go-live. The project did not lack method: it lacked a body that decides…
+40|Signals of a drifting project
+41|Section 19.3
+42|Signal
+43|Evidence
+44|The steering committee no longer meets
+45|Calendar and minutes
+46|HORIZON: nothing after November 2025
+47|The date is set by an event external to the project
+48|E-mails, announcements
+49|HORIZON: commercial launch
+50|Acceptance testing is reduced to hold the date
+51|Test plan, record
+52|A written alert goes unanswered
+53|Internal notes
+54|HORIZON: IT department note
+55|Budget consumed exceeds progress
+56|Financial monitoring, progress
+57|ANPP: 71% of the budget for three projects
+58|Scope changes without re-estimation
+59|Change requests
+60|To be checked at ANPP
+61|Spotting and Measuring Drift
+62|Operation MEFOU. Three ANPP projects
+63|**Facts** (financial monitoring and progress reports approved by the business owner, amounts in billion FCFA).
+64|**Finding.** The three projects have consumed 9.94 billion, i.e. 71% of the 14 billion of the master plan, for an earned value of 5.51 billion…
+65|**Analysis** (medium confidence: progress rates are declared by the business owner and must be checked on deliverables)…
+66|Control points of an IT contract (according to the CHAI guide)
+67|Section 19.4
+68|Control point
+69|What the auditor checks
+70|Subject and responsibilities
+71|The roles of buyer and contractor are written and known to the teams
+72|Deliverables and milestones
+73|The contract requires measurable results, not a number of days of presence
+74|Acceptance
+75|Each deliverable is accepted by a signed record, with reservations
+76|Changes
+77|Every change of scope is the subject of a costed amendment
+78|Reversibility
+79|The contract provides for return of data, documentation and…
+80|Warranty and penalties
+81|Penalties are provided and, in case of delay, actually applied
+82|The stages of an IT contract and their evidence
+83|Section 19.5
+84|Stage
+85|Audit question
+86|Need
+87|Is the need defined before a solution is chosen?
+88|Preliminary study, dated statement of needs
+89|Specifications
+90|Are requirements measurable and vendor-neutral?
+91|Specifications, acceptance criteria
+92|Competition
+93|Was the prescribed procedure followed?
+94|Published notice, register of bids, opening record
+95|Award
+96|Were the announced criteria applied?
+97|Bid evaluation report, award decision
+98|Performance
+99|Do deliverables comply with the contract, and are they paid after acceptance?
+100|Acceptance records, invoices, payments
+101|Acceptance and reversibility
+102|Can the owner operate and evolve the system without the contractor?
+103|Documentation, source code or escrow, reversibility clause
+104|Auditing an IT Contract
+105|Operation MEFOU. The paperless project contract
+106|**Facts.** The ANPP paperless project (FCFA 2.60 billion, 45% progress) was awarded after a tender whose specifications require “native compatibility” with one vendor's product…
+107|**Analysis** (medium confidence). The criterion may have restricted competition; a single bid is a signal, not proof. Mr…
+108|**Project, development function, application**: three audit subjects; a project is a temporary organisation…
+109|**Five sub-domains**: stakes and needs, planning and steering, quality and method, testing and acceptance, go-live.
+110|**Go-live is a decision**: written criteria, competent body, deviations accepted in writing, tested rollback.
+111|**The auditor does not decide** the switchover: they say whether the decision is taken according to the rules.
+112|**Drift is spotted** (silent committees, reduced testing, unanswered alerts) **and measured** by earned value.
+113|Computing earned value
+114|A LiZbiZ project has a budget of FCFA 800 million. By 30 June, it has consumed 520 million; the business owner declares 50% progress, but only 40% of deliverables are accepted.
+115|Compute EV, CPI and EAC with the declared progress.
+116|Repeat with progress backed by accepted deliverables.
+117|Which figure do you present to the board, and in what form?
+118|What rating should be given to the control “the project's financial monitoring is reliable”?
+119|Chapter 19, to reread with its exercises
+120|Prepare: chapter 20
+121|Day 21 · Auditing an ISMS
+122|Distinguish three security audits: the statutory audit…
+123|Read ISO/IEC 27001 clause by clause and know what evidence…
+124|Audit a statement of applicability and the justification of…

@@ -1,0 +1,664 @@
+% ============================================================================
+% File     : en/partie2/P02_C08_preparer_planifier.tex
+% Title    : Preparing and Planning the Engagement
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% ============================================================================
+% Basis: ACSI C06. Sources: author's Audit_SI course, aligned with A0 and A1;
+% ISO 19011:2018; IIA 2024.
+% ============================================================================
+
+\chapter{Preparing and Planning the Engagement}
+\label{chap:planifier}
+\chaptermark{Preparing and planning}
+
+\epigraph{%
+    ``Time spent preparing\\
+    is recovered in the field, twofold.''%
+}{Saying among engagement leaders}
+
+\niveauChapitre{Fundamental}{%
+    Mastery of Chapters~\ref{chap:risque} (register, audit risk) and
+    \ref{chap:mission} (cycle, tools O0 to O9)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Distinguish preparatory work from planning.
+    \item Write the terms of reference of an engagement by answering four
+          questions: when, how, by whom, with what.
+    \item Draw up the list of requested documents, and rate a missing document
+          \NEK{} or \NON{} as the case may be.
+    \item Gain an understanding of an information system by layers, by documentary
+          strata and by levels of interviewees; conduct an understanding
+          interview.
+    \item Make a preliminary assessment of internal control with a questionnaire
+          and a walkthrough.
+    \item Choose audit areas by crossing risk and knowledge, and write a complete
+          audit plan.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: what must be known before auditing?}
+% ============================================================================
+
+AUDIX CONSEIL has eight weeks to audit LiZbiZ: four data centres, twelve
+branches, an integrated application, thousands of accounts and stock movements.
+Impossible to see everything. Mr~BEYALA therefore devotes the first two weeks to
+deciding \emph{what} to audit, \emph{where}, \emph{with whom} and \emph{how},
+before the slightest test.
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item Prepare, then plan (section~\ref{sec:c08-deux-phases}).
+    \item The terms of reference (section~\ref{sec:c08-tdr}).
+    \item The requested documents (section~\ref{sec:c08-documents}).
+    \item Understanding the entity (section~\ref{sec:c08-connaissance}).
+    \item Preliminary assessment and choice of areas
+          (section~\ref{sec:c08-risques}).
+    \item The audit plan (section~\ref{sec:c08-plan}).
+\end{enumerate}
+
+\separateur
+
+% ============================================================================
+\section{Prepare, then Plan}
+\label{sec:c08-deux-phases}
+% ============================================================================
+
+\begin{boxdef}
+\termecle{Preparatory work}\index{preparatory work} (phase~0): procedures leading
+to the engagement letter and the formation of the team: prior risk analysis,
+terms of reference, resources.
+
+\medskip
+\termecle{Planning}\index{planning} (phase~1): procedures that prepare the
+fieldwork from the engagement letter: understanding the entity, preliminary risk
+map, decomposition of the audit space, audit plan.
+\end{boxdef}
+
+The two are often confused because, from the contractual point of view, the
+engagement begins when the engagement letter is signed. From the point of view of
+the approach, preparation \emph{produces} the engagement letter; planning
+\emph{exploits} it. The actors also differ: preparation closely involves the
+sponsor, planning mainly mobilises the audit team.
+
+\subsection{Internal audit: from annual plan to engagement}
+
+For an internal audit function, an engagement arises from an annual risk-based
+plan approved by the audit committee~\cite{iia2024gias}. The plan covers the
+``audit universe'' (the list of all auditable objects: processes, applications,
+sites) over a three to five year cycle, with a frequency that depends on risk.
+For an external firm such as AUDIX CONSEIL, the engagement arises from a client's
+request; preparation begins with an acceptance analysis: competence,
+independence, feasibility within the time allowed.
+
+% ============================================================================
+\section{The Terms of Reference}
+\label{sec:c08-tdr}
+% ============================================================================
+
+\subsection{Four questions}
+
+The terms of reference (tool~O2) answer four questions, which determine the cost
+and feasibility of the engagement.
+
+\begin{tableaucours}{L{2.4cm}L{5.0cm}L{4.8cm}}{%
+    \tableauHeader{Question} &
+    \tableauHeader{Content} &
+    \tableauHeader{At LiZbiZ}
+}
+When? & Period audited, duration of the engagement & January to April~2026;
+eight weeks \\
+How? & Type of audit, objectives, scope, frameworks, sponsor's points of
+attention & Application audit (stock) and security audit (access control); COSO,
+ISO/IEC~27002 \\
+By whom? & Profiles required, internal or external auditors, no conflict of
+interest & One engagement leader, one network and security auditor, one data
+auditor (SQL) \\
+With what? & Material resources, access, budget & Read access to the database,
+data analysis tool, travel to Garoua and Bafoussam \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{8.1}{The four questions of the terms of reference}
+
+\subsection{Writing an audit objective}
+
+An audit objective can be verified: it states what the engagement must
+demonstrate, on which object, against which criterion. ``Audit the information
+system'' is not an objective; that was the error of the first engagement.
+
+\begin{tableaucours}{L{5.6cm}L{6.6cm}}{%
+    \tableauHeader{Badly written objective} &
+    \tableauHeader{Verifiable objective}
+}
+Audit security & Assess whether access to the integrated application is granted,
+reviewed and withdrawn in accordance with the security policy and ISO/IEC~27002
+(controls 5.15 to 5.18) \\
+Check stock & Assess whether stock movements from January to April~2026 are real,
+complete and correctly valued \\
+Control Garoua & Assess whether the Garoua branch's billing goes entirely through
+the integrated application \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{8.2}{Writing an audit objective}
+
+\subsection{The deliverables of preparation}
+
+At the end of phase~0, the engagement file contains the terms of reference, the
+fact sheet (O1), the signed engagement letter and, as the case may be, the
+contract, the confidentiality undertaking, each auditor's declaration of no
+conflict of interest and the authorisations to access the sites.
+
+% ============================================================================
+\section{The Requested Documents}
+\label{sec:c08-documents}
+% ============================================================================
+
+\subsection{Three strata of documents}
+
+The list of requested documents (tool~O3) is built according to the type of
+audit. Documents do not all have the same value: they are classified into three
+strata.
+
+\begin{tableaucours}{L{2.4cm}L{3.8cm}L{3.0cm}L{3.0cm}}{%
+    \tableauHeader{Stratum} &
+    \tableauHeader{Examples} &
+    \tableauHeader{What they reveal} &
+    \tableauHeader{If absent}
+}
+1. Strategic & IT master plan, security policy, continuity plan, previous audit
+reports & Management's commitment & Informal governance, recommendations not
+followed \\
+2. Organisational & IT department organisation chart, map of applications and
+interfaces, rights matrix & Who does what & Blurred responsibilities, combined
+functions \\
+3. Operational & Incident, backup and processing logs; inventories & What is
+actually done & Impossible to tell declared from real \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{8.3}{The documentary strata}
+
+Comparing the strata is in itself a source of findings: a security policy
+(stratum~1) requiring a quarterly access review, without any trace of review in
+the logs (stratum~3), reveals the gap between what is displayed and what is
+practised.
+
+\subsection{A missing document: \NEK{} or \NON{}?}
+
+Each document is requested with a priority (high or medium), a contact and a
+delivery date. When a document is not handed over, the auditor must characterise
+this absence carefully.
+
+\begin{tableaucours}{L{4.8cm}cL{5.6cm}}{%
+    \tableauHeader{Situation} &
+    \tableauHeader{Rating} &
+    \tableauHeader{Justification}
+}
+The document is not handed over despite a reminder, without knowing whether it
+exists & \NEK{} & Information is missing: one cannot conclude \\
+The auditee confirms in writing that the document does not exist, although the
+criterion requires it & \NON{} & The absence is established: the criterion is not
+met \\
+The document is handed over, but out of date or not approved & \NON{} & The
+criterion (current and approved document) is not met \\
+The document has no purpose within the scope (no activity concerned) & not
+applicable & It is removed from the denominator, with justification \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{8.4}{Rating a missing document}
+
+\begin{boxlecture}{Requested documents}
+Of 21 documents requested on 5~May, as of 22~May and after a reminder: 12 are
+handed over and compliant (\OUI{}), 3 are handed over but out of date (\NON{}),
+6 are not handed over (\NEK{}), including the continuity plan and the security
+policy.
+
+\medskip
+\textbf{Finding.} $\mu \approx 0.57$; $U \approx 0.29$;
+$H \approx 1.38$~bits.
+
+\medskip
+\textbf{Analysis} (medium confidence). Before any test, more than a quarter of
+the basic information is missing, and two of the missing documents belong to the
+strategic stratum. The audit plan must reserve time to obtain them, or to
+establish that they do not exist: every \NEK{} lifted before the fieldwork
+reduces the uncertainty of the whole engagement.
+
+\medskip
+\hfill\lecture{0.57}{0.29}{1.38}
+\end{boxlecture}
+
+\begin{boxalert}
+\textbf{Typical violation.} Starting tests without having obtained the rights
+matrix, then concluding on segregation of duties from interviews alone.
+
+\smallskip
+\textbf{Rule:} a high-priority document not handed over is chased in writing, and
+its absence is recorded in the document tracking (O9). One never concludes on a
+control whose main evidence is missing: it remains \NEK{}.
+\end{boxalert}
+
+% ============================================================================
+\section{Understanding the Information System}
+\label{sec:c08-connaissance}
+% ============================================================================
+
+\subsection{A bounded and hierarchical understanding}
+
+\begin{boxdef}
+\termecle{Understanding the entity}\index{understanding the entity}: all
+procedures by which the auditor acquires, before the fieldwork, a sufficient
+understanding of the organisation, its information system, its processes and its
+risks to define a relevant work programme. It produces the \emph{understanding
+file}, the first item of the audit file.
+\end{boxdef}
+
+It is \emph{bounded} by the scope of the engagement letter: only what concerns it
+is documented. It is \emph{hierarchical}: documents are read by strata. It
+produces an actionable deliverable: the preliminary risk map. In the vocabulary
+of auditology, it reduces the auditor's initial uncertainty to the level at which
+risk hypotheses can be formulated~\cite{minka2026auditologie}.
+
+\subsection{Reading the IS in layers}
+
+The auditor cannot judge an application without understanding what it rests on.
+He reads the information system in four layers, from bottom to top.
+
+\begin{tableaucours}{L{3.2cm}L{4.6cm}L{4.4cm}}{%
+    \tableauHeader{Layer} &
+    \tableauHeader{What is documented} &
+    \tableauHeader{At LiZbiZ}
+}
+1. Infrastructure & Hardware, networks, hosting, links & Four data centres
+(Douala, Yaoundé, Garoua, Bafoussam), links with the twelve branches \\
+2. Databases and middleware & Database management systems, interfaces, exchanges
+& A central database, replication to the regional centres, interface with the
+bank \\
+3. Applications & Modules, configurations, automated controls & Integrated
+application: purchasing, stock, sales, accounting; parallel spreadsheet in Garoua
+\\
+4. Data and access & Profiles, rights, logs, retention & About 150~accounts,
+rights matrix, unprotected administration logs \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{8.5}{LiZbiZ's IS read in four layers}
+
+\subsection{Interviewing by level}
+
+Documents describe what is formalised; interviews reveal what is practised.
+Understanding interviews do not yet collect evidence: they locate people,
+tensions and known problems.
+
+\begin{tableaucours}{L{3.0cm}L{4.6cm}L{4.6cm}}{%
+    \tableauHeader{Level} &
+    \tableauHeader{What is sought} &
+    \tableauHeader{Warning signal}
+}
+General management & Objectives assigned to the IS, risk tolerance, steering body
+& The executive is unaware of the previous audit report \\
+IT department and managers & Organisation, application portfolio, providers, known
+unresolved problems & ``All is well, we have no incidents'' \\
+Business lines and users & Lived reality, workarounds, unreported incidents & A
+spreadsheet that duplicates the application \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{8.6}{Understanding interviews}
+
+\subsection{Conducting an interview}
+
+\begin{boxprocedure}
+\textbf{Course of an understanding interview (45 to 60 minutes)}
+\begin{enumerate}
+    \item \textbf{Opening} (5~min): recall the purpose of the engagement,
+          confidentiality, and that the interview is not an assessment of the
+          person.
+    \item \textbf{Description} (20~min): have the process described as it is
+          practised, through open questions (``What happens when a supplier
+          delivers?'').
+    \item \textbf{Probing} (15~min): ask for exceptions, incidents, workarounds
+          (``What do you do when the application is unavailable?'').
+    \item \textbf{Documents} (5~min): note the documents cited and request them.
+    \item \textbf{Known problems} (5~min): ``If there were one thing to improve,
+          what would it be?''
+    \item \textbf{Minutes}: written within 24~hours, dated, and sent to the
+          person for correction of facts.
+\end{enumerate}
+\end{boxprocedure}
+
+\begin{boxalert}
+\textbf{Typical violation.} Asking closed questions that suggest the answer
+(``You do review access rights every quarter, don't you?'').
+
+\smallskip
+\textbf{Rule:} when gaining understanding, one has things described; one does not
+have them confirmed. An answer to a leading question is not even a statement.
+\end{boxalert}
+
+\begin{boxmetier}{IS auditor}
+\textbf{Gaining an understanding of LiZbiZ}
+\begin{enumerate}
+    \item Read first the stratum~1 documents, then~2, then~3, and note each gap
+          between strata.
+    \item Meet the chief executive, then the IT manager, then two branch managers
+          and a storekeeper.
+    \item Ask each for the ``known unresolved problems'': these are often the
+          most serious risks.
+    \item Map the layers of the IS, from data centre to user account.
+    \item Record each interview in dated minutes.
+\end{enumerate}
+\end{boxmetier}
+
+% ============================================================================
+\section{Preliminary Assessment and Choice of Areas}
+\label{sec:c08-risques}
+% ============================================================================
+
+\subsection{The preliminary assessment of internal control}
+
+Before testing, the auditor forms a first opinion on internal control, from
+documents and interviews: do the controls exist, are they designed to address the
+risks (Chapter~\ref{chap:controle-interne})? This assessment concludes nothing; it
+guides. A control judged well designed will be tested for effectiveness; an absent
+or badly designed control does not need testing: it is already a finding, and the
+auditor will direct his tests straight at the data.
+
+Two tools structure it:
+\begin{itemize}
+    \item the \termecle{internal control questionnaire}\index{internal control
+          questionnaire}, which lists the controls expected for each process and
+          asks whether they exist; its answers are statements, to be verified;
+    \item the \textbf{walkthrough} (Chapter~\ref{chap:controle-interne}), which
+          follows a real transaction and verifies that the declared controls do
+          exist.
+\end{itemize}
+
+\begin{boxscenario}{Operation LIZBIZ. A goods receipt walkthrough}
+\textbf{Facts.} The auditor follows order CA-2026-0412 (200~laptops, Douala):
+purchase order approved by the finance director on 6~February; receipt entered by
+Mr~FOUDA on 19~February; invoice matched by Mrs~OWONA on 24~February; payment
+approved by Mrs~MBALLA on 2~March.
+
+\medskip
+\textbf{Finding.} The automatic three-way match of order, receipt and invoice
+exists and worked on this transaction. On the other hand, on the same day
+Mr~FOUDA entered a negative adjustment of 12~units on the same item, without
+supporting document.
+
+\medskip
+\textbf{Analysis.} The matching control is well designed and will be tested for
+effectiveness; the control over adjustments, absent, is already a finding
+(Chapter~\ref{chap:fraude}).
+\end{boxscenario}
+
+\subsection{Risk and knowledge}
+
+The auditor starts from the organisation's risk map, if it exists
+(Chapter~\ref{chap:risque}). Otherwise, he draws one up from the understanding of
+the entity. He adds to it what auditology invites us to measure: what is known
+about each risk. Priority is given to what is \emph{riskiest} and \emph{least well
+known}.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\fill[orange!25] (0,2) rectangle (3,4);
+\fill[red!30] (3,2) rectangle (6,4);
+\fill[green!20] (0,0) rectangle (3,2);
+\fill[orange!15] (3,0) rectangle (6,2);
+\draw[thick] (0,0) rectangle (6,4);
+\draw (3,0) -- (3,4); \draw (0,2) -- (6,2);
+\node[font=\scriptsize, align=center] at (1.5,3) {High risk, known\\ test first};
+\node[font=\scriptsize\bfseries, align=center] at (4.5,3) {High risk, little known\\ priority area};
+\node[font=\scriptsize, align=center] at (1.5,1) {Low risk, known\\ light review};
+\node[font=\scriptsize, align=center] at (4.5,1) {Low risk, little known\\ reduce uncertainty};
+\node[font=\small] at (3,-0.45) {Uncertainty about the risk (low to high)};
+\node[font=\small, rotate=90] at (-0.45,2) {Residual risk};
+\node[font=\scriptsize\bfseries, color=CouleurPrimaire] at (5.2,3.55) {D};
+\node[font=\scriptsize\bfseries, color=CouleurPrimaire] at (2.2,3.55) {Stock};
+\node[font=\scriptsize\bfseries, color=CouleurPrimaire] at (4.0,3.55) {Garoua};
+\node[font=\scriptsize\bfseries, color=CouleurPrimaire] at (5.0,1.5) {Continuity};
+\end{tikzpicture}
+\end{center}
+\vspace{-0.4em}
+\legendefigure{8.1}{Choosing audit areas: risk and knowledge}
+\end{minipage}
+
+\begin{boxscenario}{Operation LIZBIZ. Choosing the audit areas}
+\textbf{Findings.} Mrs~NKENG's register ranks three risks as intolerable (stock
+adjustment, fictitious suppliers, accounts of departed agents). The list of
+documents leaves unknown the continuity plan and the security policy. Interviews
+report a stock tracking spreadsheet kept in Garoua alongside the application.
+
+\medskip
+\textbf{Analysis} (medium confidence). The audit plan retains three areas: stock
+management (high risk, medium knowledge), access control, domain~D (high risk,
+weak knowledge), and the Garoua branch (bypassing of the application). Continuity
+is postponed to a later engagement, for lack of time, and the report will say so.
+\end{boxscenario}
+
+\begin{boxinfo}
+\textbf{Postponing is not ignoring.} Continuity is placed in the ``low risk,
+little known'' region on the sole basis of the rating of R4
+(Chapter~\ref{chap:risque}). As the continuity plan was not handed over, this
+position is itself uncertain. The audit plan writes it down: ``area not audited,
+continuity plan not handed over (\NEK{}), to be audited first in the next
+engagement''.
+\end{boxinfo}
+
+% ============================================================================
+\section{Writing the Audit Plan}
+\label{sec:c08-plan}
+% ============================================================================
+
+\subsection{Sizing the tests}
+
+The extent of testing depends on the frequency of the control tested and on the
+risk. The orders of magnitude of Table~3.9 (Chapter~\ref{chap:controle-interne})
+apply; the top of the range is retained when risk is high or the control critical,
+the bottom when it is low. When detection risk must be very low, as for LiZbiZ's
+stock (DR~$\approx$~0.07, Chapter~\ref{chap:risque}), the sample is supplemented
+by tests on the whole data. Chapter~\ref{chap:preuve} deals with statistical
+sampling.
+
+\subsection{The content of the plan}
+
+The audit plan (tool~O6), or orientation report, closes planning. It is the
+roadmap of the fieldwork.
+
+\begin{boxprocedure}
+\textbf{The content of the audit plan.} So that it can be approved, then serve as
+a reference when the engagement is reviewed, the audit plan states:
+\begin{itemize}
+    \item the context, objectives and scope, recalled from the engagement letter;
+    \item the frameworks and criteria retained;
+    \item the preliminary assessment of internal control and the preliminary risk
+          map;
+    \item the audit areas retained and those excluded, with the reason;
+    \item the work programme by area: decomposed domains, tests, sample sizes,
+          expected evidence;
+    \item the timetable, the team and the allocation of tasks;
+    \item the date and signature of its approval by the sponsor.
+\end{itemize}
+\end{boxprocedure}
+
+\subsection{LiZbiZ's work programme}
+
+\begin{tableaucours}{L{2.4cm}L{4.4cm}L{2.8cm}L{2.6cm}}{%
+    \tableauHeader{Area} &
+    \tableauHeader{Main tests} &
+    \tableauHeader{Extent} &
+    \tableauHeader{Auditor}
+}
+Stock & Adjustments by storekeeper and by day; matching of receipts and orders;
+joint count of 50~items & Full population (queries); count on 4~sites & Data
+auditor \\
+Domain~D & Account life cycle, access review, privileged accounts, logging &
+31~leavers (population); 25~privileged accounts & Security auditor \\
+Garoua & Reconciliation of spreadsheet and application; interview with the branch
+manager & Whole of 2025 & Engagement leader \\
+Payments (added) & Payments below the threshold, shared bank accounts & Full
+population & Data auditor \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{8.7}{Work programme of the LiZbiZ engagement (extract)}
+
+\begin{boiteRemarque}{Can the audit plan change during the engagement?}
+Yes, and it must when the fieldwork reveals an unforeseen risk: the month-end
+adjustments in Douala and the payments to TRANSLOG SERVICES
+(Chapter~\ref{chap:fraude}) were not in AUDIX CONSEIL's initial plan. But every
+change is written, reasoned and approved by the sponsor; otherwise, the scope
+actually audited no longer matches the one the report announces.
+\end{boiteRemarque}
+
+\begin{boxmetier}{Internal controller}
+\textbf{Preparing the auditors' arrival.} Mrs~NKENG centralises the requests of
+list O3, sets each department a delivery date and keeps the tracking table. She
+tells the engagement leader, from the first week, which documents do not exist: a
+\NON{} established early is better than a \NEK{} discovered at the end of
+fieldwork.
+\end{boxmetier}
+
+\begin{boxmetier}{Risk manager}
+\textbf{Making the register available to the audit.} The risk register, with its
+justifications, is one of the first items handed over. The auditor does not redo
+the map; he uses it, and tests it.
+\end{boxmetier}
+
+\begin{boxinfo}
+\textbf{What the research says.} Article A0~\cite{minka2026auditologie} describes
+the engagement as a sequence of decisions under uncertainty. Planning is the
+first: it chooses where to spend the evidence effort. The criterion ``riskiest and
+least known'' amounts to placing the effort where it most reduces the uncertainty
+that matters, that is, uncertainty about high risks.
+\end{boxinfo}
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{Preparation produces the engagement letter; planning exploits
+          it.}
+    \item \textbf{The terms of reference} answer four questions: when, how, by
+          whom, with what; an audit objective can be verified.
+    \item \textbf{Documents are read by strata}: strategic, organisational,
+          operational; comparing them reveals the gap between what is displayed
+          and what is practised.
+    \item \textbf{A missing document} is rated \NEK{} if one does not know whether
+          it exists, \NON{} if its absence is established although the criterion
+          requires it.
+    \item \textbf{Understanding the entity} reads the IS in four layers,
+          interviews by level, and has things described rather than confirmed.
+    \item \textbf{Preliminary assessment} (questionnaire, walkthrough) guides; an
+          absent control is already a finding.
+    \item \textbf{The audit plan} retains the riskiest and least known areas,
+          says what is excluded, sizes the tests and gets approved; it changes in
+          writing.
+\end{itemize}
+\end{boxresume}
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: write a verifiable audit objective; classify
+a document by stratum; rate a missing document; describe an IS in four layers;
+conduct an interview in six stages; place an area in the risk and knowledge grid.
+\end{boxinfo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~8.1. Classifying documents \niveaubase}]
+Classify into one of the three strata the following documents, and state what
+their absence would reveal: the IT master plan, the rights matrix, the backup log,
+the report of the last audit engagement, the licence inventory, the IS acceptable
+use charter.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~8.2. Rating absences \niveaubase}]
+For each of the following situations, state the rating of the control ``an
+approved continuity plan exists for the Garoua centre'', and justify.
+\begin{enumerate}[(a)]
+    \item The plan is handed over; it dates from 2019 and has never been
+          approved.
+    \item The IT manager says it exists, but does not hand it over despite two
+          reminders.
+    \item The chief executive writes that no plan has ever been drafted.
+    \item The plan is handed over, approved in 2025, and covers Garoua.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~8.3. Writing objectives \niveaumoyen}]
+Rewrite as verifiable objectives: (a) ``Audit ANPP's payroll''; (b) ``See whether
+the bank is secure''; (c) ``Check the provider DIGICORE''.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~8.4. The document case \niveaumoyen}]
+Two of the six documents not handed over by LiZbiZ are finally delivered on
+29~May, compliant; a third is declared non-existent in writing. Recalculate
+$\mu$, $U$ and $H$ (set out the calculation) and comment.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~8.5. A leading question \niveaumoyen}]
+Rewrite as open understanding questions: (a) ``Are backups made every day?''; (b)
+``Do you have a continuity plan?''; (c) ``Are leavers' rights properly
+withdrawn?''
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~8.6. The layers of BANQUE SANAGA \niveaumoyen}]
+Describe BANQUE SANAGA's IS in four layers, from what you know of the case (core
+system, branches, provider DIGICORE). For each layer, state a document to request.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~8.7. A walkthrough \niveaumoyen}]
+Describe the walkthrough of a supplier payment at LiZbiZ: the steps, the documents
+examined at each step, the controls expected. What do you deduce if, at the
+payment step, the approver is the person who created the supplier?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~8.8. Placing the areas \niveaumoyen}]
+Place in the grid of Figure~8.1 the following areas of BANQUE SANAGA, and justify:
+change management of the core system, e-mail, the DIGICORE contract, internal
+payroll.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~8.9. ANPP's audit plan \niveauexpert}]
+The Audit Bench is preparing the audit of ANPP's information systems
+(Chapter~\ref{chap:audit-auditologie}).
+\begin{enumerate}[(a)]
+    \item Write the terms of reference by answering the four questions.
+    \item Draw up the list of the ten documents to request first, classified by
+          stratum.
+    \item Propose three audit areas and justify them by risk and by the state of
+          knowledge.
+    \item Size the sample for testing the monthly review of access rights to the
+          payment system.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~8.10. Changing the plan \niveauexpert}]
+On 3~June, the data auditor discovers the payments to TRANSLOG SERVICES. Write the
+note amending the audit plan addressed to the sponsor: reason, area added, tests,
+effect on timetable and budget, what is removed to compensate.
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item ISO~19011:2018~\cite{iso19011_2018}: preparing audit activities and
+          document review.
+    \item The CHAI guide~\cite{chai2014guide}: document lists by type of audit.
+    \item IIA, Global Standards~\cite{iia2024gias}: risk-based planning.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} The audit plan has designated the areas to audit. They must
+now be broken down into elements that the auditor can actually verify.
+Chapter~\ref{chap:decomposition} presents the canonical template for decomposing
+the audit space and the assertion sheet.
+\end{boxinfo}

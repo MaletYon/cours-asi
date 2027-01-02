@@ -1,0 +1,715 @@
+% ============================================================================
+% File     : en/partie1/P01_C04_risque_notions_mesure.tex
+% Title    : Risk: Concepts and Measurement
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% ============================================================================
+% Basis: ACSI C03 (LiZbiZ register R1 to R8 and appetite identical).
+% Sources: ISO 31000:2018; IAASB ISA 315 (Revised); INTOSAI GUID 5100;
+% Cox (2008); Hubbard and Seiersen (2016); articles A0 and A1.
+% ============================================================================
+
+\chapter{Risk: Concepts and Measurement}
+\label{chap:risque}
+\chaptermark{Risk}
+
+\epigraph{%
+    ``One cannot master a risk that has not been named,\\
+    nor a risk that cannot be compared with the others.''%
+}{A risk manager's principle}
+
+\niveauChapitre{Fundamental}{%
+    Mastery of Chapter~\ref{chap:controle-interne} (internal control, risk and
+    control matrix)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Define risk, threat, vulnerability, inherent risk, residual risk,
+          appetite and tolerance.
+    \item Distinguish risk, which concerns the organisation's objectives, from
+          epistemic uncertainty, which concerns what the auditor knows.
+    \item Rate a risk for likelihood and impact on a common scale, and know the
+          limits of a risk matrix.
+    \item Measure a risk in monetary value (single loss, annual frequency,
+          annualised loss expectancy) and compare the cost of a control with the
+          risk it reduces.
+    \item Apply the audit risk model to size the work, and invert it to derive
+          the acceptable detection risk.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: which is the most serious?}
+% ============================================================================
+
+In one month LiZbiZ's management committee received three alerts: a stock gap of
+CFA~francs 186~million, accounts of departed agents still active, and a
+twelve-hour power cut at the Garoua data centre. Each manager claims priority
+for his own file. Mr~ETEME asks Mrs~NKENG, the internal controller: ``Which is
+the most serious?''
+
+She cannot answer: LiZbiZ has neither a list of its risks nor a scale to compare
+them. This chapter gives the concepts and measures;
+Chapter~\ref{chap:gestion-risques} will give the analysis methods and the
+management process.
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item The concepts: risk, components, inherent and residual, appetite
+          (section~\ref{sec:c04-definir}).
+    \item Risk and the auditor's uncertainty (section~\ref{sec:c04-incertitude}).
+    \item Qualitative measurement and LiZbiZ's register
+          (section~\ref{sec:c04-qualitatif}).
+    \item The limits of risk matrices (section~\ref{sec:c04-limites}).
+    \item Quantitative measurement (section~\ref{sec:c04-quantitatif}).
+    \item The risks of auditing (section~\ref{sec:c04-audit}).
+\end{enumerate}
+
+\separateur
+
+% ============================================================================
+\section{Defining Risk}
+\label{sec:c04-definir}
+% ============================================================================
+
+\subsection{Effect of uncertainty on objectives}
+
+\begin{boxdef}
+\termecle{Risk}\index{risk}: effect of uncertainty on objectives. The effect is
+a deviation, positive or negative, from what is expected. A risk is described by
+its sources, the possible events, their consequences and their
+likelihood~\cite{iso31000_2018}.
+\end{boxdef}
+{\small\itshape Definition reworded after ISO~31000:2018.}
+
+\medskip
+
+This definition has two practical consequences. First, a risk is always attached
+to an \emph{objective}: ``the Garoua centre breaks down'' is a risk only with
+regard to an objective, for example ``track northern shipments continuously''.
+Second, a risk can also be an opportunity; in auditing, the interest lies mainly
+in unfavourable deviations.
+
+\subsection{Writing a risk}
+
+A badly written risk can be neither rated nor treated. ``IT risk'' is not a
+risk; ``security'' is not either. The course adopts a three-part wording.
+
+\begin{boxprocedure}
+\textbf{Wording a risk: cause, event, consequence}
+
+\textit{Because of} [cause, vulnerability], \textit{it is possible that}
+[event], \textit{which would lead to} [consequence for an objective].
+
+\medskip
+\textbf{Example (LiZbiZ's R3).} Because there is no procedure for withdrawing
+accounts when an employee leaves, it is possible that a former agent uses his
+still active account, which would lead to fraudulent transactions that cannot be
+attributed and a financial loss.
+\end{boxprocedure}
+
+\subsection{The components of an IT risk}
+
+\begin{boxdef}
+\termecle{Threat}\index{threat}: potential cause of an incident (a malicious
+employee, a power failure, ransomware).
+
+\medskip
+\termecle{Vulnerability}\index{vulnerability}: weakness that a threat can exploit
+(an account not disabled, no generator).
+
+\medskip
+\termecle{Likelihood}\index{likelihood} or probability: chance that the event
+occurs over a given period.
+
+\medskip
+\termecle{Impact}\index{impact}: scale of the consequences for objectives, in
+money, downtime, sanctions or reputation.
+\end{boxdef}
+
+A threat without a vulnerability produces nothing: ransomware against a system
+whose backups are offline and tested causes an interruption, not a loss of data.
+Nor does a vulnerability without a threat: the active account of a former
+employee who has left the country presents little risk of use by himself, but
+much of use by someone else.
+
+\subsection{Inherent, residual, appetite, tolerance}
+
+\begin{boxdef}
+\termecle{Inherent risk}\index{inherent risk}: level of risk before controls are
+taken into account.
+
+\medskip
+\termecle{Residual risk}\index{residual risk}: level of risk that remains given
+the controls actually in place and effective.
+
+\medskip
+\termecle{Risk appetite}\index{risk appetite}: level of risk that the
+organisation accepts to take to achieve its objectives. It is set by the
+governing body, not by operational staff.
+
+\medskip
+\termecle{Tolerance}\index{risk tolerance}: acceptable deviation around a precise
+objective (for example, availability of the billing system of at least 99.5~\%
+per month). Tolerance translates appetite into measurable thresholds.
+\end{boxdef}
+
+\begin{boxalert}
+\textbf{Typical violation.} Calculating residual risk by taking into account a
+control described in the procedure but never tested.
+
+\smallskip
+\textbf{Rule:} risk is reduced only by controls whose effectiveness is
+established. A control not assessed reduces nothing; its rating is \NEK{} until
+it has been tested (Chapter~\ref{chap:controle-interne}).
+\end{boxalert}
+
+% ============================================================================
+\section{Risk and the Auditor's Uncertainty}
+\label{sec:c04-incertitude}
+% ============================================================================
+
+The word ``uncertainty'' appears in the definition of risk as in that of
+auditology (Chapter~\ref{chap:audit-auditologie}). It does not designate the
+same thing.
+
+\begin{tableaucours}{L{3.2cm}L{4.6cm}L{4.4cm}}{%
+    \tableauHeader{} &
+    \tableauHeader{Risk} &
+    \tableauHeader{Epistemic uncertainty}
+}
+Concerns & Future events that affect the organisation's objectives & What the
+auditor (or the organisation) knows about the current state of the system \\
+Nature & Partly random: even perfectly informed, one does not know whether the
+outage will happen & Reducible: more evidence reduces ignorance \\
+Measured by & Probability and impact & Uncertainty rate $U$ and entropy $H$ of
+the answers \\
+LiZbiZ example & The Garoua centre may break down & Nobody knows whether the
+generator has been tested \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{4.1}{Risk and epistemic uncertainty}
+
+The distinction between random and epistemic components of uncertainty is one of
+the themes of the auditology research programme~\cite{minka2026auditologie}. It
+has a direct consequence: a risk rating is reliable only if one knows what the
+information feeding it is worth. The auditor therefore also rates \emph{his
+knowledge} of the risks.
+
+\begin{boxlecture}{LiZbiZ risk management}
+AUDIX CONSEIL asks management and site managers ten questions on the risk
+management arrangement (existence of a list, a scale, an owner, follow-up…):
+2~\OUI{}, 3~\NON{}, 5~\NEK{}.
+
+\medskip
+\textbf{Finding.} $\mu = 0.20$; $U = 0.50$; $H \approx 1.49$~bits.
+
+\medskip
+\textbf{Analysis} (high confidence). Half of the answers state that people do not
+know: the organisation largely does not know how its risks are managed. Before
+rating anything, it must be established who is responsible for which risk. This
+is an unknown non-conformity.
+
+\medskip
+\hfill\lecture{0.20}{0.50}{1.49}
+\end{boxlecture}
+
+% ============================================================================
+\section{Qualitative Measurement}
+\label{sec:c04-qualitatif}
+% ============================================================================
+
+\subsection{A common scale}
+
+To compare risks of different natures, they are rated on a single scale. The
+course uses a four-level convention, common in practice; each organisation sets
+its own.
+
+\begin{tableaucours}{cL{3.6cm}L{8.0cm}}{%
+    \tableauHeader{Level} &
+    \tableauHeader{Likelihood (over one year)} &
+    \tableauHeader{Impact}
+}
+1 & Rare & Minor: loss below CFA~francs 5~million, interruption of less than
+4~hours \\
+2 & Possible & Moderate: 5 to 50~million, interruption of less than 24~hours \\
+3 & Probable & Major: 50 to 500~million, interruption of 1 to 3~days, statutory
+auditor's qualification \\
+4 & Almost certain & Critical: more than 500~million, interruption of more than
+3~days, sanction by a regulator \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{4.2}{Rating scales (course convention)}
+
+The \termecle{score}\index{risk score} of a risk is the product
+$\text{likelihood} \times \text{impact}$, from 1 to 16. Residual risk is
+calculated in the same way, lowering likelihood (or impact) by the effect of
+effective controls only.
+
+\begin{boxinfo}
+\textbf{Anchoring the likelihood levels.} ``Probable'' means nothing until it is
+quantified. The course proposes: rare, less than once in ten years (less than
+10~\% per year); possible, once in three to ten years (10 to 30~\%); probable,
+once in one to three years (30 to 70~\%); almost certain, at least once a year
+(more than 70~\%). Without these anchors, two people give the same risk two
+different ratings.
+\end{boxinfo}
+
+\subsection{LiZbiZ's register}
+
+\begin{boxscenario}{Operation LIZBIZ. Eight rated risks}
+Mrs~NKENG brings the managers together and draws up the following register. The
+``Mitigation'' column states by how many levels the \emph{tested} controls lower
+likelihood.
+
+\medskip
+\begin{tableaucours}{cL{4.6cm}ccccc}{%
+    \tableauHeader{Ref.} &
+    \tableauHeader{Risk} &
+    \tableauHeader{L} & \tableauHeader{I} & \tableauHeader{Inh.} &
+    \tableauHeader{Mitig.} & \tableauHeader{Res.}
+}
+R1 & Fraudulent stock adjustment (receipt and adjustment combined) & 4 & 3 & 12
+& 0 & 12 \\
+R2 & Payment of fictitious suppliers & 3 & 3 & 9 & 0 & 9 \\
+R3 & Use of a departed agent's account & 3 & 3 & 9 & 0 & 9 \\
+R4 & Prolonged outage of the Garoua centre & 2 & 4 & 8 & 1 & 4 \\
+R5 & Data loss for lack of a restorable backup & 2 & 4 & 8 & 0 & 8 \\
+R6 & Leak of clients' personal data & 2 & 3 & 6 & 1 & 3 \\
+R7 & Billing errors & 3 & 2 & 6 & 1 & 4 \\
+R8 & Encryption of servers by ransomware & 2 & 4 & 8 & 0 & 8 \\
+\end{tableaucours}
+
+\medskip
+\textbf{Appetite set by the board.} A residual score of 9 or more is intolerable
+and must be treated without delay; from 5 to 8, it is treated within the year;
+from 1 to 4, it is accepted under monitoring.
+
+\medskip
+\textbf{Finding.} Three risks are intolerable (R1, R2, R3), two are to be treated
+within the year (R5, R8), three are accepted (R4, R6, R7).
+
+\medskip
+\textbf{Analysis} (medium confidence). The three intolerable risks all fall under
+internal control (segregation of duties, account management), not technology:
+they confirm the diagnosis of Chapter~\ref{chap:controle-interne}. The Garoua
+outage, which worried the committee most, is in fact the best mitigated risk.
+\end{boxscenario}
+
+\subsection{Rating with several assessors}
+
+A rating is a judgement. To reduce the arbitrary part, AUDIX CONSEIL has each
+risk rated separately by three people, then compares. When the three likelihood
+ratings differ by more than one level, the rating is not retained: the missing
+information is sought.
+
+\begin{boxscenario}{Operation LIZBIZ. Three assessors for R8}
+\textbf{Facts.} For R8 (ransomware), Mr~KOUNOU rates likelihood~1 (``we have
+antivirus software''), Mrs~NKENG~3, the AUDIX CONSEIL consultant~2.
+
+\medskip
+\textbf{Analysis.} The gap (from 1 to 3) reveals epistemic uncertainty about the
+vulnerability, not a difference of opinion: nobody knows whether the backups are
+isolated from the network. Rating~2 is retained provisionally, with the note:
+\emph{rating to be confirmed by testing the backups}
+(Chapter~\ref{chap:audit-continuite}).
+\end{boxscenario}
+
+% ============================================================================
+\section{The Limits of Risk Matrices}
+\label{sec:c04-limites}
+% ============================================================================
+
+The likelihood × impact matrix is the most widespread tool. It has known flaws,
+which the auditor must be able to name when assessing an organisation's risk
+map~\cite{cox2008matrices}.
+
+\begin{tableaucours}{L{3.6cm}L{8.6cm}}{%
+    \tableauHeader{Limit} &
+    \tableauHeader{Illustration}
+}
+Poor resolution & A risk of 6~million and a risk of 49~million have the same
+impact~2; their scores do not show the gap \\
+Possible inversion & Two risks with the same score (8) may have very different
+expected losses: L2 × I4 and L4 × I2 do not represent the same thing \\
+Ordinal scale & The product of two ranks (2 × 4) is not a quantity: a score of 8
+is not ``twice'' a score of 4 \\
+Correlations ignored & Two risks rated separately may materialise together
+(ransomware and loss of backups) \\
+Assessor bias & Optimism of the risk owner, anchoring on the last incident \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{4.3}{Five limits of risk matrices}
+
+\begin{boxalert}
+\textbf{Typical violation.} Adding up the scores of the risks of a domain to
+derive an ``overall risk'' (``the IT domain totals 45~points'').
+
+\smallskip
+\textbf{Rule:} ordinal scores do not add up. To aggregate, one counts risks per
+appetite zone, or moves to a measure in value
+(section~\ref{sec:c04-quantitatif}).
+\end{boxalert}
+
+% ============================================================================
+\section{Quantitative Measurement}
+\label{sec:c04-quantitatif}
+% ============================================================================
+
+\subsection{Single loss, frequency, annualised loss expectancy}
+
+When the organisation has data (hourly cost of an interruption, frequency of past
+incidents), risk is measured in value. The elementary model, widely taught, rests
+on three quantities.
+
+\begin{boxdef}
+\termecle{Single loss expectancy}\index{single loss expectancy} (SLE): loss
+caused by one occurrence of the event,
+$\text{SLE} = \text{asset value} \times \text{exposure factor}$.
+
+\medskip
+\termecle{Annualised rate of occurrence}\index{annualised rate of occurrence}
+(ARO): average number of occurrences per year (0.25 means once in four years).
+
+\medskip
+\termecle{Annualised loss expectancy}\index{annualised loss expectancy} (ALE):
+$\text{ALE} = \text{SLE} \times \text{ARO}$.
+\end{boxdef}
+
+\begin{boxscenario}{Operation LIZBIZ. The Garoua centre in figures}
+\textbf{Data} (finance director and IT department): the Garoua centre handles
+northern shipments, which generate a margin of CFA~francs 6~million per hour of
+activity. A typical prolonged outage lasts 4~days (96~hours) for lack of spare
+parts; an exposure factor of 1 is retained (the whole margin is lost during the
+outage). Without a tested generator, the IT department estimates such an outage
+possible about once in three years (ARO~$\approx 0.3$).
+
+\medskip
+\textbf{Calculation.}
+\begin{align*}
+\text{SLE} &= 96 \times 6 = 576~\text{million CFA francs}, \\
+\text{ALE}_{\text{before}} &= 576 \times 0.3 \approx 173~\text{million CFA francs per year}.
+\end{align*}
+The generator, once tested every month, brings the ARO down to 0.1:
+$\text{ALE}_{\text{after}} \approx 58$~million CFA francs per year.
+
+\medskip
+\textbf{Analysis.} The reduction in expected loss, about 115~million per year,
+justifies a control (generator, maintenance contract, monthly test) costing up
+to that amount. The qualitative impact rating~4 is confirmed (more than
+500~million per occurrence).
+\end{boxscenario}
+
+\subsection{The cost of a control}
+
+The preceding calculation gives a simple decision rule, sometimes called the
+value of the safeguard:
+\[
+    \text{value of control} = \text{ALE}_{\text{before}}
+    - \text{ALE}_{\text{after}} - \text{annual cost of control}.
+\]
+A control of negative value costs more than it brings: the organisation may
+decide to accept the risk, by a written decision.
+
+\subsection{Reasoning with intervals}
+
+Point values (6~million per hour, 0.3 per year) hide their imprecision. The
+recommended practice is to estimate each quantity by a 90~\% confidence
+interval, which one is 90~\% sure contains the true
+value~\cite{hubbard2016cyber}. Chapter~\ref{chap:gestion-risques} will combine
+these intervals by Monte Carlo simulation (FAIR method).
+
+\begin{boxinfo}
+\textbf{A calibration exercise.} Untrained assessors give intervals that are too
+narrow: they are overconfident. They are calibrated by asking them questions
+whose answers are known (the population of Douala, the date CEMAC was created)
+and showing them how many of their intervals contain the right answer. An
+assessor calibrated at 90~\% gets about nine intervals right out of ten.
+\end{boxinfo}
+
+\subsection{Qualitative or quantitative?}
+
+\begin{tableaucours}{L{2.8cm}L{4.6cm}L{4.8cm}}{%
+    \tableauHeader{} &
+    \tableauHeader{Qualitative} &
+    \tableauHeader{Quantitative}
+}
+Data required & Expert judgements & Costs, frequencies, durations \\
+Result & Ranks, colour zones & Amounts, loss distributions \\
+Aggregation & Impossible strictly speaking & Possible (sum of expected losses,
+simulation) \\
+Use & First sorting, dialogue with business lines & Budget arbitration, decision
+on a costly control \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{4.4}{Qualitative and quantitative measurement}
+
+The two are not opposed: one sorts with the matrix, and quantifies the risks that
+require an investment decision.
+
+% ============================================================================
+\section{The Risks of Auditing}
+\label{sec:c04-audit}
+% ============================================================================
+
+\subsection{The audit risk model}
+
+The auditor himself runs a risk: concluding that a situation is satisfactory when
+it is not. The profession breaks this \termecle{audit risk}\index{audit risk}
+down into three elements, which INTOSAI GUID~5100 takes up for IS
+audit~\cite{intosai2019guid5100}.
+
+\begin{boxdef}
+\termecle{Inherent risk}~(in auditing): probability that a material anomaly
+exists, owing to the very nature of the activity or system.
+
+\medskip
+\termecle{Control risk}\index{control risk}: probability that internal control
+does not prevent or detect this anomaly.
+
+\medskip
+\termecle{Detection risk}\index{detection risk}: probability that the auditor's
+work does not detect it.
+\end{boxdef}
+
+The classical model links the three:
+\[
+    \text{AR} = \text{IR} \times \text{CR} \times \text{DR}.
+\]
+The auditor chooses neither inherent risk nor control risk: he assesses them.
+Their product is what ISA~315 (Revised) calls the risk of material
+misstatement~\cite{iaasb2019isa315}. The auditor does, on the other hand, choose
+detection risk, by sizing his tests, so that audit risk stays at the level he
+accepts. The model is therefore inverted:
+\[
+    \text{DR} = \frac{\text{AR}}{\text{IR} \times \text{CR}}.
+\]
+
+\begin{boxscenario}{Operation LIZBIZ. Sizing the tests on stock}
+\textbf{Assessment.} High inherent risk (high-value stock, gap already observed),
+estimated at 0.9; high control risk (ineffective stock controls,
+Chapter~\ref{chap:controle-interne}), estimated at 0.8. Accepted audit risk:
+5~\%.
+
+\medskip
+\textbf{Calculation.} $\text{DR} = 0.05 / (0.9 \times 0.8) \approx 0.07$.
+
+\medskip
+\textbf{Analysis.} Detection risk must be very low: AUDIX CONSEIL cannot be
+content with testing the controls. It must carry out extensive substantive tests
+on stock data (Chapter~\ref{chap:audit-applications}).
+\end{boxscenario}
+
+\subsection{From detection risk to the extent of testing}
+
+Table~4.5 translates the level of acceptable detection risk into the nature of
+the work. It is a reasoning grid, not a scale of tariffs.
+
+\begin{tableaucours}{L{2.8cm}L{4.4cm}L{5.0cm}}{%
+    \tableauHeader{Acceptable DR} &
+    \tableauHeader{Nature of work} &
+    \tableauHeader{Extent}
+}
+High (over 0.5) & Tests of controls, analytical procedures & Reduced samples,
+overall review \\
+Medium (0.2 to 0.5) & Tests of controls and targeted substantive tests &
+Standard samples (Chapter~\ref{chap:preuve}) \\
+Low (below 0.2) & Extensive substantive tests, analysis of the whole population &
+Full extract, queries on all transactions \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{4.5}{From detection risk to audit work}
+
+\begin{boiteRemarque}{Are these probabilities really measurable?}
+Rarely. The values 0.9 or 0.8 express a judgement, not a measurement. The model
+serves mainly for reasoning: the higher inherent and control risk, the more
+extensive the tests must be. Auditology proposes going further by measuring what
+the auditor actually knows, through $U$ and $H$, rather than estimating it
+(Chapter~\ref{chap:conclure}).
+\end{boiteRemarque}
+
+\subsection{Risk-based auditing}
+
+The organisation's risk map guides the audit plan: what is riskiest and least
+well known is audited first. Two dimensions therefore guide the choice of audit
+areas: the residual score (section~\ref{sec:c04-qualitatif}) and the
+uncertainty about that score (section~\ref{sec:c04-incertitude}). A risk rated~8
+with high uncertainty, such as R8, may come before a well documented risk
+rated~9. Chapter~\ref{chap:planifier} will show how to move from the map to the
+audit plan.
+
+\begin{boxmetier}{Risk manager}
+\textbf{Keeping a defensible rating}
+\begin{enumerate}
+    \item Have the board approve the scale and its quantified anchors.
+    \item Write each risk in three parts (cause, event, consequence).
+    \item Have several people rate and investigate the gaps.
+    \item Reduce residual risk only on the basis of tested controls.
+    \item Quantify in value the risks that call for investment.
+\end{enumerate}
+\end{boxmetier}
+
+\begin{boxmetier}{IS auditor}
+\textbf{Audit the rating, not only the map.} For each red risk, the auditor asks
+for the justification of likelihood and impact, and the test report of the
+controls that reduced the residual. A rating without justification is rated
+\NEK{}.
+\end{boxmetier}
+
+\begin{boxinfo}
+\textbf{What the research says.} Article A0~\cite{minka2026auditologie}
+separates random uncertainty (what will happen) from epistemic uncertainty (what
+is known). Article A1~\cite{minka2026nek} derives from it the measure $U$ of the
+latter. This chapter applies the distinction to the register: a rating is a fact
+about the risk \emph{and} a fact about the knowledge of the person rating.
+\end{boxinfo}
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{Risk is the effect of uncertainty on objectives}: it is written
+          in three parts (cause, event, consequence).
+    \item \textbf{Inherent, residual, appetite, tolerance}: residual risk takes
+          account of tested controls only; appetite is set by governance and
+          translated into tolerances.
+    \item \textbf{Risk and epistemic uncertainty} must not be confused.
+    \item \textbf{Qualitative measurement} sorts; it has limits (poor resolution,
+          ordinal scale, correlations ignored); its scores do not add up.
+    \item \textbf{Quantitative measurement} (SLE, ARO, ALE) puts a figure on risk
+          and on the value of a control; estimates are made as intervals.
+    \item \textbf{Audit risk} = inherent × control × detection; the auditor
+          derives from it the acceptable detection risk and the extent of his
+          tests.
+\end{itemize}
+\end{boxresume}
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: write a risk in three parts; rate on the
+course scale; name three limits of matrices; calculate SLE, ARO, ALE; invert the
+audit risk model.
+\end{boxinfo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~4.1. Threat, vulnerability, impact \niveaubase}]
+For each of risks R3, R5 and R8 in LiZbiZ's register, identify the threat, the
+vulnerability and the objective threatened, then justify the impact rating
+against Table~4.2.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~4.2. Writing a risk \niveaubase}]
+Rewrite in three parts (cause, event, consequence) the following risks, as worded
+by LiZbiZ's managers: (a) ``The network''; (b) ``Passwords''; (c) ``The Garoua
+service provider''.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~4.3. After the controls \niveaumoyen}]
+LiZbiZ puts in place the controls proposed in
+Chapter~\ref{chap:controle-interne}. Tests show that they lower the likelihood of
+R1 and R3 by two levels, and that of R2 by one level.
+\begin{enumerate}[(a)]
+    \item Recalculate the residual scores of R1, R2 and R3.
+    \item Which risks remain to be treated within the year?
+    \item Why must one wait for the tests before updating the register?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~4.4. Two risks with a score of 8 \niveaumoyen}]
+R4 (L2, I4) and a fictitious risk R9 (L4, I2) have the same inherent score.
+\begin{enumerate}[(a)]
+    \item Taking the middle of each band of the scale (likelihood and loss),
+          estimate the annualised loss expectancy of each.
+    \item What do you conclude about the score?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~4.5. The value of a control \niveaumoyen}]
+Take the Garoua centre again. The generator, its maintenance contract and the
+monthly test cost CFA~francs 40~million a year.
+\begin{enumerate}[(a)]
+    \item Calculate the value of the control.
+    \item Below what hourly margin does the control cease to be profitable, all
+          other things being equal?
+    \item A cloud fallback solution would bring the duration of an outage down to
+          8~hours, for 70~million a year, without changing the initial ARO of
+          0.3. Is it preferable?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~4.6. Three assessors \niveaumoyen}]
+For R5, the three likelihood ratings are 1, 2 and 4. What do you do? What
+information do you seek, and from whom? How should the register present R5 in the
+meantime?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~4.7. Inverting the model \niveaumoyen}]
+For the audit of LiZbiZ's payments, AUDIX CONSEIL estimates IR~=~0.7 and, after
+testing the controls, CR~=~0.3. The accepted audit risk is 5~\%.
+\begin{enumerate}[(a)]
+    \item Calculate the acceptable detection risk.
+    \item What nature and extent of work does Table~4.5 suggest?
+    \item Compare with stock. Why do the two areas not receive the same effort?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~4.8. Adding up scores \niveaumoyen}]
+The annual report of BANQUE SANAGA's IT department states: ``Overall IT risk has
+fallen from 52 to 47~points, an improvement of 10~\%.'' Write the auditor's
+comment.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~4.9. A common scale for BANQUE SANAGA \niveauexpert}]
+\begin{enumerate}[(a)]
+    \item Propose an impact scale common to banking and IT risks, expressed in
+          CFA francs and in downtime.
+    \item Rate on this scale the risk ``failure of a core system migration''.
+    \item Assess the inherent risk and control risk of an audit of the bank's
+          change management, and derive the extent of testing.
+    \item Explain why a \NEK{} answer on the existence of a rollback plan must be
+          reported to the board.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~4.10. Intervals and expected loss \niveauexpert}]
+For R8 (ransomware), the IT department estimates the single loss between 100 and
+900~million CFA francs (90~\% interval) and the frequency between 0.05 and 0.4
+per year.
+\begin{enumerate}[(a)]
+    \item Calculate a ``low'' and a ``high'' annualised loss expectancy by
+          combining the bounds. Why is this range too wide?
+    \item Explain why a simulation would give a more useful answer
+          (Chapter~\ref{chap:gestion-risques}).
+    \item Which information would reduce uncertainty the most?
+\end{enumerate}
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item ISO~31000:2018~\cite{iso31000_2018}: vocabulary and principles, in a
+          few pages.
+    \item L.~A.~Cox, \textit{What's Wrong with Risk
+          Matrices?}~\cite{cox2008matrices}: the demonstration of the limits of
+          matrices.
+    \item D.~Hubbard and R.~Seiersen, \textit{How to Measure Anything in
+          Cybersecurity Risk}~\cite{hubbard2016cyber}: measurement by intervals
+          and calibration.
+    \item IAASB, ISA~315 (Revised)~\cite{iaasb2019isa315}: the risk of material
+          misstatement in financial audit.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} The concepts and measures are in place.
+Chapter~\ref{chap:gestion-risques} assembles them into a risk management process
+and presents the analysis methods used in practice (EBIOS Risk Manager, MEHARI,
+OCTAVE, FAIR).
+\end{boxinfo}

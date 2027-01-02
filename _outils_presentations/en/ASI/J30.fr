@@ -1,0 +1,142 @@
+1|Jour 30 / 30 · Séance de 2 heures
+2|L'auditologie · mesurer l'incertitude · clôture
+3|Pourquoi cette méthode ?
+4|Partie VI · Chapitre 30 et Chapitre 31
+5|**La preuve judiciaire** ajoute à la preuve d'audit la recevabilité…
+6|**L'Auditologie : Objet, Axiomes et Piliers**
+7|**Mesurer l'Incertitude et la Stratégie**
+8|Chapitre 30
+9|L'Auditologie : Objet, Axiomes et Piliers
+10|Situer la méthode du cours comme instanciation opérationnelle du programme…
+11|La mission de LiZbiZ comme mission auditologique
+12|Section 30.1
+13|Dans la mission de LiZbiZ
+14|Système audité
+15|LiZbiZ : quatre centres de données, douze agences, l'application intégrée…
+16|Architecture cognitive
+17|L'équipe d'AUDIX CONSEIL, sa méthode, ses outils O0 à O9
+18|Canal d'information
+19|Entretiens, documents sollicités, extractions, tests ; ce qui passe et ce qui ne passe pas
+20|Structure stratégique
+21|Direction générale, responsable informatique, magasinier, commissaire aux comptes, auditeurs
+22|Trajectoire
+23|Mai 2026, novembre 2026, et les cycles suivants
+24|Mission auditologique
+25|Définition · Section 30.1
+26|quintuplet M = ⟨ S, A, I, G, T ⟩, où S est le système audité, ensemble sociotechnique d'agents, d'artefacts, de flux d'information et de dispositifs institutionnels…
+27|Auditologie
+28|science appliquée de la réduction de l'incertitude sur les missions auditologiques.
+29|Six Axiomes Ontologiques
+30|Section 30.2
+31|L'article A0 pose six axiomes qui contraignent toute mission auditologique.
+32|A0 écarte explicitement trois candidats.
+33|Des axiomes aux pratiques du cours
+34|Section 30.3
+35|Proposition
+36|Axiomes
+37|Dans le cours
+38|Modalité NEK
+39|Instrument OUI/NON/NEK (Chapitre 10), mesures µ, U, H (Chapitre 11)
+40|Gabarit canonique et fiche d'assertion (Chapitre 9)
+41|Longitudinal
+42|5, et falsifiabilité
+43|Divergence entre cycles, second cycle de LiZbiZ (Chapitres 11 et 26)
+44|Réflexivité
+45|Le suivi des recommandations modifie le système (Chapitre 7)…
+46|Les cinq piliers de l'auditologie (d'après A0)
+47|Section 30.4
+48|Pilier
+49|Ancrage
+50|Formalisme
+51|Prédiction falsifiable
+52|1. Cognition limitée
+53|Miller, Simon, Kahneman
+54|Les grilles de plus de neuf dimensions simultanées produisent plus…
+55|2. Théorie de l'information
+56|Shannon ; Kullback et Leibler
+57|Entropie H ≤ log₂ 3 ; information mutuelle I(X;Y)
+58|Le diagnostic conformité et entropie prédit mieux que le seul taux de…
+59|3. Théorie des jeux
+60|Von Neumann, Nash, Harsanyi
+61|Jeu bayésien ⟨ N, (A_i), (_i), (u_i), p ⟩
+62|Les instruments compatibles avec les incitations réduisent la…
+63|4. Systèmes dynamiques
+64|Chaînes de Markov, analyse topologique des données
+65|Niveaux m_n ∈ {1, …, 5}^D, matrice de transition P
+66|Les prévisions par matrice de transition battent la persistance naïve…
+67|5. Ontologie critique-réaliste
+68|Bhaskar, Simondon, Latour
+69|Strates du réel, de l'actuel, de l'empirique
+70|Les cadres socio-matériels obtiennent plus de recommandations mises…
+71|**La mission auditologique** est un quintuplet ⟨ S, A, I, G, T ⟩ ; l'auditologie est la science appliquée de la réduction de…
+72|**Six axiomes ontologiques** : observabilité partielle, cognition limitée, mesurabilité, interaction stratégique…
+73|**Ne sont pas des axiomes** : l'indépendance (un théorème), la conformité (un choix d'objectif), la matérialité (un paramètre).
+74|**Quatre propositions** fondent NEK, la décomposition, les mesures longitudinales et la réflexivité.
+75|**Cinq piliers** : cognition limitée, information, jeux, systèmes dynamiques, ontologie critique-réaliste…
+76|Chapitre 31
+77|Mesurer l'Incertitude et la Stratégie
+78|Que vaut ce que nous mesurons ?
+79|Approfondir l'instrument trichotomique et ses métriques (A1) : conditions de la réponse NEK…
+80|Comprendre l'indice d'usage stratégique (SUI), ses conditions d'identification et ses limites.
+81|Relier l'instrument à des travaux publiés : théorie des jeux de l'audit, signalement…
+82|Distinguer ce qui est établi, ce qui est déposé en prépublication et ce qui reste à valider.
+83|Les conditions C1 à C4 de la réponse NEK (d'après A1)
+84|Section 31.1
+85|Condition (A1)
+86|C1. Spécificité de l'objet
+87|NEK porte sur l'objet précis de la question, non sur le thème
+88|Une question par contrôle, atomique (Chapitre 9)
+89|C2. Asymétrie d'accès
+90|L'information existe dans l'organisation, mais le répondant n'y a pas accès
+91|Le document non remis dont on ignore l'existence (Chapitre 8)
+92|C3. Non-report
+93|NEK n'est pas « je vérifie et je reviens » : si l'on peut vérifier dans le délai de la mesure…
+94|Délai écrit pour produire les pièces (Chapitre 15)
+95|C4. Neutralité
+96|NEK n'approuve ni ne désapprouve : aucun barème ne doit le rendre équivalent à OUI ou à NON
+97|Pas de « demi-point » pour NEK
+98|L'Instrument Trichotomique
+99|Deux entropies, deux causes
+100|**Constatation.** Les trois domaines ont une entropie supérieure à 1 bit, pour des raisons différentes. Dans D, les deux tiers de l'entropie viennent de l'ignorance…
+101|**Analyse** (confiance élevée sur le calcul). La décomposition dit quoi faire : dans D, chercher la preuve ; dans B, chercher pourquoi des répondants qui savent ne disent pas la même chose (un site, une procédure, une période)…
+102|La Stratégie : l'Indice d'Usage Stratégique
+103|Opération LIZBIZ. Deux contextes, mêmes questions
+104|Au Chapitre 6, les mêmes dix questions sur le stock de Douala, posées aux mêmes deux responsables, donnaient 17 OUI, 2 NON, 1 NEK en auto-évaluation, et 9 OUI, 3 NON, 8 NEK en entretien formel…
+105|Des Travaux Publiés pour Prolonger l'Instrument
+106|Section 31.3
+107|L'idée que l'audit est un jeu, où chacun anticipe la stratégie de l'autre, est ancienne dans la recherche comptable.
+108|La métrologie dispose depuis longtemps d'un cadre pour exprimer l'incertitude d'une mesure : le Guide pour l'expression de l'incertitude de mesure.
+109|Le statut des éléments présentés dans le cours
+110|Section 31.4
+111|Statut
+112|Ce qui reste à faire
+113|Entropie, divergence, groupement
+114|Établi (théorie de l'information)
+115|Rien : résultats classiques
+116|Programme de l'auditologie (A0)
+117|Prépublication HAL, 2026
+118|Discussion par la communauté ; tests des prédictions
+119|Instrument OUI/NON/NEK, métriques, SUI (A1)
+120|Prépublication HAL, 2026 ; protocole pré-enregistré
+121|Expérience à trois bras : groupes fondation, validation, généralisation…
+122|Jeu de l'audit, signal coûteux, incertitude de mesure
+123|Établi (travaux publiés)
+124|Les appliquer explicitement à l'instrument NEK
+125|Cas du cours (LiZbiZ, SANAGA, ANPP)
+126|Fictifs, pédagogiques
+127|Ils illustrent ; ils ne prouvent rien
+128|**NEK obéit à quatre conditions** (A1) : spécificité de l'objet, asymétrie d'accès, non-report, neutralité.
+129|**L'entropie se décompose** en une part d'ignorance, H_b(U), et une part de désaccord entre répondants informés…
+130|**Le SUI** repère un usage stratégique de NEK au niveau d'une population, à partir d'enjeux fixés à l'avance…
+131|**Des travaux publiés éclairent l'instrument** : le jeu de l'audit, le signal coûteux…
+132|**Établi, déposé, à valider** : le cours applique à ses propres sources la distinction OUI, NON, NEK.
+133|Décomposer l'entropie
+134|Décomposez l'entropie du domaine E de LiZbiZ en novembre 2026 (8/4/8) et comparez la part d'ignorance à celle de mai.
+135|Vérifiez l'identité de groupement sur la distribution uniforme (1/1/1).
+136|Décomposez le cycle achats-paiements après tests (14/6/0) et interprétez.
+137|Chapitre 30, à relire avec ses exercices
+138|Chapitre 31, à relire avec ses exercices
+139|Auditer, c'est réduire l'incertitude d'un tiers
+140|Séparer ce que l'on a constaté de ce que l'on en pense
+141|Dire ce que l'on ne sait pas : NEK
+142|Rendre chaque conclusion opposable

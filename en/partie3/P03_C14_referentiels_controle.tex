@@ -1,0 +1,561 @@
+% ============================================================================
+% File     : en/partie3/P03_C14_referentiels_controle.tex
+% Title    : Control Frameworks
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% ============================================================================
+% Sources: COSO 2013; COBIT 2019 (40 objectives, 5 domains) and COBIT 4.1 (34
+% processes, 4 domains); ISO/IEC 27001:2022 and 27002:2022 (93 controls, 4
+% themes); NIST SP 800-53 rev. 5 and SP 800-53A rev. 5; CHAI IS audit guide
+% (2014). Compliance with a standard = choice of objective function (A0).
+% ============================================================================
+
+\chapter{Control Frameworks}
+\label{chap:referentiels}
+
+\epigraph{%
+    ``The framework gives the criterion.\\
+    It gives neither the evidence nor the conclusion.''%
+}{Auditors' saying}
+
+\niveauChapitre{Fundamental}{%
+    Mastery of Chapter~\ref{chap:controle-interne} (COSO) and
+    Chapter~\ref{chap:normes} (professional standards)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Use COSO~2013 as a framework for assessing an internal control system.
+    \item Use COBIT~2019, and COBIT~4.1 still cited in many files, as a catalogue
+          of control objectives.
+    \item Use Annex~A of ISO/IEC~27001 and ISO/IEC~27002 as a catalogue of
+          security controls.
+    \item Situate NIST SP~800-53 and the CHAI IS audit guide.
+    \item Choose the frameworks of an engagement, knowing that compliance with a
+          standard is a choice of objective, not an axiom.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: against what is one judged?}
+% ============================================================================
+
+In Chapter~\ref{chap:decomposition}, AUDIX CONSEIL decomposed LiZbiZ's domain~D
+into five sub-domains and twenty-five processes. Each control received an assertion
+sheet, with a criterion. But where does that criterion come from? Should passwords
+of eight characters be required, as in the internal policy, or of twelve, as the
+engagement leader proposes? Should privileged accounts be reviewed every month, or
+every quarter?
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item Assessing internal control with COSO (section~\ref{sec:c14-coso}).
+    \item COBIT~2019, presented for its own sake, then as a catalogue of criteria
+          (section~\ref{sec:c14-cobit}).
+    \item ISO/IEC~27001 and ISO/IEC~27002 (section~\ref{sec:c14-iso}).
+    \item NIST: SP~800-53, SP~800-53A and the CSF~2.0 framework; the CHAI guide
+          (section~\ref{sec:c14-autres}).
+    \item Choosing the frameworks of an engagement, and what that choice changes in
+          the measures (section~\ref{sec:c14-choisir}).
+\end{enumerate}
+
+\separateur
+
+% ============================================================================
+\section{Assessing Internal Control with COSO}
+\label{sec:c14-coso}
+% ============================================================================
+
+\subsection{Present, functioning, integrated}
+
+Chapter~\ref{chap:controle-interne} presented the five components and seventeen
+principles of COSO~2013. The framework also serves to \emph{assess} a
+system~\cite{coso2013ic}. To conclude that internal control is effective, three
+conditions must be met:
+\begin{itemize}
+    \item each relevant component and principle is \textbf{present}, that is,
+          designed and implemented;
+    \item each relevant component and principle is \textbf{functioning}, that is,
+          it operates as intended;
+    \item the five components \textbf{operate together}, in an integrated manner.
+\end{itemize}
+
+\begin{boxdef}
+\termecle{Major deficiency}\index{major deficiency} (COSO~2013): a deficiency, or
+combination of deficiencies, that severely reduces the likelihood that the entity
+will achieve its objectives. It exists in particular when a relevant principle is
+not present and functioning. Where there is a major deficiency, management cannot
+conclude that its internal control is effective.
+\end{boxdef}
+
+The rule is strict: seventeen principles out of seventeen. It is not reduced to a
+compliance rate, as the assessment of BANQUE SANAGA shows.
+
+\begin{boxlecture}{The 17 principles, SANAGA}
+For the assessment required by COBAC, Mrs~EKAMBI rates each of the seventeen
+principles ``present and functioning'': 12~\OUI{}, 3~\NON{}, 2~\NEK{}. The \NON{}
+concern principle~9 (significant changes, including the March~2026 switchover,
+were not analysed), principle~11 (general controls over changes) and principle~14.
+The \NEK{} concern principles~16 and~17: no document establishes that the
+evaluations took place.
+
+\medskip
+\textbf{Finding.} $\mu \approx 0.71$; $U \approx 0.12$; $H \approx 1.16$~bits.
+According to the course quadrant, the domain is in clear compliance.
+
+\medskip
+\textbf{Analysis} (high confidence). According to COSO, the system is not
+effective: three principles are not present and functioning, that is three major
+deficiencies, and two other principles cannot be established. The framework
+imposes its own decision rule, more demanding than the threshold of $\mu = 0.5$.
+The auditor applies both and reports both: the measures say \emph{where} one
+stands, the COSO rule says \emph{whether} one can conclude.
+
+\medskip
+\hfill\lecture{0.71}{0.12}{1.16}
+\end{boxlecture}
+
+\begin{boxmetier}{Internal controller}
+\textbf{Preparing the COSO assessment of a system}
+\begin{enumerate}
+    \item For each principle, list the controls that implement it, and the owner
+          of each.
+    \item For each principle, gather evidence that it is present (procedure,
+          organisation chart, charter) and evidence that it functions (traces of
+          the year).
+    \item Rate each principle \OUI{}, \NON{} or \NEK{}; a principle without
+          evidence of functioning is \NEK{}, not \OUI{}.
+    \item Qualify each deficiency and say whether it is major.
+    \item Conclude according to the COSO rule, then report $\mu$, $U$ and $H$ to
+          situate the gap.
+\end{enumerate}
+\end{boxmetier}
+
+% ============================================================================
+\section{COBIT: a Catalogue of Control Objectives}
+\label{sec:c14-cobit}
+% ============================================================================
+
+\subsection{COBIT 2019}
+
+Course GCI (MSN-2S3-MSI03) presents COBIT~2019 as a governance framework. The
+auditor uses it differently: as a catalogue of practices from which he draws
+criteria. COBIT~2019 has forty governance and management objectives, divided into
+five domains~\cite{isaca2018cobitintro,isaca2018cobitobjectifs}.
+
+\begin{tableaucours}{cL{4.4cm}cL{5.4cm}}{%
+    \tableauHeader{Code} &
+    \tableauHeader{Domain} &
+    \tableauHeader{Obj.} &
+    \tableauHeader{Examples useful to the auditor}
+}
+EDM & Evaluate, Direct and Monitor & 5 & EDM03, risk optimisation \\
+APO & Align, Plan and Organise & 14 & APO12, risk; APO13, security \\
+BAI & Build, Acquire and Implement & 11 & BAI06, changes \\
+DSS & Deliver, Service and Support & 6 & DSS04, continuity; DSS05, security
+services \\
+MEA & Monitor, Evaluate and Assess & 4 & MEA02, internal control; MEA03,
+compliance; MEA04, assurance \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{14.1}{The five domains of COBIT~2019}
+
+Each objective is broken down into management practices, themselves detailed into
+activities. The practice is the right level for an audit criterion: for example,
+practice DSS05.04 deals with the management of identity and logical access, and
+provides the criteria of LiZbiZ's sub-domains D.2 and D.4.
+
+\begin{boxinfo}
+\textbf{Maturity or capability?} COBIT~2019 assesses the \emph{capability} of
+processes on a scale from 0 to~5, activity by activity.
+Chapter~\ref{chap:conclure} recalled that the course maturity level, drawn from
+$\mu$, is a distinct convention: the two scales do not convert into each other.
+\end{boxinfo}
+
+\subsection{COBIT 2019 for its own sake}
+
+An engineering student who has not taken the governance course must be able to read
+COBIT on its own. The framework rests on three ideas~\cite{isaca2018cobitintro}.
+\begin{enumerate}
+    \item \textbf{Governance and management are distinct.} Governance (domain EDM)
+          evaluates, directs and monitors; it belongs to the board. Management
+          (APO, BAI, DSS, MEA) plans, builds, runs and monitors; it belongs to
+          executive management.
+    \item \textbf{A governance system has several components}: processes,
+          organisational structures, principles and policies, information, culture
+          and behaviour, skills, services and infrastructure. Auditing a COBIT
+          objective is not only checking a process: it is also checking that a
+          structure is responsible for it and that a policy grounds it.
+    \item \textbf{The system is designed to the context}: \emph{design factors}
+          (strategy, risk profile, size, role of IT, regulation\ldots) vary the
+          importance of each objective from one organisation to another.
+\end{enumerate}
+
+\begin{boxinfo}
+\textbf{What the auditor retains.} For BANQUE SANAGA, one design factor dominates:
+the regulatory requirement (COBAC). It makes MEA03 (compliance), BAI06 (changes)
+and DSS04 (continuity) priorities; these are the objectives where the auditor will
+look for his criteria first.
+\end{boxinfo}
+
+\subsection{COBIT 4.1, still widely cited}
+
+Many audit files, and the author's former course, refer to COBIT~4.1, published in
+2007 and available in French~\cite{itgi2007cobit41}. It had thirty-four processes
+in four domains (PO, AI, DS, ME), each broken down into control objectives, and
+offered maturity models from 0 to~5. One must know how to move from one to the
+other.
+
+\begin{tableaucours}{L{4.6cm}L{3.6cm}L{4.0cm}}{%
+    \tableauHeader{Subject} &
+    \tableauHeader{COBIT 4.1} &
+    \tableauHeader{COBIT 2019}
+}
+Systems security & DS5 & APO13, DSS05 \\
+Change management & AI6 & BAI06 \\
+Service continuity & DS4 & DSS04 \\
+Monitoring of internal control & ME2 & MEA02 \\
+Compliance with external requirements & ME3 & MEA03 \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{14.2}{Some correspondences between COBIT~4.1 and COBIT~2019}
+
+% ============================================================================
+\section{ISO/IEC 27001 and 27002: Security Controls}
+\label{sec:c14-iso}
+% ============================================================================
+
+ISO/IEC~27001 sets the requirements of an ISMS; its Annex~A lists security
+controls, which ISO/IEC~27002 details and
+explains~\cite{iso27001_2022,iso27002_2022}. Since the 2022 edition, the annex has
+93~controls in four themes: organisational~(37), people~(8), physical~(14) and
+technological~(34). The 2013 edition, held in the \texttt{Normes} folder, had 114
+in fourteen domains: a criterion taken from the old numbering must be converted.
+
+Each control of the 2022 edition carries \emph{attributes}: control type
+(preventive, detective, corrective), security properties, cybersecurity concepts,
+operational capabilities, security domains. They allow the auditor to filter the
+catalogue: for example, to retain only the detective controls of a domain.
+
+\begin{boiteRemarque}{Is Annex A an audit grid?}
+No. Copying the 93~controls into as many questions gives a grid that violates the
+cognitive bound (Chapter~\ref{chap:decomposition}) and asks pointless questions.
+The entity chooses its controls in its \emph{statement of applicability},
+justifying each exclusion. The auditor starts from his decomposition, then looks up
+in the annex the criterion of each control, and checks in passing that the declared
+exclusions are justified.
+\end{boiteRemarque}
+
+% ============================================================================
+\section{NIST SP 800-53 and the CHAI Guide}
+\label{sec:c14-autres}
+% ============================================================================
+
+\subsection{NIST SP 800-53}
+
+NIST Special Publication SP~800-53 (Revision~5, 2020) is a catalogue of security
+and privacy controls, divided into twenty families (access control AC, audit and
+accountability AU, configuration management CM, contingency planning CP,
+identification and authentication IA, personnel security PS,
+etc.)~\cite{nist2020sp80053}. It is mandatory for United States federal systems,
+and serves elsewhere as a reference catalogue, often more precise than
+ISO/IEC~27002.
+
+Its interest for the auditor lies above all in the companion publication
+SP~800-53A, which gives for each control assessment procedures according to three
+methods: \emph{examine}, \emph{interview}, \emph{test}~\cite{nist2022sp80053a}.
+They correspond to the DOC, ENT and TEST tests of Chapter~\ref{chap:preuve}.
+
+\subsection{The NIST Cybersecurity Framework (CSF 2.0)}
+
+Since 2014 NIST has also published a more synthetic cybersecurity framework,
+revised in February~2024 (version~2.0)~\cite{nist2024csf}. It organises the
+expected outcomes into six \emph{functions}.
+
+\begin{tableaucours}{L{2.6cm}L{9.6cm}}{%
+    \tableauHeader{Function} &
+    \tableauHeader{Expected outcomes (reworded)}
+}
+Govern & Strategy, roles, policy and oversight of cybersecurity risk (function
+added in 2024) \\
+Identify & Know the assets, risks and suppliers \\
+Protect & Put safeguards in place (identities, data, platforms) \\
+Detect & Spot events and anomalies \\
+Respond & Handle a detected incident \\
+Recover & Restore assets and operations \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{14.3}{The six functions of NIST CSF~2.0}
+
+The CSF does not set detailed criteria: it refers to other catalogues (including
+SP~800-53 and ISO/IEC~27002). It serves the auditor to check the \emph{coverage} of
+a system: an organisation that protects well but can neither detect nor recover has
+a defect that reading Annex~A alone does not always reveal.
+
+\subsection{The CHAI IS audit guide}
+
+The guide of the French Internal Audit Harmonisation Committee (CHAI), drawn up in
+2014 by an interministerial working group, is a practical guide, in French,
+organised by audit theme~\cite{chai2014guide}: general engagements, IS steering,
+security, production, applications in service, support and equipment, the
+``development'' function, projects, IT contracts. It does not claim to be the only
+framework: for each theme it proposes control points.
+Part~\ref{part:pratique} largely follows this breakdown.
+
+% ============================================================================
+\section{Choosing the Frameworks of an Engagement}
+\label{sec:c14-choisir}
+% ============================================================================
+
+\subsection{One control, four criteria}
+
+The frameworks overlap. For a single control, the auditor finds several possible
+criteria; he retains one, and cites it in the assertion sheet.
+
+\begin{tableaucours}{L{4.0cm}L{1.8cm}L{1.8cm}L{1.8cm}L{2.2cm}}{%
+    \tableauHeader{Control} &
+    \tableauHeader{COSO} &
+    \tableauHeader{COBIT 2019} &
+    \tableauHeader{ISO/IEC 27002} &
+    \tableauHeader{NIST 800-53}
+}
+D.2.1 Disabling of leavers' accounts & Principle~11 & DSS05.04 & 5.18 & AC-2,
+PS-4 \\
+D.4.2 Review of privileged accounts & Principle~11 & DSS05.04 & 8.2 & AC-2, AC-6
+\\
+B Backups & Principle~11 & DSS04 & 8.13 & CP-9 \\
+Change management (SANAGA) & Principles~9 and~11 & BAI06 & 8.32 & CM-3 \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{14.4}{Correspondences between frameworks for four controls (to be
+checked in the edition in force)}
+
+\subsection{The criteria of choice}
+
+\begin{boxprocedure}
+\textbf{Choosing the frameworks.} In order:
+\begin{enumerate}
+    \item \textbf{What is mandatory}: law, regulation, regulator's requirement
+          (COBAC for BANQUE SANAGA, State fiscal regime for ANPP,
+          Chapter~\ref{chap:droit}).
+    \item \textbf{What the entity has undertaken to respect}: its own policies, a
+          contract, a claimed certification.
+    \item \textbf{What the sponsor asks for}: a comparison with an international
+          framework, in order to situate itself.
+    \item \textbf{What the auditor deems necessary}, with justification: a
+          criterion more demanding than the internal policy, when the risk calls
+          for it.
+\end{enumerate}
+The choice is written in the engagement letter or the audit plan, discussed with
+the sponsor, and restated in the report.
+\end{boxprocedure}
+
+\subsection{The framework, an objective function}
+
+Article A0 draws a theoretical consequence from this choice: compliance with a
+framework is not a foundation of auditing, it is the choice of an \emph{objective
+function}~\cite{minka2026auditologie}. Changing framework changes what is called
+``compliant''; it does not change what is known. The following reading shows it.
+
+\begin{boxlecture}{Domain D.3, two criteria}
+In Chapter~\ref{chap:decomposition}, the question of sub-domain D.3
+(authentication), put to the four interviewees, is rated according to LiZbiZ's
+internal policy: 4~\OUI{} out of 4~answers. The engagement leader proposes more
+demanding criteria, drawn from control~8.5 of ISO/IEC~27002: twelve-character
+passwords, and two-factor authentication for \emph{all} remote access, not only for
+administrators. The four answers are rated again on the same evidence.
+
+\medskip
+\begin{tableaucours}{L{4.6cm}cccccc}{%
+    \tableauHeader{Criterion} &
+    \tableauHeader{\OUI{}} & \tableauHeader{\NON{}} & \tableauHeader{\NEK{}} &
+    \tableauHeader{$\mu$} & \tableauHeader{$U$} & \tableauHeader{$H$}
+}
+LiZbiZ internal policy & 4 & 0 & 0 & 1.00 & 0.00 & 0.00 \\
+Criteria drawn from ISO/IEC~27002 & 2 & 2 & 0 & 0.50 & 0.00 & 1.00 \\
+\end{tableaucours}
+
+\medskip
+\textbf{Finding.} The compliance rate goes from 1.00 to 0.50; the uncertainty rate
+remains zero.
+
+\medskip
+\textbf{Analysis} (high confidence). The framework has moved $\mu$, not $U$: the
+auditor's state of knowledge has not changed, only the target has. That is why the
+report must name the criterion of each conclusion; and why the auditor does not
+change framework during an engagement without the sponsor's written agreement.
+
+\medskip
+\hfill\lecture{0.50}{0.00}{1.00}
+\end{boxlecture}
+
+\begin{boxalert}
+\textbf{Typical violation.} Announcing in the report ``62~\% compliance with
+ISO/IEC~27001'' from a grid built on the entity's internal policy.
+
+\smallskip
+\textbf{Rule:} a compliance rate is meaningful only when related to the criterion
+that produced it. One writes ``62~\% of controls compliant with the internal
+policy, assessed according to the criteria of the audit plan'', and one speaks of
+compliance with a standard only if the criteria are drawn from it.
+\end{boxalert}
+
+\begin{boxmetier}{Risk manager}
+\textbf{Keeping a correspondence table}
+\begin{enumerate}
+    \item List the frameworks that are mandatory for the entity, and those it has
+          chosen.
+    \item Define \emph{common controls}, each linked to the requirements of several
+          frameworks (COSO, COBIT, ISO/IEC~27002, COBAC).
+    \item Test each common control only once, and reuse the evidence for each
+          framework.
+    \item Update the table at each new edition of a framework, flagging the numbers
+          that change.
+    \item Hand the table to the auditor from the preparation of the engagement.
+\end{enumerate}
+\end{boxmetier}
+
+% ============================================================================
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{COSO} assesses a system: each principle present and functioning,
+          components integrated; a single failing principle is a major deficiency.
+    \item \textbf{COBIT~2019} (40 objectives, 5 domains) is a catalogue of
+          practices; COBIT~4.1 (34 processes) remains widely cited, and converts.
+    \item \textbf{ISO/IEC~27002:2022} details 93~controls in four themes; Annex~A
+          is not an audit grid.
+    \item \textbf{NIST SP~800-53} is a detailed catalogue; SP~800-53A gives
+          assessment procedures (examine, interview, test).
+    \item \textbf{The CHAI guide} proposes control points by audit theme.
+    \item \textbf{The choice of framework} is that of an objective function: it
+          moves $\mu$, not $U$, and must be written, discussed and cited.
+    \item \textbf{COBIT~2019} distinguishes governance and management and adapts
+          through design factors; \textbf{NIST CSF~2.0} checks coverage in six
+          functions, including ``Govern''.
+\end{itemize}
+\end{boxresume}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~14.1. Finding the criterion \niveaubase}]
+For each control, state the COBIT~2019 objective and the ISO/IEC~27002:2022 control
+where the criterion should be sought.
+\begin{enumerate}[(a)]
+    \item Backups of the Douala centre are tested every quarter.
+    \item Every change to the integrated application is approved before being put
+          into production.
+    \item Departed agents' accounts are disabled within 48~hours.
+    \item Administration rights are reviewed every month.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~14.2. Concluding under COSO \niveaumoyen}]
+Take up the reading ``The 17 principles, SANAGA''.
+\begin{enumerate}[(a)]
+    \item Why does a compliance rate of 0.71 not allow one to conclude that the
+          system is effective?
+    \item Which documents would lift the two \NEK{} of principles~16 and~17?
+    \item If these two \NEK{} were lifted to \OUI{}, would the conclusion change?
+          Justify.
+    \item Write the conclusion of the assessment intended for COBAC.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~14.3. Choosing ANPP's frameworks \niveauexpert}]
+The Audit Bench is preparing the audit of ANPP's payments, including departed
+agents' accounts still active.
+\begin{enumerate}[(a)]
+    \item Which frameworks are mandatory, and which are chosen? Classify them
+          according to the chapter's procedure.
+    \item For the control ``departed agents' accounts are disabled within
+          48~hours'', ANPP has no written procedure. Which criterion should be
+          retained, and how is it justified?
+    \item Show, using the reading on domain D.3, why the report must name the
+          criterion of each conclusion.
+    \item In what sense is the choice of a framework, in the sense of article A0, a
+          choice of objective function?
+\end{enumerate}
+\end{boxexo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~14.4. Governance or management? \niveaubase}]
+Place in the right COBIT~2019 domain: (a) the board approves the IT risk appetite;
+(b) the IT department tests a change before putting it into production; (c)
+internal audit assesses internal control; (d) operations restores a backup; (e)
+management draws up the IT master plan.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~14.5. The CSF functions \niveaubase}]
+Classify the following LiZbiZ findings into the functions of NIST CSF~2.0: departed
+agents' accounts active; no inventory of applications; logs never reviewed;
+restores never tested; no approved security policy.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~14.6. Converting an old grid \niveaumoyen}]
+A 2019 audit file of BANQUE SANAGA cites ``COBIT~4.1 DS5'' and
+``ISO/IEC~27002:2013, 9.2''. Give the references to use in 2026 and explain why the
+report cannot take up the old references as they are.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~14.7. The statement of applicability \niveaumoyen}]
+DIGICORE AFRIQUE's statement of applicability excludes the ISO/IEC~27002 control on
+secure development, on the grounds that ``DIGICORE does not develop''. Yet
+DIGICORE configures and modifies the bank's core system. What is your analysis, and
+what rating do you give the control ``exclusions are justified''?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~14.8. Examine, interview, test \niveaumoyen}]
+For the control ``review of access rights'', write an assessment procedure for each
+of the three methods of SP~800-53A, and associate it with the test type of
+Chapter~\ref{chap:preuve}.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~14.9. The framework moves µ \niveauexpert}]
+Take up LiZbiZ's sub-domain D.3 (authentication), rated 4/0/0 with the internal
+policy and 2/2/0 with a more demanding criterion. Explain why the change of
+framework moves $\mu$ but not $U$, and say which criterion you retain for the
+report, justifying by the chapter's criteria of choice.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~14.10. A framework for LiZbiZ \niveauexpert}]
+For LiZbiZ's five domains, propose the main framework and a complementary one, and
+justify. State for which domain COSO is indispensable, and for which NIST CSF
+contributes most.
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: conclude on a COSO principle (present,
+functioning, integrated); cite the five domains of COBIT~2019 and their number of
+objectives; move from COBIT~4.1 to COBIT~2019; say how many controls the 2022
+Annex~A has; name the six functions of CSF~2.0; choose and justify a framework.
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item COSO, \textit{Internal Control -- Integrated
+          Framework}~\cite{coso2013ic}.
+    \item ISACA, \textit{COBIT 2019
+          Framework}~\cite{isaca2018cobitintro,isaca2018cobitobjectifs}.
+    \item ISO/IEC~27002:2022~\cite{iso27002_2022}.
+    \item NIST, SP~800-53 Rev.~5 and SP~800-53A~\cite{nist2020sp80053,nist2022sp80053a};
+          \textit{Cybersecurity Framework 2.0}~\cite{nist2024csf}.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} Frameworks are chosen; the law is imposed.
+Chapter~\ref{chap:droit} presents the Cameroonian and African legal framework of IS
+audit and control: Law No.~2010/012, the COBAC regulation, the Uniform Act on
+commercial companies and public finance control.
+\end{boxinfo}

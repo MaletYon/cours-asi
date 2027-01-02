@@ -1,0 +1,519 @@
+% ============================================================================
+% File     : en/partie3/P03_C16_deontologie_profession.tex
+% Title    : The Auditor's Ethics and Profession
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% ============================================================================
+% Chapter specific to INF3226 (no equivalent in ACSI).
+% Sources: IIA, Global Internal Audit Standards (2024), domain II (ethics and
+% professionalism: integrity, objectivity, competency, due professional care,
+% confidentiality); ISACA, Code of Professional Ethics; IESBA, International
+% Code of Ethics for Professional Accountants (five fundamental principles and
+% five threats); ISACA, continuing education requirements (CPE). National rules
+% (ONECCA, court expertise texts) are presented without quotation, to be
+% verified.
+% Answer keys: corriges/Corr_C16.tex.
+% ============================================================================
+
+\chapter{The Auditor's Ethics and Profession}
+\label{chap:deontologie}
+\chaptermark{Ethics and profession}
+
+\epigraph{%
+    ``Competence makes a good auditor.\\
+    Ethics makes an auditor one can believe.''%
+}{Principle of the profession}
+
+\niveauChapitre{Fundamental}{%
+    Mastery of Chapters~\ref{chap:normes} (standards, independence) and
+    \ref{chap:droit} (liability, secrecy)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item State the ethical principles common to the IIA, ISACA and IESBA codes.
+    \item Recognise the five threats to independence and choose a suitable
+          safeguard.
+    \item Resolve an ethical dilemma by a written method.
+    \item Distinguish the civil, criminal and disciplinary liability of the
+          auditor.
+    \item Situate the professional certifications of IS audit and their
+          continuing education obligations.
+    \item Describe the audit market and the risks it places on independence.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: what to do when the client has good reasons to want something else?}
+% ============================================================================
+
+On 12~June~2026, Mr~ETEME, general manager of LiZbiZ, receives AUDIX CONSEIL's
+memo on the Douala stock adjustments and the payments to TRANSLOG SERVICES. He
+calls Mr~BEYALA: ``Your memo puts me in an impossible position. The board meets in
+ten days, we are in the middle of raising funds. Remove these two points from the
+report, I will deal with them internally. And of course we have other engagements
+for you in the autumn.''
+
+Mr~ETEME is not wrong to want to protect his company. But Mr~BEYALA cannot accept.
+This chapter explains why, and how to refuse without breaking off.
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item The codes of the profession (section~\ref{sec:c16-codes}).
+    \item Independence and its threats (section~\ref{sec:c16-menaces}).
+    \item Resolving a dilemma (section~\ref{sec:c16-dilemme}).
+    \item The auditor's liability (section~\ref{sec:c16-responsabilite}).
+    \item Certifications and competence (section~\ref{sec:c16-certif}).
+    \item The audit market (section~\ref{sec:c16-marche}).
+\end{enumerate}
+
+\separateur
+
+% ============================================================================
+\section{The Codes of the Profession}
+\label{sec:c16-codes}
+% ============================================================================
+
+\subsection{Three codes, common principles}
+
+Three codes govern the conduct of IS auditors, according to their membership.
+
+\begin{tableaucours}{L{2.8cm}L{3.6cm}L{5.8cm}}{%
+    \tableauHeader{Code} &
+    \tableauHeader{Who is bound} &
+    \tableauHeader{Principles (reworded)}
+}
+IIA, Global Standards, domain~II & Internal auditors, IIA members and certified
+holders & Integrity, objectivity, competency, due professional care,
+confidentiality~\cite{iia2024gias} \\
+ISACA, Code of Ethics & ISACA certified holders and members (CISA, CISM,
+CRISC\ldots) & Support standards, act with diligence and integrity, serve the
+interest of stakeholders, preserve confidentiality, maintain competence, inform of
+results, promote the profession~\cite{isaca2024ethique} \\
+IESBA, international code & Professional accountants, including statutory auditors
+& Integrity, objectivity, competence and due care, confidentiality, professional
+behaviour~\cite{iesba2018code} \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{16.1}{Three codes of ethics}
+
+The three codes converge on five requirements: be honest (integrity), judge without
+bias (objectivity), know how to do what one accepts (competence), work carefully
+(due care), and protect what one learns (confidentiality).
+
+\subsection{The principles day to day}
+
+\begin{tableaucours}{L{2.8cm}L{4.6cm}L{4.8cm}}{%
+    \tableauHeader{Principle} &
+    \tableauHeader{What it requires} &
+    \tableauHeader{Typical breach}
+}
+Integrity & Assert nothing false, keep nothing important silent & Removing a
+finding at the client's request \\
+Objectivity & Judge on the evidence, without influence & Softening a conclusion to
+keep an engagement \\
+Competence & Accept only what one knows how to do, or get help & Auditing a core
+banking system without knowing its architecture \\
+Due care & Comply with the standards and the plan, document & Concluding on too
+small a sample in order to finish on time \\
+Confidentiality & Neither disclose nor use information outside the engagement &
+Mentioning one client's weaknesses in front of another \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{16.2}{The principles day to day}
+
+\subsection{Why ethics is a condition of evidence}
+
+Auditology posits that the conclusions of an audit must be defensible before a
+third party (axiom~6, opposability), and that the auditee and the auditor pursue
+distinct interests (axiom~4, strategic interaction)~\cite{minka2026auditologie}.
+An auditor who depends on the auditee, or who keeps a fact silent under pressure,
+produces conclusions that a third party may challenge on that sole ground: ethics
+is not a morality added to technique, it is a condition of the value of the
+evidence.
+
+% ============================================================================
+\section{Independence and its Threats}
+\label{sec:c16-menaces}
+% ============================================================================
+
+\subsection{Independence in fact, independence in appearance}
+
+\begin{boxdef}
+\termecle{Independence of mind}\index{independence} (in fact): the state of mind
+that allows a conclusion to be expressed without being influenced.
+
+\medskip
+\termecle{Independence in appearance}: the absence of circumstances that would lead
+an informed third party to doubt the independence in fact.
+\end{boxdef}
+
+The second counts as much as the first: a perfectly honest auditor who audits the
+system he designed will not convince a third party. It is appearance that founds
+opposability.
+
+\subsection{Five threats, safeguards}
+
+The IESBA code classifies threats into five categories~\cite{iesba2018code};
+Chapter~\ref{chap:normes} presented them. Table~16.3 links them to possible
+safeguards.
+
+\begin{tableaucours}{L{2.6cm}L{4.2cm}L{5.4cm}}{%
+    \tableauHeader{Threat} &
+    \tableauHeader{Example} &
+    \tableauHeader{Safeguard}
+}
+Self-interest & Future fees promised by Mr~ETEME & Explicit refusal; informing the
+partner; cap on one client's share of turnover \\
+Self-review & AUDIX CONSEIL audits the profiles it designed & Entrust the audit to
+another team or another firm \\
+Advocacy & The auditor defends the client's position before COBAC & Refuse the role
+of advocate during an assurance engagement \\
+Familiarity & Same engagement leader for eight years at the same client & Rotation
+of engagement leaders \\
+Intimidation & Threat to end the contract if the finding remains & Escalation to
+the audit committee; written record \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{16.3}{Threats to independence and safeguards}
+
+\begin{boxalert}
+\textbf{Typical violation.} Considering that a threat does not exist because the
+auditor knows himself to be honest.
+
+\smallskip
+\textbf{Rule:} the threat is assessed from the point of view of an informed third
+party. It is either eliminated, or reduced to an acceptable level by a written
+safeguard; failing that, the auditor declines or leaves the engagement.
+\end{boxalert}
+
+\subsection{The course reading}
+
+Chapter~\ref{chap:normes} drew a rating rule from it: a \OUI{} given by an auditor
+in a situation of conflict is rated \NEK{} until reviewed by a third party.
+Independence is therefore not only a moral question: its absence shows in the
+measures, through a rise in $U$.
+
+% ============================================================================
+\section{Resolving a Dilemma}
+\label{sec:c16-dilemme}
+% ============================================================================
+
+\subsection{A method in six steps}
+
+An ethical dilemma is not resolved by intuition, under pressure, on the telephone.
+It is resolved in writing.
+
+\begin{boxprocedure}
+\textbf{Resolving an ethical dilemma}
+\begin{enumerate}
+    \item \textbf{Establish the facts}: who asks what, by what means, on what date?
+          (An oral request is recorded in a memo.)
+    \item \textbf{Identify the principles at stake} (Table~16.2) and the threats
+          (Table~16.3).
+    \item \textbf{Identify the parties}: the client, the third parties who will
+          rely on the report, the public.
+    \item \textbf{List the options}, including refusing and leaving the engagement.
+    \item \textbf{Consult}: the partner, the firm's quality manager, and if need be
+          a lawyer or the professional order.
+    \item \textbf{Decide and document}: the decision, its reasons, the persons
+          consulted, placed on file.
+\end{enumerate}
+\end{boxprocedure}
+
+\subsection{Mr BEYALA's dilemma}
+
+\begin{boxscenario}{Operation LIZBIZ. Remove two findings?}
+\textbf{Facts.} Call from the general manager on 12~June: request to remove two
+major observations, and promise of future engagements. Mr~BEYALA records the call
+in a memo the same day.
+
+\medskip
+\textbf{Principles and threats.} Integrity (not keeping an important fact silent);
+objectivity; threats of self-interest (engagements promised) and of implicit
+intimidation.
+
+\medskip
+\textbf{Parties.} The general manager; the board of directors, ultimate sponsor;
+the statutory auditor; the investors in the fundraising, who will rely on the
+accounts.
+
+\medskip
+\textbf{Options.} (a) Remove the findings: excluded (integrity). (b) Keep them and
+send the report to the general manager only: insufficient if the engagement letter
+designates the board. (c) Keep them, remind the general manager of the engagement
+letter and of the conduct required when faced with fraud indicators
+(Chapter~\ref{chap:fraude}), and address the report to the intended recipient.
+(d) Leave the engagement: only if (c) is made impossible.
+
+\medskip
+\textbf{Decision.} Option (c). Letter to the general manager, copy to the firm's
+partner; written refusal of any discussion on future engagements until the current
+engagement is closed.
+\end{boxscenario}
+
+\begin{boxmetier}{IS auditor}
+\textbf{Refusing without breaking off}
+\begin{enumerate}
+    \item Answer in writing, in a factual tone, without judging the requester's
+          intention.
+    \item Recall the engagement letter (recipients, scope) and the standards
+          applied.
+    \item Offer what is possible: a deadline for the auditee's response, a
+          presentation to the board together with management.
+    \item Never trade a finding for an advantage.
+\end{enumerate}
+\end{boxmetier}
+
+% ============================================================================
+\section{The Auditor's Liability}
+\label{sec:c16-responsabilite}
+% ============================================================================
+
+\subsection{Three forms of liability}
+
+\begin{tableaucours}{L{2.6cm}L{4.4cm}L{5.2cm}}{%
+    \tableauHeader{Liability} &
+    \tableauHeader{Basis} &
+    \tableauHeader{Example}
+}
+Civil & Fault in performing the contract or towards a third party, causing harm &
+An investor loses money on the strength of a report that omitted a known finding \\
+Criminal & Offence (complicity, forgery, breach of professional secrecy) & An
+auditor discloses a client's weaknesses to a competitor \\
+Disciplinary & Breach of the code of an order or professional association &
+Withdrawal of the CISA certification for breach of the ISACA code \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{16.4}{The three forms of the auditor's liability (general
+principles; the texts applicable in Cameroon are to be verified)}
+
+\subsection{An obligation of means}
+
+The auditor does not guarantee the absence of anomalies: he undertakes to carry out
+the work that the standard requires (Chapter~\ref{chap:droit}). His best defence is
+his file: a working paper showing that the test was designed, performed and
+reviewed according to the standard protects the auditor, even if a fraud was not
+seen. Conversely, a \OUI{} without evidence is indefensible.
+
+\begin{boxinfo}
+\textbf{The court-appointed expert.} An IS auditor may be appointed by a judge as an
+expert. His role then changes: he answers the questions put by the judge, in
+compliance with the judicial adversarial principle, and his report becomes a
+procedural document. The rules of digital evidence
+(Chapter~\ref{chap:audit-preuve}) and those of expert appraisal, specific to each
+jurisdiction, apply (Cameroonian texts to be verified).
+\end{boxinfo}
+
+% ============================================================================
+\section{Certifications and Competence}
+\label{sec:c16-certif}
+% ============================================================================
+
+\subsection{The certifications of the trade}
+
+\begin{tableaucours}{L{2.6cm}L{2.6cm}L{6.8cm}}{%
+    \tableauHeader{Certification} &
+    \tableauHeader{Body} &
+    \tableauHeader{Field}
+}
+CISA & ISACA & IS audit, control and assurance \\
+CISM & ISACA & Information security management \\
+CRISC & ISACA & IT risk and controls \\
+CGEIT & ISACA & IS governance \\
+CDPSE & ISACA & Data privacy by design \\
+CIA & IIA & Internal audit \\
+ISO/IEC~27001 Lead Auditor & Accredited training bodies & ISMS audit according to
+ISO~19011 and ISO/IEC~27007 \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{16.5}{The main certifications in IS audit and security}
+
+A certification is neither a degree nor a licence to practise: it attests a level
+of knowledge at a given date, and binds its holder to respect a code and to keep
+training. ISACA thus requires of its certified holders a minimum annual and
+three-year volume of continuing professional education
+hours~\cite{isaca2024ethique}.
+
+\subsection{Competence, an ethical principle}
+
+Accepting an engagement one cannot conduct is a breach, not a mere error. Before
+accepting, the engagement leader checks that the team brings together the necessary
+skills (databases, network, core banking system, applicable law); failing that, he
+brings in an expert, for whom he remains responsible
+(Chapter~\ref{chap:mission}).
+
+\begin{boxmetier}{Compliance officer}
+\textbf{Checking the qualifications of audit providers.} When BANQUE SANAGA entrusts
+an audit to a firm, the compliance officer checks the certifications announced
+(online registers of the bodies), the independence declaration of each team member,
+and the absence of any recent consulting engagement on the same subject.
+\end{boxmetier}
+
+% ============================================================================
+\section{The Audit Market}
+\label{sec:c16-marche}
+% ============================================================================
+
+\subsection{Who audits}
+
+In Cameroon as elsewhere, IS audit is performed by: the internal audit departments
+of large organisations (banks, operators, public enterprises); audit and accounting
+firms, including the international networks; firms specialised in security; public
+control bodies (Audit Bench, supreme State control bodies); regulators and their
+approved auditors. Statutory audit is reserved for professionals registered with
+the order (ONECCA in Cameroon; conditions to be verified).
+
+\subsection{Market tensions}
+
+\begin{itemize}
+    \item \textbf{The client pays the auditor}: this is the permanent source of the
+          self-interest threat. Safeguards: an audit committee that chooses and
+          remunerates, a cap on economic dependence, rotation.
+    \item \textbf{Audit and consulting for the same client}: selling consulting
+          after the audit creates self-review. The Enron affair
+          (Chapter~\ref{chap:defaillances}) led the Sarbanes-Oxley Act to restrict
+          such combinations for statutory auditors of United States listed
+          companies.
+    \item \textbf{Price pressure}: an audit sold too cheaply is paid for in due
+          care. The engagement leader must refuse a budget that does not allow the
+          standard to be respected, or reduce the scope in writing.
+\end{itemize}
+
+\begin{boxscenario}{Operation SANAGA. The call for tenders}
+\textbf{Facts.} For its annual security audit, BANQUE SANAGA receives three
+offers: CFA~francs 18, 32 and 35~million. The cheapest offer provides for 6~days
+of fieldwork for a core system, 40~branches and one service provider.
+
+\medskip
+\textbf{Analysis} (medium confidence). Six days allow neither testing the general
+controls of the core system nor examining the service provider: the offer can only
+produce statements. The audit committee retains the CFA~francs 32~million offer,
+and gives its reasons in writing: due care has a cost.
+\end{boxscenario}
+
+\begin{boxmetier}{Risk manager}
+\textbf{Treating dependence on one auditor as a risk.} A bank that has for ten years
+entrusted all its audit and consulting engagements to the same firm bears a risk of
+familiarity and self-review. The risk manager records it in the register and
+proposes rotation.
+\end{boxmetier}
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{Three codes} (IIA, ISACA, IESBA) converge on integrity,
+          objectivity, competence, due care and confidentiality.
+    \item \textbf{Independence} is of fact and of appearance; five threats
+          (self-interest, self-review, advocacy, familiarity, intimidation) call
+          for written safeguards, or refusal.
+    \item \textbf{Ethics is a condition of evidence}: a dependent auditor produces
+          challengeable conclusions; a \OUI{} under conflict is rated \NEK{}.
+    \item \textbf{A dilemma is resolved in writing}, in six steps, with
+          consultation.
+    \item \textbf{The auditor incurs} civil, criminal and disciplinary liability;
+          his file is his defence.
+    \item \textbf{Certifications} attest competence and bind to a code and to
+          continuing education.
+    \item \textbf{The audit market} creates tensions (paying client, combined audit
+          and consulting, price) that organised safeguards offset.
+\end{itemize}
+\end{boxresume}
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: cite the five requirements common to the
+codes; name and illustrate the five threats; propose a safeguard; apply the six-step
+method; distinguish the three forms of liability; cite the ISACA and IIA
+certifications.
+\end{boxinfo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~16.1. Which principle? \niveaubase}]
+State the ethical principle at stake: (a) an auditor accepts the audit of an
+industrial network without ever having seen one; (b) an auditor keeps a client's
+extractions on her personal USB key; (c) an engagement leader concludes on 10
+payments instead of the 60 planned in order to meet deadlines; (d) a report passes
+over in silence a finding concerning a director of the company.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~16.2. Which threat? \niveaubase}]
+Identify the threat and propose a safeguard: (a) the engagement leader's daughter
+works in the audited IT department; (b) the auditor wrote the security policy he is
+auditing; (c) the client threatens to have the next audit done by a competitor;
+(d) the firm draws 40~\% of its turnover from a single client.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~16.3. Fact or appearance \niveaumoyen}]
+Mrs~EKAMBI worked in BANQUE SANAGA's IT department until 2024. She states that she
+had no role in the 2026 migration. Is her independence in fact threatened? Her
+independence in appearance? Which safeguard do you propose for the audit of
+changes?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~16.4. The six steps \niveaumoyen}]
+Apply the six-step method to the following case: the auditing judge Mr~NJOYA
+receives, from an adviser to the minister, a ``friendly'' request ``not to insist''
+on the ANPP payments after departure.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~16.5. Mr BEYALA's letter \niveaumoyen}]
+Write Mr~BEYALA's letter to the general manager of LiZbiZ, following the call of
+12~June, respecting the ``refusing without breaking off'' method.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~16.6. Rating under conflict \niveaumoyen}]
+In the follow-up audit of LiZbiZ, AUDIX CONSEIL must rate six controls relating to
+the access rights profiles that it designed itself. It would judge them all \OUI{}.
+How do you rate them in the report, and what is the effect on the domain's $U$
+(20 answers, 18/1/1 before taking the conflict into account)?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~16.7. Liability \niveaumoyen}]
+An investor sues AUDIX CONSEIL after the discovery of the TRANSLOG SERVICES fraud.
+What must the firm's file contain to establish that it met its obligation of means?
+In which case would its liability be hard to set aside?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~16.8. A certification \niveaubase}]
+An engineering student wants to become an IS auditor in a bank. Which certification
+should he aim for first, and why? What does it require of him once obtained?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~16.9. Audit and consulting \niveauexpert}]
+BANQUE SANAGA wants to entrust to the same firm the annual security audit, the
+design of its continuity plan and support for its ISO/IEC~27001 certification.
+Analyse the threats, propose an acceptable organisation, and say what the audit
+committee must decide and document.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~16.10. A code for AUDIX CONSEIL \niveauexpert}]
+Write, in ten rules at most, AUDIX CONSEIL's internal code of conduct for its IS
+audit engagements: acceptance of engagements, independence, combined audit and
+consulting, gifts and invitations, client data, social networks, reporting a
+colleague's breach.
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item IIA, Global Internal Audit Standards, domain~II~\cite{iia2024gias}.
+    \item ISACA, \textit{Code of Professional Ethics}~\cite{isaca2024ethique}.
+    \item IESBA, \textit{International Code of Ethics for Professional
+          Accountants}~\cite{iesba2018code}: threats and safeguards, in detail.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} Part~\ref{part:normatif} set the standards, frameworks, law and
+ethics. Part~\ref{part:pratique} applies the method to the main areas of the
+information system: governance and the IT department first
+(Chapter~\ref{chap:audit-gouvernance}).
+\end{boxinfo}

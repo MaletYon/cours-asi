@@ -1,0 +1,74 @@
+1|Day 29 / 30 · 2-hour session
+2|Will the audit file stand up before a judge?
+3|Part V · Chapter 29
+4|**Five sub-domains**: governance, data, design and validation, bias and fairness…
+5|**Audit Evidence and Judicial Evidence**; The Four Stages of ISO/IEC 27037
+6|**The Chain of Custody**; What Law No. 2010/012 Says
+7|**Handing Over a File**; Auditor, Investigator, Expert
+8|Chapter 29
+9|From Audit to Judicial Evidence
+10|Distinguish audit evidence and judicial evidence, and their requirements.
+11|Describe the four stages of handling digital evidence under ISO/IEC 27037.
+12|Know the procedural provisions of Law No. 2010/012 that concern the auditor.
+13|Hand over a file to a judicial authority, and know what must not be handed over.
+14|Audit evidence and judicial evidence
+15|Section 29.1
+16|Judicial evidence
+17|The client, the audit committee
+18|The judge, the parties to the trial
+19|Requirement
+20|Sufficient and appropriate for a conclusion (Chapter 10)
+21|Admissible, intact, of established provenance, subject to adversarial debate
+22|Challenge
+23|The adversarial procedure of the engagement
+24|The defence, which has an interest in excluding the item
+25|Fatal flaw
+26|Insufficient evidence weakens the conclusion
+27|A break in the chain of custody can get the item excluded
+28|The four stages of ISO/IEC 27037
+29|Section 29.2
+30|Identification
+31|Recognise the media and data that may constitute evidence
+32|Extraction of adjustments, logs, e-mails
+33|Collection
+34|Take physical media, where possible and lawful
+35|Not applicable: the auditor does not seize media
+36|Acquisition
+37|Produce a faithful copy, verifiable by fingerprint
+38|Extraction letter, SHA-256 fingerprint on receipt
+39|Preservation
+40|Protect the copy against any alteration, and trace every access
+41|Working copy, sealed original, register
+42|Chain of custody
+43|Definition · Section 29.3
+44|an unbroken series of records tracing, for each item, who held it, when, where and for what purpose, from its collection or acquisition to its production in court.
+45|Handing Over a File
+46|Operation LIZBIZ. The adjustments file
+47|The public prosecutor requests the documents on the Douala stock adjustments. AUDIX CONSEIL hands over extraction PT-17 and its fingerprint, the extraction letter, the test working paper and the observation…
+48|Three distinct roles
+49|Section 29.6
+50|Appointed by
+51|Assess and conclude on a subject matter, against criteria
+52|The client of the engagement
+53|Those of the engagement letter
+54|Investigator
+55|Search for and record offences
+56|The judicial authority
+57|Those of the code of criminal procedure and Law No. 2010/012
+58|Court expert
+59|Answer the judge's technical questions
+60|The judge
+61|Those given by the decision appointing the expert
+62|**Judicial evidence** adds to audit evidence admissibility, established provenance and debate by a party…
+63|**ISO/IEC 27037**: identification, collection, acquisition, preservation.
+64|**The chain of custody** traces every access and transfer; a breach can get the item excluded.
+65|**Law No. 2010/012** entrusts investigation to judicial police officers and authorised agents…
+66|**The auditor preserves and hands over, does not investigate**; the court expert answers the judge, in another mandate.
+67|The register
+68|Write the first five lines of the custody register of extraction PT-17, from its acquisition to its handover to the public prosecutor.
+69|Chapter 29, to reread with its exercises
+70|Prepare: chapter 30
+71|Day 30 · Auditology · measuring uncertainty · closing
+72|Define the auditological mission ⟨ S, A, I, G, T ⟩ and auditology.
+73|State the six ontological axioms, and what is not an axiom.
+74|Present the five pillars and their falsifiable predictions.

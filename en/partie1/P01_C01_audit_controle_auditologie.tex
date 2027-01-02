@@ -1,0 +1,1108 @@
+% ============================================================================
+% File     : en/partie1/P01_C01_audit_controle_auditologie.tex
+% Title    : Auditing, Controlling, Giving Assurance: from Craft to Auditology
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% ============================================================================
+% Sources: IIA IPPF 2017 (definition of internal audit, paraphrased); IIA
+% Global Standards (2024); Three Lines Model (IIA, 2020); ISO 19011:2018;
+% CHAI IS audit guide (2014); INTOSAI GUID 5100; Law No. 2010/012, official
+% English version, Sections 4(9) and 13(1); article A0 (HAL hal-05701007).
+% ============================================================================
+
+\chapter[Auditing, Controlling, Giving Assurance]{Auditing, Controlling, Giving Assurance: from Craft to Auditology}
+\label{chap:audit-auditologie}
+\chaptermark{From craft to auditology}
+
+\epigraph{%
+    ``The auditor does not say that all is well.\\
+    He says what he knows, how he knows it, and what he does not know.''%
+}{A professional adage, rephrased}
+
+\niveauChapitre{Fundamental}{%
+    Mastery of Chapter~\ref{chap:prologue} (impression, finding, opinion;
+    \NEK{} answer; measures $\mu$, $U$, $H$)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Distinguish audit, control, inspection, consulting, certification and
+          expert appraisal, by the question asked, the actor and the
+          deliverable.
+    \item Use audit vocabulary correctly: criterion, evidence, finding,
+          conclusion, opinion.
+    \item Define reasonable assurance and limited assurance, write a conclusion
+          in each of the two forms, and explain why no assurance is absolute.
+    \item Estimate, by a simple calculation, the risk of not seeing an anomaly
+          when working on a sample.
+    \item Situate internal, external and public audit, and apply the Three Lines
+          Model to an organisation.
+    \item Trace the main stages of IT auditing and of its profession.
+    \item Classify an engagement by several criteria (subject, objective,
+          timing, level of assurance) and choose the type of audit suited to a
+          problem.
+    \item Present auditing as a reduction of uncertainty about a
+          socio-technical system, and what this reading changes in practice.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: what does one buy when paying for an audit?}
+% ============================================================================
+
+After the failure of the first engagement (Chapter~\ref{chap:prologue}),
+Mr~ETEME, chief executive of LiZbiZ, receives Mr~BEYALA, engagement manager of
+AUDIX CONSEIL. His question is simple: ``If I pay you, can you guarantee that
+there is no more fraud in my warehouses?'' Mr~BEYALA answers no. He can
+guarantee an approach, evidence and a reasoned opinion on what he will have
+examined. He cannot guarantee the absence of all fraud.
+
+This answer often disappoints managers. Yet it lies at the heart of the
+profession, and this chapter explains it. It defines what an audit is and
+distinguishes it from neighbouring activities
+(section~\ref{sec:c01-notions}), sets its vocabulary
+(section~\ref{sec:c01-vocabulaire}), says what it guarantees and what it does
+not (section~\ref{sec:c01-assurance}), presents those who audit
+(section~\ref{sec:c01-acteurs}), traces the history of IT auditing
+(section~\ref{sec:c01-histoire}), classifies engagements
+(section~\ref{sec:c01-types}), situates the Cameroonian framework
+(section~\ref{sec:c01-cadre}), and finally proposes reading auditing as a
+\emph{reduction of uncertainty} (section~\ref{sec:c01-auditologie}).
+
+\separateur
+
+% ============================================================================
+\section{Audit, Control, Inspection, Consulting}
+\label{sec:c01-notions}
+% ============================================================================
+
+\subsection{Six neighbouring activities}
+
+Within an organisation, several activities examine how systems operate. They
+look alike, sometimes use the same people and the same tools, but they do not
+ask the same question and do not produce the same deliverable. Confusing them is
+the source of most misunderstandings between auditors and auditees.
+
+\begin{boxdef}
+\termecle{Audit}\index{audit}: a methodical, independent and documented
+examination that compares a situation with criteria known in advance and leads
+to a reasoned opinion on that situation, based on evidence.
+
+\medskip
+\termecle{Control}\index{control}: an arrangement or action, built into the
+running of the organisation, that aims to master an activity as it happens
+(checking an entry, approving a payment, reconciling two accounts). Control is
+exercised by the organisation itself.
+
+\medskip
+\termecle{Inspection}\index{inspection}: a one-off verification that an object or
+operation conforms to a rule, often by a supervisory authority, and often with
+a view to sanction.
+
+\medskip
+\termecle{Consulting}\index{consulting}: support that helps the organisation
+design or improve an arrangement. The consultant proposes; he does not give an
+independent opinion on what he helped to design.
+
+\medskip
+\termecle{Certification}\index{certification}: attestation, by an accredited
+third-party body, that a management system conforms to the requirements of a
+standard, for a given scope and period.
+
+\medskip
+\termecle{Expert appraisal}\index{expert appraisal}: technical advice given by a
+specialist on a precise question, often at the request of a judge or a party to
+a dispute. The expert answers the question asked; he gives no overall opinion on
+an arrangement.
+\end{boxdef}
+
+\begin{tableaucours}{L{2.3cm}L{3.6cm}L{3.0cm}L{3.3cm}}{%
+    \tableauHeader{Activity} &
+    \tableauHeader{Question asked} &
+    \tableauHeader{Who performs it} &
+    \tableauHeader{Deliverable}
+}
+Audit & Does the situation meet the criteria, and how far do we know it? &
+Auditor independent of the activity & Report and reasoned opinion \\
+Control & Is the current operation correct? & Operational staff, line
+management & An operation approved or rejected \\
+Inspection & Is the rule complied with here and now? & A supervisory authority
+& Official record, possible sanction \\
+Consulting & How can it be done better? & Consultant, specialist &
+Recommendations, designed arrangement \\
+Certification & Does the system meet the standard? & Accredited body &
+Certificate, for a given period \\
+Expert appraisal & What happened technically? & Appointed expert & Expert
+report \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{1.1}{Six examination activities not to be confused}
+
+The same person may, over a career, carry out several of these activities. He
+cannot carry them out \emph{on the same object}. Whoever advised on the design
+of an arrangement cannot then audit it; whoever performs a control cannot assess
+its effectiveness.
+
+\begin{boxscenario}{Operation LIZBIZ. Who does what?}
+\textbf{Facts.} In spring 2026, five examinations bear on LiZbiZ's information
+system.
+\begin{itemize}
+    \item Every evening, the Garoua branch manager checks that warehouse release
+          notes are signed.
+    \item Mrs~NKENG, internal controller, reviews a sample of stock adjustments
+          each month.
+    \item AUDIX CONSEIL conducts the second engagement.
+    \item NDONGO \& ASSOCIÉS certifies the accounts for the year.
+    \item A software vendor helps the IT department configure the new invoicing
+          module.
+\end{itemize}
+
+\textbf{Analysis} (high confidence). The branch manager performs a first-level
+\emph{control}; Mrs~NKENG, a second-level control (monitoring); AUDIX CONSEIL,
+a contractual \emph{audit}; NDONGO \& ASSOCIÉS, a statutory audit of accounts,
+which relies in part on IT controls; the vendor, \emph{consulting}. If the
+vendor were then asked to audit the module it configured, its opinion would be
+worthless: it would be judging itself.
+\end{boxscenario}
+
+\subsection{Internal audit according to the IIA}
+
+The Institute of Internal Auditors (\sigle{IIA}) defines internal audit as an
+independent and objective activity that gives an organisation assurance on the
+degree of control over its operations, advises it on how to improve them and
+helps to create value. It does so by evaluating, through a systematic and
+disciplined approach, its governance, risk management and control
+processes~\cite{iia2017cripp}. The IIA Global Internal Audit Standards,
+published in 2024, take up this mission and organise it into principles and
+requirements~\cite{iia2024gias}; Chapter~\ref{chap:normes} presents them.
+
+Three words in the definition deserve attention.
+\begin{itemize}
+    \item \emph{Assurance}: auditing produces a degree of confidence, not a
+          guarantee (section~\ref{sec:c01-assurance}).
+    \item \emph{Advice}: internal audit may also advise, provided it does not
+          then audit what it designed (Chapter~\ref{chap:deontologie}).
+    \item \emph{Systematic}: auditing follows a method, which
+          Part~\ref{part:methode} teaches.
+\end{itemize}
+
+\begin{boxalert}
+\textbf{Typical violation.} LiZbiZ's internal controller writes the account
+disablement procedure, puts it in place, and is then asked to ``audit'' its
+application.
+
+\smallskip
+\textbf{Rule:} one does not audit what one has designed or what one performs.
+Control belongs to the organisation; audit must be independent of it.
+\end{boxalert}
+
+% ============================================================================
+\section{The Vocabulary of Auditing}
+\label{sec:c01-vocabulaire}
+% ============================================================================
+
+Standard ISO~19011, which gives guidelines for auditing management systems, sets
+a vocabulary that this course adopts~\cite{iso19011_2018}. It defines an audit
+as a systematic, independent and documented process for obtaining objective
+evidence and evaluating it objectively to determine the extent to which the
+audit criteria are fulfilled. Five notions follow one another.
+
+\begin{boxdef}
+\termecle{Audit criterion}\index{audit criterion}: the reference requirement
+against which what is observed is compared: an internal procedure, a standard, a
+legal provision, a contract.
+
+\medskip
+\termecle{Audit evidence}\index{audit evidence}: verifiable information,
+relevant to the criterion, on which the auditor bases his assessment (document,
+extract, observation, corroborated answer).
+
+\medskip
+\termecle{Audit finding}\index{finding}: the result of comparing the evidence
+with the criterion: conformity, non-conformity or, in this course, inability to
+conclude (\NEK{}).
+
+\medskip
+\termecle{Audit conclusion}\index{audit conclusion}: the outcome of the
+engagement, drawn from all the findings, in the light of the engagement
+objectives.
+
+\medskip
+\termecle{Audit opinion}\index{audit opinion}: the form taken by the conclusion
+when it is expressed with a level of assurance
+(section~\ref{sec:c01-assurance}).
+\end{boxdef}
+
+\begin{center}
+\begin{tikzpicture}[
+    noeud/.style={draw=CouleurPrimaire, thick, rounded corners,
+                  fill=CouleurPrimaire!8, minimum width=2.3cm,
+                  minimum height=0.9cm, align=center, font=\small},
+    fleche/.style={-latex, thick, color=CouleurPrimaire}]
+\node[noeud] (crit) at (0,1.2) {Criterion};
+\node[noeud] (preu) at (0,-0.2) {Evidence};
+\node[noeud] (cons) at (3.4,0.5) {Finding\\ \scriptsize\OUI{} / \NON{} / \NEK{}};
+\node[noeud] (conc) at (6.8,0.5) {Conclusion};
+\node[noeud] (opin) at (10.0,0.5) {Opinion\\ \scriptsize with assurance};
+\draw[fleche] (crit) -- (cons);
+\draw[fleche] (preu) -- (cons);
+\draw[fleche] (cons) -- (conc);
+\draw[fleche] (conc) -- (opin);
+\end{tikzpicture}
+
+\end{center}
+\vspace{-0.8em}
+\legendefigure{1.1}{From evidence to opinion}
+
+The sequence has a practical consequence: \emph{no finding without a criterion}.
+An observation that is not related to any criterion remains a description; it
+says neither compliant nor non-compliant. That was the second flaw of the first
+LiZbiZ engagement.
+
+\begin{boxscenario}{Operation LIZBIZ. From criterion to opinion}
+\textbf{Criterion.} Internal procedure: the account of a departed staff member
+is disabled within 48~hours.
+
+\textbf{Evidence.} Extract of departures signed by human resources, log of
+account disablements, with their hashes (PT-14).
+
+\textbf{Finding.} Of 31~departures, 19 accounts disabled within 48~hours, 7
+later, 5 still active: \NON{}.
+
+\textbf{Conclusion.} The account disablement control (D.2.1) is not effective
+over the period.
+
+\textbf{Opinion.} It will bear on the whole of domain~D, after its other
+controls have been tested; an isolated finding does not make an opinion on a
+domain.
+\end{boxscenario}
+
+% ============================================================================
+\section{What an Audit Guarantees, and What It Does Not}
+\label{sec:c01-assurance}
+% ============================================================================
+
+\subsection{Reasonable assurance and limited assurance}
+
+\begin{boxdef}
+\termecle{Reasonable assurance}\index{reasonable assurance}: a high, but not
+absolute, level of confidence that the auditor expresses in a positive form
+(``in our opinion the arrangement is effective''), after extensive work.
+
+\medskip
+\termecle{Limited assurance}\index{limited assurance}: a lower level of
+confidence, expressed in a negative form (``nothing has come to our attention
+that suggests that\ldots''), after less extensive work, such as a document
+review and interviews.
+\end{boxdef}
+
+\begin{tableaucours}{L{2.8cm}L{4.6cm}L{4.8cm}}{%
+    \tableauHeader{} &
+    \tableauHeader{Reasonable assurance} &
+    \tableauHeader{Limited assurance}
+}
+Work & Extensive tests of controls, tests on data & Interviews, document
+review, analytical procedures \\
+Form of opinion & Positive & Negative \\
+Example wording & ``In our opinion, the application's access controls operated
+effectively from January to April~2026, measured against the internal
+procedure.'' & ``Nothing has come to our attention that leads us to believe
+that the access controls did not operate effectively from January to
+April~2026.'' \\
+Cost and duration & High & Moderate \\
+Typical use & Statutory audit of accounts, internal control audit & Compliance
+review, preliminary examination \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{1.2}{Two levels of assurance}
+
+\begin{boxalert}
+\textbf{Typical violation.} Writing ``we noted nothing abnormal'' after merely
+questioning the IT manager, then letting the reader understand that the controls
+are effective.
+
+\smallskip
+\textbf{Rule:} the form of the opinion states the level of assurance. A negative
+opinion must be read as such, and the report must say what work it rests on.
+\end{boxalert}
+
+\subsection{Why assurance is never absolute}
+
+Four reasons stem from the very nature of auditing.
+
+\begin{enumerate}
+    \item \textbf{The auditor samples.} He does not examine every operation: an
+          anomaly may lie outside the sample.
+    \item \textbf{Controls can be circumvented}, notably by collusion between
+          several people, or by a manager who overrides them.
+    \item \textbf{The auditor judges.} The choice of criteria, tests and
+          materiality threshold rests on professional judgement.
+    \item \textbf{The auditor does not see everything.} Part of the information
+          is missing, hidden or contradictory. This is where the \NEK{} answer
+          takes its place (section~\ref{sec:c01-auditologie}).
+\end{enumerate}
+
+\subsection{The risk of not seeing: a calculation}
+
+The first reason can be quantified. Suppose that a proportion $t$ of the
+operations in a population are anomalous, and that the auditor draws a random
+sample of $n$ operations. If the population is large compared with the sample,
+each operation drawn is anomalous with probability $t$, independently of the
+others. The probability of drawing \emph{no} anomaly, and therefore of seeing
+nothing, is
+\[
+    P(\text{no anomaly seen}) = (1 - t)^{n}.
+\]
+
+\begin{tableaucours}{cccc}{%
+    \tableauHeader{Anomaly rate $t$} &
+    \tableauHeader{$n = 25$} &
+    \tableauHeader{$n = 100$} &
+    \tableauHeader{$n = 230$}
+}
+5~\% & 0.28 & 0.006 & $< 10^{-5}$ \\
+2~\% & 0.60 & 0.13 & 0.010 \\
+1~\% & 0.78 & 0.37 & 0.099 \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{1.3}{Probability of seeing no anomaly in a random sample}
+
+With 25 operations drawn and 2~\% anomalies, the auditor has six chances in ten
+of seeing nothing. To bring this risk down to 10~\% with 1~\% anomalies, we need
+$n$ such that $0.99^{n} \leq 0.10$, that is
+\[
+    n \geq \frac{\ln 0.10}{\ln 0.99} \approx 229.1,
+    \qquad\text{hence}\qquad n = 230.
+\]
+This simple calculation is the core of statistical attribute sampling;
+Chapter~\ref{chap:preuve} will develop it (sample sizes, confidence levels,
+tolerable errors). It already shows why assurance cannot be absolute: to be
+\emph{certain} of seeing a rare anomaly, one would have to examine everything.
+
+\begin{boiteRemarque}{Why not check everything?}
+Because the cost would be out of all proportion, and the result would be no
+better: checking LiZbiZ's 2.4~million annual stock movements would say nothing
+about the movements that were \emph{not} recorded. Exhaustiveness bears on what
+is recorded; auditing also bears on what is missing. Data analysis tools now
+make it possible to examine entire populations
+(Chapter~\ref{chap:audit-continu}), but they too see only what the system has
+recorded.
+\end{boiteRemarque}
+
+\subsection{The expectation gap}
+
+The \termecle{expectation gap}\index{expectation gap} is the difference between
+what the public, or the sponsor, believes an audit guarantees and what it really
+guarantees. Mr~ETEME's question is the typical example: he expects a guarantee
+of no fraud, which no audit can give. The only remedy is to write down, before
+the engagement, what it will do and what it will not do.
+
+\begin{boxscenario}{Operation LIZBIZ. The engagement letter}
+\textbf{Facts.} The chief executive asks for a guarantee of no fraud.
+
+\medskip
+\textbf{The engagement manager's answer.} The engagement letter proposed by
+AUDIX CONSEIL specifies:
+\begin{itemize}
+    \item the objective: to give reasonable assurance on the effectiveness of
+          the access controls and stock management controls of the integrated
+          application, over January to April~2026;
+    \item the scope: the Douala data centre and four branches out of twelve,
+          chosen on the basis of the stocktake gaps;
+    \item what the engagement will not do: it does not systematically search for
+          fraud, and does not replace an investigation if serious indications
+          appear;
+    \item LiZbiZ's obligations: access to people, documents and systems, and
+          appointment of a contact person.
+\end{itemize}
+
+\textbf{Analysis} (high confidence). The letter turns an unrealistic expectation
+(``no more fraud'') into a verifiable objective. It protects the auditor, and it
+also protects the chief executive, who knows what he is buying.
+\end{boxscenario}
+
+% ============================================================================
+\section{Who Audits? Internal, External, Public}
+\label{sec:c01-acteurs}
+% ============================================================================
+
+\subsection{The families of auditors}
+
+\begin{tableaucours}{L{2.6cm}L{3.8cm}L{2.9cm}L{2.9cm}}{%
+    \tableauHeader{Family} &
+    \tableauHeader{Role} &
+    \tableauHeader{Sponsor} &
+    \tableauHeader{Example}
+}
+Internal audit & Assurance and advice on the control of operations & Governing
+body (audit committee) & Internal audit department of BANQUE SANAGA \\
+Statutory external audit & Certification of accounts & Shareholders' meeting,
+the law & LiZbiZ's statutory auditor \\
+Contractual external audit & One-off engagement on a defined subject &
+Management & AUDIX CONSEIL at LiZbiZ \\
+Certification audit & Attestation of conformity with a management standard &
+The organisation seeking certification & ISO/IEC 27001 certification of a data
+centre \\
+Regulatory security audit & Security audit required by law & The law, the
+regulatory authority & Security audit under Law No.~2010/012 \\
+Public audit & Scrutiny of the use of public funds & The law, the court & The
+audit court at ANPP \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{1.4}{The families of auditors}
+
+In the public sector, external audit is the responsibility of supreme audit
+institutions of public finances, which apply INTOSAI standards. INTOSAI
+GUID~5100 provides the general framework for the audit of information
+systems~\cite{intosai2019guid5100}. In Cameroon, Decree No.~2013/287 makes the
+Supreme State Audit Office (\emph{Contrôle Supérieur de l'État}) the supreme
+audit institution, responsible for external audit. The Audit Bench of the
+Supreme Court exercises jurisdictional control over public accounts and
+Parliament controls Government action. Chapter~\ref{chap:droit} specifies the
+role of each with regard to information systems.
+
+\subsection{The Three Lines Model}
+
+In 2020 the IIA published the \termecle{Three Lines Model}\index{Three Lines
+Model}~\cite{iia2020troislignes}. It replaces an older model, known as the
+``three lines of defence'', whose military metaphor it abandons: the lines are
+no longer successive ramparts but complementary roles. The model rests on six
+principles, which may be summarised as follows:
+\begin{enumerate}
+    \item governance requires structures and processes that enable
+          accountability, action and assurance;
+    \item the governing body is accountable to stakeholders and provides
+          oversight;
+    \item management owns the control of risks: the first line within the
+          activities, the second in support and monitoring;
+    \item internal audit, the third line, gives independent and objective
+          assurance and advice;
+    \item the independence of the third line from management is a condition of
+          its objectivity;
+    \item all roles contribute to creating and protecting value.
+\end{enumerate}
+
+\begin{tableaucours}{L{2.8cm}L{4.6cm}L{2.4cm}L{2.4cm}}{%
+    \tableauHeader{Actor} &
+    \tableauHeader{Role} &
+    \tableauHeader{LiZbiZ} &
+    \tableauHeader{BANQUE SANAGA}
+}
+Governing body & Sets direction, oversees, is accountable to stakeholders &
+Board of directors & Board, audit committee, risk committee \\
+First line & Owns and manages risks in its activities & IT manager, branch
+managers & IT department, branches, operations \\
+Second line & Expertise, support, risk monitoring & Internal controller & Risk
+department, CISO, compliance \\
+Third line & Independent assurance and advice & Internal audit (to be created)
+& Internal audit department \\
+External providers & Additional assurance & Statutory auditor, AUDIX CONSEIL &
+Statutory auditor, regulator \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{1.5}{The Three Lines Model applied to the two private cases}
+
+\begin{boiteRemarque}{LiZbiZ has no internal audit: is that serious?}
+Not necessarily: a medium-sized company may entrust the third line to a
+mandated firm. But the prologue affair shows the risk of the present situation:
+the first engagement was conducted by a team that depended on the management it
+was assessing, with neither method nor independence. The model does not
+prescribe a structure; it prescribes roles, and the independence of whoever
+gives assurance.
+\end{boiteRemarque}
+
+\subsection{The course professions in this landscape}
+
+\begin{boxmetier}{Internal controller}
+\textbf{Situating oneself in the second line}
+\begin{enumerate}
+    \item Design and document controls with the first line, without performing
+          them in its place.
+    \item Monitor their operation through second-level controls (sample reviews,
+          indicators).
+    \item Report anomalies to management and the audit committee, unfiltered.
+    \item Let audit, internal or external, assess the arrangement
+          independently: the internal controller does not audit himself.
+\end{enumerate}
+\end{boxmetier}
+
+\begin{boxmetier}{Risk manager}
+\textbf{Second line, on the risk side}
+
+He keeps the risk map and register, helps the first line assess risks and
+follows up treatment plans. He is a major contact for the auditor, who starts
+from his map to steer the engagement (Chapter~\ref{chap:planifier}), but he is
+not an auditor: he is himself audited on the quality of his arrangements.
+\end{boxmetier}
+
+\begin{boxmetier}{CISO}
+\textbf{Between two lines}
+
+Depending on the organisation, the chief information security officer is placed
+under the IT department (first line) or under the risk department (second line).
+The second reporting line better preserves his ability to contradict the IT
+department. For the auditor, the question is not one of form: he checks that the
+CISO can actually alert management.
+\end{boxmetier}
+
+\begin{boxmetier}{Security auditor}
+\textbf{An auditor, not an administrator}
+
+The security auditor acts in the third line or as an external provider. He
+assesses security; he does not implement it. If he fixes a configuration
+himself during the audit, he ceases to be an auditor and becomes an
+administrator, and his report loses its value.
+\end{boxmetier}
+
+% ============================================================================
+\section{Where IT Auditing Comes From}
+\label{sec:c01-histoire}
+% ============================================================================
+
+\subsection{Three ways of auditing with the computer}
+
+When computing entered accounting departments in the 1960s, auditors at first
+treated it as a black box. Three approaches followed one another, then
+coexisted.
+
+\begin{tableaucours}{L{3.2cm}L{5.0cm}L{4.0cm}}{%
+    \tableauHeader{Approach} &
+    \tableauHeader{Principle} &
+    \tableauHeader{Limitation}
+}
+Around the computer & Inputs and outputs are reconciled without examining the
+processing & Blind to automated processing and to volumes \\
+Through the computer & Programmed controls and processing logic are tested &
+Requires technical skills \\
+With the computer & Tools are used to analyse all the data (computer-assisted
+audit techniques) & Requires reliable extracts \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{1.6}{The approaches to IT auditing}
+
+An example distinguishes them. To make sure that LiZbiZ's application computes
+invoices correctly, the auditor ``around the computer'' recalculates a few
+invoices by hand from the delivery notes. The auditor ``through the computer''
+examines the tariff table and the programmed calculation rule, and checks who can
+change them. The auditor ``with the computer'' extracts the year's 18\,340
+shipments and reconciles all of them with the invoices by a query;
+Chapter~\ref{chap:audit-applications} will show that such a query reveals
+fourteen shipments delivered and never invoiced.
+
+\subsection{A profession takes shape}
+
+\begin{tableaucours}{cL{10.4cm}}{%
+    \tableauHeader{Year} &
+    \tableauHeader{Event}
+}
+1969 & Founding of an association of electronic data processing auditors, which
+will become ISACA \\
+1978 & First certification of information systems auditors (\sigle{CISA}) \\
+1996 & First edition of the COBIT framework \\
+2002 & Sarbanes-Oxley Act in the United States: executives of listed companies
+account for the effectiveness of internal control over financial
+reporting~\cite{sox2002} \\
+2007 & COBIT~4.1, widely used in auditing~\cite{itgi2007cobit41} \\
+2012 & COBIT~5, which distinguishes governance from management \\
+2018 & COBIT~2019 (published in November 2018)~\cite{isaca2018cobitintro} \\
+2020 & IIA Three Lines Model; fourth edition of ISACA's
+ITAF~\cite{isaca2020itaf} \\
+2024 & IIA Global Internal Audit Standards~\cite{iia2024gias} \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{1.7}{Some milestones (from ISACA and IIA public presentations)}
+
+The Sarbanes-Oxley Act played a particular part. By requiring executives to
+attest to the effectiveness of internal control, and auditors to assess it, it
+made IT controls (access, changes, operations) an audit subject in their own
+right: these are the \emph{IT general controls}, presented in
+Chapter~\ref{chap:controle-interne}. Chapter~\ref{chap:defaillances} tells the
+affair that led to this law.
+
+\subsection{Towards continuous auditing}
+
+With today's volumes of data, periodic auditing shows its limits: an anomaly can
+last for months between two engagements. \termecle{Continuous
+auditing}\index{continuous auditing} analyses data and controls repeatedly, even
+permanently. It does not replace the engagement: it feeds it with alerts and
+leaves the judgement to it. Chapter~\ref{chap:audit-continu} is devoted to it.
+
+% ============================================================================
+\section{Classifying Engagements}
+\label{sec:c01-types}
+% ============================================================================
+
+\subsection{Four classification criteria}
+
+An audit engagement is described by several independent criteria. Naming them
+before starting avoids promising what one will not do.
+
+\begin{tableaucours}{L{2.6cm}L{4.4cm}L{5.2cm}}{%
+    \tableauHeader{Criterion} &
+    \tableauHeader{Values} &
+    \tableauHeader{Example}
+}
+Subject & Governance, application, project, security, operations, continuity,
+third parties & The access controls of LiZbiZ's application \\
+Objective & Compliance (is the rule followed?), effectiveness (does the
+arrangement achieve its aim?), performance (at best cost?) & Effectiveness of
+access controls \\
+Timing & Ex ante (before implementation), in progress, ex post & Ex post, on
+January--April~2026 \\
+Level of assurance & Reasonable, limited & Reasonable \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{1.8}{Four criteria for classifying an engagement}
+
+\subsection{Types of IS audit by subject}
+
+The information systems audit guide of the Internal Audit Harmonisation
+Committee (\sigle{CHAI}) distinguishes several audit
+themes~\cite{chai2014guide}. The course takes them up and completes them; each
+is dealt with in Part~\ref{part:pratique}.
+
+\begin{tableaucours}{L{4.0cm}L{6.2cm}c}{%
+    \tableauHeader{Type of audit} &
+    \tableauHeader{Central question} &
+    \tableauHeader{Chapter}
+}
+Governance and IT function & Does the IT function serve the organisation's
+objectives? & \ref{chap:audit-gouvernance} \\
+Application in service and data & Does the application produce accurate and
+complete data? & \ref{chap:audit-applications} \\
+Projects and procurement & Will the project deliver what is expected, on time
+and within budget? & \ref{chap:audit-projets} \\
+Information security management system & Is security managed, and does that
+management work? & \ref{chap:audit-smsi} \\
+Technical security & Do the architecture and configurations protect the system?
+& \ref{chap:audit-technique} \\
+Penetration test, code audit & Can an attacker compromise the system? &
+\ref{chap:intrusion} \\
+Operations and continuity & Are operations reliable, and will the service
+survive a disaster? & \ref{chap:audit-continuite} \\
+Third parties and cloud & Are service providers under control? &
+\ref{chap:audit-tiers} \\
+Compliance & Are legal and regulatory obligations met? &
+\ref{chap:audit-conformite} \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{1.9}{Types of IS audit (after the CHAI guide, completed)}
+
+\begin{boxscenario}{Operation LIZBIZ. Which type of audit?}
+\textbf{Facts.} Stock gap of CFA~francs 186~million, statutory auditor's
+qualification, incoherent answers on access control.
+
+\medskip
+\textbf{Analysis} (high confidence). The initial request (``the whole
+information system'') is not a type of audit. The second engagement combines two
+types: an audit of an \emph{application in service}, focused on stock management
+in the integrated application, and a \emph{technical security} audit, limited to
+access control (domain~D). Its objective is the effectiveness of controls, ex
+post, with reasonable assurance. This breakdown determines the frameworks, the
+team's skills and the duration.
+\end{boxscenario}
+
+% ============================================================================
+\section{The Cameroonian Framework at a Glance}
+\label{sec:c01-cadre}
+% ============================================================================
+
+In Cameroon, several texts make audit or internal control compulsory for certain
+organisations. They will be studied in Chapter~\ref{chap:droit}; here are the
+main ones.
+
+\begin{itemize}
+    \item Law No.~2010/012 relating to cybersecurity and cybercriminality
+          defines the security audit and provides for a compulsory and periodic
+          audit of the information systems of certain
+          organisations~\cite{loi2010012}.
+    \item COBAC Regulation R-2016/04 sets the minimum internal control
+          requirements for credit institutions in the CEMAC
+          zone~\cite{cobac2016r04}.
+    \item OHADA company law organises the duties of the statutory auditor and,
+          for certain companies, the audit committee~\cite{ohada2014auscgie}.
+    \item Law No.~2024/017 on the protection of personal data creates
+          obligations that the compliance audit verifies
+          (Chapter~\ref{chap:audit-conformite}).
+\end{itemize}
+
+\begin{boxjuris}
+\textbf{\loicam{No.~2010/012}, Section~4(9)}, Security audit: \textit{``systematic examination of components and security actors, policies, actions, procedures and resources used by an organization to protect its environment, conduct compliance tests controls [sic] to assess the adequacy of (organizational, technical, human and financial) resources allocated for risks, optimization, efficiency and performance''}
+
+\medskip
+\textbf{Section~13(1)}: \textit{``Electronic communication networks and
+information systems of operators, certification authorities and electronic
+communication service providers shall be subject to an obligatory security
+audit.''}
+
+\medskip
+\textbf{Bearing on auditing.} The statutory definition covers three of the
+objectives of Table~1.8: compliance, effectiveness (adequacy of resources to
+risks) and performance (optimisation, efficiency). A security audit within the
+meaning of the law is therefore not a mere checklist: it also assesses whether
+the resources are proportionate to the risks.
+\end{boxjuris}
+
+% ============================================================================
+\section{Auditing as the Reduction of Uncertainty}
+\label{sec:c01-auditologie}
+% ============================================================================
+
+\subsection{An observation: a profession without a scientific foundation}
+
+IS auditing is learned by apprenticeship, codified in professional frameworks and
+practised through expert judgement. These practices are valuable, but, as the
+founding article of this course argues~\cite{minka2026auditologie}, the
+discipline lacks a unifying scientific foundation: explicit axioms, refutable
+propositions and common measures for its central object.
+
+\subsection{A proposal: auditology}
+
+\begin{boxdef}
+\termecle{Auditological engagement}\index{auditological engagement}: a set formed
+by five elements: the \emph{audited system}~$\mathcal{S}$ (people, technologies,
+information flows, rules); the \emph{auditor}~$\mathcal{A}$, or the audit team,
+with its limits of processing, memory and attention; the \emph{information
+channel}~$\mathcal{I}$ through which evidence reaches the auditor; the
+\emph{strategic structure}~$\mathcal{G}$ of relations between auditor, auditee
+and third parties; the \emph{trajectory}~$\mathcal{T}$ of the system over
+successive engagements.
+
+\medskip
+\termecle{Auditology}\index{auditology}: the applied science of the reduction of
+uncertainty in auditological engagements~\cite{minka2026auditologie}.
+\end{boxdef}
+
+\begin{boxscenario}{Operation LIZBIZ. The five elements}
+\begin{tableaucours}{cL{3.6cm}L{7.6cm}}{%
+    \tableauHeader{} &
+    \tableauHeader{Element} &
+    \tableauHeader{Second LiZbiZ engagement}
+}
+$\mathcal{S}$ & Audited system & The integrated application, its users in the
+twelve branches, its four data centres, its procedures \\
+$\mathcal{A}$ & Auditor & The AUDIX CONSEIL team, its skills and its limits
+(time, attention) \\
+$\mathcal{I}$ & Information channel & Interviews, extracts, logs, documents;
+some are missing or contradictory \\
+$\mathcal{G}$ & Strategic structure & The interests of the CEO, the IT manager,
+the branch managers, the statutory auditor \\
+$\mathcal{T}$ & Trajectory & The first engagement, the second, the November~2026
+cycle \\
+\end{tableaucours}
+\end{boxscenario}
+
+The article states six ontological axioms, presented in detail in
+Chapter~\ref{chap:auditologie}. Three of them already shed light on practice.
+
+\begin{itemize}
+    \item[] \textbf{Axiom~1 (Partial observability).} The auditor has access to
+          only part of the relevant states of the audited system, and that part
+          is itself partly opaque.
+    \item[] \textbf{Axiom~4 (Strategic interaction).} The auditor and the auditee
+          pursue distinct interests; their actions are understood as moves in a
+          game of imperfect information.
+    \item[] \textbf{Axiom~6 (Opposability).} Every conclusion of an engagement
+          must be capable of being defended before a third party with authority
+          to contest it.
+\end{itemize}
+
+{\small\itshape Axioms reworded after~\cite{minka2026auditologie}, with the
+article's numbering; the six axioms appear in
+Chapter~\ref{chap:auditologie}.}
+
+\subsection{Measuring what the audit reduces}
+
+If auditing reduces uncertainty, it must be possible to measure that reduction.
+The prologue gave an example. On sub-domain D.2 (account life cycle), the four
+people had answered 1~\OUI{}, 1~\NON{} and 2~\NEK{}: $U = 0.50$,
+$H = 1.5$~bits. The test of control D.2.1 established a \NON{} on the whole
+population. On this control, the auditor no longer depends on statements: the
+uncertainty is lifted, and a \emph{known} non-conformity replaces it.
+
+That is what is expected of a test: that it turns a \NEK{} into a proven \OUI{}
+or \NON{}. A test that leaves the uncertainty intact has learned nothing.
+Chapter~\ref{chap:preuve} draws a rule of conduct from this: direct the tests
+where $U$ is high, as Mr~BEYALA did on D.2, D.4 and D.5.
+
+\subsection{What this reading changes in practice}
+
+\begin{tableaucours}{L{4.4cm}L{7.8cm}}{%
+    \tableauHeader{Classical reading} &
+    \tableauHeader{Auditological reading}
+}
+Auditing verifies compliance & Auditing reduces uncertainty; compliance with a
+framework is a \emph{choice of objective}, not a foundation \\
+A question calls for YES or NO & Partial observability imposes a third answer,
+\NEK{} (Chapter~\ref{chap:preuve}) \\
+Independence is an ethical rule & Independence follows from strategic
+interaction and opposability (Chapter~\ref{chap:deontologie}) \\
+The compliance rate sums up a domain & A domain is read through three measures,
+$\mu$, $U$ and $H$ (Chapter~\ref{chap:conclure}) \\
+A long checklist is a complete checklist & The checklist must respect the
+auditor's cognitive limits: one decomposes
+(Chapter~\ref{chap:decomposition}) \\
+An engagement is an isolated event & A system is followed over time; cycles are
+compared (Chapter~\ref{chap:suivi}) \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{1.10}{Two readings of auditing}
+
+\begin{boiteRemarque}{Does auditology replace professional standards?}
+No. It does not prescribe ``good auditing'' and does not invalidate existing
+frameworks~\cite{minka2026auditologie}. The standards of the IIA, ISACA or
+INTOSAI say what the auditor must do; auditology seeks to explain \emph{why}
+methods work or fail, and to verify it by experiment. This course teaches both.
+\end{boiteRemarque}
+
+\begin{boxinfo}
+\textbf{What the research says.} The article \emph{Vers l'auditologie} (A0)
+proposes treating auditing as a scientific object: explicit axioms,
+propositions that can be refuted by experiment, common measures. It explicitly
+places its approach within design science, which builds artefacts (here, audit
+instruments and methods) and evaluates them. The article on epistemic
+uncertainty (A1) provides the first measurable instrument. Empirical validation
+of these propositions is under way; the course says, each time, what is
+established and what remains to be validated
+(Chapter~\ref{chap:incertitude}).
+\end{boxinfo}
+
+\begin{boxmetier}{IS auditor}
+\textbf{Applying the auditological reading from the first meeting}
+\begin{enumerate}
+    \item Tell the auditee that the \NEK{} answer is allowed, and will be
+          documented as such.
+    \item Distinguish, in the work plan, what will be proven, what will only be
+          stated, and what will remain unknown.
+    \item Plan, for each domain, the computation of $\mu$, $U$ and $H$.
+    \item Write each conclusion so that a third party can reproduce it from the
+          working papers.
+\end{enumerate}
+\end{boxmetier}
+
+\begin{boxmetier}{Compliance officer}
+\textbf{What auditing brings}
+
+The compliance officer (and, for personal data, the data protection officer)
+must be able to demonstrate to the authorities that obligations are met.
+Auditing provides that demonstration, provided it can withstand challenge:
+criteria drawn from the texts, retained evidence, \NEK{} answers declared rather
+than concealed.
+\end{boxmetier}
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{Audit, control, inspection, consulting, certification, expert
+          appraisal} are six distinct activities; the audit is independent and
+          concludes on evidence against criteria.
+    \item \textbf{The vocabulary}: criterion and evidence give a finding;
+          findings give a conclusion; a conclusion expressed with a level of
+          assurance is an opinion. No finding without a criterion.
+    \item \textbf{Assurance is never absolute}: the auditor samples (probability
+          of seeing nothing $(1-t)^n$), judges, does not see everything, and
+          controls can be circumvented.
+    \item \textbf{Reasonable assurance} (positive opinion, extensive work) or
+          \textbf{limited} (negative opinion, restricted work); the engagement
+          letter reduces the expectation gap.
+    \item \textbf{Families of auditors}: internal, statutory or contractual
+          external, certification, regulatory, public; and \textbf{three lines}
+          of risk control under the governing body.
+    \item \textbf{IT auditing} moved from auditing around the computer to
+          auditing with the computer, then to continuous auditing; the
+          Sarbanes-Oxley Act made IT controls an audit subject.
+    \item \textbf{An engagement is classified} by its subject, objective, timing
+          and level of assurance.
+    \item \textbf{Auditology} reads auditing as a reduction of uncertainty about
+          a partially observable system peopled by strategic actors; a good test
+          turns a \NEK{} into a proven \OUI{} or \NON{}.
+\end{itemize}
+\end{boxresume}
+
+\begin{boxinfo}
+\textbf{Checkpoints.} You have understood this chapter if you can:
+\begin{itemize}
+    \item say, for a given situation, which of the six activities it belongs to;
+    \item write the same conclusion as reasonable assurance and as limited
+          assurance;
+    \item compute the probability of seeing no anomaly in a sample, and the
+          sample size that brings it below a threshold;
+    \item place the actors of an organisation in the Three Lines Model;
+    \item classify an engagement by its four criteria;
+    \item explain why a test is useful when $U$ is high.
+\end{itemize}
+\end{boxinfo}
+
+% ============================================================================
+\section*{Exercises}
+% ============================================================================
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~1.1. Which activity? \niveaubase}]
+For each of the following situations, say whether it is an audit, a control, an
+inspection, consulting, certification or expert appraisal, and justify.
+\begin{enumerate}[(a)]
+    \item The Garoua branch manager checks every evening that warehouse release
+          notes are signed.
+    \item COBAC visits a branch of BANQUE SANAGA to check compliance with a
+          document retention rule.
+    \item AUDIX CONSEIL gives an opinion on the effectiveness of LiZbiZ's access
+          controls.
+    \item A firm helps ANPP draft its security policy.
+    \item An accredited body issues a data centre with an ISO/IEC~27001
+          certificate valid for three years.
+    \item A court appoints a specialist to say how a file was modified.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~1.2. Criterion, evidence, finding, conclusion \niveaubase}]
+Classify each of the following items, taken from the file of the second LiZbiZ
+engagement, into one of the four categories, and justify.
+\begin{enumerate}[(a)]
+    \item ``The review of administrator accounts is carried out every quarter by
+          the security officer.'' (internal procedure)
+    \item The extract of administrator accounts of 15~May~2026, with its SHA-256
+          hash.
+    \item ``No review minutes were produced for the first quarter of 2026.''
+    \item ``The privileged accounts control is not effective over the period.''
+    \item The application's connection log, from January to April~2026.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~1.3. The risk of not seeing \niveaumoyen}]
+A population of 6\,000 release notes contains an unknown proportion $t$ of
+unsigned notes.
+\begin{enumerate}[(a)]
+    \item Compute the probability of seeing no unsigned note in a random sample
+          of 50 notes, if $t = 3~\%$.
+    \item What sample size brings this probability below 5~\%, for $t = 3~\%$?
+    \item The auditor draws 50 notes and finds none unsigned. Can he conclude
+          that all the notes are signed? What can he say?
+    \item Why does the calculation assume that the population is large compared
+          with the sample? What happens if 50 notes are drawn out of 60?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~1.4. Reasonable or limited \niveaumoyen}]
+After a week of interviews and document review on the backup of LiZbiZ's data
+centres, without any restore test, the team proposes the conclusion: ``The
+backups are effective.''
+\begin{enumerate}[(a)]
+    \item What level of assurance does the work allow? Justify.
+    \item Rewrite the conclusion in the appropriate form.
+    \item What work would need to be added in order to give reasonable
+          assurance?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~1.5. The three lines at BANQUE SANAGA \niveaumoyen}]
+BANQUE SANAGA has an IT department, a CISO reporting to the risk director, an
+internal audit department headed by Mrs~EKAMBI, an audit committee and a
+statutory auditor.
+\begin{enumerate}[(a)]
+    \item Place each of these actors in the Three Lines Model.
+    \item In 2025, Mrs~EKAMBI took part in drafting the change management
+          procedure. What problem does this raise for an audit of that
+          procedure?
+    \item Propose a solution consistent with the independence of audit.
+    \item The chief executive proposes attaching the CISO to the IT department
+          ``to simplify''. What is the risk for the control of security?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~1.6. Classify five engagements \niveaumoyen}]
+Classify each of the following engagements by the four criteria of Table~1.8,
+and state its type according to Table~1.9.
+\begin{enumerate}[(a)]
+    \item Before the launch of BANQUE SANAGA's new core system, check that
+          acceptance testing was conducted according to the procedure.
+    \item At the request of the supervisory ministry, check that ANPP applied
+          the public procurement code to the purchase of its servers.
+    \item For LiZbiZ, say whether the hosting provider complies with the clauses
+          of its contract.
+    \item For a telecommunications operator, carry out the security audit
+          provided for by Law No.~2010/012.
+    \item For BANQUE SANAGA, say whether the cost of IT operations is under
+          control.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~1.7. Approaches to IT auditing \niveaumoyen}]
+We want to make sure that ANPP's application pays no agent after the date of his
+departure.
+\begin{enumerate}[(a)]
+    \item Describe what an auditor would do ``around the computer'', ``through
+          the computer'' and ``with the computer''.
+    \item Which approach gives the strongest evidence? On what condition?
+    \item Write, in pseudo-code or SQL, the query that the auditor ``with the
+          computer'' would run, from a payments table and an agents table.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~1.8. Two readings of auditing \niveaumoyen}]
+For each of the following statements, say whether it belongs to the classical or
+the auditological reading, and what it would change in the engagement.
+\begin{enumerate}[(a)]
+    \item ``At least 80~\% positive answers are needed to declare a domain
+          compliant.''
+    \item ``A domain where a quarter of the answers are \NEK{} cannot be
+          declared compliant, whatever the rate of \OUI{}.''
+    \item ``Our 300-question checklist covers the whole system.''
+    \item ``We will come back in six months to see whether the situation has
+          changed, and we will compare.''
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~1.9. A public engagement letter \niveauexpert}]
+The audit court announces an audit of ANPP's information systems.
+\begin{enumerate}[(a)]
+    \item Write the objective, scope and limits of the engagement, on the model
+          of the AUDIX CONSEIL letter.
+    \item State the level of assurance sought (reasonable or limited) and
+          justify.
+    \item Identify two situations in which the team will have to answer \NEK{},
+          and explain what these answers will teach the court.
+    \item Show how the axiom of opposability applies with particular force to a
+          public audit.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~1.10. From the law to criteria \niveauexpert}]
+Start from the statutory definition of the security audit (Law No.~2010/012,
+Section~4(9)).
+\begin{enumerate}[(a)]
+    \item Identify the objects that the definition requires to be examined, and
+          the three kinds of control it mentions.
+    \item For one of LiZbiZ's data centres, derive three audit criteria, one per
+          kind of control, and word for each an atomic question that can be rated
+          \OUI{}, \NON{} or \NEK{}.
+    \item Which of the three criteria is the hardest to make objective? Why, and
+          how can it be made verifiable?
+\end{enumerate}
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item Standard ISO~19011~\cite{iso19011_2018}, clauses~3 and~4: audit
+          vocabulary and principles.
+    \item The IIA Three Lines Model~\cite{iia2020troislignes}: a short document,
+          read in an hour.
+    \item The CHAI IS audit guide~\cite{chai2014guide}, for the typology of
+          engagements and their sheets.
+    \item The article \emph{Vers l'auditologie}~\cite{minka2026auditologie},
+          sections~1 to~3: the observation, the definition and the axioms.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} The audit assesses an arrangement: internal control. Before
+learning to audit it, we need to see what happens when it is missing.
+Chapter~\ref{chap:defaillances} tells four major failures, and what they changed
+in the profession.
+\end{boxinfo}

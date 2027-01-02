@@ -1,0 +1,737 @@
+% ============================================================================
+% File     : en/partie3/P03_C13_normes_professionnelles.tex
+% Title    : Professional Auditing Standards
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% ============================================================================
+% Sources: IIA, IPPF 2017 and Global Internal Audit Standards (2024; 5 domains,
+% 15 principles, 52 standards; effective 9 January 2025); ISACA, ITAF 4th ed.
+% (2020); ISO 19011:2018; ISO/IEC 27007:2020; ISO/IEC 27006; IAASB, ISA 315
+% (Revised 2019) and ISAE 3402 (2011); INTOSAI, ISSAI 100, 400, 4000 and GUID
+% 5100 (2019); IDI, compliance audit manual (2021). Independence derived from
+% axioms 4 and 6 of A0.
+% ============================================================================
+
+\chapter{Professional Auditing Standards}
+\label{chap:normes}
+
+\epigraph{%
+    ``To say under which standard one worked\\
+    is to tell the reader how to challenge you.''%
+}{Reviewers' saying}
+
+\niveauChapitre{Fundamental}{%
+    Mastery of Chapter~\ref{chap:mission} (principles, charter, engagement
+    cycle)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Situate the five families of standards that govern IS auditing, and say
+          which applies to a given engagement.
+    \item Present the IIA's Global Internal Audit Standards (2024) and their
+          lineage from the 2017 IPPF.
+    \item Present ITAF (ISACA), then ISO~19011 and ISO/IEC~27007 and 27006 for
+          the audit of management systems.
+    \item Situate the standards of statutory audit (ISA~315 Revised, ISAE~3402)
+          and those of public audit (ISSAI, GUID~5100).
+    \item Analyse a conflict of interest, and show that independence follows from
+          axioms~4 and~6 of auditology.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: under which standard does one work?}
+% ============================================================================
+
+In Douala, the audit committee of BANQUE SANAGA has three requests. It wants
+Mrs~EKAMBI, head of internal audit, to audit change management after the outage
+of March~2026. The statutory auditor, for his part, wants to know whether he can
+rely on the report that the integrator DIGICORE AFRIQUE submitted on its own
+controls. Finally, COBAC (the Central African banking commission) expects an
+assessment of internal control. Three pieces of work, three readers, and as many
+standards.
+
+In Yaoundé, the Audit Bench is at the same time opening a compliance audit of
+ANPP. The reporting judge, Mr~NJOYA, follows neither the IIA standards nor those
+of the statutory auditor: he applies the INTOSAI standards.
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item The map of standards (section~\ref{sec:c13-carte}).
+    \item Internal audit: the IIA Global Standards (section~\ref{sec:c13-iia}).
+    \item IS audit: ITAF (section~\ref{sec:c13-itaf}).
+    \item Management systems: ISO~19011, ISO/IEC~27007 and 27006
+          (section~\ref{sec:c13-iso}).
+    \item Statutory audit: ISA~315 and ISAE~3402 (section~\ref{sec:c13-legal}).
+    \item Public audit: INTOSAI (section~\ref{sec:c13-public}).
+    \item The course method and the standards
+          (section~\ref{sec:c13-correspondance}).
+    \item Independence, read through auditology
+          (section~\ref{sec:c13-deontologie}); professional ethics is developed in
+          Chapter~\ref{chap:deontologie}.
+\end{enumerate}
+
+\separateur
+
+% ============================================================================
+\section{The Map of Standards}
+\label{sec:c13-carte}
+% ============================================================================
+
+\subsection{Why standards?}
+
+A professional standard says what the auditor must do for his work to be
+recognised by his peers. It has a less visible function: it sets the rule by which
+a conclusion may be challenged. A report that states ``we conducted our work in
+accordance with\ldots'' gives the reader the means to check that the auditor did
+what he had to. It is the enforceability axiom (axiom~6) translated into
+professional practice~\cite{minka2026auditologie}.
+
+\begin{boxdef}
+\termecle{Professional auditing standard}\index{professional auditing standard}:
+set of requirements, issued by a professional or standard-setting organisation,
+that governs the conduct of an audit, the competence and ethics of the auditor,
+and the form of his conclusions. It is distinct from the \emph{control framework}
+(COSO, COBIT, ISO/IEC~27002), which says \emph{against what} one audits
+(Chapter~\ref{chap:referentiels}), and from the \emph{law}, which says \emph{who}
+must be audited (Chapter~\ref{chap:droit}).
+\end{boxdef}
+
+\subsection{Five families}
+
+\begin{tableaucours}{L{2.4cm}L{2.3cm}L{3.4cm}L{4.0cm}}{%
+    \tableauHeader{Family} &
+    \tableauHeader{Issuer} &
+    \tableauHeader{Main texts} &
+    \tableauHeader{In our cases}
+}
+Internal audit & IIA & Global Standards (2024); IPPF (2017) & Mrs~EKAMBI, BANQUE
+SANAGA \\
+IS audit & ISACA & ITAF (2020); Code of Ethics & AUDIX CONSEIL at LiZbiZ \\
+Management systems & ISO, ISO/IEC & ISO~19011; ISO/IEC~27007 and 27006 &
+Internal audit of an ISMS; certification \\
+Statutory audit & IAASB (IFAC) & ISA standards; ISAE~3402 & Statutory auditor of
+BANQUE SANAGA \\
+Public audit & INTOSAI & ISSAI~100, 400, 4000; GUID~5100 & Audit Bench, audit of
+ANPP \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{13.1}{The five families of IS audit standards}
+
+These families are not mutually exclusive. An ISACA-certified IS auditor working
+in an internal audit department applies the IIA Global Standards and relies on
+ITAF for technical questions. The choice is made according to the \emph{sponsor}
+and the \emph{reader} of the report: who mandated the engagement, and who will rely
+on its conclusions.
+
+% ============================================================================
+\section{Internal Audit: the IIA Global Standards}
+\label{sec:c13-iia}
+% ============================================================================
+
+\subsection{From the 2017 IPPF to the 2024 Global Standards}
+
+Until 2024, internal audit referred to the \emph{International Professional
+Practices Framework} (\sigle{IPPF}), in its 2017 edition~\cite{iia2017cripp}. It
+comprised notably a mission, core principles, a definition of internal auditing, a
+Code of Ethics with four principles, and standards divided into attribute
+standards (1000 series) and performance standards (2000 series).
+
+In January~2024, the IIA published the \textbf{Global Internal Audit Standards},
+effective since 9~January~2025~\cite{iia2024gias}. They merge into a single text
+what the IPPF scattered, and are organised into five domains, fifteen principles
+and fifty-two standards. Each standard has requirements, implementation
+considerations and examples of evidence of conformance.
+
+\begin{tableaucours}{cL{3.6cm}cL{6.2cm}}{%
+    \tableauHeader{Dom.} &
+    \tableauHeader{Title} &
+    \tableauHeader{Princ.} &
+    \tableauHeader{Content (our summary)}
+}
+I & Purpose of internal auditing & -- & What internal audit brings to the
+organisation \\
+II & Ethics and professionalism & 1 to 5 & Integrity, objectivity, competency,
+due professional care, confidentiality \\
+III & Governing the internal audit function & 6 to 8 & Mandate given by the
+board, independent positioning, oversight by the board \\
+IV & Managing the internal audit function & 9 to 12 & Strategy, resources,
+communication, quality \\
+V & Performing internal audit services & 13 to 15 & Planning, conduct,
+communication of conclusions and monitoring of action plans \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{13.2}{The five domains of the Global Internal Audit Standards
+(2024)}
+
+\subsection{What changes for the IS auditor}
+
+\begin{tableaucours}{L{4.6cm}L{7.6cm}}{%
+    \tableauHeader{IPPF 2017} &
+    \tableauHeader{Global Standards 2024}
+}
+Code of Ethics, four principles & Domain~II, five principles: due professional
+care, formerly an attribute standard, becomes an ethical principle \\
+Charter and independence (standards 1000 and 1100) & Domain~III: the board
+approves the mandate, charter, plan and resources of the function \\
+Quality assurance and improvement programme (standards 1300) & Principle~12:
+ongoing internal assessment, external assessment at least every five years \\
+Performance standards (2000 to 2600 series) & Domains~IV and~V, reorganised around
+the strategy of the function and the engagement cycle \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{13.3}{Lineage between the IPPF and the Global Standards (our
+reading)}
+
+The Global Standards are accompanied by \emph{topical requirements}, which specify
+what an auditor must cover when dealing with a given subject. The first one
+published concerns cybersecurity: the IS auditor of an internal audit function
+must refer to it.
+
+\begin{boxalert}
+\textbf{Typical violation.} BANQUE SANAGA's internal audit charter, dated 2015,
+refers to ``the IIA standards'' without specifying the edition, and the audit plan
+is approved by the chief executive.
+
+\smallskip
+\textbf{Rule:} the charter refers to the 2024 Global Standards; the board, or the
+audit committee acting for it, approves the charter, plan and resources of the
+function (Chapter~\ref{chap:mission}).
+\end{boxalert}
+
+% ============================================================================
+\section{IS Audit: ITAF}
+\label{sec:c13-itaf}
+% ============================================================================
+
+ISACA, which awards the CISA certification, publishes ITAF (\textit{IT Audit
+Framework}), a professional practices framework for IS audit and assurance, whose
+fourth edition dates from 2020~\cite{isaca2020itaf}. Its standards fall into three
+series.
+
+\begin{tableaucours}{L{2.6cm}L{5.0cm}L{4.6cm}}{%
+    \tableauHeader{Series} &
+    \tableauHeader{Standards} &
+    \tableauHeader{In this course}
+}
+1000, general standards & Audit charter; organisational independence;
+objectivity; reasonable expectation; due professional care; proficiency;
+assertions; criteria & Chapter~\ref{chap:mission}; assertion sheet and criterion
+(Chapter~\ref{chap:decomposition}) \\
+1200, performance standards & Risk assessment; audit scheduling; engagement
+planning; performance and supervision; evidence; using the work of other experts;
+irregularities and illegal acts & Chapters~\ref{chap:planifier},
+\ref{chap:preuve} and~\ref{chap:fraude} \\
+1400, reporting standards & Reporting; follow-up & Chapter~\ref{chap:conclure} \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{13.4}{The three series of ITAF standards
+(4\textsuperscript{th} edition)}
+
+Two general standards directly concern the course method. The standard on
+\emph{assertions} requires the auditor to identify what he verifies, and the
+standard on \emph{criteria} to choose criteria that are relevant, objective and
+accessible to the reader. The assertion sheet of
+Chapter~\ref{chap:decomposition} meets them: each control receives an explicit
+criterion and an atomic question.
+
+\begin{boxinfo}
+\textbf{ITAF and internal audit.} ITAF does not replace the IIA Global Standards.
+An IS auditor working in an internal audit department applies the Global Standards
+for the organisation of the function and the engagement cycle, and ITAF for the
+aspects specific to information systems: digital evidence, use of technical
+experts, tests on systems.
+\end{boxinfo}
+
+% ============================================================================
+\section{The Audit of Management Systems}
+\label{sec:c13-iso}
+% ============================================================================
+
+\subsection{Three parties, three audits}
+
+ISO~19011:2018, whose seven principles Chapter~\ref{chap:mission} presented,
+distinguishes three audit situations according to the relationship between auditor
+and auditee~\cite{iso19011_2018}.
+
+\begin{tableaucours}{L{2.8cm}L{4.6cm}L{4.8cm}}{%
+    \tableauHeader{Audit} &
+    \tableauHeader{Who audits whom?} &
+    \tableauHeader{Example}
+}
+First party & The organisation audits itself (internal audit) & The internal
+audit of the ISMS required by ISO/IEC~27001 (§~9.2) \\
+Second party & A customer audits its supplier & BANQUE SANAGA audits DIGICORE
+AFRIQUE, under its contract \\
+Third party & An independent, accredited body audits in order to certify &
+ISO/IEC~27001 certification of a data centre \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{13.5}{The three parties of management system auditing}
+
+\subsection{ISO/IEC 27007 and ISO/IEC 27006}
+
+\textbf{ISO/IEC~27007:2020} gives guidelines for auditing an information security
+management system (\sigle{ISMS}): it follows the structure of ISO~19011 and adds,
+clause by clause, what is specific to security~\cite{iso27007_2020}. It applies to
+first and second party audits, and guides certification auditors.
+
+\textbf{ISO/IEC~27006} sets the requirements applicable to bodies that audit and
+certify ISMSs; it supplements ISO/IEC~17021-1, common to all management system
+certifications. It is not addressed to the internal auditor, but it tells him what
+a certificate guarantees, and what it does not.
+
+\begin{boxinfo}
+\textbf{Edition to be checked.} The \texttt{Normes} folder contains a scanned
+edition of ISO/IEC~27006. The standard is now published in several parts; before
+citing it in a report, check the edition in force in the ISO catalogue, as for
+ISO/IEC~27005 (Chapter~\ref{chap:risque}).
+\end{boxinfo}
+
+\begin{boiteRemarque}{Is an ISO/IEC 27001 certificate enough?}
+No. A certificate attests that an accredited body judged the ISMS compliant, over
+a given \emph{scope}, at the date of the audit. The auditor reads the scope
+statement and the statement of applicability first: a certified data centre may
+exclude the application that interests the engagement. Outside the scope, the
+control remains to be rated, and without other evidence, it is \NEK{}.
+\end{boiteRemarque}
+
+% ============================================================================
+\section{Statutory Audit: ISA 315 and ISAE 3402}
+\label{sec:c13-legal}
+% ============================================================================
+
+\subsection{The statutory auditor and information systems}
+
+The statutory auditor certifies the financial statements. His practice standards
+depend on the national professional body; the International Standards on Auditing
+(\sigle{ISA}) of the IAASB are the worldwide reference. His mandate, in the OHADA
+area, is set by the Uniform Act on commercial companies
+(AUSCGIE)~\cite{ohada2014auscgie} (Chapter~\ref{chap:droit}).
+
+Standard \textbf{ISA~315}, revised in 2019, deals with identifying and assessing
+the risks of material misstatement~\cite{iaasb2019isa315}. The revision
+strengthened what it requires regarding IT: the financial auditor must understand
+the entity's IT environment, identify the risks arising from the use of IT and the
+\termecle{general IT controls}\index{general IT controls} that address them
+(access, changes, operations). This is where the IS auditor comes into the
+statutory audit.
+
+\subsection{The ISAE 3402 report}
+
+When an entity entrusts part of its processing to a service provider, its auditor
+cannot always go and test the controls at that provider. Standard
+\textbf{ISAE~3402} then organises an assurance report issued by the provider's
+auditor on the provider's controls~\cite{iaasb2011isae3402}.
+
+\begin{boxdef}
+\termecle{ISAE~3402 report}\index{ISAE 3402 report}: assurance report on the
+controls of a service organisation, intended for its customers and their auditors.
+\begin{itemize}
+    \item \textbf{Type~1}: the description of the system and the \emph{design} of
+          controls, at a given date.
+    \item \textbf{Type~2}: the same, plus the \emph{operating effectiveness} of
+          controls over a period, with the tests performed and their results.
+\end{itemize}
+\end{boxdef}
+
+The report also lists the \emph{complementary controls} that the customer must put
+in place on its side: if the provider assumes that the customer reviews every
+quarter the access it has requested, that review remains to be tested at the
+customer.
+
+\begin{boxlecture}{The DIGICORE AFRIQUE report}
+DIGICORE AFRIQUE submits to BANQUE SANAGA a type~1 report, dated
+31~December~2025, on twelve controls of its core system maintenance service. The
+statutory auditor wants to conclude on the 2026 financial year.
+
+\medskip
+\textbf{Finding.} The report establishes the design of the twelve controls at one
+date; it says nothing of their operation in 2026.
+
+\medskip
+\textbf{Analysis} (high confidence). For effectiveness in 2026, the twelve controls
+are \NEK{}: the report is not false, it is silent. The statutory auditor asks for a
+type~2 report over the period, or performs his own tests. The three complementary
+controls expected of the bank are to be tested at the bank.
+
+\medskip
+\hfill\lecture{0.00}{1.00}{0.00}
+\end{boxlecture}
+
+This reading recalls the limiting case of Chapter~\ref{chap:conclure}: unanimous
+ignorance gives $H = 0$ and $U = 1$. Zero entropy is not certainty.
+
+\begin{boxinfo}
+\textbf{The statutory auditor.}
+\textbf{Relying on a service provider's report}
+\begin{enumerate}
+    \item Check the type of report, the period covered and the scope: are the
+          entity's processes included?
+    \item Read the opinion of the provider's auditor and the deviations noted in
+          his tests.
+    \item Cover the period between the end of the report and the year end, by a
+          bridge letter or by tests.
+    \item Test at the entity the complementary controls listed in the report.
+    \item Document the conclusion: what the report covers, what it leaves \NEK{}.
+\end{enumerate}
+\end{boxinfo}
+
+% ============================================================================
+\section{Public Audit: INTOSAI}
+\label{sec:c13-public}
+% ============================================================================
+
+\subsection{The INTOSAI standards framework}
+
+Supreme audit institutions (\sigle{SAI}), a status that Decree No.~2013/287 gives
+the Supreme State Audit Office (Contrôle Supérieur de l'État) in Cameroon
+(chapter~\ref{chap:droit}), apply the INTOSAI Framework of Professional
+Pronouncements. It has three levels:
+\begin{itemize}
+    \item the \textbf{principles} (INTOSAI-P), including the Lima Declaration on
+          the principles of public auditing;
+    \item the \textbf{standards} (\sigle{ISSAI}): ISSAI~100 sets the fundamental
+          principles and recognises three types of audit, financial, compliance
+          and performance; ISSAI~400 states the principles of compliance audit,
+          and ISSAI~4000 is its standard;
+    \item the \textbf{guidance} (GUID), including GUID~5100 on the audit of
+          information systems~\cite{intosai2019guid5100}.
+\end{itemize}
+
+\subsection{Compliance audit}
+
+\begin{boxdef}
+\termecle{Compliance audit}\index{compliance audit} (ISSAI~400): audit that
+assesses whether the activities, transactions and information of a public entity
+comply, in all material respects, with the authorities that govern it (laws,
+regulations, decisions, policies and agreed terms). It rests on a three-party
+relationship: the auditor, the \emph{responsible party} for the subject matter and
+the \emph{intended users} of the report~\cite{idi2021conformite}.
+\end{boxdef}
+
+The IDI manual distinguishes two types of engagements. In an \emph{attestation
+engagement}, the auditor gives an opinion on information produced by the
+responsible party. In a \emph{direct reporting engagement}, he measures the
+subject matter against the criteria himself. The assurance given may be
+\emph{reasonable} or \emph{limited}~\cite{idi2021conformite}. The criteria,
+relevant, complete, reliable, neutral and understandable, must appear in the report
+or be referred to in it: without them, a conclusion remains open to everyone's
+interpretation.
+
+\begin{boxscenario}{Operation MEFOU. The Audit Bench's letter}
+\textbf{Facts.} Mr~NJOYA opens a compliance audit of ANPP's payments. The
+responsible party is the director general, Mr~ESSOMBA; the intended user,
+Parliament, recipient of the public report. The criteria are the State's financial
+regime and the agency's expenditure procedures~\cite{minfi2023regimefinancier}.
+
+\medskip
+\textbf{Question of method.} The payment system is computerised. GUID~5100 leads
+Mr~NJOYA to check the general IT controls first: if departed agents' accounts
+remain active, payments drawn from the system cannot be deemed regular without
+further tests. Chapter~\ref{chap:droit} and ACSI-LAB-06 take up this case.
+\end{boxscenario}
+
+\begin{boxalert}
+\textbf{Typical violation.} Writing in a report ``in accordance with the ISSAIs''
+when some requirements have not been followed.
+
+\smallskip
+\textbf{Rule:} ISSAI~4000 forbids referring to the standard without reporting the
+requirements not followed and their consequences; the same rule applies to any
+standard one claims~\cite{idi2021conformite}.
+\end{boxalert}
+
+% ============================================================================
+\section{The Course Method and the Standards}
+\label{sec:c13-correspondance}
+% ============================================================================
+
+The method taught in Part~\ref{part:methode} is not one more standard: it fits
+within the existing standards. Table~13.6 shows, for each step, the normative
+requirement it implements. An audit report that applies the method cites the
+sponsor's standard, and may specify that the \OUI{}, \NON{}, \NEK{} rating is the
+way the auditor documents the sufficiency and appropriateness of his evidence.
+
+\begin{tableaucours}{L{3.4cm}L{4.6cm}L{4.2cm}}{%
+    \tableauHeader{Step of the method} &
+    \tableauHeader{Normative requirement} &
+    \tableauHeader{Source}
+}
+Engagement letter, criteria & Objectives, scope and criteria defined before the
+fieldwork & IIA (domain V); ISSAI~4000; ISO~19011 \\
+Decomposition, assertion sheet & Identify the object, criteria and assertions &
+ITAF (standards on assertions and criteria) \\
+\OUI{}, \NON{}, \NEK{} rating & Sufficient and appropriate evidence; scope
+limitation reported & IIA; ITAF; ISSAI~100 \\
+Working papers & Documentation allowing a third party to redo the reasoning &
+IIA; ITAF; GUID~5100 \\
+Adversarial procedure & Communication of findings and management's responses &
+IIA; ISSAI~4000 \\
+Follow-up & Monitoring of management's actions or of risk acceptance & IIA
+(domain V) \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{13.6}{The course method and normative requirements}
+
+\begin{boxalert}
+\textbf{Typical violation.} Writing in a report ``audit performed according to the
+\NEK{} method'', without citing the applicable professional standard.
+
+\smallskip
+\textbf{Rule:} the report cites the sponsor's standard (IIA, ITAF, ISO~19011,
+ISSAI). The course method is the way of applying it, not a framework that replaces
+it.
+\end{boxalert}
+
+% ============================================================================
+\section{Ethics and Independence}
+\label{sec:c13-deontologie}
+% ============================================================================
+
+\subsection{What the codes require}
+
+The codes of the IIA, ISACA and INTOSAI converge: integrity, objectivity,
+competence, due professional care and confidentiality.
+Chapter~\ref{chap:mission} presented them through the principles of ISO~19011. The
+most delicate point in practice is independence, and the most frequent impairment,
+the conflict of interest.
+
+\begin{tableaucours}{L{4.4cm}L{3.0cm}L{4.8cm}}{%
+    \tableauHeader{Situation} &
+    \tableauHeader{Threat} &
+    \tableauHeader{Response}
+}
+The auditor audits a procedure she designed herself & Self-review & Declare it to
+the audit committee; have the design assessed by a third party \\
+The auditor is paid on the success of the engagement & Self-interest & Refuse:
+fees do not depend on conclusions \\
+The auditor has audited the same IT director for eight years & Familiarity &
+Rotate the team or have a peer review \\
+The chief executive threatens to cut the audit budget & Intimidation & Refer to
+the audit committee, to which the function reports \\
+The auditor publicly defends the project he is to audit & Advocacy & Withdraw from
+the engagement \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{13.7}{Five threats to independence, and the expected response}
+
+\subsection{Why independence? The auditological reading}
+
+The standards lay down independence as a requirement. Article A0 shows that it is
+not a convention: it follows from two axioms~\cite{minka2026auditologie}.
+
+\begin{boiteTheoreme}{Independence (course reading, after A0)}
+\textbf{Axiom~4 (Strategic interaction).} The auditor and the auditee pursue
+distinct interests; the auditee may withhold information, or answer \NEK{}
+strategically.
+
+\smallskip
+\textbf{Axiom~6 (Enforceability).} Every conclusion must be defensible before a
+third party who has authority to challenge it.
+
+\smallskip
+\textbf{Consequence.} If the auditor shares the auditee's interests, the game of
+axiom~4 disappears: nobody contests the information withheld. The third party of
+axiom~6 then has only to show that common interest to make the conclusion
+unenforceable. Independence is therefore a necessary condition of enforceability.
+\end{boiteTheoreme}
+
+This reading has a practical consequence, which can be measured. An \OUI{} given
+by an auditor in a situation of conflict is not enforceable: it is worth no more
+than an unknown answer, and is rated \NEK{} until a third party has confirmed it.
+
+\begin{boxlecture}{Change management, SANAGA}
+Mrs~EKAMBI rates twelve change management controls: 9~\OUI{}, 1~\NON{}, 2~\NEK{}.
+Five of the nine \OUI{} concern the design of the procedure she wrote in 2025. She
+declares it to the audit committee.
+
+\medskip
+\begin{tableaucours}{L{4.4cm}cccccc}{%
+    \tableauHeader{Moment} &
+    \tableauHeader{\OUI{}} & \tableauHeader{\NON{}} & \tableauHeader{\NEK{}} &
+    \tableauHeader{$\mu$} & \tableauHeader{$U$} & \tableauHeader{$H$}
+}
+The auditor's rating & 9 & 1 & 2 & 0.75 & 0.17 & 1.04 \\
+Five unenforceable \OUI{} & 4 & 1 & 7 & 0.33 & 0.58 & 1.28 \\
+After third-party review & 7 & 3 & 2 & 0.58 & 0.17 & 1.38 \\
+\end{tableaucours}
+
+\medskip
+\textbf{Finding.} The declaration moves the domain from clear compliance to opaque
+non-compliance. The review by an external auditor confirms three of the five
+controls and overturns two.
+
+\medskip
+\textbf{Analysis} (medium confidence). The first rating overestimated compliance by
+0.17. A conflict of interest is not a moral fault to be hushed up: it is a source
+of uncertainty to be measured, then removed.
+
+\medskip
+\hfill\lecture{0.58}{0.17}{1.38}
+\end{boxlecture}
+
+\begin{boxmetier}{IS auditor}
+\textbf{Declaring one's standards and limits}
+\begin{enumerate}
+    \item State in the engagement letter, then in the report, the standards applied
+          and their edition.
+    \item Report any requirement not followed, and its consequence for the
+          conclusions.
+    \item Declare in writing, before the engagement, any conflict of interest, and
+          the measure adopted.
+    \item Rate \NEK{} a control that cannot be assessed with full independence,
+          until a third party has reviewed it.
+    \item Keep the declaration and the review on file: they are part of the
+          evidence.
+\end{enumerate}
+\end{boxmetier}
+
+% ============================================================================
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{Five families of standards}: internal audit (IIA), IS audit
+          (ISACA), management systems (ISO), statutory audit (IAASB), public audit
+          (INTOSAI); the sponsor and reader of the report decide which applies.
+    \item \textbf{The IIA Global Standards (2024)} replace the 2017 IPPF: five
+          domains, fifteen principles, fifty-two standards.
+    \item \textbf{ITAF} governs IS audit in three series; its standards on
+          assertions and criteria underpin the assertion sheet.
+    \item \textbf{ISO/IEC~27007} guides the audit of an ISMS; ISO/IEC~27006
+          governs certification bodies; a certificate is valid only over its
+          scope.
+    \item \textbf{A type~1 ISAE~3402 report} says nothing about effectiveness;
+          only type~2 covers a period.
+    \item \textbf{Public compliance audit} rests on three parties and explicit
+          criteria (ISSAI~400 and 4000).
+    \item \textbf{Independence} follows from axioms~4 and~6: an \OUI{} given in a
+          situation of conflict is rated \NEK{} until a third party reviews it.
+    \item \textbf{The course method} implements the requirements of these
+          standards; the report cites the sponsor's standard.
+\end{itemize}
+\end{boxresume}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~13.1. Which standard? \niveaubase}]
+For each engagement, state the applicable family of standards and the main text.
+\begin{enumerate}[(a)]
+    \item The Audit Bench verifies the regularity of ANPP's payments.
+    \item BANQUE SANAGA's internal audit audits the continuity plan.
+    \item An accredited body certifies the ISMS of a LiZbiZ data centre.
+    \item LiZbiZ's statutory auditor assesses the general IT controls of the
+          integrated application.
+    \item LiZbiZ audits the controls of its hosting provider, under the contract.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~13.2. Reading an ISAE 3402 report \niveaumoyen}]
+In June~2026 DIGICORE AFRIQUE submits a type~2 report covering the period from
+1~January to 31~March~2026. Out of twelve controls, the provider's auditor notes
+one deviation on the emergency change control. The report expects three
+complementary controls of the bank.
+\begin{enumerate}[(a)]
+    \item What part of the 2026 financial year does the report cover?
+    \item How does the statutory auditor cover the rest of the year?
+    \item What rating should be retained for the emergency change control, and for
+          the three complementary controls before any test at the bank?
+    \item The emergency change control is at the heart of the March~2026 outage.
+          What consequence do you draw for Mrs~EKAMBI's engagement?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~13.3. Independence put to the test \niveauexpert}]
+LiZbiZ is considering entrusting AUDIX CONSEIL, which has just audited its access
+control, with the redesign of its rights profiles, then with the follow-up audit
+the following year.
+\begin{enumerate}[(a)]
+    \item What threats to independence does this double engagement create?
+    \item Using axioms~4 and~6, show why the conclusions of the follow-up audit
+          would be open to challenge.
+    \item Propose an organisation that lets LiZbiZ benefit from AUDIX CONSEIL's
+          knowledge without losing the enforceability of the follow-up.
+    \item How would you rate, in the follow-up audit, the controls on the design of
+          profiles if the engagement were nevertheless entrusted to AUDIX CONSEIL?
+\end{enumerate}
+\end{boxexo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~13.4. Type 1 or type 2? \niveaubase}]
+Explain in three sentences to a finance director why a type~1 ISAE~3402 report
+does not allow him to conclude that his provider's controls operated in 2026.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~13.5. An ISO/IEC 27001 certificate \niveaumoyen}]
+DIGICORE AFRIQUE presents an ISO/IEC~27001 certificate whose scope is ``hosting of
+the Douala data centre''. The bank has also entrusted it with the operation of its
+core system. What is the certificate worth to the bank's auditor? What questions
+does she ask?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~13.6. The three parties \niveaumoyen}]
+For the compliance audit of ANPP's payments, identify the responsible party, the
+auditor and the intended users. Why does ISSAI~400 require that the criteria be
+known to the responsible party?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~13.7. Citing the standard \niveaumoyen}]
+Write the ``Standards applied'' paragraph of AUDIX CONSEIL's report at LiZbiZ, then
+that of Mrs~EKAMBI's report to BANQUE SANAGA.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~13.8. The correspondence \niveaumoyen}]
+Using Table~13.6, show that an auditor who rated a control \OUI{} on the sole
+statement of a manager would disregard at least two normative requirements. Which?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~13.9. The conflict at BANQUE SANAGA \niveauexpert}]
+Take up the reading ``Change management, SANAGA'' of
+section~\ref{sec:c13-deontologie}. Part of the internal audit team worked in the IT
+department during the migration. Propose an organisation of the engagement that
+complies with the IIA Global Standards, and say how the ratings change after the
+third-party review.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~13.10. One audit, three readers \niveauexpert}]
+BANQUE SANAGA's audit committee wants a single audit of change management, usable
+at once by itself, by the statutory auditor and by COBAC. Is this possible? Which
+standards, which deliverables, which precautions regarding independence and the
+communication of results?
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: name the five families of standards and say
+which applies; cite the five domains of the Global Standards; distinguish
+ISO/IEC~27007 and 27006; read a type~1 or~2 ISAE~3402 report; describe the
+three-party relationship; link each step of the method to a normative requirement.
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item IIA, Global Internal Audit Standards~\cite{iia2024gias}.
+    \item ISACA, ITAF, 4\textsuperscript{th} edition~\cite{isaca2020itaf}.
+    \item ISO/IEC~27007:2020~\cite{iso27007_2020}: auditing an ISMS.
+    \item IAASB, ISAE~3402~\cite{iaasb2011isae3402}: reports on the controls of a
+          service provider.
+    \item INTOSAI, GUID~5100~\cite{intosai2019guid5100} and IDI, compliance audit
+          manual~\cite{idi2021conformite}.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} The standards say how to audit; it remains to say against
+what. Chapter~\ref{chap:referentiels} presents the control frameworks (COSO,
+COBIT, ISO/IEC~27002, NIST) and how to choose them for an engagement.
+\end{boxinfo}

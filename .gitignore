@@ -24,3 +24,7 @@ ASI_correction.pdf
 Normes/
 ASI_corriges.tex
 Claude outputs/
+
+# Moteur de correction et corriges : jamais publies
+correction/*
+!correction/README.md

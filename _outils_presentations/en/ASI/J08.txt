@@ -1,0 +1,132 @@
+1|Day 8 / 30 · 2-hour session
+2|The audit engagement: principles and cycle
+3|How not to repeat the first engagement?
+4|Part II · Chapter 7
+5|**Fraud is intentional and concealed**; that is what distinguishes it from error and gives it…
+6|**The fraud triangle**: pressure, opportunity, rationalisation…
+7|**Computer-assisted schemes** exploit combined rights…
+8|**The Principles of Auditing**; Audit Charter and Engagement Letter
+9|**The Team and its Responsibilities**; The Engagement Cycle
+10|**The Method's Toolbox**; Working Papers
+11|**The Adversarial Procedure**
+12|Chapter 7
+13|The Audit Engagement: Principles and Cycle
+14|State the seven principles of auditing under ISO 19011:2018 and illustrate them.
+15|Share roles in an audit team and organise supervision.
+16|Describe the five phases of the engagement, their inputs and deliverables, and place the ten tools O0 to O9 in them.
+17|Keep referenced and reviewed working papers.
+18|The seven principles of auditing under ISO 19011:2018 (our…
+19|Section 7.1
+20|Meaning (reworded)
+21|At LiZbiZ
+22|Integrity
+23|Honesty, diligence, responsibility
+24|Do not withhold a finding that embarrasses management
+25|Fair presentation
+26|Report accurately and faithfully
+27|Do not inflate a minor risk or play down a major one
+28|Due professional care
+29|Diligence and judgement proportionate to the stakes
+30|Do not launch a load test at peak hour
+31|Confidentiality
+32|Protect the information obtained
+33|Do not disclose the weaknesses found
+34|Independence
+35|Impartiality, no conflict of interest
+36|Do not audit the application one designed
+37|Evidence-based approach
+38|Verifiable conclusions, supported by a suitable sample
+39|A screenshot, an extraction, not hearsay
+40|The headings of an audit charter
+41|Section 7.2
+42|Heading
+43|Expected content
+44|Mission
+45|Purpose of audit (assurance and advice), organisational scope covered
+46|Reporting line
+47|Functional reporting to the audit committee or the board…
+48|Authority
+49|Unrestricted access to persons, documents, assets and systems…
+50|No operational responsibility, annual declaration of independence…
+51|Responsibilities
+52|Risk-based annual plan, reports, follow-up of recommendations, standards applied
+53|Relations
+54|With the statutory auditor, regulators, audit service providers
+55|Audit charter
+56|Definition · Section 7.2
+57|a document approved by the governing body that sets out the audit mission, its authority (access to persons, documents and systems), reporting line, independence and responsibilities.
+58|The roles in an audit team
+59|Section 7.3
+60|At AUDIX CONSEIL
+61|Signing partner
+62|Accepts the engagement, signs the report, answers for quality to the client
+63|The firm's partner, Mrs TCHOUA
+64|Team leader
+65|Plans, allocates work, reviews working papers, leads the adversarial procedure
+66|Auditor
+67|Performs tests, keeps working papers, drafts observations
+68|Two senior auditors, one junior
+69|Expert
+70|Brings technical competence (network, database)…
+71|A network engineer for the data centres
+72|The phases of the engagement
+73|Section 7.4
+74|Phase
+75|Main activities
+76|0. Preparation
+77|Mandate, terms of reference, documents requested, team
+78|Chapter 8
+79|1. Planning
+80|Preliminary study, preliminary risk map…
+81|Chapters 8 and 9
+82|2. Fieldwork
+83|Interviews, tests, YES, NO or NEK rating, working papers
+84|Chapter 10
+85|3. Report
+86|Computing µ, U, H, observations, adversarial procedure, report
+87|Chapter 11
+88|4. Follow-up
+89|Follow-up of recommendations, preparation of the next cycle
+90|Chapter 12
+91|The Engagement Cycle
+92|Operation LIZBIZ. The calendar of the second engagement
+93|**Analysis** (high confidence). The calendar reserves three weeks for the report and adversarial procedure: the time needed for conclusions to be discussed, and hence enforceable.
+94|The tools O0 to O9
+95|Section 7.5
+96|Tool
+97|Name
+98|Cycle checklist
+99|All
+100|Inputs, activities and deliverables of each phase
+101|Engagement fact sheet
+102|Presentation of the engagement: objectives, actors, frameworks
+103|Terms of reference
+104|Objectives, scope, team, deliverables, calendar
+105|List of requested documents
+106|Expected documents, priority, contact person…
+107|Audit aid workbook
+108|Decomposition by the canonical template, assertion sheets…
+109|Interview guide
+110|Questions drawn from the assertion sheets, grouped by interviewee
+111|Working papers
+112|Definition · Section 7.6
+113|all the documents prepared or obtained by the auditor during the engagement, describing the work done, the evidence gathered and the conclusions drawn…
+114|Adversarial procedure
+115|Definition · Section 7.7
+116|the principle that the auditee learns of the findings concerning them and may respond before the report is final; their responses are recorded and, where appropriate, reproduced in the report.
+117|**Seven principles** guide the auditor under ISO 19011:2018, including the evidence-based and risk-based approaches.
+118|**The audit charter** founds the authority and independence of audit; it is approved by the governing body…
+119|**The team** shares the roles; each working paper is reviewed by someone more experienced…
+120|**Five phases**: preparation, planning, fieldwork, report, follow-up; each has its entry and exit conditions.
+121|**Ten tools** (O0 to O9) equip the cycle; workbook O4 carries the decomposition, rating and measures.
+122|The LiZbiZ audit charter
+123|LiZbiZ wants to create an internal audit function.
+124|Draft the six headings of its audit charter.
+125|To whom should the head of audit report, and why?
+126|What access powers are needed to audit the integrated application and the four data centres?
+127|Chapter 7, to reread with its exercises
+128|Prepare: chapter 8
+129|Day 9 · Preparing and planning the engagement
+130|Distinguish preparatory work from planning.
+131|Draft the terms of reference of an engagement by answering four…
+132|Draw up the list of requested documents…

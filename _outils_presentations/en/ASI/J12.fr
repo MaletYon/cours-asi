@@ -1,0 +1,71 @@
+1|Jour 12 / 30 · Séance de 2 heures
+2|Conclure et rédiger
+3|Que peut-on affirmer ?
+4|Partie II · Chapitre 11
+5|**Les preuves n'ont pas la même fiabilité** : la trace extraite par l'auditeur l'emporte sur la déclaration…
+6|**Trois Mesures** ; Décomposer l'Entropie
+7|**Le Quadrant Conformité × Incertitude** ; La Règle de Décision du Cours
+8|**L'Observation en Sept Éléments** ; Le Rapport
+9|Conclure et Rédiger
+10|Calculer, pour une question et pour un domaine, le taux de conformité µ, le taux d'incertitude U et l'entropie H.
+11|Démontrer la décomposition de l'entropie en une part d'ignorance et une part de désaccord, et l'interpréter.
+12|Situer un domaine dans le quadrant conformité × incertitude et en déduire l'action appropriée.
+13|Appliquer la règle de décision du cours, qui combine toujours µ, U et H.
+14|Graduer et rédiger une observation en sept éléments.
+15|Définition · Section 11.1
+16|µ_q = p_q(OUI), la part des réponses OUI.
+17|U_q = p_q(NEK), la part des réponses NEK.
+18|dispersion des réponses, en bits, H_q = −Σ p_q(m) log₂ p_q(m), la somme portant sur m ∈ {OUI, NON, NEK}, avec 0 ≤ H_q ≤ log₂ 3 ≈ 1,585, avec la convention 0 log₂ 0 = 0.
+19|Décomposer l'Entropie
+20|Deux entropies voisines
+21|B et D ont des entropies voisines (1,19 et 1,24), mais pour des raisons opposées.
+22|**Analyse** (confiance élevée). Dans le domaine B, deux tiers de l'entropie viennent du désaccord entre OUI et NON : les répondants savent, mais les sites diffèrent (Garoua ne teste pas ses restaurations). On décompose par site…
+23|µ = 0,65 ; U = 0,25 ; H = 1,24
+24|Les quatre régions et leurs actions (d'après)
+25|Section 11.3
+26|Région
+27|Action
+28|Conformité claire
+29|On s'accorde, avec assurance, sur la conformité
+30|Validation courante
+31|Non-conformité claire
+32|On s'accorde, avec assurance, sur la non-conformité
+33|Correctifs
+34|Conformité opaque
+35|Des OUI nombreux, mais une part importante de NEK
+36|Alerte prioritaire : rechercher la preuve avant tout correctif
+37|Non-conformité opaque
+38|Des NON nombreux et une part importante de NEK
+39|Rechercher la preuve et engager des premiers correctifs
+40|La Règle de Décision du Cours
+41|Les cinq domaines de LiZbiZ
+42|**Analyse** (confiance moyenne). A : conclusion de conformité. B : conforme, mais l'entropie signale un désaccord ; la décomposition par site montre que l'agence de Garoua ne teste pas ses restaurations…
+43|Les sept éléments de l'observation
+44|Section 11.5
+45|Élément
+46|Norme
+47|Le critère, et le texte ou le référentiel d'où il vient
+48|Le fait établi, chiffré, avec sa preuve et sa cote
+49|Risques
+50|Ce qui peut arriver : le risque de la fiche d'assertion et sa conséquence
+51|La réponse de l'audité, datée
+52|Analyse
+53|La cause de l'écart et l'interprétation, avec un niveau de confiance
+54|Conclusion
+55|La position finale de l'auditeur
+56|Le Rapport
+57|Opération LIZBIZ. La synthèse du rapport (extrait)
+58|« La mission a évalué cinq domaines du système d'information de LiZbiZ sur la période de janvier à avril 2026. La gouvernance (A) et les sauvegardes (B) sont conformes…
+59|**Trois mesures** : µ (part des OUI), U (part des NEK), H (dispersion) ; on agrège les réponses pour un domaine.
+60|**H = H_b(U) + (1-U) H_b(µ/(1-U))** : l'entropie se décompose en ignorance et désaccord…
+61|**Le quadrant** conformité × incertitude distingue conformité et non-conformité, claires ou opaques…
+62|**La règle de décision** : U d'abord, µ ensuite, H pour contrôler ; jamais H seul, jamais de moyenne globale.
+63|**L'observation en sept éléments** développe le constat en cinq ; elle est graduée ; la recommandation traite la cause.
+64|Décomposer
+65|Décomposez l'entropie des distributions (a) et (b) de l'exercice 11.1, et dites pour chacune si l'ignorance ou le désaccord domine. Quelle démarche en déduisez-vous ?
+66|Chapitre 11, à relire avec ses exercices
+67|Préparer : chapitre 12
+68|Jour 13 · Suivre : recommandations, cycles, maturité
+69|Organiser le suivi des recommandations : états, preuves, indicateurs…
+70|Traiter une recommandation refusée comme un risque accepté.
+71|Comparer deux cycles d'audit par la divergence de Kullback-Leibler…

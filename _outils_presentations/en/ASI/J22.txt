@@ -1,0 +1,81 @@
+1|Day 22 / 30 · 2-hour session
+2|Auditing technical security
+3|Is what is written configured?
+4|Part IV · Chapter 21
+5|**ISO/IEC 27001** has seven requirement clauses (4 to 10) and an Annex A of 93 controls…
+6|**Decomposing the Infrastructure Audit**; Segmentation: Authorised Flows…
+7|**Hardening and Protocols**; Vulnerabilities and Patches
+8|**Logging**; Four Centres, One Policy
+9|Chapter 21
+10|Auditing the Technical Security of the Infrastructure
+11|Decompose the audit of an infrastructure: segmentation, hardening, protocols, vulnerabilities and patches…
+12|Compare authorised and observed flows from a firewall export.
+13|Check a hardening from a configuration guide (CIS Benchmarks) and system commands.
+14|Audit vulnerability and patch management, and read a CVSS score.
+15|Check centralised logging.
+16|Decomposition of the infrastructure audit (numbers of the edition…
+17|Section 21.1
+18|Key control
+19|Architecture and segmentation
+20|Only flows authorised by the flow matrix cross the zones
+21|Hardening
+22|No default account active with its original password
+23|Protocols
+24|No clear-text administration or transfer protocol
+25|Vulnerabilities and patches
+26|Critical patches are applied within the policy deadline
+27|Logging and monitoring
+28|Devices send their logs to a monitored central point
+29|Segmentation: Authorised Flows, Observed Flows
+30|Section 21.2
+31|Segmentation is checked by comparing two matrices: the flows the policy authorises between zones…
+32|In this example, two unauthorised flows are open: from the DMZ to workstations (a compromised web server could reach users via…
+33|Definition · Section 21.3
+34|reducing a system's attack surface through its configuration: unnecessary services stopped, default accounts removed or changed, security settings enabled.
+35|CVSS severities and patch deadlines (the deadlines are those of the…
+36|Section 21.4
+37|Severity
+38|Base score
+39|Patch deadline (LiZbiZ policy)
+40|Critical
+41|30 days (7 days if actively exploited)
+42|30 days
+43|90 days
+44|Low
+45|At the next maintenance
+46|Definition · Section 21.4
+47|a vulnerability severity scoring system, from 0 to 10, published by FIRST. The base score combines attack vector (network, adjacent, local, physical), complexity, privileges required, user interaction…
+48|Auditing logging
+49|Section 21.5
+50|Rating if absent
+51|Do devices send their logs?
+52|Sending configuration; presence of logs at the central point
+53|Are logs protected?
+54|Rights on the central point, fingerprints
+55|Are they monitored?
+56|Alert rules, records of alert handling
+57|NO if no rule; NEK if not shown
+58|Are they kept long enough?
+59|Oldest available log, retention policy
+60|Four Centres, One Policy
+61|LiZbiZ's four centres
+62|AUDIX CONSEIL rates, for each centre, the key control of each of the five sub-domains, from the configuration exports provided by the IT department.
+63|**Finding.** Overall: µ = 0.40; U = 0.15; H ≈ 1.46 bits. Douala and Yaounde each have one gap; Garoua and Bafoussam apply the policy hardly at all…
+64|**Analysis** (medium confidence). Clear non-compliance overall, but the cause is localised: according to the IT department, the Garoua and Bafoussam centres were installed by a contractor…
+65|**Five infrastructure sub-domains**: segmentation, hardening, protocols, vulnerabilities, logging.
+66|**Segmentation is proved** by comparing authorised and observed flows, reading rules in order.
+67|**Hardening is measured** against a reference configuration (CIS Benchmarks)…
+68|**Patches** are judged against a deadline tied to CVSS severity, written in the policy; an unknown date is NEK.
+69|**Logs** are worth something if centralised, protected, monitored and retained.
+70|Flow matrix
+71|LiZbiZ policy authorises: Internet to DMZ on 443; DMZ to application zone on 8443; users to application zone on 8443; administration to all zones on 22…
+72|Draw up the matrix of authorised and observed flows.
+73|Rank the gaps by severity, with reasons.
+74|What rating for IN.1 and IN.3 at Bafoussam?
+75|Write the finding of the most serious observation.
+76|Chapter 21, to reread with its exercises
+77|Prepare: chapter 22
+78|Day 23 · Penetration testing and code audit
+79|Distinguish vulnerability scanning, penetration testing and audit…
+80|Know the sections of Law No. 2010/012 that make…
+81|Describe the phases of a penetration test and its modes (black…

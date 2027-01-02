@@ -1,0 +1,105 @@
+1|Day 4 / 30 · 2-hour session
+2|Internal control and its components
+3|Where did the 186 million go?
+4|Part I · Chapter 3
+5|**A case is read with a grid**: facts, mechanism, missing control, ignored signal, audit failure…
+6|**What is Internal Control?**; The COSO 2013 Framework
+7|**Classifying Controls**; IT General Controls
+8|**Segregating Duties**; Designing an Arrangement
+9|**Evaluating a Control**; Internal Control in Banks
+10|Chapter 3
+11|Internal Control and its Components
+12|Define internal control, its three categories of objectives and its limits.
+13|Apply segregation of duties to a rights matrix, and detect conflicts with an SQL query.
+14|Design an arrangement using a complete risk and control matrix.
+15|The objectives of internal control
+16|Section 3.1
+17|Category
+18|Example at LiZbiZ
+19|Operations
+20|Are activities effective and efficient, assets protected?
+21|Recorded stock matches actual stock
+22|Reporting
+23|Is financial and non-financial information reliable?
+24|The financial statements reflect the value of stock
+25|Compliance
+26|Are laws and regulations complied with?
+27|Customers' personal data are protected (Law No. 2024/017)
+28|Internal control
+29|Definition · Section 3.1
+30|a process effected by the governing body, management and all staff, designed to provide reasonable assurance regarding the achievement of objectives relating to operations, reporting and compliance.
+31|The components and principles of COSO 2013 (our rewording)
+32|Section 3.2
+33|Principle (reworded)
+34|Control environment
+35|Demonstrate a commitment to integrity and ethics
+36|Have internal control overseen by a governing body independent of management
+37|Define structures, reporting lines, authorities and responsibilities
+38|Attract, develop and retain competent people
+39|Hold each person accountable for their control responsibilities
+40|Risk assessment
+41|Set objectives clear enough to identify risks
+42|The COSO 2013 Framework
+43|Operation LIZBIZ. The five components
+44|**Findings** (interviews and documents given to AUDIX CONSEIL): control environment: no audit committee; approval authorities are written nowhere…
+45|**Analysis** (medium confidence). Control activities cannot make up for the absence of the other four components. The stock discrepancy is the symptom of an arrangement that was never designed.
+46|The modes of execution of a control
+47|Section 3.3
+48|Mode
+49|Strengths
+50|Weaknesses
+51|Manual
+52|Human judgement, adaptable
+53|Variable, forgotten in busy periods, evidence often missing
+54|Automated
+55|Constant, exhaustive, fast
+56|Only as good as the protection of its settings; an error repeats on every transaction
+57|Semi-automated
+58|Combines exhaustiveness and judgement
+59|Depends both on the accuracy of the list and on the person's diligence
+60|Preventive control
+61|Definition · Section 3.3
+62|prevents the anomaly from occurring (a mandatory approval before payment).
+63|Detective control
+64|spots the anomaly after the fact (the monthly reconciliation of stock and counts).
+65|Corrective control
+66|corrects the anomaly and its effects (restoring a backup after a deletion).
+67|The four families of IT general controls
+68|Section 3.4
+69|Typical controls
+70|Access
+71|Only authorised persons access programs and data…
+72|Account creation and removal, rights review, privileged accounts, authentication
+73|Changes
+74|No change to a program or setting goes into production without being requested…
+75|Request, tests, approval, separation of environments, release log
+76|Operations
+77|Processing runs as planned and data are recoverable
+78|Scheduling, backups, restorations, incident management
+79|Development and acquisition
+80|New systems meet control requirements
+81|Requirements, acceptance testing, data migration (Chapter 19)
+82|Segregation of duties
+83|Definition · Section 3.5
+84|distribution among different persons of the functions whose combination would allow an error or fraud to be committed and concealed. Four functions are in principle separated: authorising a transaction, recording it, keeping the asset concerned…
+85|Four-eyes rule
+86|every sensitive transaction is performed by one person and validated by another.
+87|Segregating Duties
+88|Operation LIZBIZ. Who can do what?
+89|AUDIX CONSEIL extracts from the integrated application the rights of six users over five sensitive functions: F1 create or change a supplier; F2 enter a purchase order; F3 record a warehouse receipt…
+90|**Incompatible pairs retained.** F1 and F5 (create a fictitious supplier, then pay it); F2 and F3 (order, then certify oneself a receipt that did not take place)…
+91|**Finding.** Four users out of six combine at least one incompatible pair: Mr KOUNOU (all), Mr FOUDA (F3 and F4), Mrs OWONA (F1 and F5) and Mr NANGA (F2 and F3).
+92|**Internal control is a process**, carried by everyone, that gives reasonable assurance on operations…
+93|**Five components, seventeen principles** (COSO 2013): control activities are not enough without an environment…
+94|**A control is classified** by timing, mode and scope; general controls (access, changes, operations…
+95|**An automated control** is tested on a positive case and a negative case, if general controls are effective.
+96|**Segregation of duties** forbids combining functions that would allow one to commit and conceal…
+97|COSO and the information system
+98|Individual work, then pooling.
+99|For COSO principles 3, 9, 11 and 16, write an audit question on the information system of BANQUE SANAGA, and the evidence you would request to answer it.
+100|Chapter 3, to reread with its exercises
+101|Prepare: chapter 4
+102|Day 5 · Risk, concepts and measurement
+103|Define risk, threat, vulnerability, inherent risk…
+104|Distinguish risk, which bears on the organisation's objectives…
+105|Rate a risk in likelihood and impact on a common scale…

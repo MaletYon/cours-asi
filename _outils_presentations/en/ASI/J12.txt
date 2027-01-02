@@ -1,0 +1,71 @@
+1|Day 12 / 30 · 2-hour session
+2|Conclude and write
+3|What can one assert?
+4|Part II · Chapter 11
+5|**Evidence is not equally reliable**: the trace extracted by the auditor prevails over the statement…
+6|**Three Measures**; Decomposing Entropy
+7|**The Compliance × Uncertainty Quadrant**; The Course Decision Rule
+8|**The Seven-Element Observation**; The Report
+9|Conclude and Write
+10|Compute, for a question and for a domain, the compliance rate µ, the uncertainty rate U and the entropy H.
+11|Prove the decomposition of entropy into an ignorance part and a disagreement part, and interpret it.
+12|Position a domain in the compliance × uncertainty quadrant and derive the appropriate action.
+13|Apply the course decision rule, which always combines µ, U and H.
+14|Grade and write an observation in seven elements.
+15|Definition · Section 11.1
+16|µ_q = p_q(YES), the share of YES answers.
+17|U_q = p_q(NEK), the share of NEK answers.
+18|dispersion of the answers, in bits, H_q = −Σ p_q(m) log₂ p_q(m), summed over m ∈ {YES, NO, NEK}, with 0 ≤ H_q ≤ log₂ 3 ≈ 1.585, with the convention 0 log₂ 0 = 0.
+19|Decomposing Entropy
+20|Two similar entropies
+21|B and D have similar entropies (1.19 and 1.24), but for opposite reasons.
+22|**Analysis** (high confidence). In domain B, two thirds of the entropy come from disagreement between YES and NO: respondents know, but sites differ (Garoua does not test its restorations). Decompose by site…
+23|µ = 0.65; U = 0.25; H = 1.24
+24|The four regions and their actions (according to)
+25|Section 11.3
+26|Region
+27|Action
+28|Clear compliance
+29|Agreement, with assurance, on compliance
+30|Routine validation
+31|Clear non-compliance
+32|Agreement, with assurance, on non-compliance
+33|Corrective actions
+34|Opaque compliance
+35|Many YES, but a large share of NEK
+36|Priority alert: seek the evidence before any correction
+37|Opaque non-compliance
+38|Many NO and a large share of NEK
+39|Seek the evidence and start first corrections
+40|The Course Decision Rule
+41|The five LiZbiZ domains
+42|**Analysis** (medium confidence). A: conclusion of compliance. B: compliant, but entropy signals disagreement; the breakdown by site shows that the Garoua branch does not test its restorations…
+43|The seven elements of the observation
+44|Section 11.5
+45|Element
+46|Norm
+47|The criterion, and the text or framework it comes from
+48|The established fact, quantified, with its evidence and rating
+49|Risks
+50|What may happen: the risk of the assertion sheet and its consequence
+51|The auditee's response, dated
+52|Analysis
+53|The cause of the gap and its interpretation, with a level of confidence
+54|Conclusion
+55|The auditor's final position
+56|The Report
+57|Operation LIZBIZ. The report summary (extract)
+58|“The engagement assessed five domains of the LiZbiZ information system over January to April 2026. Governance (A) and backups (B) are compliant…
+59|**Three measures**: µ (share of YES), U (share of NEK), H (dispersion); answers are aggregated for a domain.
+60|**H = H_b(U) + (1-U) H_b(µ/(1-U))**: entropy decomposes into ignorance and disagreement…
+61|**The compliance × uncertainty quadrant** distinguishes compliance and non-compliance, clear or opaque…
+62|**The decision rule**: U first, then µ, H as a check; never H alone, never an overall average.
+63|**The seven-element observation** expands the five-element finding; it is graded; the recommendation addresses the cause.
+64|Decompose
+65|Decompose the entropy of distributions (a) and (b) of exercise 11.1, and say for each whether ignorance or disagreement dominates. What course of action follows?
+66|Chapter 11, to reread with its exercises
+67|Prepare: chapter 12
+68|Day 13 · Follow up: recommendations, cycles, maturity
+69|Organise follow-up of recommendations: statuses, evidence, indicators…
+70|Treat a rejected recommendation as an accepted risk.
+71|Compare two audit cycles by Kullback-Leibler divergence…

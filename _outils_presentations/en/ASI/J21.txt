@@ -1,0 +1,117 @@
+1|Day 21 / 30 · 2-hour session
+2|Auditing an ISMS
+3|Does the bank manage its security, or endure it?
+4|Part IV · Chapter 20
+5|**Five sub-domains**: stakes and needs, planning and steering, quality and method, testing and acceptance…
+6|**Go-live is a decision**: written criteria, competent body, deviations accepted in writing…
+7|**Three Security Audits**; ISO/IEC 27001, Clause by Clause
+8|**The Statement of Applicability**; Conducting an ISMS Audit
+9|**The BANQUE SANAGA ISMS Chain**; Writing up a Gap
+10|Chapter 20
+11|Auditing an Information Security Management System
+12|Distinguish three security audits: the statutory audit, the ISMS audit and the technical audit.
+13|Read ISO/IEC 27001 clause by clause and know what evidence to request for each.
+14|Audit a statement of applicability and the justification of exclusions.
+15|Conduct an internal ISMS audit under ISO 19011 and ISO/IEC 27007, and distinguish the stages of a certification.
+16|Rate the links of the ISMS chain and read the result.
+17|Three security audits
+18|Section 20.1
+19|Recipient
+20|Statutory security audit
+21|Law No. 2010/012, sec. 13 and 32
+22|Policy, controls, procedures and resources, in view of the risks
+23|Competent authority; confidential report
+24|ISMS audit
+25|ISO/IEC 27001 (§ 9.2) and 27007; certification by a body…
+26|The management system: risks, controls, improvement
+27|Management; certification body
+28|Technical audit
+29|Engagement letter and authorisation note
+30|Configurations, vulnerabilities, flows, accounts
+31|Clauses 4 to 10 of ISO/IEC 27001:2022 and their evidence
+32|Section 20.2
+33|Clause
+34|Main requirement (reworded)
+35|Evidence to request
+36|Context
+37|Understand the organisation, interested parties…
+38|Scope statement, context analysis
+39|Leadership
+40|Management commitment; policy; roles
+41|Signed policy, appointments
+42|Assess and treat risks; security objectives
+43|Method and risk register, treatment plan…
+44|Support
+45|Resources, competence, awareness, communication, documentation
+46|Training plan, document control
+47|Operation
+48|Implement treatment, reassess risks
+49|Evidence of control execution, register updates
+50|Monitor, measure, audit (§ 9.2), management review (§ 9.3)
+51|Indicators, internal audit programme and reports…
+52|The Statement of Applicability
+53|Section 20.3
+54|Exclusion (examples)
+55|Justification given
+56|Justified?
+57|Remote working
+58|No teleworking permitted
+59|Development security
+60|“The bank does not develop”
+61|Security testing in development
+62|Same
+63|Security of cloud services
+64|“No cloud service”
+65|Eight other exclusions
+66|Activity absent, verified
+67|Statement of applicability
+68|Definition · Section 20.3
+69|a document required by ISO/IEC 27001 that lists the Annex A controls, states for each whether it is retained or excluded, justifies the choice and specifies whether the control is implemented.
+70|Internal audit and certification audit of an ISMS
+71|Section 20.4
+72|Internal audit (§ 9.2)
+73|By whom
+74|The organisation, or a provider on its behalf
+75|An accredited certification body (ISO/IEC 27006)
+76|Purpose
+77|Check conformity and effectiveness, feed the management review
+78|Issue, maintain or renew a certificate
+79|Frequency
+80|Planned programme, at least over the certificate cycle
+81|Stage 1 (document review), stage 2 (on-site assessment)…
+82|Findings and corrective actions
+83|Major or minor nonconformities, certification decision
+84|The BANQUE SANAGA ISMS Chain
+85|Section 20.5
+86|Link
+87|Rating
+88|Scope
+89|The scope is written and approved
+90|Critical systems are included (core system)
+91|The assessment method is written
+92|The register has been reviewed since the 2026 migration
+93|Treatment
+94|The statement of applicability covers the 93 controls
+95|Exclusions are justified
+96|The data centre ISMS
+97|Mrs EKAMBI rates twelve controls spread over the five links of the chain.
+98|**Finding.** 7 YES, 2 NO, 3 NEK: µ ≈ 0.58; U = 0.25; H ≈ 1.38 bits.
+99|**Analysis** (medium confidence). Opaque compliance: the system is well built on paper, but a quarter of the controls, all in the “controls” and “evaluation” links, cannot be established…
+100|Major nonconformity
+101|Definition · Section 20.6
+102|the absence or failure of a requirement that calls into question the system's ability to achieve its outcomes (for example, no risk assessment, or no internal audit). It prevents certification until corrected.
+103|Minor nonconformity
+104|an isolated failure that does not call the system into question (a procedure not updated, minutes not signed).
+105|**Three security audits**: statutory, ISMS, technical; they complement one another and share evidence.
+106|**ISO/IEC 27001** has seven requirement clauses (4 to 10) and an Annex A of 93 controls; each clause has its evidence.
+107|**The ISMS is a chain**: scope, risks, treatment, controls, evaluation…
+108|**The statement of applicability** is audited for completeness, justification and reality; difficulty is not a justification.
+109|**Internal audit** samples controls by risk, and covers them all over three years…
+110|Auditing an exclusion
+111|LiZbiZ is preparing its own ISMS and excludes the supplier security control, “because our suppliers do not touch the IS”. Yet a contractor installs and operates the Garoua and Bafoussam centres…
+112|Chapter 20, to reread with its exercises
+113|Prepare: chapter 21
+114|Day 22 · Auditing technical security
+115|Decompose the audit of an infrastructure: segmentation, hardening…
+116|Compare authorised and observed flows from an export…
+117|Check a hardening from a configuration guide (CIS…

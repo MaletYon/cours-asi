@@ -1,0 +1,74 @@
+1|Jour 29 / 30 · Séance de 2 heures
+2|Le dossier d'audit tiendra-t-il devant un juge ?
+3|Partie V · Chapitre 29
+4|**Cinq sous-domaines** : gouvernance, données, conception et validation, biais et équité…
+5|**Preuve d'Audit et Preuve Judiciaire** ; Les Quatre Étapes de l'ISO/IEC 27037
+6|**La Chaîne de Conservation** ; Ce que Dit la Loi n° 2010/012
+7|**Remettre un Dossier** ; Auditeur, Enquêteur, Expert
+8|Chapitre 29
+9|De l'Audit à la Preuve Judiciaire
+10|Distinguer la preuve d'audit et la preuve judiciaire, et leurs exigences.
+11|Décrire les quatre étapes de traitement d'une preuve numérique selon l'ISO/IEC 27037.
+12|Connaître les dispositions de procédure de la loi n° 2010/012 qui concernent l'auditeur.
+13|Remettre un dossier à une autorité judiciaire, et savoir ce qu'il ne faut pas remettre.
+14|Preuve d'audit et preuve judiciaire
+15|Section 29.1
+16|Preuve judiciaire
+17|Le commanditaire, le comité d'audit
+18|Le juge, les parties au procès
+19|Exigence
+20|Suffisante et appropriée pour une conclusion (Chapitre 10)
+21|Recevable, intègre, de provenance établie, discutée contradictoirement
+22|Contestation
+23|Le contradictoire de la mission
+24|La défense, qui a intérêt à écarter la pièce
+25|Défaut fatal
+26|Une preuve insuffisante affaiblit la conclusion
+27|Une rupture dans la chaîne de conservation peut faire écarter la pièce
+28|Les quatre étapes de l'ISO/IEC 27037
+29|Section 29.2
+30|Identification
+31|Reconnaître les supports et les données qui peuvent constituer une preuve
+32|Extraction des ajustements, journaux, courriels
+33|Collecte
+34|Prendre les supports physiques, quand c'est possible et légitime
+35|Non applicable : l'auditeur ne saisit pas de supports
+36|Acquisition
+37|Produire une copie fidèle, vérifiable par empreinte
+38|Lettre d'extraction, empreinte SHA-256 à la réception
+39|Préservation
+40|Protéger la copie contre toute altération, et tracer chaque accès
+41|Copie de travail, original scellé, registre
+42|Chaîne de conservation
+43|Définition · Section 29.3
+44|suite ininterrompue d'enregistrements qui retrace, pour chaque pièce, qui l'a détenue, quand, où et pour quoi faire, depuis sa collecte ou son acquisition jusqu'à sa production en justice.
+45|Remettre un Dossier
+46|Opération LIZBIZ. Le dossier des ajustements
+47|Le ministère public demande les pièces relatives aux ajustements de stock de Douala. AUDIX CONSEIL remet l'extraction PT-17 et son empreinte, la lettre d'extraction, le papier de travail du test et l'observation…
+48|Trois rôles distincts
+49|Section 29.6
+50|Mandant
+51|Évaluer et conclure sur un objet, selon des critères
+52|Le commanditaire de la mission
+53|Ceux de la lettre de mission
+54|Enquêteur
+55|Rechercher et constater les infractions
+56|L'autorité judiciaire
+57|Ceux du code de procédure pénale et de la loi n° 2010/012
+58|Expert judiciaire
+59|Répondre aux questions techniques du juge
+60|Le juge
+61|Ceux que lui donne la décision qui le désigne
+62|**La preuve judiciaire** ajoute à la preuve d'audit la recevabilité, la provenance établie et la discussion par une partie…
+63|**L'ISO/IEC 27037** : identification, collecte, acquisition, préservation.
+64|**La chaîne de conservation** trace chaque accès et chaque remise ; une brèche peut faire écarter la pièce.
+65|**La loi n° 2010/012** confie l'enquête aux officiers de police judiciaire et aux agents habilités…
+66|**L'auditeur préserve et remet, il n'enquête pas** ; l'expert judiciaire répond au juge, dans une autre mission.
+67|Le registre
+68|Rédigez les cinq premières lignes du registre de conservation de l'extraction PT-17, de son acquisition à sa remise au ministère public.
+69|Chapitre 29, à relire avec ses exercices
+70|Préparer : chapitre 30
+71|Jour 30 · L'auditologie · mesurer l'incertitude · clôture
+72|Définir la mission auditologique ⟨ S, A, I, G, T ⟩ et l'auditologie.
+73|Énoncer les six axiomes ontologiques, et ce qui n'est pas un axiome.
+74|Présenter les cinq piliers et leurs prédictions falsifiables.

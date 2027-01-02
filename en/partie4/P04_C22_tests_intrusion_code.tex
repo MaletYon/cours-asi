@@ -1,0 +1,538 @@
+% ============================================================================
+% File     : en/partie4/P04_C22_tests_intrusion_code.tex
+% Title    : Penetration Testing and Code Audit
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% ============================================================================
+% Chapter specific to INF3226 (ACSI C16 only covers the authorisation memo).
+% Sources: Law No. 2010/012, ss. 65(2), 69, 70 and 86(1), official text
+% read on 06/11/2026 (file loi_2010-012_cybersecurite_cybercriminalite.pdf);
+% NIST SP 800-115 (test phases); OWASP Top 10 (2021); OWASP ASVS 4.0.3
+% (2021); OWASP Web Security Testing Guide; FIRST CVSS v3.1.
+% New facts (LiZbiZ): shipment tracking portal exposed on 443; grey-box
+% penetration test from 8 to 12 June 2026; 1 critical (SQL injection),
+% 2 high, 4 medium, 3 low. Basis of lab ASI-LAB-12 (isolated vulnerable
+% target).
+% Answer keys: corriges/Corr_C22.tex.
+% ============================================================================
+
+\chapter{Penetration Testing and Code Audit}
+\label{chap:intrusion}
+\chaptermark{Penetration testing and code audit}
+
+\epigraph{%
+    ``The tester and the attacker make the same moves.\\
+    Only the written authorisation separates them.''%
+}{Rule of penetration testing}
+
+\niveauChapitre{Expert}{%
+    Mastery of Chapter~\ref{chap:audit-technique} (infrastructure) and of
+    Chapter~\ref{chap:droit} (Law No.~2010/012); notions of web programming%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Distinguish vulnerability scanning, penetration testing and code audit.
+    \item Know the sections of Law No.~2010/012 that make written authorisation
+          indispensable, and draft an authorisation memo.
+    \item Describe the phases of a penetration test and its modes (black, grey,
+          white box).
+    \item Use the OWASP Top~10 and the OWASP ASVS as audit frameworks for a web
+          application.
+    \item Distinguish static analysis, dynamic analysis and manual code review.
+    \item Read and audit a penetration test report, and derive the ratings of the
+          assertion sheets from it.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: could an attacker get in?}
+% ============================================================================
+
+LiZbiZ exposes on the Internet a portal that lets its customers track their
+shipments. The audit of configurations (Chapter~\ref{chap:audit-technique}) showed
+permissive firewall rules in two centres. The board asks a more direct question:
+could an external attacker reach customer data through this portal?
+
+To answer, one must try to do it, like an attacker, but with an authorisation, a
+scope and rules. That is the purpose of the penetration test.
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item Three techniques (section~\ref{sec:c22-trois}).
+    \item The legal framework and authorisation (section~\ref{sec:c22-droit}).
+    \item Conducting a penetration test (section~\ref{sec:c22-conduire}).
+    \item The OWASP frameworks (section~\ref{sec:c22-owasp}).
+    \item Code audit (section~\ref{sec:c22-code}).
+    \item The report and its audit (section~\ref{sec:c22-rapport}).
+\end{enumerate}
+
+\separateur
+
+% ============================================================================
+\section{Three Techniques}
+\label{sec:c22-trois}
+% ============================================================================
+
+\begin{tableaucours}{L{2.8cm}L{4.4cm}L{2.6cm}L{2.4cm}}{%
+    \tableauHeader{Technique} &
+    \tableauHeader{Principle} &
+    \tableauHeader{What it establishes} &
+    \tableauHeader{Limit}
+}
+Vulnerability scan & Automated tool that compares versions and configurations with a
+database of known flaws & A list of probable weaknesses & False positives; does not
+prove exploitation \\
+Penetration test & A tester exploits weaknesses, chains them, and measures how far
+he gets & A demonstrated attack path & One-off; limited to scope and time \\
+Code audit & Reading of the source code, tool-assisted or manual & Defects at the
+source, including those a test does not see & Requires the code and developer
+skills \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{22.1}{Scan, penetration test, code audit}
+
+The three complement one another: the scan sorts, the test demonstrates, the code
+audit explains and corrects at the source. The NIST guide to technical security
+assessment classifies them among review, target identification and vulnerability
+validation techniques~\cite{nist2008sp800115}.
+
+% ============================================================================
+\section{The Legal Framework and Authorisation}
+\label{sec:c22-droit}
+% ============================================================================
+
+\subsection{What the law punishes}
+
+A tester physically performs acts that the law punishes when they are done without
+right.
+
+\begin{boxjuris}
+\textbf{\loicam{No.~2010/012}} (official English text)
+
+\medskip
+\textbf{Section~65(2)}: ``Any unauthorized access to all or part of an electronic communication network or an information system or a terminal device shall be liable to the same sanctions in accordance with Subsection 1 above.''
+
+\medskip
+\textbf{Section~69}: ``Whoever accesses all or part of an electronic communication network, an information system or terminal equipment without authorization and in violation of security measures in order to obtain information or data relating to an information system connected to another information system shall be punished with imprisonment for from 05 (five) to 10 (ten) years or a fine of from 10 000 000 (ten million) to 100,000,000 (one hundred thousand million) [sic] CFA francs or both of such fine and imprisonment.''
+
+\medskip
+\textbf{Section~70}: ``Whoever causes through saturation, the attack of an electronic communication network device or an information system with the intention to cause its collapse thus preventing it from rendering the expected services, shall be punished with a fine of from 1,000,000 (one million) to 5 000 000 (five million) CFA francs.''
+
+\medskip
+\textbf{Section~86(1)}: ``The penalties provided for in section 71 above shall apply against whoever imports, keeps, offers, transfers, sells or provides, in any form whatsoever, a computer program, a password, an access code or any similar computer data designed and/or specially adapted to facilitate access to all or part of an electronic communication or an information system.''
+
+\medskip
+\textbf{Analysis.} The written authorisation of the person responsible for the system
+is what gives the tester the ``right'' to access: without it, access falls under
+Section~65 or~69. An unframed load test can produce the effect targeted by
+Section~70. Section~86 targets the possession of tools ``specially adapted'' to gain
+access: the firm documents the professional use of its tools (engagement,
+authorisation) and keeps them under control. The exact scope of these sections for an
+authorised professional is a matter for the judge's interpretation; prudence
+requires never acting without written authorisation.
+\end{boxjuris}
+
+\subsection{The authorisation memo}
+
+\begin{boxprocedure}
+\textbf{Content of the authorisation memo for a technical test}
+\begin{enumerate}
+    \item \textbf{Signatory}: a person empowered to commit the organisation on the
+          targeted systems and, for a hosted system, the written agreement of the
+          hosting provider.
+    \item \textbf{Scope}: addresses, systems and applications included; systems
+          explicitly excluded.
+    \item \textbf{Methods}: configuration reading, port scan, vulnerability scan,
+          penetration test; what is forbidden (denial of service, modification or
+          deletion of data, access to real data beyond proof).
+    \item \textbf{Windows}: authorised dates and hours, outside critical periods.
+    \item \textbf{Contacts}: a contact reachable during the tests, and an immediate
+          stop procedure.
+    \item \textbf{Results}: confidentiality, retention, destruction at the end of the
+          engagement (experts' secrecy, s.~14).
+\end{enumerate}
+\end{boxprocedure}
+
+\begin{boxalert}
+\textbf{Typical violation.} Running a ``quick'' scan of the Garoua network from the
+auditor's laptop, the day before the authorisation memo is signed, ``to save time''.
+
+\smallskip
+\textbf{Rule:} no test before signature, no test outside the scope or the window. A
+finding obtained without right cannot be relied upon, and it exposes the auditor.
+\end{boxalert}
+
+% ============================================================================
+\section{Conducting a Penetration Test}
+\label{sec:c22-conduire}
+% ============================================================================
+
+\subsection{Four phases}
+
+The NIST guide describes a test in four phases~\cite{nist2008sp800115}.
+
+\begin{tableaucours}{L{2.8cm}L{5.0cm}L{4.4cm}}{%
+    \tableauHeader{Phase} &
+    \tableauHeader{Activities} &
+    \tableauHeader{Record to keep}
+}
+Planning & Scope, rules of engagement, authorisation, contacts & Signed authorisation
+memo \\
+Discovery & Inventory of targets, services, versions; vulnerability analysis & Raw
+tool outputs, time-stamped, with hashes \\
+Attack & Controlled exploitation, privilege escalation, pivoting to other systems,
+within scope & Minute-by-minute logbook, captures \\
+Report & Findings, evidence, severity, recommendations & Report, appendices,
+destruction of the data obtained \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{22.2}{The phases of a penetration test (after NIST SP~800-115)}
+
+\subsection{Black, grey or white box}
+
+\begin{tableaucours}{L{2.4cm}L{5.2cm}L{4.6cm}}{%
+    \tableauHeader{Mode} &
+    \tableauHeader{What the tester knows} &
+    \tableauHeader{Use}
+}
+Black box & Nothing but the public address & Simulate an external attacker without
+information \\
+Grey box & A user account, the functional documentation & Simulate a customer or a
+malicious employee; the best cost--coverage ratio \\
+White box & The code, architecture, accounts & Maximum coverage, close to code
+audit \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{22.3}{The modes of a test}
+
+\begin{boxscenario}{Operation LIZBIZ. Testing the tracking portal}
+\textbf{Framework.} Grey-box test of the shipment tracking portal (one test customer
+account), from 8 to 12~June~2026, from 8~p.m. to 6~a.m., on an isolated copy of
+production; memo signed by the general manager and by the hosting provider; denial of
+service excluded.
+
+\medskip
+\textbf{Findings} (tester's report, evidence appended).
+\begin{itemize}
+    \item \textbf{Critical}: SQL injection in the tracking number parameter;
+          demonstrated extraction of ten fictitious records from the customer table
+          (CVSS~9.8).
+    \item \textbf{High} (2): a customer can display another customer's shipment by
+          changing the identifier in the address; passwords stored with an obsolete
+          hash function, without salt.
+    \item \textbf{Medium} (4): security headers missing, detailed error messages,
+          session cookie without the secure attribute, obsolete JavaScript library.
+    \item \textbf{Low} (3): version information exposed.
+\end{itemize}
+
+\textbf{Analysis} (high confidence). The answer to the board is yes: an external
+attacker with a free customer account can reach customer data. The flow from the DMZ
+to the database, open in Douala (Chapter~\ref{chap:audit-technique}), would have
+allowed going further; the tester stopped at proof, in accordance with the memo.
+\end{boxscenario}
+
+% ============================================================================
+\section{The OWASP Frameworks}
+\label{sec:c22-owasp}
+% ============================================================================
+
+\subsection{The OWASP Top 10}
+
+OWASP (\textit{Open Worldwide Application Security Project}) publishes a list of the
+ten most critical risk categories for web applications~\cite{owasp2021top10}.
+
+\begin{tableaucours}{cL{5.0cm}L{6.0cm}}{%
+    \tableauHeader{Rank} &
+    \tableauHeader{Category (2021)} &
+    \tableauHeader{Example on LiZbiZ's portal}
+}
+A01 & Broken access control & Seeing another customer's shipment \\
+A02 & Cryptographic failures & Obsolete hashing without salt \\
+A03 & Injection & SQL injection on the tracking number \\
+A04 & Insecure design & No threat model \\
+A05 & Security misconfiguration & Detailed error messages \\
+A06 & Vulnerable and outdated components & Obsolete JavaScript library \\
+A07 & Identification and authentication failures & No lockout after failures \\
+A08 & Software and data integrity failures & Unsigned updates \\
+A09 & Security logging and monitoring failures & Injection attempts not
+detected \\
+A10 & Server-side request forgery & (not observed) \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{22.4}{The OWASP Top~10 (2021) and LiZbiZ's portal}
+
+\begin{boxinfo}
+\textbf{The Top~10 is not a standard.} It is an awareness document. For an audit, one
+uses a framework of verifiable requirements: the ASVS.
+\end{boxinfo}
+
+\subsection{The OWASP ASVS}
+
+The \emph{Application Security Verification Standard} (version 4.0.3) lists several
+hundred verifiable security requirements, organised in chapters (architecture,
+authentication, sessions, access control, input validation, cryptography,
+logging\ldots) and in three levels~\cite{owasp2021asvs}.
+
+\begin{tableaucours}{cL{4.6cm}L{6.4cm}}{%
+    \tableauHeader{Level} &
+    \tableauHeader{For whom} &
+    \tableauHeader{Verification}
+}
+1 & Any application & Requirements verifiable by external tests \\
+2 & Applications processing sensitive data & Most requirements, including those
+needing access to the code or the design \\
+3 & Critical applications (payment, health, infrastructure) & All requirements,
+in-depth review \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{22.5}{The levels of the OWASP ASVS}
+
+For the auditor, the ASVS provides atomic criteria, ready to go into an assertion
+sheet: ``all database queries use parameterised queries'' is an ASVS requirement,
+and a criterion.
+
+% ============================================================================
+\section{Code Audit}
+\label{sec:c22-code}
+% ============================================================================
+
+\subsection{Three approaches}
+
+\begin{tableaucours}{L{3.0cm}L{4.8cm}L{4.4cm}}{%
+    \tableauHeader{Approach} &
+    \tableauHeader{Principle} &
+    \tableauHeader{Strengths and limits}
+}
+Static analysis (SAST) & A tool reads the code without running it and reports
+dangerous patterns & Exhaustive, fast; many false positives \\
+Dynamic analysis (DAST) & A tool tests the running application from outside & Finds
+what is exploitable; does not say where the defect is \\
+Manual review & An experienced developer reads the sensitive parts (authentication,
+access, queries) & Understands business logic; costly \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{22.6}{Three approaches to code audit}
+
+\subsection{What the code shows}
+
+\begin{boxoutils}{The portal injection, at the source}
+\begin{lstlisting}[language=Python]
+# vulnerable code: the input is concatenated into the query
+def suivi(numero):
+    sql = "SELECT * FROM expeditions WHERE numero = '" + numero + "'"
+    return db.execute(sql)
+
+# fixed code: parameterised query, the input is never SQL
+def suivi(numero, client_id):
+    sql = "SELECT * FROM expeditions WHERE numero = ? AND client_id = ?"
+    return db.execute(sql, (numero, client_id))
+\end{lstlisting}
+The fix handles two findings at once: injection (A03), through the parameterised
+query, and access control (A01), through the filter on the logged-in customer.
+(\texttt{suivi} = tracking, \texttt{expeditions} = shipments, \texttt{numero} =
+number.)
+\end{boxoutils}
+
+\begin{boxalert}
+\textbf{Typical violation.} Fixing the injection by filtering apostrophes in the
+tracking number.
+
+\smallskip
+\textbf{Rule:} a list of forbidden characters can be bypassed. The expected fix is
+structural (parameterised query), and the auditor verifies it in the code, not only
+through a new test.
+\end{boxalert}
+
+% ============================================================================
+\section{The Report and its Audit}
+\label{sec:c22-rapport}
+% ============================================================================
+
+\subsection{What a report must contain}
+
+\begin{boxprocedure}
+\textbf{The penetration test report}
+\begin{enumerate}
+    \item A summary for management: what an attacker can do, in one page.
+    \item The framework: authorisation, scope, mode, windows, tools and versions.
+    \item The findings, ranked by severity (CVSS), each with its evidence (request,
+          response, capture), reproduction conditions and recommendation.
+    \item The attack paths: how the weaknesses chain together.
+    \item What was not tested, and why.
+    \item The certificate of destruction of the data obtained.
+\end{enumerate}
+\end{boxprocedure}
+
+\subsection{From the report to the assertion sheets}
+
+The IS auditor who receives a penetration test report does not copy it. He derives
+from it ratings for the relevant assertion sheets. A demonstrated critical flaw is an
+established \NON{} on the corresponding control; the absence of a flaw found is not a
+\OUI{}: it is the absence of contrary evidence within a limited scope and time.
+
+\begin{boxlecture}{LiZbiZ's portal after the test}
+AUDIX CONSEIL rates eight ASVS requirements (level~2) on the portal, from the report
+and a review of the code of the tracking functions.
+
+\medskip
+\textbf{Finding.} 3~\OUI{} (encrypted transport headers, separation of environments,
+no default account), 4~\NON{} (parameterised queries, object-level access control,
+password storage, up-to-date components), 1~\NEK{} (logging of attacks, no log
+provided): $\mu \approx 0.38$; $U \approx 0.13$; $H \approx 1.41$~bits.
+
+\medskip
+\textbf{Analysis} (high confidence). Clear non-compliance: the portal does not meet
+the basic requirements. The priority is the critical flaw, fixed at the source, then
+verified by a new test.
+
+\medskip
+\hfill\lecture{0.38}{0.13}{1.41}
+\end{boxlecture}
+
+\begin{boxalert}
+\textbf{Typical violation.} Concluding ``the application is secure'' because the test
+found nothing.
+
+\smallskip
+\textbf{Rule:} a test finds only what it looked for, in the time it had. The report
+says ``no exploitable vulnerability was found within the scope and duration of the
+test'', never ``the application is safe''.
+\end{boxalert}
+
+\begin{boxmetier}{Security auditor}
+\textbf{Conducting a penetration test}
+\begin{enumerate}
+    \item Do nothing before the signed memo; keep it on you during the test.
+    \item Keep a minute-by-minute logbook.
+    \item Stop at proof: demonstrate access, do not exploit the data.
+    \item Report a critical flaw immediately to the designated contact, without
+          waiting for the report.
+    \item Destroy the data obtained and certify it.
+\end{enumerate}
+\end{boxmetier}
+
+\begin{boxmetier}{Chief information security officer}
+\textbf{Having tests done without suffering them.} The security officer warns the
+monitoring team (so that an authorised test does not trigger an incident response),
+provides a copy of production where possible, has fixes made at the source and orders
+a verification test after correction.
+\end{boxmetier}
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{Scan, penetration test, code audit}: sort, demonstrate, explain at
+          the source.
+    \item \textbf{Law No.~2010/012} (ss.~65, 69, 70, 86) makes written authorisation
+          indispensable; no test without it, no test out of scope.
+    \item \textbf{A test} follows four phases (planning, discovery, attack, report),
+          in black, grey or white box.
+    \item \textbf{The OWASP Top~10} raises awareness; \textbf{the ASVS} provides
+          verifiable requirements, at three levels.
+    \item \textbf{Code audit} combines static analysis, dynamic analysis and manual
+          review; a fix is verified at the source.
+    \item \textbf{A test report} gives established \NON{}; the absence of a flaw
+          found is not a \OUI{}.
+\end{itemize}
+\end{boxresume}
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: cite Sections 65, 69, 70 and 86 and their role;
+draft an authorisation memo; name the four phases and the three modes; associate a
+finding with a Top~10 category; choose an ASVS level; fix an injection with a
+parameterised query; derive ratings from a report.
+\end{boxinfo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~22.1. Which technique? \niveaubase}]
+For each need, choose the technique (Table~22.1): (a) knowing whether the bank's
+300~servers have vulnerable versions; (b) knowing whether a malicious employee can
+become domain administrator; (c) knowing why the payment module accepts negative
+amounts.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~22.2. The authorisation memo \niveaumoyen}]
+AUDIX CONSEIL must carry out a vulnerability scan of LiZbiZ's four centres. The
+Garoua centre is hosted by a local provider.
+\begin{enumerate}[(a)]
+    \item Draft the authorisation memo.
+    \item Who must sign it for Garoua, and why?
+    \item The IT director proposes adding a ``load test'' of the application. What do
+          you answer, in view of Section~70?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~22.3. Black or grey box? \niveaubase}]
+BANQUE SANAGA's board hesitates between a black-box test and a grey-box test of the
+mobile application. With a budget of ten days, what do you recommend, and why?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~22.4. Classifying by the Top 10 \niveaubase}]
+Classify according to the OWASP Top~10: (a) an administration page accessible without
+login; (b) a five-year-old web server version; (c) no log of failed logins; (d) a
+password transmitted over HTTP.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~22.5. An ASVS requirement \niveaumoyen}]
+Turn the requirement ``database queries use parameterised queries'' into a complete
+assertion sheet for LiZbiZ's portal: objective, criterion, question, risk,
+consequence, test, evidence, record.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~22.6. Fixing the code \niveaumoyen}]
+A login function builds the query
+\texttt{"SELECT * FROM users WHERE login='" + l + "' AND pwd='" + p + "'"}.
+Explain the possible attack, and write the fixed version (parameterised query, and
+verification of a password hash rather than a cleartext comparison).
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~22.7. Reading a report \niveaumoyen}]
+A test report concludes: ``No critical vulnerability. The application is secure.''
+The report mentions neither scope, nor duration, nor the accounts used. What is it
+worth to the IS auditor? Which ratings do you derive from it?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~22.8. Recalculating the reading \niveaumoyen}]
+Recalculate $\mu$, $U$ and $H$ of the portal reading (3/4/1). After correction, a new
+test and the handing over of the logs, the reading becomes 6/1/1. Recalculate, locate
+in the quadrant, and say what remains to be done.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~22.9. The flaw found at night \niveauexpert}]
+At 2~a.m., during the test, the tester discovers that the SQL injection also allows
+reading the \emph{production} payments table, although the memo limited the test to
+an isolated copy: the copy was poorly isolated. What must he do, in what order, and
+what does his communication to the designated contact contain? What are the
+consequences for the rest of the engagement?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~22.10. A testing programme \niveauexpert}]
+Propose to BANQUE SANAGA an annual programme of technical tests (scans, penetration
+tests, code audit) for its mobile application, public site and core system, with
+frequency, mode, targeted ASVS level and how the results are used in internal audit.
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item Law No.~2010/012~\cite{loi2010012}, Sections~65 to~72 and~86.
+    \item NIST, SP~800-115~\cite{nist2008sp800115}.
+    \item OWASP, \textit{Top 10:2021}~\cite{owasp2021top10} and
+          \textit{ASVS 4.0.3}~\cite{owasp2021asvs}.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} A secure infrastructure must also last.
+Chapter~\ref{chap:audit-continuite} audits production and continuity: operations,
+backups, restorations, continuity plans.
+\end{boxinfo}

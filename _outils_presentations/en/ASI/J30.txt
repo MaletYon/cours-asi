@@ -1,0 +1,142 @@
+1|Day 30 / 30 · 2-hour session
+2|Auditology · measuring uncertainty · closing
+3|Why this method?
+4|Part VI · Chapter 30 and Chapter 31
+5|**Judicial evidence** adds to audit evidence admissibility…
+6|**Auditology: Object, Axioms and Pillars**
+7|**Measuring Uncertainty and Strategy**
+8|Chapter 30
+9|Auditology: Object, Axioms and Pillars
+10|Situate the course method as an operational instance of the programme…
+11|The LiZbiZ engagement as an auditological mission
+12|Section 30.1
+13|In the LiZbiZ engagement
+14|Audited system
+15|LiZbiZ: four data centres, twelve branches, the integrated application…
+16|Cognitive architecture
+17|The AUDIX CONSEIL team, its method, its tools O0 to O9
+18|Information channel
+19|Interviews, documents requested, extractions, tests; what gets through and what does not
+20|Strategic structure
+21|General management, IT manager, storekeeper, statutory auditor, auditors
+22|Trajectory
+23|May 2026, November 2026, and later cycles
+24|Auditological mission
+25|Definition · Section 30.1
+26|a quintuple M = ⟨ S, A, I, G, T ⟩, where S is the audited system, a sociotechnical set of agents, artefacts, information flows and institutional arrangements…
+27|Auditology
+28|the applied science of reducing uncertainty about auditological missions.
+29|Six Ontological Axioms
+30|Section 30.2
+31|Article A0 states six axioms constraining every auditological mission.
+32|A0 explicitly rejects three candidates.
+33|From the axioms to the course practices
+34|Section 30.3
+35|Proposition
+36|Axioms
+37|In the course
+38|NEK modality
+39|YES/NO/NEK instrument (Chapter 10), measures µ, U, H (Chapter 11)
+40|Canonical template and assertion sheet (Chapter 9)
+41|Longitudinal
+42|5, and falsifiability
+43|Divergence between cycles, LiZbiZ's second cycle (Chapters 11 and 26)
+44|Reflexivity
+45|Follow-up of recommendations changes the system (Chapter 7)…
+46|The five pillars of auditology (according to A0)
+47|Section 30.4
+48|Pillar
+49|Anchoring
+50|Formalism
+51|Falsifiable prediction
+52|1. Bounded cognition
+53|Miller, Simon, Kahneman
+54|Grids of more than nine simultaneous dimensions produce more…
+55|2. Information theory
+56|Shannon; Kullback and Leibler
+57|Entropy H ≤ log₂ 3; mutual information I(X;Y)
+58|The compliance-and-entropy diagnosis predicts better than the rate alone…
+59|3. Game theory
+60|Von Neumann, Nash, Harsanyi
+61|Bayesian game ⟨ N, (A_i), (_i), (u_i), p ⟩
+62|Incentive-compatible instruments reduce…
+63|4. Dynamical systems
+64|Markov chains, topological data analysis
+65|Levels m_n ∈ {1, …, 5}^D, transition matrix P
+66|Transition-matrix forecasts beat naive persistence…
+67|5. Critical realist ontology
+68|Bhaskar, Simondon, Latour
+69|Strata of the real, the actual, the empirical
+70|Socio-material frameworks get more recommendations implemented…
+71|**The auditological mission** is a quintuple ⟨ S, A, I, G, T ⟩; auditology is the applied science of reducing…
+72|**Six ontological axioms**: partial observability, bounded cognition, measurability, strategic interaction…
+73|**Not axioms**: independence (a theorem), compliance (a choice of objective), materiality (a parameter).
+74|**Four propositions** ground NEK, decomposition, longitudinal measures and reflexivity.
+75|**Five pillars**: bounded cognition, information, games, dynamical systems, critical realist ontology…
+76|Chapter 31
+77|Measuring Uncertainty and Strategy
+78|What is what we measure worth?
+79|Deepen the trichotomous instrument and its metrics (A1): conditions of the NEK answer…
+80|Understand the strategic use index (SUI), its identification conditions and limits.
+81|Relate the instrument to published work: audit game theory, signalling…
+82|Distinguish what is established, what is deposited as a preprint and what remains to be validated.
+83|Conditions C1 to C4 of the NEK answer (according to A1)
+84|Section 31.1
+85|Condition (A1)
+86|C1. Object specificity
+87|NEK bears on the precise object of the question, not on the theme
+88|One question per control, atomic (Chapter 9)
+89|C2. Access asymmetry
+90|The information exists in the organisation, but the respondent has no access to it
+91|The document not provided whose existence is unknown (Chapter 8)
+92|C3. Non-deferral
+93|NEK is not “I will check and come back”: if one can check within the measurement period…
+94|Written deadline for producing documents (Chapter 15)
+95|C4. Neutrality
+96|NEK neither approves nor disapproves: no scale may make it equivalent to YES or NO
+97|No “half point” for NEK
+98|The Trichotomous Instrument
+99|Two entropies, two causes
+100|**Finding.** All three domains have entropy above 1 bit, for different reasons. In D, two thirds of the entropy comes from ignorance…
+101|**Analysis** (high confidence in the computation). The decomposition says what to do: in D, seek the evidence; in B, find why respondents who know do not say the same thing (a site, a procedure, a period)…
+102|Strategy: the Strategic Use Index
+103|Operation LIZBIZ. Two settings, same questions
+104|In Chapter 6, the same ten questions on the Douala stock, put to the same two managers, gave 17 YES, 2 NO, 1 NEK in self-assessment, and 9 YES, 3 NO, 8 NEK in formal interview…
+105|Published Work to Extend the Instrument
+106|Section 31.3
+107|The idea that audit is a game, in which each side anticipates the other's strategy, is long-standing in accounting research.
+108|Metrology has long had a framework for expressing measurement uncertainty: the Guide to the Expression of Uncertainty in Measurement.
+109|Status of the items presented in the course
+110|Section 31.4
+111|Status
+112|What remains to be done
+113|Entropy, divergence, grouping
+114|Established (information theory)
+115|Nothing: classical results
+116|Auditology programme (A0)
+117|HAL preprint, 2026
+118|Discussion by the community; testing of predictions
+119|YES/NO/NEK instrument, metrics, SUI (A1)
+120|HAL preprint, 2026; pre-registered protocol
+121|Three-arm experiment: foundation, validation, generalisation groups…
+122|Audit game, costly signal, measurement uncertainty
+123|Established (published work)
+124|Apply them explicitly to the NEK instrument
+125|Course cases (LiZbiZ, SANAGA, ANPP)
+126|Fictitious, for teaching
+127|They illustrate; they prove nothing
+128|**NEK obeys four conditions** (A1): object specificity, access asymmetry, non-deferral, neutrality.
+129|**Entropy decomposes** into an ignorance part, H_b(U), and a part of disagreement among informed respondents…
+130|**The SUI** spots strategic use of NEK at population level, from stakes set in advance…
+131|**Published work sheds light on the instrument**: the audit game, the costly signal…
+132|**Established, deposited, to be validated**: the course applies to its own sources the YES, NO, NEK distinction.
+133|Decomposing entropy
+134|Decompose the entropy of LiZbiZ's domain E in November 2026 (8/4/8) and compare the ignorance part with May's.
+135|Check the grouping identity on the uniform distribution (1/1/1).
+136|Decompose the purchase-to-pay cycle after tests (14/6/0) and interpret.
+137|Chapter 30, to reread with its exercises
+138|Chapter 31, to reread with its exercises
+139|To audit is to reduce a third party's uncertainty
+140|Separate what one has observed from what one thinks of it
+141|Say what one does not know: NEK
+142|Make every conclusion defensible

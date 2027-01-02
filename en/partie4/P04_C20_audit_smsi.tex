@@ -1,0 +1,544 @@
+% ============================================================================
+% File     : en/partie4/P04_C20_audit_smsi.tex
+% Title    : Auditing an Information Security Management System
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% ============================================================================
+% Basis: ACSI C16 (three security audits; ISMS chain; "a declared control is
+% not a control in place").
+% Sources: ISO/IEC 27001:2022 (clauses 4 to 10, Annex A, statement of
+% applicability); ISO/IEC 27002:2022 (93 controls in 4 themes); ISO/IEC
+% 27007:2020 (ISMS audit); ISO 19011:2018; ISO/IEC 27006 (certification
+% bodies, edition to be verified); Law No. 2010/012, ss. 13 and 32.
+% New facts (SANAGA): scope "Douala data centre"; statement of applicability
+% 93 controls, 81 retained, 12 excluded of which 3 unjustified; reading of
+% the ISMS chain 7/2/3.
+% Answer keys: corriges/Corr_C20.tex.
+% ============================================================================
+
+\chapter{Auditing a Security Management System}
+\label{chap:audit-smsi}
+\chaptermark{Auditing an ISMS}
+
+\epigraph{%
+    ``An ISMS does not promise that there will be no incident.\\
+    It promises that one will know why, and will correct.''%
+}{Principle of security management}
+
+\niveauChapitre{Intermediate}{%
+    Mastery of Chapters~\ref{chap:gestion-risques} (risk assessment),
+    \ref{chap:normes} (ISO/IEC~27007) and
+    \ref{chap:referentiels} (ISO/IEC~27002)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Distinguish three security audits: the statutory audit, the audit of an
+          ISMS and the technical audit.
+    \item Read ISO/IEC~27001 clause by clause and know which evidence to request
+          for each.
+    \item Audit a statement of applicability and the justification of exclusions.
+    \item Conduct an internal ISMS audit according to ISO~19011 and
+          ISO/IEC~27007, and distinguish the stages of a certification.
+    \item Rate the links of the ISMS chain and read the result.
+    \item Write an ISMS audit nonconformity (major or minor) and connect it to the
+          seven-element observation.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: does the bank manage its security, or suffer it?}
+% ============================================================================
+
+In Douala, BANQUE SANAGA is preparing both ANTIC's annual security audit and the
+ISO/IEC~27001 certification of its data centre. Its general manager has received
+from the chief information security officer a 300-page binder: policy, risk
+analysis, statement of applicability, procedures. She asks Mrs~EKAMBI, director of
+internal audit: ``Are we ready?''
+
+Mrs~EKAMBI knows that a binder proves nothing: she must check that each document is
+applied, and that the bank can correct what is not.
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item Three security audits (section~\ref{sec:c20-trois}).
+    \item ISO/IEC~27001, clause by clause (section~\ref{sec:c20-clauses}).
+    \item The statement of applicability (section~\ref{sec:c20-dda}).
+    \item Conducting an ISMS audit (section~\ref{sec:c20-conduire}).
+    \item Rating BANQUE SANAGA's ISMS chain (section~\ref{sec:c20-sanaga}).
+    \item Writing a nonconformity (section~\ref{sec:c20-ecart}).
+\end{enumerate}
+
+\separateur
+
+% ============================================================================
+\section{Three Security Audits}
+\label{sec:c20-trois}
+% ============================================================================
+
+\begin{tableaucours}{L{2.4cm}L{3.2cm}L{3.4cm}L{3.2cm}}{%
+    \tableauHeader{Audit} &
+    \tableauHeader{Basis} &
+    \tableauHeader{Subject} &
+    \tableauHeader{Recipient}
+}
+Statutory security audit & Law No.~2010/012, ss.~13 and~32 & Policy, controls,
+procedures and resources, in view of the risks & Competent authority; confidential
+report \\
+ISMS audit & ISO/IEC~27001 (9.2) and 27007; certification by an accredited body &
+The management system: risks, controls, improvement & Management; certification
+body \\
+Technical audit & Engagement letter and authorisation memo & Configurations,
+vulnerabilities, flows, accounts & Chief information security officer, IT
+department \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{20.1}{Three security audits}
+
+The three complement one another. The ISMS audit checks that the organisation
+\emph{manages} its security; the technical audit
+(Chapters~\ref{chap:audit-technique} and~\ref{chap:intrusion}) checks that the
+controls are \emph{actually in place}; the statutory audit covers both.
+
+\begin{boxjuris}
+\textbf{\loicam{No.~2010/012}, Section~13(1)}: the electronic communication
+networks and information systems of operators, certification authorities and
+electronic communication service providers ``shall be subject to an obligatory
+security audit''.
+
+\medskip
+\textbf{Section~32(1) and~(2)}: ``(1) Electronic communication networks and information systems shall be subject to a regime of compulsory and periodic auditing of their security systems by the Agency. (2) Security audit and severity scale rating shall be undertaken each year or as required by the prevailing circumstances.''
+
+\medskip
+\textbf{Analysis.} Section~13 designates categories of actors; Section~32 covers
+information systems more broadly, with an annual audit conducted by the Agency,
+whose procedures are set by regulation (implementing text to be verified). For a
+bank, COBAC regulation is added (Chapter~\ref{chap:droit}). The auditor checks the
+exact basis before describing an audit as ``mandatory''.
+\end{boxjuris}
+
+% ============================================================================
+\section{ISO/IEC 27001, Clause by Clause}
+\label{sec:c20-clauses}
+% ============================================================================
+
+\subsection{The structure of the standard}
+
+ISO/IEC~27001 follows the common structure of management system standards: seven
+requirement clauses (4 to 10), and an Annex~A that lists the 93~security controls
+of ISO/IEC~27002:2022~\cite{iso27001_2022,iso27002_2022}.
+
+\begin{tableaucours}{cL{3.2cm}L{4.4cm}L{4.0cm}}{%
+    \tableauHeader{Clause} &
+    \tableauHeader{Theme} &
+    \tableauHeader{Main requirement (reworded)} &
+    \tableauHeader{Evidence to request}
+}
+4 & Context & Understand the organisation, the interested parties; define the
+scope & Scope statement, context analysis \\
+5 & Leadership & Management commitment; policy; roles & Signed policy,
+appointments \\
+6 & Planning & Assess and treat risks; security objectives & Method and risk
+register, treatment plan, statement of applicability \\
+7 & Support & Resources, competence, awareness, communication, documentation &
+Training plan, document control \\
+8 & Operation & Implement treatment, reassess risks & Evidence of control
+execution, register updates \\
+9 & Evaluation & Monitor, measure, audit (9.2), management review (9.3) &
+Indicators, internal audit programme and reports, review minutes \\
+10 & Improvement & Treat nonconformities, improve continually & Register of
+nonconformities and corrective actions \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{20.2}{Clauses 4 to 10 of ISO/IEC~27001:2022 and their evidence}
+
+\subsection{The ISMS chain}
+
+For the auditor, the ISMS is a chain, and each link leaves a document. A missing
+link breaks the chain: controls without risk assessment are arbitrary; an
+assessment without controls is a paper exercise; controls without evaluation do not
+improve.
+
+\begin{tableaucours}{L{3.6cm}L{4.4cm}L{4.2cm}}{%
+    \tableauHeader{Link} &
+    \tableauHeader{Document} &
+    \tableauHeader{Audit question}
+}
+Scope & Scope statement & Are critical systems in it? \\
+Risk assessment & Security risk register & Is it dated, reviewed, consistent with
+the assets? \\
+Treatment & Treatment plan, statement of applicability & Is each control exclusion
+justified? \\
+Controls & Procedures, configurations, logs & Does each retained control
+operate? \\
+Evaluation & Internal audit reports, management review & Are gaps followed up until
+closure? \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{20.3}{The ISMS chain and its evidence}
+
+\begin{boxinfo}
+\textbf{A declared control is not a control in place.} The statement of
+applicability says that a control is retained; it does not say that it operates.
+Without evidence of operation, the auditor rates \NEK{}, and the ISMS uncertainty
+rate measures the distance between paper and reality.
+\end{boxinfo}
+
+% ============================================================================
+\section{The Statement of Applicability}
+\label{sec:c20-dda}
+% ============================================================================
+
+\subsection{What it contains}
+
+\begin{boxdef}
+\termecle{Statement of applicability}\index{statement of applicability}: a document
+required by ISO/IEC~27001 that lists the Annex~A controls, states for each whether it
+is retained or excluded, justifies that choice, and states whether the control is
+implemented.
+\end{boxdef}
+
+The auditor reads it three ways: \emph{completeness} (are all 93~controls dealt
+with?), \emph{justification} (does each exclusion rest on the risk assessment or on
+the absence of the activity concerned?) and \emph{reality} (is each control said to
+be ``implemented'' actually so?).
+
+\subsection{BANQUE SANAGA's statement}
+
+\begin{boxscenario}{Operation SANAGA. Twelve exclusions}
+\textbf{Facts.} The statement of applicability of the Douala data centre deals with
+the 93~controls: 81 are retained, 12 excluded. Mrs~EKAMBI examines the twelve
+justifications.
+
+\medskip
+\begin{tableaucours}{L{5.2cm}L{4.2cm}c}{%
+    \tableauHeader{Exclusion (examples)} &
+    \tableauHeader{Justification given} &
+    \tableauHeader{Justified?}
+}
+Remote working & No teleworking authorised & \OUI{} \\
+Secure development & ``The bank does not develop'' & \NON{} \\
+Security testing in development & Same & \NON{} \\
+Security of cloud services & ``No cloud service'' & \NON{} \\
+Eight other exclusions & Activity absent, verified & \OUI{} \\
+\end{tableaucours}
+
+\medskip
+\textbf{Finding.} Three exclusions out of twelve are not justified: DIGICORE AFRIQUE
+configures and modifies the core system (a development activity), and the bank's
+e-mail is a cloud service subscribed in 2025.
+
+\medskip
+\textbf{Analysis} (high confidence). The three exclusions bear exactly on the areas
+where the risk materialised (changes to the core system) or may materialise (data
+in the cloud). An unjustified exclusion is a hole in the chain, at the
+``treatment'' link.
+\end{boxscenario}
+
+\begin{boxalert}
+\textbf{Typical violation.} Excluding a control because it is difficult to
+implement.
+
+\smallskip
+\textbf{Rule:} a control is excluded only if the risk it treats does not exist within
+the scope, or if that risk is accepted by a written management decision, based on the
+risk assessment. Difficulty is not a justification.
+\end{boxalert}
+
+% ============================================================================
+\section{Conducting an ISMS Audit}
+\label{sec:c20-conduire}
+% ============================================================================
+
+\subsection{Internal audit, certification audit}
+
+\begin{tableaucours}{L{3.0cm}L{4.4cm}L{4.8cm}}{%
+    \tableauHeader{} &
+    \tableauHeader{Internal audit (9.2)} &
+    \tableauHeader{Certification audit}
+}
+By whom & The organisation, or a provider on its behalf & An accredited
+certification body (ISO/IEC~27006) \\
+Purpose & Check conformity and effectiveness, feed the management review & Issue,
+maintain or renew a certificate \\
+Frequency & Planned programme, at least over the certificate cycle & Stage~1
+(document review), stage~2 (on-site assessment), then surveillance and renewal
+audits \\
+Result & Findings and corrective actions & Major or minor nonconformities,
+certification decision \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{20.4}{Internal audit and certification audit of an ISMS}
+
+ISO/IEC~27007 complements ISO~19011 for ISMSs: it specifies what to check for each
+clause and how to sample the Annex~A controls~\cite{iso27007_2020,iso19011_2018}.
+
+\subsection{Sampling the controls}
+
+Testing the 81~retained controls in a single engagement is rarely possible. The
+auditor samples them according to risk, making sure that the programme covers all
+controls over the three-year cycle of the certificate.
+
+\begin{boxprocedure}
+\textbf{Three-year internal audit programme for an ISMS}
+\begin{enumerate}
+    \item Each year: clauses 4 to 10 (the system), controls linked to the high risks
+          of the register, controls that experienced an incident.
+    \item Over three years: all retained controls of the statement of
+          applicability, spread by theme.
+    \item At each major change (new system, new provider): targeted audit of the
+          controls concerned.
+    \item For each control tested: an assertion sheet, evidence of operation over
+          the period, a rating.
+\end{enumerate}
+\end{boxprocedure}
+
+\subsection{Interviewing management}
+
+Clause~5 (leadership) and clause~9.3 (management review) are verified with
+management, not with the security officer. The auditor asks for the minutes of the
+last management review and looks in them for the required inputs (audit results,
+incidents, objectives, risks) and the decisions taken.
+
+\begin{boxmetier}{Chief information security officer}
+\textbf{Preparing an ISMS audit}
+\begin{enumerate}
+    \item Keep the statement of applicability up to date at each change of scope
+          (new cloud service, new provider).
+    \item Keep, for each retained control, dated evidence of operation.
+    \item Present at the management review the audit results and the status of
+          corrective actions.
+    \item Treat the gaps of the internal audit before the certification audit, and
+          be able to show it.
+\end{enumerate}
+\end{boxmetier}
+
+% ============================================================================
+\section{BANQUE SANAGA's ISMS Chain}
+\label{sec:c20-sanaga}
+% ============================================================================
+
+\begin{boxlecture}{The data centre ISMS}
+Mrs~EKAMBI rates twelve controls spread over the five links of the chain.
+
+\medskip
+\begin{tableaucours}{L{3.2cm}L{6.2cm}c}{%
+    \tableauHeader{Link} &
+    \tableauHeader{Control} &
+    \tableauHeader{Rating}
+}
+Scope & The scope is written and approved & \OUI{} \\
+ & The critical systems are in it (core system) & \OUI{} \\
+Risks & The assessment method is written & \OUI{} \\
+ & The register has been reviewed since the 2026 migration & \NON{} \\
+Treatment & The statement of applicability deals with the 93~controls & \OUI{} \\
+ & The exclusions are justified & \NON{} \\
+Controls & Access controls operate (sample) & \OUI{} \\
+ & Logging controls operate & \NEK{} \\
+ & Change management controls operate & \NEK{} \\
+Evaluation & An internal ISMS audit took place within the year & \OUI{} \\
+ & Its gaps are followed up until closure & \NEK{} \\
+ & A management review took place within the year & \OUI{} \\
+\end{tableaucours}
+
+\medskip
+\textbf{Finding.} 7~\OUI{}, 2~\NON{}, 3~\NEK{}: $\mu \approx 0.58$; $U = 0.25$;
+$H \approx 1.38$~bits.
+
+\medskip
+\textbf{Analysis} (medium confidence). Opaque compliance: the system is well built on
+paper, but a quarter of the controls, all in the ``controls'' and ``evaluation''
+links, cannot be established. The two \NON{} (register not reviewed, unjustified
+exclusions) are linked: the migration was not carried through into the ISMS. The
+answer to the general manager is: \emph{not ready yet}, and one knows where to act.
+
+\medskip
+\hfill\lecture{0.58}{0.25}{1.38}
+\end{boxlecture}
+
+% ============================================================================
+\section{Writing a Nonconformity}
+\label{sec:c20-ecart}
+% ============================================================================
+
+\subsection{Major or minor}
+
+In a certification audit, nonconformities are classified at two levels.
+
+\begin{boxdef}
+\termecle{Major nonconformity}\index{major nonconformity}: absence or failure of a
+requirement that calls into question the system's ability to achieve its results
+(for example, no risk assessment, or no internal audit). It prevents certification
+until corrected.
+
+\medskip
+\termecle{Minor nonconformity}: an isolated failure that does not call the system
+into question (a procedure not updated, unsigned minutes).
+\end{boxdef}
+
+The grading resembles that of the course observations
+(Chapter~\ref{chap:conclure}), but its rule is set by the certification body. The
+internal auditor preparing a certification adopts the same grid, so that management
+knows what will block.
+
+\subsection{A BANQUE SANAGA nonconformity}
+
+\begin{boxobjet}{Unjustified exclusions}
+\textbf{Standard:} ISO/IEC~27001:2022, clause~6.1.3 (statement of applicability,
+justification of exclusions).
+
+\textbf{Finding:} three of the twelve exclusions are not justified: secure
+development, security testing in development, security of cloud services; yet
+DIGICORE AFRIQUE configures the core system and e-mail has been hosted in the cloud
+since 2025 (DIGICORE contract; e-mail contract).
+
+\textbf{Risks:} changes to the core system without security requirements; e-mail
+data outside the controlled scope.
+
+\textbf{Classification:} major nonconformity if the body considers that risk
+treatment fails on critical activities; minor otherwise. The auditor recommends
+treating it as major.
+
+\textbf{Recommendations:} revise the statement of applicability; reassess the risks
+after the migration; bring DIGICORE and e-mail within the scope of the controls.
+\end{boxobjet}
+
+\begin{boxmetier}{Security auditor}
+\textbf{Linking the ISMS audit and the technical audit.} The security auditor who
+tests configurations (Chapter~\ref{chap:audit-technique}) passes his findings to the
+``controls'' link of the ISMS: a control declared in place and found failing in
+testing is a \NON{} in both audits. The two audits share the evidence, and reinforce
+each other.
+\end{boxmetier}
+
+\begin{boxmetier}{Compliance officer}
+\textbf{Not confusing certificate and compliance.} An ISO/IEC~27001 certificate
+attests that the ISMS of the declared scope meets the standard at the audit date. It
+does not say that the bank complies with the COBAC regulation, or with the personal
+data law. The compliance officer keeps his own register of obligations
+(Chapter~\ref{chap:audit-conformite}).
+\end{boxmetier}
+
+\begin{boxinfo}
+\textbf{What research says.} The course reads the ISMS chain with $\mu$, $U$ and
+$H$~\cite{minka2026nek}. The point is to distinguish an ISMS whose controls fail
+(many \NON{}) from an ISMS where one does not know whether they operate (many
+\NEK{}): the latter is more frequent in organisations preparing a certification,
+and it is the one that exposes to major nonconformities.
+\end{boxinfo}
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{Three security audits}: statutory, ISMS, technical; they
+          complement one another and share their evidence.
+    \item \textbf{ISO/IEC~27001} has seven requirement clauses (4 to 10) and an
+          Annex~A of 93~controls; each clause has its evidence.
+    \item \textbf{The ISMS is a chain}: scope, risks, treatment, controls,
+          evaluation; a declared control without evidence of operation is \NEK{}.
+    \item \textbf{The statement of applicability} is audited for completeness,
+          justification and reality; difficulty is not a justification.
+    \item \textbf{Internal audit} samples the controls according to risk, and covers
+          them all over three years; certification proceeds in two stages, then by
+          surveillance.
+    \item \textbf{A nonconformity} is major if it calls the system into question,
+          minor otherwise.
+\end{itemize}
+\end{boxresume}
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: distinguish the three security audits; cite
+clauses 4 to 10 and one piece of evidence for each; audit an exclusion; build a
+three-year audit programme; rate the ISMS chain; classify a nonconformity.
+\end{boxinfo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~20.1. Which audit? \niveaubase}]
+For each request, state the corresponding security audit.
+\begin{enumerate}[(a)]
+    \item ANTIC announces its annual visit to a telephone operator.
+    \item The security officer wants to know whether the Garoua firewall rules
+          match the flow matrix.
+    \item BANQUE SANAGA wants a certificate for its data centre.
+    \item The audit committee asks whether the gaps of the last internal ISMS audit
+          have been closed.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~20.2. Which clause? \niveaubase}]
+Attach to an ISO/IEC~27001 clause: (a) the security policy is not signed; (b) no
+management review for two years; (c) the risk register was not updated after the
+migration; (d) staff received no awareness training; (e) a nonconformity from the
+previous audit has no corrective action.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~20.3. Auditing an exclusion \niveaumoyen}]
+LiZbiZ is preparing its own ISMS and excludes the control on supplier security,
+``because our suppliers do not touch the IS''. Yet a service provider installs and
+operates the Garoua and Bafoussam centres. Analyse, rate and write the
+recommendation.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~20.4. The three-year programme \niveaumoyen}]
+Propose BANQUE SANAGA's internal ISMS audit programme for 2026, 2027 and 2028: what
+is audited each year, what is spread, what is triggered by an event.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~20.5. Recalculating the reading \niveaumoyen}]
+Recalculate $\mu$, $U$ and $H$ of BANQUE SANAGA's ISMS chain (set out the
+calculation). After a month of work, the three \NEK{} become two \OUI{} and one
+\NON{}. Recalculate, locate in the quadrant and comment.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~20.6. Major or minor? \niveaumoyen}]
+Classify and justify: (a) no internal audit since the initial certification; (b) a
+backup procedure dated 2021; (c) the statement of applicability deals with only 80
+of the 93~controls; (d) the minutes of a management review are not signed.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~20.7. A provider's certificate \niveaumoyen}]
+DIGICORE AFRIQUE presents an ISO/IEC~27001 certificate whose scope is ``hosting''.
+What do you check on the certificate (body, accreditation, dates, scope, statement
+of applicability)? What is it worth for the operation of the core system?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~20.8. Interviewing management \niveaumoyen}]
+Write five questions for Mrs~EKAMBI's interview with the general manager on
+clause~5 and the management review, and the document expected for each answer.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~20.9. The ISMS after the migration \niveauexpert}]
+Write the seven-element observation on the risk register not reviewed since the
+migration, and explain how it relates to the gap on exclusions.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~20.10. Ready for certification? \niveauexpert}]
+Write Mrs~EKAMBI's memo to the general manager (one page): state of the chain, gaps
+that would block a certification, action plan and realistic schedule before
+stage~1.
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item ISO/IEC~27001:2022~\cite{iso27001_2022} and
+          ISO/IEC~27002:2022~\cite{iso27002_2022}.
+    \item ISO/IEC~27007:2020~\cite{iso27007_2020}: ISMS auditing.
+    \item ISO~19011:2018~\cite{iso19011_2018}: the audit programme.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} The ISMS audit says whether the bank manages its security; it
+remains to verify that the technical controls are really in place.
+Chapter~\ref{chap:audit-technique} audits the infrastructure: segmentation,
+hardening, protocols, vulnerabilities and logging.
+\end{boxinfo}

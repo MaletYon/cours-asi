@@ -1,0 +1,94 @@
+1|Day 17 / 30 · 2-hour session
+2|Ethics and the auditing profession
+3|What does one do when the client is right to want something else?
+4|Part III · Chapter 16
+5|**It protects audit**: auditors' secrecy (sec. 14), penalties for disclosure and obstruction…
+6|**The Codes of the Profession**; Independence and its Threats
+7|**Resolving a Dilemma**; The Auditor's Liability
+8|**Certifications and Competence**; The Audit Market
+9|Chapter 16
+10|Ethics and the Auditing Profession
+11|State the ethical principles common to the IIA, ISACA and IESBA codes.
+12|Recognise the five threats to independence and choose a suitable safeguard.
+13|Distinguish the auditor's civil, criminal and disciplinary liability.
+14|Situate IS audit professional certifications and their continuing education obligations.
+15|Three codes of ethics
+16|Section 16.1
+17|Who is bound
+18|Principles (reworded)
+19|IIA, Global Standards, domain II
+20|Internal auditors, members and certified holders of the IIA
+21|Integrity, objectivity, competency, due professional care, confidentiality
+22|ISACA, code of professional ethics
+23|ISACA certified holders and members (CISA, CISM, CRISC…)
+24|Support standards, act with diligence and integrity, serve the interest of stakeholders…
+25|IESBA, international code
+26|Professional accountants, including statutory auditors
+27|Integrity, objectivity, competence and due care, confidentiality, professional behaviour
+28|Threats to independence and safeguards
+29|Section 16.2
+30|Threat
+31|Safeguard
+32|Self-interest
+33|Future fees promised by Mr ETEME
+34|Explicit refusal; informing the partner; capping one client's share in…
+35|Self-review
+36|AUDIX CONSEIL audits the profiles it designed
+37|Entrust the audit to another team or another firm
+38|Advocacy
+39|The auditor defends the client's position before COBAC
+40|Refuse the advocate's role during an assurance engagement
+41|Familiarity
+42|Same team leader for eight years at the same client
+43|Rotation of engagement leaders
+44|Intimidation
+45|Threat to end the contract if the finding stays
+46|Escalation to the audit committee; written record
+47|Independence of mind
+48|Definition · Section 16.2
+49|the state of mind that permits a conclusion to be reached without being influenced.
+50|Independence in appearance
+51|the absence of circumstances that would lead an informed third party to doubt independence of mind.
+52|Resolving a Dilemma
+53|Operation LIZBIZ. Withdraw two findings?
+54|**Facts.** Call from the DG on 12 June: request to withdraw two major observations, with a promise of future engagements. Mr BEYALA records the call in a note the same day.
+55|**Principles and threats.** Integrity (do not withhold an important fact); objectivity; self-interest (promised engagements) and implicit intimidation threats.
+56|**Parties.** The DG; the board, ultimate client; the statutory auditor; the fund-raising investors, who will rely on the accounts.
+57|The auditor's three liabilities (general principles…
+58|Section 16.4
+59|Liability
+60|Basis
+61|Civil
+62|Fault in performing the contract or towards a third party, causing damage
+63|An investor loses money relying on a report that omitted a known finding
+64|Criminal
+65|Offence (complicity, forgery, breach of professional secrecy)
+66|An auditor discloses a client's weaknesses to a competitor
+67|Disciplinary
+68|Breach of the code of a professional body or association
+69|Revocation of the CISA certification for breach of the ISACA code
+70|The main IS audit and security certifications
+71|Section 16.5
+72|Body
+73|IS audit, control and assurance
+74|Information security management
+75|IT risk and controls
+76|IT governance
+77|Data protection by design
+78|The Audit Market
+79|Operation SANAGA. The tender
+80|**Facts.** For its annual security audit, BANQUE SANAGA receives three bids: 18, 32 and 35 million FCFA. The cheapest provides 6 field days for one core system, 40 branches and one contractor.
+81|**Analysis** (medium confidence). Six days allow neither testing the core system's general controls nor examining the contractor: the bid can only produce statements…
+82|**Three codes** (IIA, ISACA, IESBA) converge on integrity, objectivity, competence, diligence and confidentiality.
+83|**Independence** is of mind and appearance; five threats (self-interest, self-review, advocacy, familiarity…
+84|**Ethics is a condition of evidence**: a dependent auditor produces disputable conclusions…
+85|**A dilemma is resolved in writing**, in six steps, with consultation.
+86|**The auditor incurs** civil, criminal and disciplinary liability; the file is their defence.
+87|Fact or appearance
+88|Mrs EKAMBI worked in the IT department of BANQUE SANAGA until 2024. She states she had no role in the 2026 migration…
+89|Chapter 16, to reread with its exercises
+90|Prepare: chapter 17
+91|Day 18 · Auditing governance and the IT function
+92|Decompose the audit of the IT function into sub-domains…
+93|Distinguish, for each governance document…
+94|Evaluate IT governance bodies from the trace of…

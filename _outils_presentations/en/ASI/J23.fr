@@ -1,0 +1,104 @@
+1|Jour 23 / 30 · Séance de 2 heures
+2|Tests d'intrusion et audit de code
+3|Un attaquant pourrait-il entrer ?
+4|Partie IV · Chapitre 22
+5|**Cinq sous-domaines d'infrastructure** : segmentation, durcissement, protocoles, vulnérabilités…
+6|**La segmentation se prouve** en comparant flux autorisés et flux observés…
+7|**Trois Techniques** ; Le Cadre Légal et l'Autorisation
+8|**Conduire un Test d'Intrusion** ; Les Référentiels de l'OWASP
+9|**L'Audit de Code** ; Le Rapport et son Audit
+10|Chapitre 22
+11|Tests d'Intrusion et Audit de Code
+12|Distinguer le scan de vulnérabilités, le test d'intrusion et l'audit de code.
+13|Connaître les articles de la loi n° 2010/012 qui rendent l'autorisation écrite indispensable…
+14|Décrire les phases d'un test d'intrusion et ses modalités (boîte noire, grise, blanche).
+15|Utiliser l'OWASP Top 10 et l'OWASP ASVS comme référentiels d'audit d'une application web.
+16|Distinguer l'analyse statique, l'analyse dynamique et la revue manuelle du code.
+17|Scan, test d'intrusion, audit de code
+18|Section 22.1
+19|Technique
+20|Ce qu'elle établit
+21|Scan de vulnérabilités
+22|Outil automatique qui compare les versions et configurations à une…
+23|Une liste de faiblesses probables
+24|Faux positifs ; ne prouve pas l'exploitation
+25|Test d'intrusion
+26|Un testeur exploite les faiblesses, les enchaîne…
+27|Un chemin d'attaque démontré
+28|Ponctuel ; limité au périmètre et au temps
+29|Audit de code
+30|Lecture du code source, outillée ou manuelle
+31|Les défauts à la source, y compris ceux qu'un test ne voit pas
+32|Demande le code et des compétences de développeur
+33|Le Cadre Légal et l'Autorisation
+34|Section 22.2
+35|Un testeur accomplit matériellement des actes que la loi réprime lorsqu'ils sont faits sans droit.
+36|Les phases d'un test d'intrusion (d'après le NIST SP 800-115)
+37|Section 22.3
+38|Activités
+39|Trace à conserver
+40|Périmètre, règles d'engagement, autorisation, contacts
+41|Note d'autorisation signée
+42|Découverte
+43|Recensement des cibles, des services, des versions ; analyse des vulnérabilités
+44|Sorties d'outils brutes, horodatées, avec empreintes
+45|Attaque
+46|Exploitation contrôlée, élévation de privilèges, rebond vers d'autres systèmes…
+47|Journal de bord minute par minute, captures
+48|Rapport
+49|Constats, preuves, gravité, recommandations
+50|Rapport, annexes, destruction des données obtenues
+51|Conduire un Test d'Intrusion
+52|Opération LIZBIZ. Le test du portail de suivi
+53|**Cadre.** Test en boîte grise du portail de suivi des expéditions (un compte client de test), du 8 au 12 juin 2026, de 20 h à 6 h, sur une copie de production isolée ; note signée par le directeur général et par l'hébergeur…
+54|**Constatations** (rapport du testeur, preuves en annexe). **Critique** : injection SQL dans le paramètre de numéro de suivi ; extraction démontrée de dix enregistrements fictifs de la table des clients (CVSS 9,8)…
+55|**Analyse** (confiance élevée). La réponse au conseil est oui : un attaquant extérieur avec un compte client gratuit peut atteindre les données des clients…
+56|L'OWASP Top 10 (2021) et le portail de LiZbiZ
+57|Section 22.4
+58|Catégorie (2021)
+59|Exemple au portail de LiZbiZ
+60|Contrôle d'accès défaillant
+61|Voir l'expédition d'un autre client
+62|Défaillances cryptographiques
+63|Hachage obsolète sans sel
+64|Injection
+65|Injection SQL sur le numéro de suivi
+66|Conception non sécurisée
+67|Absence de modèle de menace
+68|Mauvaise configuration de sécurité
+69|Messages d'erreur détaillés
+70|Composants vulnérables et obsolètes
+71|Bibliothèque JavaScript obsolète
+72|Trois approches de l'audit de code
+73|Section 22.5
+74|Forces et limites
+75|Analyse statique (SAST)
+76|Un outil lit le code sans l'exécuter et signale les motifs dangereux
+77|Exhaustive, rapide ; beaucoup de faux positifs
+78|Analyse dynamique (DAST)
+79|Un outil teste l'application en fonctionnement, de l'extérieur
+80|Trouve ce qui est exploitable ; ne dit pas où est le défaut
+81|Revue manuelle
+82|Un développeur expérimenté lit les parties sensibles (authentification, accès, requêtes)
+83|Comprend la logique métier ; coûteuse
+84|Le Rapport et son Audit
+85|Le portail de LiZbiZ après le test
+86|AUDIX CONSEIL cote huit exigences de l'ASVS (niveau 2) sur le portail, à partir du rapport et d'une revue du code des fonctions de suivi.
+87|**Constatation.** 3 OUI (en-têtes de transport chiffré, séparation des environnements, absence de compte par défaut), 4 NON (requêtes paramétrées, contrôle d'accès par objet, stockage des mots de passe, composants à jour)…
+88|**Analyse** (confiance élevée). Non-conformité claire : le portail ne satisfait pas les exigences de base. La priorité est la faille critique, corrigée à la source, puis vérifiée par un nouveau test.
+89|**Scan, test d'intrusion, audit de code** : trier, démontrer, expliquer à la source.
+90|**La loi n° 2010/012** (art. 65, 69, 70, 86) rend l'autorisation écrite indispensable…
+91|**Un test** suit quatre phases (planification, découverte, attaque, rapport), en boîte noire, grise ou blanche.
+92|**L'OWASP Top 10** sensibilise ; **l'ASVS** fournit des exigences vérifiables, en trois niveaux.
+93|**L'audit de code** combine analyse statique, dynamique et revue manuelle ; une correction se vérifie à la source.
+94|La note d'autorisation
+95|AUDIX CONSEIL doit réaliser un scan de vulnérabilités des quatre centres de LiZbiZ. Le centre de Garoua est hébergé par un prestataire local.
+96|Rédigez la note d'autorisation.
+97|Qui doit la signer pour Garoua, et pourquoi ?
+98|Le DSI propose d'ajouter un « test de charge » de l'application. Que répondez-vous, au regard de l'article 70 ?
+99|Chapitre 22, à relire avec ses exercices
+100|Préparer : chapitre 23
+101|Jour 24 · Auditer la production et la continuité
+102|Décomposer l'audit de la production : exploitation…
+103|Auditer des sauvegardes par un rapprochement jour par jour…
+104|Calculer et interpréter les écarts entre RTO…

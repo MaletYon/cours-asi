@@ -1,0 +1,98 @@
+1|Jour 25 / 30 · Séance de 2 heures
+2|Auditer les tiers et le nuage
+3|Comment auditer ce qu'on ne voit pas ?
+4|Partie IV · Chapitre 24
+5|**RTO, RPO, DMIA** : on mesure l'écart entre objectif et constaté…
+6|**Les Prestataires Critiques** ; Auditer un Contrat
+7|**Les Rapports d'Assurance** ; Le Nuage et la Responsabilité Partagée
+8|**Localisation des Données et Réversibilité**
+9|Chapitre 24
+10|Auditer les Tiers et le Nuage
+11|Utiliser un rapport ISAE 3402 de type 1 ou 2, et ses contrôles complémentaires.
+12|Définir les modèles de service en nuage et répartir les responsabilités entre fournisseur et client.
+13|Vérifier la localisation des données et la réversibilité.
+14|Évaluer la dépendance à un prestataire
+15|Section 24.1
+16|Ce qu'elle révèle
+17|Exemple (SANAGA)
+18|Quel service en dépend ?
+19|L'impact d'une défaillance
+20|Système central : toute l'activité
+21|Existe-t-il une alternative ?
+22|La possibilité de changer
+23|Aucune alternative connue
+24|En combien de temps ?
+25|La durée de la dépendance
+26|Plus de 12 mois pour un nouveau prestataire
+27|Le prestataire sous-traite-t-il ?
+28|La chaîne réelle des acteurs
+29|Inconnu (clause absente)
+30|Prestataire critique
+31|Définition · Section 24.1
+32|prestataire dont la défaillance interromprait un service critique de l'organisation, ou exposerait des données sensibles, au-delà de l'appétence au risque.
+33|Clauses à auditer dans un contrat de prestation ou de service en nuage
+34|Section 24.2
+35|Niveaux de service
+36|Disponibilité, délais, RTO et RPO alignés sur ceux de l'organisation ; mesure définie…
+37|Droit d'audit
+38|L'organisation, son auditeur et son régulateur peuvent auditer le prestataire…
+39|Sécurité et incidents
+40|Mesures exigées ; notification des incidents dans un délai fixé
+41|Localisation des données
+42|Lieu de stockage connu, compatible avec la loi sur les données personnelles (Chapitre 15)
+43|Sous-traitance ultérieure
+44|Recours à d'autres prestataires soumis à accord
+45|Restitution des données dans un format exploitable, et assistance à la sortie
+46|Auditer un Contrat
+47|Opération SANAGA. Le contrat de DIGICORE AFRIQUE
+48|**Faits.** Mme EKAMBI lit le contrat de maintenance du système central conclu avec DIGICORE AFRIQUE. Il prévoit des niveaux de service et des pénalités, une clause de confidentialité…
+49|**Cotation** des huit clauses : 4 OUI, 3 NON, 1 NEK.
+50|**Analyse** (confiance élevée). Sans droit d'audit, la banque dépend du rapport que le prestataire choisit de produire : un type 1 (section 24.3). Sans réversibilité, elle ne peut pas changer de prestataire sans risque…
+51|Rapports ISAE 3402 de type 1 et de type 2
+52|Section 24.3
+53|Ce qu'il atteste
+54|Usage pour l'auditeur du client
+55|La description des contrôles et leur conception, à une date
+56|Comprendre le dispositif ; ne permet pas de coter l'efficacité
+57|Conception et efficacité des contrôles sur une période (souvent 6 à 12 mois)
+58|Coter l'efficacité sur la période couverte, sous réserve des écarts signalés
+59|Les Rapports d'Assurance
+60|Le rapport de type 1 de DIGICORE AFRIQUE
+61|Le rapport décrit douze contrôles et atteste leur conception à la date du 31 décembre 2025. Il ne teste aucune exécution.
+62|**Constatation.** Pour la question « le contrôle a-t-il fonctionné en 2026 ? », les douze contrôles sont NEK : µ = 0 ; U = 1 ; H = 0.
+63|**Analyse** (confiance élevée). C'est le cas limite de l'ignorance unanime (Chapitre 11) : l'entropie nulle ne traduit aucune certitude, mais l'absence complète d'information sur l'efficacité…
+64|Les modèles de service et la responsabilité partagée
+65|Section 24.4
+66|Modèle
+67|Le fournisseur gère
+68|Le client reste responsable de
+69|IaaS (infrastructure)
+70|Matériel, réseau, virtualisation
+71|Systèmes, applications, données, comptes, configuration de sécurité
+72|PaaS (plateforme)
+73|En plus : systèmes et intergiciels
+74|Applications, données, comptes, paramètres
+75|SaaS (logiciel)
+76|En plus : l'application
+77|Données, comptes et droits, paramètres de sécurité de l'application
+78|Le Nuage et la Responsabilité Partagée
+79|Opération SANAGA. La messagerie dans le nuage
+80|**Faits.** La messagerie de la banque est un service en nuage (SaaS) depuis 2025. Le fournisseur produit un rapport de type 2 sur son infrastructure…
+81|**Analyse** (confiance élevée). Le rapport du fournisseur est favorable, mais il ne couvre pas ce qui relève de la banque : la gestion des comptes et la configuration…
+82|Localisation des Données et Réversibilité
+83|Opération LIZBIZ. Le prestataire de Garoua
+84|**Faits.** Depuis septembre 2026, un prestataire exploite les centres de Garoua et de Bafoussam. Le contrat, de trois pages, ne prévoit ni rapport d'activité, ni droit d'audit, ni notification des incidents.
+85|**Analyse** (confiance élevée). La hausse de l'incertitude du domaine Exploitation (de 0,30 à 0,40, Chapitre 12) a ici sa cause : LiZbiZ a externalisé l'exploitation sans se donner les moyens d'en savoir quelque chose…
+86|**On externalise une activité, pas sa responsabilité** ; un prestataire critique se recense et sa dépendance s'évalue.
+87|**Un contrat s'audite clause par clause**, en conception puis en exécution.
+88|**Un rapport ISAE 3402 de type 1** ne dit rien de l'efficacité ; le type 2 couvre une période…
+89|**Dans le nuage**, la responsabilité est partagée selon le modèle (IaaS, PaaS, SaaS)…
+90|**La localisation des données et la réversibilité** se vérifient dans le contrat et, pour la réversibilité, par un test.
+91|Coter un contrat
+92|Cotez les huit clauses du Tableau 24.2 pour le contrat du prestataire de Garoua (scénario de la section 24.5), calculez µ, U et H, et rédigez la recommandation principale.
+93|Chapitre 24, à relire avec ses exercices
+94|Préparer : chapitre 25
+95|Jour 26 · Auditer la conformité
+96|Définir l'audit de conformité, sa relation à trois parties et ses…
+97|Conduire un audit de conformité selon l'ISSAI 4000…
+98|Construire un registre des obligations et en tirer les critères.

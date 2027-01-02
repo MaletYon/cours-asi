@@ -1,0 +1,747 @@
+% ============================================================================
+% File     : en/partie2/P02_C09_decomposer_espace_audit.tex
+% Title    : Decomposing the Audit Space: Canonical Template and Assertion Sheet
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% ============================================================================
+% Basis: ACSI C07. Sources: A0 (hal-05701007), theme T2 and canonical template;
+% Miller (1956); Simon (1962); Minto (2009).
+% ============================================================================
+
+\chapter[Decomposing the Audit Space]{Decomposing the Audit Space: Canonical Template and Assertion Sheet}
+\label{chap:decomposition}
+\chaptermark{Decomposing the audit space}
+
+\epigraph{%
+    ``What cannot be held in the head\\
+    cannot be audited: it is cut up.''%
+}{A principle of the method}
+
+\niveauChapitre{Intermediate}{%
+    Mastery of Chapters~\ref{chap:controle-interne} (controls)
+    and~\ref{chap:planifier} (audit plan)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Justify decomposing the audit space by the limits of working memory and
+          the structure of complex systems.
+    \item Decompose a domain according to the eight-level canonical template:
+          domain, sub-domain, process, activity, control, test, evidence, trace.
+    \item Write the assertion sheet of a control with several criteria, and derive
+          the control's rating from it.
+    \item Apply the atomicity rule to objectives, criteria and questions.
+    \item Verify that a decomposition is exhaustive, non-redundant and respects the
+          cognitive bound, by hand and by program.
+    \item Build the decomposition in workbook O4.
+    \item Recognise the domains where the template must be adapted.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: why did the 45-question grid fail?}
+% ============================================================================
+
+The prologue gave two reasons for the failure of LiZbiZ's first engagement: a
+binary grid that forbade saying ``I do not know'', and a grid taken over from
+another company, without criteria of its own. There is a third. The nine questions
+of domain~D mixed objects of different levels: one question bore on the access
+policy, another on a technical log, a third combined two conditions. Nobody could
+say whether the domain had been covered in full.
+
+The second engagement began by \emph{decomposing} domain~D into $5 \times 5$
+elements~\cite{minka2026auditologie}. This chapter teaches that operation.
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item Why decompose (section~\ref{sec:c09-pourquoi}).
+    \item The canonical template (section~\ref{sec:c09-gabarit}).
+    \item The assertion sheet (section~\ref{sec:c09-fiche}).
+    \item The quality rules (section~\ref{sec:c09-regles}).
+    \item The decomposition in workbook O4 (section~\ref{sec:c09-o4}).
+    \item LiZbiZ's domain D (section~\ref{sec:c09-lizbiz}).
+    \item The limits of the template (section~\ref{sec:c09-limites}).
+\end{enumerate}
+
+\separateur
+
+% ============================================================================
+\section{Why Decompose}
+\label{sec:c09-pourquoi}
+% ============================================================================
+
+\subsection{The bound of working memory}
+
+An auditor cannot examine ``access control'' in one block. George Miller's work
+established that working memory holds only a small number of items at once, of
+the order of seven, plus or minus two~\cite{miller1956}. Auditology makes this one
+of its axioms (axiom~2, \emph{bounded cognition}) and deduces that an instrument
+covering a non-trivial audit space must be organised as a hierarchical
+decomposition, each level of which respects this
+bound~\cite{minka2026auditologie}.
+
+\subsection{Complex systems can be decomposed}
+
+Herbert Simon showed that complex systems, natural or artificial, are most often
+hierarchical and ``nearly decomposable'': interactions within a subsystem are
+stronger than interactions between subsystems~\cite{simon1962complexity}. An
+information system is an example: account management interacts strongly with
+authentication, weakly with backup management. This is what makes it possible to
+audit each sub-domain separately, then to assemble the conclusions.
+
+\begin{boxdef}
+\termecle{Audit space}\index{audit space}: set of the objects on which an
+engagement bears (processes, controls, data, traces), as delimited by the
+engagement letter.
+
+\medskip
+\termecle{Decomposition}\index{decomposition}: hierarchical cutting of the audit
+space into nested levels, each element of one level dividing into elements of the
+level below.
+\end{boxdef}
+
+\subsection{What decomposition brings}
+
+\begin{enumerate}
+    \item \textbf{Coverage}: one knows what has been audited, and what has not.
+    \item \textbf{Traceability}: each conclusion goes back to a trace in the
+          system, which makes it enforceable (axiom~6).
+    \item \textbf{Location of uncertainty}: \NEK{} answers sit at a precise place
+          in the tree, not in ``the domain''
+          (section~\ref{sec:c09-lizbiz}).
+    \item \textbf{Division of work}: each sub-domain can be entrusted to one
+          auditor.
+\end{enumerate}
+
+% ============================================================================
+\section{The Canonical Template}
+\label{sec:c09-gabarit}
+% ============================================================================
+
+\subsection{Eight levels}
+
+The auditology research programme proposes a \termecle{canonical
+template}\index{canonical template} of decomposition with eight
+levels~\cite{minka2026auditologie}.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\begin{tikzpicture}[
+    niv/.style = {
+        draw=CouleurBordDef, fill=CouleurDef, rounded corners=3pt,
+        minimum width=3.1cm, minimum height=0.62cm, align=center,
+        font=\footnotesize\bfseries\color{CouleurPrimaire}
+    },
+    note/.style = {font=\scriptsize\itshape\color{CouleurSecondaire}, anchor=west, text width=6.4cm},
+    fleche/.style = {-{Stealth[length=4pt]}, thick, color=CouleurSecondaire}
+]
+\foreach \t/\q [count=\i] in {
+    1. Domain/What is submitted to audit?,
+    2. Sub-domain/Which large groups make it up?,
+    3. Process/Which sequences of activities?,
+    4. Activity/Which elementary actions?,
+    5. Control/Which device masters the activity?,
+    6. Test/How does the auditor verify it?,
+    7. Evidence/What item does the test produce?,
+    8. Trace/Which system record attests it?} {
+    \node[niv] (n\i) at (0, -0.85*\i) {\t};
+    \node[note] at (1.8, -0.85*\i) {\q};
+}
+\foreach \i [evaluate=\i as \j using int(\i+1)] in {1,...,7}
+    \draw[fleche] (n\i) -- (n\j);
+\draw[decorate, decoration={brace, amplitude=5pt, mirror}, thick, color=CouleurAccent]
+    (-1.75,-0.55) -- (-1.75,-3.65) node[midway, left=6pt, font=\scriptsize, align=right,
+    color=CouleurAccent] {what is\\ audited};
+\draw[decorate, decoration={brace, amplitude=5pt, mirror}, thick, color=CouleurAccent]
+    (-1.75,-3.95) -- (-1.75,-7.05) node[midway, left=6pt, font=\scriptsize, align=right,
+    color=CouleurAccent] {how it is\\ verified};
+\end{tikzpicture}
+\end{center}
+\vspace{-0.4em}
+\legendefigure{9.1}{The canonical decomposition template
+(after~\cite{minka2026auditologie})}
+\end{minipage}
+
+\medskip
+
+The first four levels describe \emph{what is audited}: they cut up the system. The
+last four describe \emph{how it is verified}: from the control device to the
+record that proves it operated. The control is the hinge: it is the object on
+which the auditor gives his opinion.
+
+\subsection{The eight levels in detail}
+
+\begin{tableaucours}{L{2.3cm}L{5.0cm}L{4.9cm}}{%
+    \tableauHeader{Level} &
+    \tableauHeader{Definition} &
+    \tableauHeader{Example (LiZbiZ domain D)}
+}
+Domain & Audit field defined by the engagement letter & Access control to the
+integrated application \\
+Sub-domain & Large coherent group within the domain & Account life cycle \\
+Process & Sequence of activities that produces a result & Departure of an agent \\
+Activity & Elementary action of the process & Withdrawal of access \\
+Control & Device that masters the activity & Account disabled within 48~hours \\
+Test & Procedure by which the auditor verifies the control & Reconcile departures
+and active accounts \\
+Evidence & Item produced and retained by the test & Extract of active accounts,
+with its hash \\
+Trace & System record that attests operation & Entry in the disabling log \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{9.1}{The levels of the canonical template}
+
+\begin{boxalert}
+\textbf{Typical violation.} Placing a policy (``an approved access policy
+exists'') at test level, and a technical log at sub-domain level, in the same
+list.
+
+\smallskip
+\textbf{Rule:} each element sits at one level only, the one matching its nature.
+Mixing levels makes it impossible to check coverage.
+\end{boxalert}
+
+\subsection{Evidence and trace: two different things}
+
+The \emph{trace} exists in the system, whether the auditor comes or not: a log
+entry, a disabling date field. The \emph{evidence} is what the auditor draws from
+it and retains: the timestamped extract, its hash, the query that produced it. A
+trace that is not extracted is not evidence; evidence that refers to no trace (a
+screenshot without context) is fragile. Chapter~\ref{chap:preuve} will derive
+from this the hierarchy of reliability.
+
+% ============================================================================
+\section{The Assertion Sheet}
+\label{sec:c09-fiche}
+% ============================================================================
+
+\subsection{Five attributes per control}
+
+The template says \emph{where} a control is. The \termecle{assertion
+sheet}\index{assertion sheet} says \emph{what the auditor asserts} about it, and
+what happens if the assertion is false.
+
+\begin{tableaucours}{L{2.4cm}L{5.0cm}L{4.8cm}}{%
+    \tableauHeader{Attribute} &
+    \tableauHeader{Role} &
+    \tableauHeader{Form}
+}
+Objective & What the control must guarantee & In the infinitive: ``To make sure
+that\ldots'' \\
+Criterion & The verifiable condition that defines compliance & In the present
+tense: a single, observable condition \\
+Question & The question asked to rate the control & Interrogative; answer \OUI{},
+\NON{} or \NEK{} \\
+Risk & The state of non-compliance if the answer is \NON{} & The antithesis of the
+criterion \\
+Consequence & The effect on the organisation if the risk materialises &
+Financial, operational, regulatory \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{9.2}{The attributes of the assertion sheet}
+
+The sheet is completed by the lower levels of the template: the test, the expected
+evidence and the trace. The prologue gave a first example (control D.2.1); here is
+a second.
+
+\begin{boxobjet}{D.4.2. Review of privileged accounts}
+\textbf{Position:} domain D $\rightarrow$ sub-domain D.4 (privileged accounts)
+$\rightarrow$ process ``management of administration accounts'' $\rightarrow$
+activity ``account review'' $\rightarrow$ control D.4.2.
+
+\textbf{Objective:} to make sure that each administration account of the
+application meets a current need.
+
+\textbf{Criterion~1:} the list of administration accounts is reviewed every
+quarter by the security officer.
+
+\textbf{Question~1:} was the review of administration accounts performed for each
+quarter of the period?
+
+\textbf{Criterion~2:} the record of each review is signed by the security officer.
+
+\textbf{Question~2:} is the record of each quarterly review signed by the security
+officer?
+
+\textbf{Test:} request the records of the two quarters of the period; compare
+their list with the extract of administration accounts.
+
+\textbf{Evidence and trace:} signed records; extract of administration accounts,
+with its hash; dates of last logon of these accounts in the log.
+
+\textbf{Risk:} a useless administration account remains active and is used to
+change data or rights without control.
+
+\textbf{Consequence:} undetected fraud or alteration, loss of reliability of stock
+reports, breach of the obligation to secure the system (Law No.~2010/012,
+Section~26).
+\end{boxobjet}
+
+\subsection{From sheet to rating}
+
+The question on the sheet is the one the auditor rates \OUI{}, \NON{} or \NEK{}
+(Chapter~\ref{chap:preuve}). The risk is \emph{activated} when the answer is
+\NON{}; it remains \emph{undetermined} when the answer is \NEK{}, and that is
+precisely what the uncertainty rate~$U$ measures.
+
+A control may carry several criteria, as D.4.2 does: a review performed but not
+signed does not satisfy the control, and the auditor must be able to say which of
+the two is missing. Each criterion receives its own question and rating. The
+control's rating is derived from them.
+
+\begin{boxinfo}
+\textbf{Rule for combining ratings.} A single \NON{} criterion is enough for the
+control to be \NON{}; failing that, a single \NEK{} criterion gives \NEK{}; the
+control is rated \OUI{} only if all its criteria are. In notation: if $c_1, \dots,
+c_k$ are the ratings of the criteria,
+\[
+\text{rating} =
+\begin{cases}
+\NON{} & \text{if } \exists\, i,\ c_i = \NON{},\\
+\NEK{} & \text{otherwise, if } \exists\, i,\ c_i = \NEK{},\\
+\OUI{} & \text{otherwise.}
+\end{cases}
+\]
+\end{boxinfo}
+
+\begin{tableaucours}{L{3.2cm}L{3.2cm}cL{4.2cm}}{%
+    \tableauHeader{Criterion 1 (review done)} &
+    \tableauHeader{Criterion 2 (signed)} &
+    \tableauHeader{D.4.2 rating} &
+    \tableauHeader{Reading}
+}
+\OUI{} & \OUI{} & \OUI{} & Compliant control \\
+\OUI{} & \NON{} & \NON{} & Review done, not signed \\
+\NEK{} & \OUI{} & \NEK{} & Signed, but unknown whether it covers the period \\
+\NON{} & \NEK{} & \NON{} & One established flaw is enough \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{9.3}{Combining the ratings of two criteria}
+
+% ============================================================================
+\section{The Quality Rules}
+\label{sec:c09-regles}
+% ============================================================================
+
+\subsection{Atomicity}
+
+\begin{boxinfo}
+\textbf{Atomicity rule.} The objective, criterion and question contain no logical
+connective ``and'' or ``or''. Any assertion that contains one is split into as
+many assertions as there are independent conditions.
+\end{boxinfo}
+
+Atomicity guarantees that a \NON{} answer designates a single flaw. A double
+question, ``are departed agents' accounts disabled \emph{and} their data
+archived?'', admits no honest answer when the accounts are disabled but the data
+are not archived: the respondent chooses at random, or wrongly answers \NEK{}.
+
+\begin{boxalert}
+\textbf{Typical violation.} ``Are passwords strong and changed regularly?''
+
+\smallskip
+\textbf{Rule:} split: ``Does the policy require at least twelve characters?'' and
+``Were the passwords of administration accounts changed within the last 90
+days?''. Each question has its criterion, evidence and trace.
+\end{boxalert}
+
+\subsection{Exhaustiveness, non-redundancy, cognitive bound}
+
+A decomposition is of good quality when it meets three conditions. The first two
+are known to consultants as the ``mutually exclusive, collectively exhaustive''
+principle~\cite{minto2009pyramid}; the third comes from Miller's bound.
+
+\begin{tableaucours}{L{3.2cm}L{5.0cm}L{4.0cm}}{%
+    \tableauHeader{Condition} &
+    \tableauHeader{Meaning} &
+    \tableauHeader{Defect if missing}
+}
+Exhaustiveness & The elements of a level entirely cover their parent & Part of the
+domain is not audited \\
+Non-redundancy & Two elements of the same level do not overlap; each element
+derives from a single parent & Double counting, contradictory conclusions \\
+Cognitive bound & No element has more than about seven children & Unreadable grid,
+forgotten elements \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{9.4}{The three conditions of a good decomposition}
+
+\subsection{Checking by program}
+
+Two of the three conditions are checked automatically on the list of codes in the
+workbook. Exhaustiveness requires judgement: the sub-domains are compared with the
+scope of the engagement letter and the frameworks.
+
+\begin{boxoutils}{Checking a decomposition tree}
+\begin{lstlisting}[language=Python]
+from collections import Counter
+codes = ["D", "D.1", "D.2", "D.3", "D.4", "D.5",
+         "D.2.1", "D.2.2", "D.2.3", "D.2.4", "D.2.5"]   # extract
+parent = lambda c: c.rsplit(".", 1)[0] if "." in c else None
+# 1. each code has a parent present (no orphan element)
+orphans = [c for c in codes if parent(c) and parent(c) not in codes]
+# 2. no duplicate code (syntactic non-redundancy)
+duplicates = [c for c, n in Counter(codes).items() if n > 1]
+# 3. cognitive bound: at most 7 children per element
+children = Counter(parent(c) for c in codes if parent(c))
+too_many = {p: n for p, n in children.items() if n > 7}
+print(orphans, duplicates, too_many)    # expected: [] [] {}
+\end{lstlisting}
+\end{boxoutils}
+
+\begin{boxprocedure}
+\textbf{The decomposition reviewed by the engagement leader.} So that the
+decomposition can be reviewed, the workbook states, for each element:
+\begin{itemize}
+    \item its code (for example D.4.2), level and parent;
+    \item for each control, its complete assertion sheet, criterion by criterion;
+    \item for each test, the expected evidence and the reference of the working
+          paper where it will be filed;
+    \item the framework each criterion comes from (internal procedure, COBIT,
+          ISO/IEC~27002, law);
+    \item the date of the review of the decomposition and the reviewer's name.
+\end{itemize}
+\end{boxprocedure}
+
+\subsection{Linking the decomposition to frameworks}
+
+Control frameworks provide criteria: control~5.18 of ISO/IEC~27002:2022 on access
+rights, the practices of COBIT objective DSS05, the COSO principles
+(Chapter~\ref{chap:referentiels}). They do not provide the decomposition of
+\emph{your} engagement: the auditor builds it from the engagement letter and the
+understanding of the entity, then looks up in the frameworks the criteria of each
+control.
+
+% ============================================================================
+\section{The Decomposition in Workbook O4}
+\label{sec:c09-o4}
+% ============================================================================
+
+The audit support workbook O4 carries the whole engagement. It has ten tabs; three
+of them serve the decomposition. Tab names are those of the French workbook.
+
+\begin{tableaucours}{L{3.2cm}L{9.0cm}}{%
+    \tableauHeader{Tab} &
+    \tableauHeader{Content}
+}
+NOTICE & Instructions, conventions, rating rule \\
+MISSION & Engagement reference, objectives, period, team \\
+PARAMÈTRES (parameters) & Reading thresholds ($\mu$, $U$), value lists \\
+DOMAINES (domains) & List of domains and sub-domains, with their owner \\
+GABARIT A4 (template) & One line per control, over the eight levels; the assertion
+sheet is folded under the line, one criterion per sub-line, with its source,
+question and rating \\
+RÉPONDANTS (respondents) & People interviewed, role, date \\
+MESURES (measures) & Automatic calculation of $\mu$, $U$, $H$ by sub-domain and
+domain \\
+CYCLES & Comparison with the previous engagement (Chapter~\ref{chap:suivi}) \\
+CONTRADICTOIRE (adversarial) & Auditee's position and final position, per finding
+\\
+SYNTHÈSE (summary) & Reading by domain, for the report \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{9.5}{The ten tabs of workbook O4}
+
+\begin{boxprocedure}
+\textbf{Building a domain in O4, step by step}
+\begin{enumerate}
+    \item In DOMAINES, create the domain (D) and its sub-domains (D.1 to D.5),
+          with an auditor responsible for each.
+    \item In GABARIT A4, create one line per control, filling in the eight levels
+          (the control code takes up that of the process: D.2.1 is the first
+          control of D.2).
+    \item Under each control, unfold the assertion sheet: one sub-line per
+          criterion, with the source and question.
+    \item Leave the rating column empty: it is filled in phase~2.
+    \item Have the tab reviewed by the engagement leader, and record the review
+          date in MISSION.
+\end{enumerate}
+\end{boxprocedure}
+
+% ============================================================================
+\section{Application: LiZbiZ's Domain D}
+\label{sec:c09-lizbiz}
+% ============================================================================
+
+\subsection{Five sub-domains}
+
+\begin{boxscenario}{Operation LIZBIZ. Decomposing domain D}
+AUDIX CONSEIL decomposes domain~D (access control to the integrated application)
+into five sub-domains, themselves cut into at most five elements, that is $5
+\times 5$ elements.
+
+\medskip
+\begin{tableaucours}{cL{3.6cm}L{6.8cm}}{%
+    \tableauHeader{Code} &
+    \tableauHeader{Sub-domain} &
+    \tableauHeader{Processes}
+}
+D.1 & Policy and organisation & Access policy; roles; standard profiles; approval
+of requests; communication \\
+D.2 & Account life cycle & Arrival; change of function; departure; generic
+accounts; periodic review \\
+D.3 & Authentication & Passwords; two-factor authentication; lockout; sessions;
+default accounts \\
+D.4 & Privileged accounts & Granting; review; traced use; service accounts;
+emergency \\
+D.5 & Logging and review & Access logs; protection of logs; review of anomalies;
+retention; alerts \\
+\end{tableaucours}
+
+\medskip
+\textbf{Check.} Each sub-domain has five processes, below the bound of seven. The
+five sub-domains cover the whole of access control described in the engagement
+letter. The Garoua branch's generic account belongs to D.2 and not D.4: it has no
+administration privileges.
+\end{boxscenario}
+
+\subsection{Locating uncertainty}
+
+\begin{boxlecture}{Domain D decomposed}
+The prologue read domain~D in one block: 20 answers, $\mu = 0.65$, $U = 0.25$,
+$H \approx 1.24$~bits. The decomposition makes it possible to distribute these
+answers: one question per sub-domain, put to the same four interviewees.
+
+\medskip
+\begin{tableaucours}{cL{3.6cm}cccc}{%
+    \tableauHeader{Code} &
+    \tableauHeader{Sub-domain} &
+    \tableauHeader{\OUI{}/\NON{}/\NEK{}} &
+    \tableauHeader{$\mu$} & \tableauHeader{$U$} & \tableauHeader{$H$}
+}
+D.1 & Policy and organisation & 4 / 0 / 0 & 1.00 & 0.00 & 0.00 \\
+D.2 & Account life cycle & 1 / 1 / 2 & 0.25 & 0.50 & 1.50 \\
+D.3 & Authentication & 4 / 0 / 0 & 1.00 & 0.00 & 0.00 \\
+D.4 & Privileged accounts & 2 / 0 / 2 & 0.50 & 0.50 & 1.00 \\
+D.5 & Logging and review & 2 / 1 / 1 & 0.50 & 0.25 & 1.50 \\
+\end{tableaucours}
+
+\medskip
+\textbf{Finding.} All the uncertainty of the domain is concentrated in three
+sub-domains: D.2, D.4 and D.5. Sub-domains D.1 and D.3 are known and compliant.
+
+\medskip
+\textbf{Analysis} (medium confidence). Read in one block, the domain looked
+uniformly opaque. Decomposed, it shows that policy and authentication are
+mastered, and that ignorance bears on the life of accounts, privileges and logs:
+this is where tests must bear. D.1 and D.3, with zero entropy and $U = 0$, are
+certainties; conversely, zero entropy with $U = 1$ would be unanimous ignorance
+(Chapter~\ref{chap:conclure}).
+
+\medskip
+\hfill\lecture{0.65}{0.25}{1.24}
+\end{boxlecture}
+
+\begin{boxinfo}
+\textbf{Checking the aggregation.} The totals of the five sub-domains give back
+those of the domain: $4+1+4+2+2 = 13$~\OUI{}, $0+1+0+0+1 = 2$~\NON{}, $0+2+0+2+1
+= 5$~\NEK{}, that is 13/2/5 out of 20. The entropy of the domain (1.24) is not the
+average of the entropies of the sub-domains (0.80): it also measures dispersion
+\emph{between} sub-domains. The measures of a level are always recalculated from
+the answers, never from the measures of the level below.
+\end{boxinfo}
+
+\begin{boxmetier}{IS auditor}
+\textbf{Building the decomposition of a domain}
+\begin{enumerate}
+    \item Start from the domain defined by the engagement letter, without widening
+          it.
+    \item Cut into five to seven sub-domains, from the understanding of the entity
+          and the frameworks.
+    \item Go down to the controls, then write their assertion sheets, criterion by
+          criterion.
+    \item For each control, define the test, the expected evidence and the trace
+          to look for.
+    \item Have the decomposition reviewed by the engagement leader before the
+          fieldwork, checking the three conditions.
+\end{enumerate}
+\end{boxmetier}
+
+\begin{boxmetier}{Security auditor}
+\textbf{Drawing criteria from technical frameworks.} For D.3 (authentication), the
+security auditor draws his criteria from internal policy, ISO/IEC~27002 (control
+5.17, authentication information) and configuration guides
+(Chapter~\ref{chap:audit-technique}). He records the source of each criterion in
+O4: without a source, a criterion is an opinion.
+\end{boxmetier}
+
+% ============================================================================
+\section{The Limits of the Template}
+\label{sec:c09-limites}
+% ============================================================================
+
+The template is not a universal law. It assumes three conditions on the audited
+domain, whose failure calls for adaptation, not abandonment of the template.
+
+\begin{tableaucours}{L{3.6cm}L{4.4cm}L{4.2cm}}{%
+    \tableauHeader{Condition} &
+    \tableauHeader{Situation where it is missing} &
+    \tableauHeader{Adaptation}
+}
+Sufficient richness & A compliance audit that only checks the existence of
+documents & Truncated template (domain, sub-domain, control, test) \\
+Semantic coherence & A new domain without stable groupings (audit of an AI
+system) & Provisional decomposition, reviewed at each engagement \\
+Bounded heterogeneity & An engagement mixing security, finance and operational
+risks & Several trees, one per domain \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{9.6}{Conditions of validity and adaptations of the template}
+
+\begin{boiteRemarque}{And the first version of the method?}
+A first version of the course method decomposed the audit assertion itself into
+eight levels: domain, control point, objective, criterion, required item,
+question, risk, consequence. These notions are retained, but in their place: the
+first two correspond to the upper levels of the template, the required item
+becomes the evidence, and the other five form the assertion sheet of each control.
+The template cuts up the \emph{system}; the sheet carries the \emph{assertion}.
+\end{boiteRemarque}
+
+\begin{boxinfo}
+\textbf{What the research says.} The canonical template appears in the auditology
+programme (A0, theme~T2)~\cite{minka2026auditologie}. The quality conditions of
+this chapter rest on published results: Miller's bound~\cite{miller1956}, Simon's
+near-decomposability~\cite{simon1962complexity} and the principle of exclusivity
+and exhaustiveness~\cite{minto2009pyramid}. Their formalisation specific to
+auditing remains an open research subject.
+\end{boxinfo}
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{We decompose because working memory is limited}: about seven
+          elements per level; and because complex systems are nearly
+          decomposable.
+    \item \textbf{The canonical template} has eight levels: domain, sub-domain,
+          process, activity (what is audited), control, test, evidence, trace (how
+          it is verified).
+    \item \textbf{The assertion sheet} gives each control an objective, one or
+          more criteria, questions, a risk and a consequence; the control's rating
+          is derived from those of the criteria (a \NON{}, otherwise a \NEK{},
+          otherwise \OUI{}).
+    \item \textbf{Atomicity} forbids ``and'' and ``or'' in the objective, criterion
+          and question.
+    \item \textbf{A good decomposition} is exhaustive, non-redundant and respects
+          the cognitive bound; two conditions are checked by program.
+    \item \textbf{Workbook O4} carries the decomposition; its measures are
+          recalculated at each level from the answers.
+    \item \textbf{Decomposition locates uncertainty}: it shows where ignorance
+          lies, and therefore where to test.
+\end{itemize}
+\end{boxresume}
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: cite the eight levels; distinguish evidence
+and trace; write an assertion sheet with two criteria; combine ratings; make an
+assertion atomic; check a decomposition with the chapter's program.
+\end{boxinfo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~9.1. At which level? \niveaubase}]
+Place each element at the corresponding level of the template.
+\begin{enumerate}[(a)]
+    \item The quarterly access review by the security officer.
+    \item A log line indicating that account ``afouda'' was disabled on 3~May.
+    \item Backup management.
+    \item The extract of active accounts at 30~April, with its hash.
+    \item Reconciling the list of departures with that of active accounts.
+    \item The departure of an agent.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~9.2. Making assertions atomic \niveaubase}]
+Rewrite the following assertions so that they respect the atomicity rule, and give
+for each the criterion and expected evidence.
+\begin{enumerate}[(a)]
+    \item ``Backups are made every night and tested every month.''
+    \item ``Generic accounts are prohibited or placed under the responsibility of
+          a named holder.''
+    \item ``To make sure that logs are retained and protected against
+          modification.''
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~9.3. Combining ratings \niveaubase}]
+A control has three criteria. Give the control's rating for: (a) \OUI{}, \OUI{},
+\NEK{}; (b) \NEK{}, \NON{}, \OUI{}; (c) \NEK{}, \NEK{}, \NEK{}; (d) \OUI{},
+\OUI{}, \OUI{}. Why does the rule never give \OUI{} when a criterion is \NEK{}?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~9.4. A complete sheet \niveaumoyen}]
+Write the complete assertion sheet of control D.2.1 (disabling of departed agents'
+accounts within 48~hours), with two criteria, the test, the evidence and the
+trace.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~9.5. Diagnosing a decomposition \niveaumoyen}]
+An auditor proposes, for the backup domain: B.1 policy; B.2 daily backups; B.3
+backup log of the Douala server; B.4 restore; B.5 tested backups and restores; B.6
+``check the backups''. Identify the defects (level, redundancy, atomicity) and
+propose a corrected decomposition.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~9.6. The checking program \niveaumoyen}]
+Apply by hand the program of section~\ref{sec:c09-regles} to the list: D, D.1,
+D.2, D.2.1, D.2.2, D.3.1, D.4, D.4.1, D.4.1. What does it display? Which condition
+can the program not check, and why?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~9.7. Aggregation \niveaumoyen}]
+Recalculate the entropy of domain~D from the totals 13/2/5, then the average of
+the entropies of the five sub-domains. Explain the gap.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~9.8. Building in O4 \niveaumoyen}]
+Describe the lines you create in the GABARIT A4 tab for control D.4.2, specifying
+for each the columns filled in and those left empty before the fieldwork.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~9.9. Decomposing the stock domain \niveauexpert}]
+LiZbiZ's second audit area is stock management in the integrated application.
+\begin{enumerate}[(a)]
+    \item Propose five sub-domains and, for one of them, its processes and
+          activities.
+    \item Write the complete assertion sheet of two controls, including the one on
+          approval of stock adjustments.
+    \item Check the three quality conditions of your decomposition.
+    \item Explain where you would place the stock tracking spreadsheet kept in
+          Garoua.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~9.10. Adapting the template \niveauexpert}]
+The Audit Bench is auditing the compliance of ANPP's payments with the State's
+fiscal regime: for each payment, the existence of four documents must be
+verified (commitment, validation, payment order, clearance). What adaptation of
+the template do you propose, and why? Write the decomposition and the assertion
+sheet of one control.
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item G.~Miller, \textit{The Magical Number Seven, Plus or Minus
+          Two}~\cite{miller1956}: the founding article on working memory.
+    \item H.~Simon, \textit{The Architecture of
+          Complexity}~\cite{simon1962complexity}: why complex systems decompose.
+    \item B.~Minto, \textit{The Pyramid Principle}~\cite{minto2009pyramid}:
+          decomposing a problem into exclusive and exhaustive elements.
+    \item A0, \textit{Vers l'auditologie}~\cite{minka2026auditologie}: the
+          canonical template in the research programme.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} The decomposition says what to verify and how. It remains to
+go and collect the answers and evidence in the field. Chapter~\ref{chap:preuve}
+presents the \OUI{}, \NON{} or \NEK{} instrument, interviews, tests, sampling and
+working papers.
+\end{boxinfo}

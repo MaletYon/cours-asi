@@ -1,0 +1,122 @@
+1|Day 5 / 30 · 2-hour session
+2|Risk, concepts and measurement
+3|Which is the most serious?
+4|Part I · Chapter 4
+5|**Internal control is a process**, carried by everyone, that gives reasonable assurance on…
+6|**Five components, seventeen principles** (COSO 2013): control activities are not enough without…
+7|**A control is classified** by timing, mode and scope…
+8|**Defining Risk**; Risk and the Auditor's Uncertainty
+9|**Qualitative Measurement**; The Limits of Risk Matrices
+10|**Quantitative Measurement**; Audit Risks
+11|Chapter 4
+12|Risk, Concepts and Measurement
+13|Define risk, threat, vulnerability, inherent risk, residual risk, appetite and tolerance.
+14|Distinguish risk, which bears on the organisation's objectives, from epistemic uncertainty…
+15|Rate a risk in likelihood and impact on a common scale, and know the limits of a risk matrix.
+16|Measure a risk in money terms (single loss, annual frequency…
+17|Apply the audit risk model to size the work…
+18|Risk
+19|Definition · Section 4.1
+20|effect of uncertainty on objectives. The effect is a deviation, positive or negative, from what is expected. A risk is described by its sources, the possible events, their consequences and their likelihood.
+21|Risk and epistemic uncertainty
+22|Section 4.2
+23|Epistemic uncertainty
+24|Bears on
+25|Future events that affect the organisation's objectives
+26|What the auditor (or organisation) knows about the present state of the system
+27|Nature
+28|Partly random: even perfectly informed, one does not know whether the failure will occur
+29|Reducible: more evidence reduces ignorance
+30|Measured by
+31|Likelihood and impact
+32|Uncertainty rate U and entropy H of the answers
+33|The Garoua centre may fail
+34|Nobody knows whether the generator has been tested
+35|Risk and the Auditor's Uncertainty
+36|LiZbiZ risk management
+37|AUDIX CONSEIL puts ten questions about the risk management arrangement (existence of a list, a scale, an owner, a follow-up…) to management and site heads: 2 YES, 3 NO, 5 NEK.
+38|**Finding.** µ = 0.20; U = 0.50; H ≈ 1.49 bits.
+39|**Analysis** (high confidence). Half the answers declare not knowing: the organisation largely does not know how its risks are managed. Before rating anything, one must establish who is responsible for which risk…
+40|Rating scales (course convention)
+41|Section 4.3
+42|Level
+43|Likelihood (over one year)
+44|Impact
+45|Rare
+46|Minor: loss below FCFA 5 million, interruption under 4 hours
+47|Possible
+48|Moderate: FCFA 5 to 50 million, interruption under 24 hours
+49|Likely
+50|Major: FCFA 50 to 500 million, interruption of 1 to 3 days…
+51|Almost certain
+52|Critical: over FCFA 500 million, interruption of more than 3 days, regulator's sanction
+53|Qualitative Measurement
+54|Operation LIZBIZ. Eight rated risks
+55|Mrs NKENG brings the managers together and draws up the following register. The “Control” column shows by how many levels the tested controls lower likelihood.
+56|**Appetite set by the board.** A residual score of 9 or more is intolerable and must be treated without delay; from 5 to 8, treated within the year; from 1 to 4, accepted under monitoring.
+57|**Finding.** Three risks are intolerable (R1, R2, R3), two are to be treated within the year (R5, R8), three are accepted (R4, R6, R7).
+58|Five limits of risk matrices
+59|Section 4.4
+60|Illustration
+61|Low resolution
+62|A 6 million risk and a 49 million risk have the same impact 2…
+63|Possible inversion
+64|Two risks with the same score (8) may have very different expected losses: P2 × I4…
+65|Ordinal scale
+66|The product of two ranks (2 × 4) is not a quantity: a score of 8 is not “twice…
+67|Correlations ignored
+68|Two risks rated separately may materialise together (ransomware and loss of…
+69|Assessor bias
+70|Risk owner's optimism, anchoring on the latest incident
+71|Qualitative and quantitative measurement
+72|Section 4.5
+73|Qualitative
+74|Quantitative
+75|Data required
+76|Expert judgements
+77|Costs, frequencies, durations
+78|Result
+79|Ranks, colour zones
+80|Amounts, loss distributions
+81|Aggregation
+82|Strictly impossible
+83|Possible (sum of expected losses, simulation)
+84|Use
+85|First sorting, dialogue with the business
+86|Budget trade-offs, decision on a costly control
+87|Single loss
+88|Definition · Section 4.5
+89|loss caused by one occurrence of the event, SLE = asset value × exposure factor.
+90|Annual frequency
+91|average number of occurrences per year (0.25 means once in four years).
+92|Annual loss expectancy
+93|From detection risk to work
+94|Section 4.6
+95|Acceptable DR
+96|Nature of work
+97|Extent
+98|High (above 0.5)
+99|Tests of controls, analytical procedures
+100|Reduced samples, overall review
+101|Medium (0.2 to 0.5)
+102|Tests of controls and targeted direct tests
+103|Standard samples (Chapter 10)
+104|Low (below 0.2)
+105|Extended direct tests, analysis of the whole population
+106|Full extraction, queries on all transactions
+107|**Risk is the effect of uncertainty on objectives**: it is written in three parts (cause, event, consequence).
+108|**Inherent, residual, appetite, tolerance**: residual risk counts only tested controls…
+109|**Risk and epistemic uncertainty** are not the same.
+110|**Qualitative measurement** sorts; it has limits (low resolution, ordinal scale, ignored correlations)…
+111|**Quantitative measurement** (SLE, ARO, ALE) puts figures on the risk and on a control's value; one estimates by intervals.
+112|After the controls
+113|LiZbiZ puts in place the controls proposed in Chapter 3. Tests show they lower the likelihood of R1 and R3 by two levels, and that of R2 by one.
+114|Recalculate the residual scores of R1, R2 and R3.
+115|Which risks remain to be treated within the year?
+116|Why must one wait for the tests before updating the register?
+117|Chapter 4, to reread with its exercises
+118|Prepare: chapter 5
+119|Day 6 · Managing IS risks
+120|Describe the ISO 31000 risk management process and its…
+121|Build a risk map and derive the priorities…
+122|Choose and document a treatment option…

@@ -1,0 +1,567 @@
+% ============================================================================
+% File     : en/partie4/P04_C17_audit_gouvernance_dsi.tex
+% Title    : Auditing Governance and the IT Function
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% Basis    : ACSI C13, taken up and developed for INF3226
+% ============================================================================
+% Sources: CHAI IS audit guide (2014), sheet 3.1 "Audit of IS steering" (six
+% axes: role and positioning, strategic planning, budgets and costs,
+% performance measurement, IT department organisation, legal framework;
+% container / content distinction), paraphrased; COBIT 2019 (EDM01, APO01,
+% APO02, APO05, APO06, APO07, APO09, MEA01) as a source of criteria;
+% decomposition of LiZbiZ domain A consistent with chapter 9 (16 / 3 / 1).
+% Governance itself is treated in courses MSN-2S3-MSI01 and MSN-2S3-MSI03 (GCI).
+% ============================================================================
+
+\chapter{Auditing Governance and the IT Function}
+\label{chap:audit-gouvernance}
+\chaptermark{Auditing governance}
+
+\epigraph{%
+    ``The auditor does not judge the strategy.\\
+    He judges the way it was decided, followed up and corrected.''%
+}{Rule of governance audit}
+
+\niveauChapitre{Intermediate}{%
+    Mastery of Chapter~\ref{chap:conclure} (measures and observation) and of
+    Chapter~\ref{chap:referentiels} (criteria drawn from COBIT)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Decompose the audit of the IT function into sub-domains: role and
+          bodies, strategic planning, budgets, performance, organisation and
+          skills.
+    \item Distinguish, for each governance document, the control of the
+          \emph{container} (drafting and approval process) and that of the
+          \emph{content} (relevance, consistency).
+    \item Assess IS governance bodies from the record of their decisions.
+    \item Audit a steering indicator: definition, source, calculation,
+          reproduction.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: is LiZbiZ's IT well governed?}
+% ============================================================================
+
+In Chapter~\ref{chap:conclure}, LiZbiZ's domain~A, IS governance, came out in clear
+compliance: 16~\OUI{}, 3~\NON{}, 1~\NEK{}. The board of directors is pleased and
+asks AUDIX CONSEIL whether it can ``move on to something else''. Mr~BEYALA answers
+with a question: what lies behind these twenty answers?
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item Decomposing the audit of the IT function
+          (section~\ref{sec:c17-decomposer}).
+    \item Role, positioning and governance bodies (section~\ref{sec:c17-organes}).
+    \item Strategic planning and budgets (section~\ref{sec:c17-planification}).
+    \item Organisation and skills (section~\ref{sec:c17-organisation}).
+    \item Auditing a steering indicator (section~\ref{sec:c17-indicateurs}).
+    \item Auditing a service level agreement (section~\ref{sec:c17-sla}).
+\end{enumerate}
+
+\separateur
+
+% ============================================================================
+\section{Decomposing the Audit of the IT Function}
+\label{sec:c17-decomposer}
+% ============================================================================
+
+\subsection{What is audited, and what is not}
+
+The governance audit bears on decisions: who decides, according to what procedure,
+with what information, and how the decision is followed up. The auditor does not
+have to say whether LiZbiZ should have chosen a given software package or opened a
+given data centre: that choice belongs to the managers. He checks that the choice
+was prepared, decided by the competent body, recorded, and followed up.
+
+The CHAI guide formulates this distinction for steering documents: one first
+analyses the \emph{container}, that is, the drafting and approval process, then the
+\emph{content}, its relevance and alignment~\cite{chai2014guide}.
+
+\begin{boxdef}
+\termecle{Container and content}\index{container and content}: for a governance
+document (IT master plan, budget, dashboard), the \emph{container} is the way it was
+drafted, approved and updated; the \emph{content} is what it says, and its
+consistency with the organisation's objectives. The container is tested by evidence
+(minutes, versions, signatures); the content is judged by comparison with other
+documents.
+\end{boxdef}
+
+\subsection{Five sub-domains}
+
+Taking up the axes of the CHAI guide and the objectives of COBIT~2019, AUDIX CONSEIL
+decomposes domain~A into five sub-domains of four controls each. The legal
+framework, the sixth CHAI axis, is treated in the domains where each obligation
+applies (Chapter~\ref{chap:droit}).
+
+\begin{tableaucours}{cL{3.4cm}L{5.4cm}L{2.4cm}}{%
+    \tableauHeader{Code} &
+    \tableauHeader{Sub-domain} &
+    \tableauHeader{Controls} &
+    \tableauHeader{COBIT criteria}
+}
+A.1 & Role, positioning and bodies & IT department reporting to general management;
+written mission; active IS steering committee; role of business units in projects &
+EDM01, APO01 \\
+A.2 & Strategic planning & Approved IT master plan; annual review; projects linked
+to the plan; adequate resources & APO02, APO05 \\
+A.3 & Budgets and costs & Written budget process; comprehensive budget; variance
+monitoring; economic review of projects & APO06 \\
+A.4 & Performance and indicators & Objectives assigned to the IT department;
+dashboard; service level agreements; user satisfaction & MEA01, APO09 \\
+A.5 & Organisation and skills & Organisation chart and job descriptions; separation
+of development and operations; key-person dependency; training plan & APO07 \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{17.1}{Decomposition of domain~A, governance and IT function}
+
+\begin{boxlecture}{Domain A decomposed}
+The twenty controls of domain~A, read by sub-domain:
+
+\medskip
+\begin{tableaucours}{L{4.2cm}cccccc}{%
+    \tableauHeader{Sub-domain} &
+    \tableauHeader{\OUI{}} & \tableauHeader{\NON{}} & \tableauHeader{\NEK{}} &
+    \tableauHeader{$\mu$} & \tableauHeader{$U$} & \tableauHeader{$H$}
+}
+A.1 Role and bodies & 4 & 0 & 0 & 1.00 & 0.00 & 0.00 \\
+A.2 Planning & 3 & 1 & 0 & 0.75 & 0.00 & 0.81 \\
+A.3 Budgets and costs & 3 & 0 & 1 & 0.75 & 0.25 & 0.81 \\
+A.4 Performance & 3 & 1 & 0 & 0.75 & 0.00 & 0.81 \\
+A.5 Organisation & 3 & 1 & 0 & 0.75 & 0.00 & 0.81 \\
+Domain A & 16 & 3 & 1 & 0.80 & 0.05 & 0.88 \\
+\end{tableaucours}
+
+\medskip
+\textbf{Finding.} The three \NON{} concern the annual review of the master plan
+(A.2), the service level agreements (A.4) and dependency on a single person (A.5).
+The \NEK{} concerns the economic review of projects (A.3).
+
+\medskip
+\textbf{Analysis} (medium confidence). The domain is in clear compliance, but
+sub-domain A.3 is opaque: $U = 0.25$. Aggregating the domain dilutes a local
+uncertainty, as in Chapter~\ref{chap:decomposition}. And the \NON{} of A.5 joins a
+finding from another domain: the IT manager, Mr~KOUNOU, holds all the rights in the
+application (Chapter~\ref{chap:controle-interne}). Good governance on paper does not
+prevent the concentration of power in one person.
+
+\medskip
+\hfill\lecture{0.80}{0.05}{0.88}
+\end{boxlecture}
+
+% ============================================================================
+\section{Role, Positioning and Governance Bodies}
+\label{sec:c17-organes}
+% ============================================================================
+
+\subsection{The positioning of the IT department}
+
+The CHAI guide opens its steering sheet with the positioning of IT: does the IT
+department report to general management and sit on the management committee? Does a
+document define its role and scope? Do the business units play their role as
+project owners (requirements, priorities, acceptance), or do they let the IT
+department decide for them?
+
+A signal often recurs in Cameroonian organisations: the IT department steers
+business projects alone, because the business departments do not designate anyone
+responsible. The risk is not technical: it is a system that conforms to the
+specifications and is useless to its users.
+
+\subsection{Assessing a body by the record of its decisions}
+
+An IS steering committee, a risk committee, an audit committee often exist on
+paper. The auditor does not stop at their existence: he assesses what they decide.
+
+\begin{boxprocedure}
+\textbf{Assessing an IS governance body.}
+\begin{enumerate}
+    \item \textbf{Mandate}: a text sets its composition, powers and meeting
+          frequency. (Evidence: committee charter, establishing decision.)
+    \item \textbf{Operation}: it met at the required frequency, with a quorum.
+          (Evidence: minutes of the period.)
+    \item \textbf{Information}: it received what it needed to decide: risks,
+          project progress, major incidents. (Evidence: meeting packs.)
+    \item \textbf{Decision}: its minutes contain decisions, with an owner and a
+          deadline, and not mere ``information items''.
+    \item \textbf{Follow-up}: decisions are taken up at the next meeting, and their
+          execution can be verified.
+\end{enumerate}
+\end{boxprocedure}
+
+\begin{boxscenario}{Operation SANAGA. The risk committee and the switchover}
+\textbf{Facts.} Mrs~EKAMBI reads the minutes of BANQUE SANAGA's risk committee for
+2025 and the first quarter of 2026. The committee met four times, in accordance
+with its charter. No meeting pack mentions the switchover of the core system, or
+the risk of outage rated ``3 out of 5'' by the IT department
+(Chapter~\ref{chap:risque}).
+
+\medskip
+\textbf{Rating.} Mandate: \OUI{}. Operation: \OUI{}. Information: \NON{}. Decision
+and follow-up on IT risk: not applicable for lack of information, hence \NON{}
+against the criterion ``the committee decides on major risks, including IT
+risks''.
+
+\medskip
+\textbf{Analysis} (high confidence). The body exists and functions, but it was
+never asked to consider the risk that materialised. The failure is not in the
+committee: it is in the channel that should have informed it. The recommendation
+bears on the common rating scale and on the escalation of IT risks, not on the
+committee itself.
+\end{boxscenario}
+
+% ============================================================================
+\section{Strategic Planning and Budgets}
+\label{sec:c17-planification}
+% ============================================================================
+
+\subsection{The IT master plan}
+
+The IT master plan, or IS strategic plan, is the first document of stratum~1
+(Chapter~\ref{chap:planifier}). It is audited in two stages.
+
+\begin{tableaucours}{L{2.4cm}L{5.0cm}L{4.8cm}}{%
+    \tableauHeader{Angle} &
+    \tableauHeader{Questions} &
+    \tableauHeader{Evidence}
+}
+Container & Who drafted it? Who approved it? Is it reviewed at least once a year? &
+Dated versions, approval minutes, review reports \\
+Content & Do current projects appear in it? Do priorities match the organisation's
+strategy? Are resources sufficient? & Comparison with the project portfolio, the
+company strategic plan, the budget \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{17.2}{Auditing an IT master plan}
+
+A simple test yields much information: take the list of current IT projects and
+look for each in the master plan. A project absent from the plan was decided
+outside the channel; a project in the plan that never started signals a plan
+disconnected from resources.
+
+\begin{boxinfo}
+\textbf{LiZbiZ's control A.2.2.} The 2025--2028 IT master plan is approved by the
+board (\OUI{} for A.2.1). But no review has taken place since its approval,
+although the opening of the Bafoussam data centre changed its priorities: \NON{}
+for A.2.2, annual review.
+\end{boxinfo}
+
+\subsection{Budgets and costs}
+
+The auditor examines the budget process (who proposes, who arbitrates, who
+approves), the scope of the budget (all sites, operating and capital expenditure,
+IT spending committed outside the IT department), and variance monitoring. The CHAI
+guide recommends handling cost ratios and comparisons with other organisations
+with caution: a ratio is reliable only if the scopes are
+comparable~\cite{chai2014guide}.
+
+The economic review of a project compares the costs and benefits observed with
+those of the feasibility study. At LiZbiZ, the chief financial officer says that a
+review of the integrated application was presented to the board in 2025, but cannot
+find it: \NEK{} for A.3.4, pending the minutes.
+
+% ============================================================================
+\section{Organisation and Skills}
+\label{sec:c17-organisation}
+% ============================================================================
+
+The organisation of the IT department is audited with the tools of
+Chapter~\ref{chap:controle-interne}: organisation chart, job descriptions,
+segregation of duties. Three points deserve the IS auditor's attention.
+
+\begin{itemize}
+    \item \textbf{The separation between development and operations}: those who
+          develop must not access production data or programs.
+          Chapter~\ref{chap:audit-continuite} returns to this.
+    \item \textbf{Key-person dependency}: an application known by a single person,
+          an administration account held by a single person, are continuity and
+          fraud risks. The CHAI guide invites the auditor to assess this dependency
+          with regard to the age of applications, the size of teams and the
+          documentation.
+    \item \textbf{Skills}: a named training plan, and a training effort followed up
+          over several years.
+\end{itemize}
+
+\begin{boxalert}
+\textbf{Typical violation.} Concluding that the IT function is well organised
+because the organisation chart is up to date and the job descriptions signed.
+
+\smallskip
+\textbf{Rule:} one confronts the organisation chart with the rights matrix. At
+LiZbiZ, the chart separates rights administration and management; the matrix gives
+everything to Mr~KOUNOU. It is the matrix that says what happens
+(Chapter~\ref{chap:planifier}, documentary strata).
+\end{boxalert}
+
+% ============================================================================
+\section{Auditing a Steering Indicator}
+\label{sec:c17-indicateurs}
+% ============================================================================
+
+\subsection{An indicator is an assertion}
+
+A dashboard presents figures: availability rate, incident resolution time, project
+progress. For the auditor, each is a management \emph{assertion}, to be verified
+like any other. A false indicator is worse than no indicator: it wrongly reassures
+the committee that reads it.
+
+\begin{boxprocedure}
+\textbf{Auditing an indicator.}
+\begin{enumerate}
+    \item \textbf{Definition}: a sheet describes the indicator, its formula,
+          source, frequency, owner and target.
+    \item \textbf{Source}: the input data come from a system, and not from an
+          unverifiable manual entry.
+    \item \textbf{Reproduction}: the auditor extracts the source data
+          (Chapter~\ref{chap:preuve}) and recalculates the indicator according to
+          the formula.
+    \item \textbf{Variance}: he explains any gap between the published value and
+          the recalculated value.
+    \item \textbf{Use}: the indicator is read by the competent body, and a missed
+          target triggers a recorded action.
+\end{enumerate}
+\end{boxprocedure}
+
+\begin{boxlecture}{Displayed availability}
+The dashboard of LiZbiZ's IT department shows, for April~2026, an availability of
+the integrated application of 99.6~\%, above the target of 99.5~\%. April has
+720~hours. AUDIX CONSEIL extracts the incident log: 7.9~hours of unavailability,
+of which 5.0~hours classified as ``planned maintenance'' and excluded from the
+calculation. None of these maintenance operations was announced to users.
+
+\medskip
+\textbf{Calculation.} Published value: $(720 - 2.9) / 720 \approx 99.6~\%$. Value
+recalculated according to the definition (only announced maintenance is excluded):
+$(720 - 7.9) / 720 \approx 98.9~\%$, below the target.
+
+\medskip
+\textbf{Analysis} (high confidence). The indicator is not wrong through a
+calculation error: it is distorted by a classification. Control A.4.2 (``the
+dashboard is reliable'') moves from \OUI{} to \NON{}. Domain~A becomes
+15~\OUI{}, 4~\NON{}, 1~\NEK{}: it remains in clear compliance, but the gap is now
+concentrated in steering.
+
+\medskip
+\hfill\lecture{0.75}{0.05}{0.99}
+\end{boxlecture}
+
+\begin{boxmetier}{IS auditor}
+\textbf{Recalculating an indicator}
+\begin{enumerate}
+    \item Ask for the indicator sheet; failing that, have its owner write the
+          definition before any calculation.
+    \item Extract the source data with an extraction letter and a hash
+          (Chapter~\ref{chap:preuve}).
+    \item Recalculate, in a workbook kept on file, each step of the formula.
+    \item List the exclusions and check that each is provided for by the
+          definition.
+    \item Present the variance to the owner before concluding: this is the
+          adversarial procedure (Chapter~\ref{chap:mission}).
+\end{enumerate}
+\end{boxmetier}
+
+\begin{boxmetier}{Risk manager}
+\textbf{Escalating IT risk}
+\begin{enumerate}
+    \item Rate IT risks on the company's common scale
+          (Chapter~\ref{chap:risque}).
+    \item Place in the risk committee pack every IT risk above the appetite
+          threshold, and every project that changes a critical system.
+    \item Check, at each meeting, that decisions on these risks have an owner and a
+          deadline.
+    \item Reconcile each quarter the IT department register and the company
+          register: a risk present in the first and absent from the second is a
+          gap.
+\end{enumerate}
+\end{boxmetier}
+
+% ============================================================================
+
+% ============================================================================
+\section{Auditing a Service Level Agreement}
+\label{sec:c17-sla}
+% ============================================================================
+
+\subsection{What a service level agreement is}
+
+\begin{boxdef}
+\termecle{Service level agreement}\index{service level agreement} (SLA): a written
+agreement between a service provider (the IT department, or a contractor) and its
+users, which sets measurable levels (availability, resolution time), the way of
+measuring them and the consequences of a breach.
+\end{boxdef}
+
+A service level agreement decomposes like an assertion sheet: an indicator
+(criterion), a calculation method (test), a data source (trace). The auditor checks
+that it exists, that it is measured as written, and that it is met.
+
+\subsection{Recalculating availability}
+
+The availability of a service over a period is calculated as follows:
+\[
+    \text{availability} = \frac{T_{\text{opening}} - T_{\text{unavailability}}}{T_{\text{opening}}},
+\]
+where $T_{\text{opening}}$ is the time during which the service should have been
+available. The whole stake of the audit lies in the exclusions: are ``scheduled
+maintenance'' operations deducted from unavailability, and were they really
+scheduled?
+
+\begin{boxprocedure}
+\textbf{Auditing an availability indicator}
+\begin{enumerate}
+    \item Obtain the written definition of the indicator (service level agreement,
+          dashboard) and the opening period.
+    \item Extract the list of incidents and maintenance operations of the period,
+          with their start and end times.
+    \item Check that each deducted maintenance operation was announced before it
+          began (trace: notice to users, ticket).
+    \item Recalculate availability, with and without the disputed exclusions.
+    \item Compare with the published figure, and explain the gap.
+\end{enumerate}
+\end{boxprocedure}
+
+\begin{boxinfo}
+\textbf{Figures recalled.} Section~\ref{sec:c17-indicateurs} showed, for LiZbiZ, a
+published availability of 99.6~\% in April, recalculated at 98.9~\% after
+reinstating 5.0~hours of unannounced ``maintenance''. Over 720~opening hours, a gap
+of 0.7~point represents about 5~hours: that is the size of a major incident made
+invisible by an exclusion.
+\end{boxinfo}
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{The governance audit} bears on decisions: who decides, how, with
+          what information, with what follow-up; it does not judge the merits of
+          strategic choices.
+    \item \textbf{Five sub-domains}: role and bodies, planning, budgets,
+          performance, organisation; the legal framework is treated in each domain
+          concerned.
+    \item \textbf{Container, then content}: the way a document was drafted and
+          approved, then its relevance.
+    \item \textbf{A body is assessed} by the record of its decisions: mandate,
+          operation, information, decision, follow-up.
+    \item \textbf{An indicator is an assertion}: it is recalculated from the source
+          data, and every variance is explained.
+    \item \textbf{Aggregating a domain} can hide a local opacity: read the
+          sub-domains too.
+    \item \textbf{A service level agreement} is audited like an assertion sheet:
+          definition, measurement, announced exclusions, recalculation.
+\end{itemize}
+\end{boxresume}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~17.1. Classifying control points \niveaubase}]
+Attach each control point to a sub-domain (A.1 to A.5) and say whether it concerns
+the container or the content.
+\begin{enumerate}[(a)]
+    \item The IT master plan was approved by the board in 2025.
+    \item The IT budget includes the IT expenditure of the branches.
+    \item The IS steering committee met four times in 2025.
+    \item All current projects appear in the master plan.
+    \item Each IT staff member has a named training plan.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~17.2. Recalculating a resolution time \niveaumoyen}]
+The dashboard of LiZbiZ's IT department announces that 92~\% of the incidents of
+May~2026 were resolved in less than 8~hours. The log has 150~incidents: 126
+resolved in less than 8~hours, 11 resolved in more than 8~hours, and 13 incidents
+``reclassified as service requests'' after 24~hours, excluded from the
+calculation.
+\begin{enumerate}[(a)]
+    \item Find the published value again.
+    \item Recalculate the indicator after reinstating the reclassified incidents.
+    \item What must be requested to know whether the reclassification is
+          justified? Which rating should be retained in the meantime?
+    \item Write the finding and analysis of the observation.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~17.3. BANQUE SANAGA's risk committee \niveauexpert}]
+Take up the scenario ``The risk committee and the switchover''.
+\begin{enumerate}[(a)]
+    \item Write the observation in seven elements (Chapter~\ref{chap:conclure}).
+    \item Why is the recommendation not directed at the committee itself?
+    \item Which controls would you add to the bank's sub-domain A.1 to cover this
+          defect in future? Write the assertion sheet of one of them.
+    \item Which indicator would you propose to the audit committee to monitor the
+          escalation of IT risks?
+\end{enumerate}
+\end{boxexo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~17.4. The bodies \niveaubase}]
+For an IT steering committee, cite the five points for assessing a body (mandate,
+operation, information, decision, follow-up) and the document that allows each to
+be verified.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~17.5. An IT master plan \niveaumoyen}]
+LiZbiZ's IT master plan (2024--2027) has never been reviewed. Which assertion sheet
+do you write? What rating, and what consequence for sub-domain A.2?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~17.6. Key-person dependency \niveaumoyen}]
+Mr~KOUNOU is the only one who knows how to administer the database of the
+integrated application. Write the finding, the risk and two recommendations,
+avoiding any personal accusation.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~17.7. Recalculating availability \niveaumoyen}]
+In May~2026, LiZbiZ's billing system was to be open 22~days from 7~a.m. to 7~p.m.
+The dashboard publishes 99.8~\%. The logs show 3~h of incidents and 4~h of
+``maintenance'', of which 2~h announced. Recalculate availability according to the
+agreement (only announced maintenance is excluded) and conclude.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~17.8. DIGICORE's commitment \niveaumoyen}]
+The DIGICORE AFRIQUE contract provides for availability of 99.5~\% per month,
+without saying how or by whom it is measured. What is the defect, and which clause
+do you propose?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~17.9. The IT budget \niveauexpert}]
+The economic review of LiZbiZ's IT master plan was not provided (\NEK{}). Design
+three tests that would lift this uncertainty without that document, and say what
+each would establish.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~17.10. Façade governance \niveauexpert}]
+BANQUE SANAGA's risk committee met four times in 2025, but was never asked to
+consider the switchover of the core system. Write the observation in seven elements
+and its severity.
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: decompose the audit of the IT function; assess
+a body by its records; audit an IT master plan and a budget; spot key-person
+dependency; recalculate an indicator and an availability figure.
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item The CHAI IS audit guide~\cite{chai2014guide}: the ``IS steering''
+          sheets.
+    \item ISACA, COBIT~2019~\cite{isaca2018cobitobjectifs}: the EDM and APO
+          objectives.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} Governance decides; applications execute.
+Chapter~\ref{chap:audit-applications} audits an application in service: inputs,
+processing, outputs, interfaces, and tests on the data.
+\end{boxinfo}

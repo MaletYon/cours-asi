@@ -1,0 +1,135 @@
+1|Jour 3 / 30 · Séance de 2 heures
+2|Grandes défaillances et naissance de l'audit des SI
+3|Pourquoi étudier des catastrophes ?
+4|Partie I · Chapitre 2
+5|**L'assurance n'est jamais absolue** : l'auditeur échantillonne (probabilité de ne rien voir (1-t)^n), juge…
+6|**Lire une Affaire avec Méthode** ; Enron (2001) : le Montage que Personne…
+7|**Société Générale (2008) : les Alertes…** ; Equifax (2017) : le Correctif qui n'est…
+8|**Wirecard (2020) : la Trésorerie qui…** ; Cinq Schémas qui Reviennent
+9|Chapitre 2
+10|Grandes Défaillances et Naissance de l'Audit des SI
+11|Lire une affaire réelle avec méthode : séparer les faits établis, leurs sources et leur interprétation.
+12|Distinguer une source primaire d'une source secondaire, et une source neutre d'une source partie au litige.
+13|Analyser quatre affaires documentées (Enron, Société Générale, Equifax, Wirecard) : le mécanisme…
+14|Expliquer pourquoi la loi Sarbanes-Oxley a fait des contrôles informatiques un objet d'audit…
+15|Reconnaître cinq schémas de défaillance qui reviennent d'une affaire à l'autre, et les retrouver dans le cas LiZbiZ.
+16|La grille de lecture d'une affaire
+17|Section 2.1
+18|Question
+19|Ce qu'on cherche
+20|Que s'est-il passé ?
+21|Les faits datés, chiffrés, sourcés
+22|Quel était le mécanisme ?
+23|Comment la perte, la fraude ou la fuite s'est produite techniquement
+24|Quel contrôle a manqué ?
+25|Le contrôle absent, mal conçu, ou conçu mais inopérant
+26|Quel signal a été ignoré ?
+27|L'alerte, le doute, la question qui aurait permis de voir
+28|Pourquoi l'audit n'a-t-il pas vu ?
+29|Indépendance, preuve, périmètre, méthode
+30|Qu'est-ce qui a changé ensuite ?
+31|Loi, norme, pratique de la profession
+32|Source primaire
+33|Définition · Section 2.1
+34|document produit par l'acteur ou l'autorité qui a établi le fait : décision de justice, rapport d'une autorité de contrôle, déclaration réglementaire de l'entreprise, texte de loi.
+35|Source secondaire
+36|document qui rapporte ou commente une source primaire : article de presse, ouvrage, encyclopédie en ligne.
+37|Source partie
+38|source primaire produite par un acteur qui a un intérêt dans l'affaire (l'entreprise, l'accusé). Elle établit ce que cet acteur affirme ; elle ne suffit pas à établir que c'est vrai.
+39|Enron (2001) : le Montage que Personne ne Lisait
+40|Section 2.2
+41|Enron était, à la fin des années 1990, l'une des plus grandes entreprises américaines, active dans le négoce de l'énergie.
+42|Le conseil d'administration avait créé, fin octobre 2001, un comité spécial d'enquête, présidé par William Powers.
+43|Les sociétés partenaires étaient des **entités ad hoc** : des structures créées pour une opération précise…
+44|Le rapport Powers met en cause plusieurs niveaux.
+45|L'affaire de la Société Générale (d'après la banque et la Commission bancaire)
+46|Section 2.3
+47|Fait (selon la banque)
+48|Un trader de l'équipe dite Delta One prend des positions non autorisées qui atteignent environ…
+49|Janvier 2008
+50|Nouvelles positions non autorisées, de près de 50 milliards d'euros…
+51|18 janvier 2008
+52|Une alerte conduit à une enquête interne ; les 19 et 20 janvier…
+53|21-23 janvier
+54|Débouclage des positions, en trois jours
+55|24 janvier 2008
+56|Annonce publique : perte de 4,9 milliards d'euros (pertes de débouclage de 6,3 milliards…
+57|4 juillet 2008
+58|La Commission bancaire inflige à la banque un blâme et une amende de 4 millions d'euros pour…
+59|Société Générale (2008) : les Alertes Éteintes
+60|Une alerte, trois réponses
+61|**Situation.** Un contrôle de second niveau signale une opération sans contrepartie confirmée. Le trader répond par courriel qu'il s'agit d'une erreur de saisie, corrigée le jour même.
+62|**Réponse 1 (acceptée en 2007).** L'explication est plausible : l'alerte est close, cotée de fait OUI.
+63|**Réponse 2.** L'explication n'est pas prouvée : l'alerte reste ouverte, cotée NEK, jusqu'à confirmation par la contrepartie.
+64|La chronologie de l'attaque d'Equifax (d'après)
+65|Section 2.4
+66|Date (2017)
+67|Fait (d'après le rapport GAO-18-559)
+68|8 mars
+69|L'organisme fédéral d'alerte en cybersécurité publie une vulnérabilité du cadriciel Apache…
+70|10 mars
+71|Des inconnus balaient les systèmes d'Equifax à la recherche de cette vulnérabilité…
+72|Mi-mars
+73|Equifax diffuse l'alerte à ses administrateurs ; un balayage interne, une semaine plus tard…
+74|13 mai
+75|Début de l'attaque proprement dite
+76|13 mai – 29 juillet
+77|Les attaquants passent de 3 bases de données à 48 autres…
+78|29 juillet
+79|Un administrateur remplace un certificat expiré ; l'inspection du trafic reprend et révèle…
+80|La chute de Wirecard (d'après le rapport de KPMG et les communiqués…
+81|Section 2.5
+82|Fait
+83|Des articles de presse et des vendeurs à découvert mettent en doute les comptes de la société
+84|Février 2019
+85|L'autorité allemande de surveillance financière (BaFin) interdit pour deux mois les ventes à…
+86|Octobre 2019
+87|Sous la pression des investisseurs, la société confie une enquête spéciale au cabinet KPMG
+88|28 avril 2020
+89|Rapport de KPMG : le cabinet n'a pas pu vérifier les revenus tirés des partenaires tiers…
+90|18 juin 2020
+91|Le commissaire aux comptes, EY, refuse de certifier les comptes 2019 : il ne peut pas…
+92|22 juin 2020
+93|La société déclare qu'il est probable que ces soldes n'existent pas
+94|Wirecard (2020) : la Trésorerie qui n'Existait pas
+95|Opération LIZBIZ. Un relevé de trop
+96|**Situation.** Pour justifier la trésorerie de son agence de Bafoussam, LiZbiZ remet à AUDIX CONSEIL un relevé bancaire au format PDF, envoyé par courriel par le comptable de l'agence.
+97|**Analyse** (confiance élevée). Le relevé est une copie électronique remise par l'audité : c'est exactement le type de pièce que KPMG n'a pas pu authentifier chez Wirecard…
+98|Quatre affaires lues avec la même grille
+99|Section 2.6
+100|Affaire
+101|Contrôle qui a manqué
+102|Ce que l'on a cru
+103|Ce qui a changé
+104|Enron
+105|Surveillance du conflit d'intérêts ; information du conseil
+106|Que les montages étaient approuvés et compris
+107|Loi Sarbanes-Oxley, indépendance, rapport sur le contrôle interne
+108|Société Générale
+109|Fermeture des alertes sur preuve ; suivi en nominal
+110|Les explications du trader
+111|Suivi du nominal, des annulations, des congés…
+112|Equifax
+113|Correctifs, inventaire, surveillance, segmentation
+114|Qu'un outil installé était un outil qui fonctionne
+115|Accord de 2019, exigences de sécurité renforcées
+116|Wirecard
+117|Confirmation directe de la trésorerie
+118|Des copies de documents remises par des tiers
+119|Réforme de la supervision en Allemagne
+120|**Une affaire se lit avec une grille** : faits, mécanisme, contrôle manquant, signal ignoré, défaut d'audit, réforme.
+121|**Les sources se critiquent** : primaire ou secondaire, neutre ou partie…
+122|**Enron** a conduit à la loi Sarbanes-Oxley : sa section 404 impose un rapport sur le contrôle interne…
+123|**Société Générale** : 75 alertes, toutes fermées par des explications ; une alerte ne se ferme que sur preuve.
+124|**Equifax** : un correctif non installé, une surveillance aveugle depuis des mois…
+125|La chronologie d'Equifax
+126|À partir du Tableau 2.3 :
+127|Combien de jours se sont écoulés entre la publication de la vulnérabilité et le début de l'attaque proprement dite ? Qu'aurait dû permettre…
+128|Pour chacun des cinq facteurs du Tableau 2.4, rédigez une question d'audit atomique, cotable OUI, NON ou NEK, et la preuve attendue.
+129|Lequel de ces contrôles, s'il avait fonctionné, aurait le plus réduit la durée de l'attaque ? Justifiez.
+130|Chapitre 2, à relire avec ses exercices
+131|Préparer : chapitre 3
+132|Jour 4 · Le contrôle interne et ses composantes
+133|Définir le contrôle interne, ses trois catégories d'objectifs et ses…
+134|Énoncer les cinq composantes et les dix-sept principes du COSO 2013…
+135|Classer un contrôle selon le moment, le mode d'exécution et la portée…

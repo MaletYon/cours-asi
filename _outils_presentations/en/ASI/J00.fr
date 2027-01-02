@@ -1,0 +1,107 @@
+1|Vision globale du cours · 60 heures
+2|Audit des Systèmes\nd'Information
+3|Contrôle interne, risques, sécurité et conformité : du métier à l'auditologie
+4|UE INF3226 · 30 séances de 2 heures
+5|Sommaire
+6|Ce document
+7|**Pourquoi ce cours** : le seul cours d'audit de l'ingénieur
+8|**Le plan** : un prologue, six parties, trente et un chapitres
+9|**L'organisation** : 60 heures, dix labs, trente-deux fiches
+10|**Le calendrier** des trente séances
+11|**Les cas, les outils et l'évaluation**
+12|Le principe qui ouvre le cours
+13|Ce que l'organisation ignore de ses propres systèmes conditionne la qualité des décisions qu'elle peut prendre à leur sujet.
+14|Vers l'auditologie (A0)
+15|Pourquoi ce cours ?
+16|Un cours autoportant, et le traité de référence d'un corpus
+17|Ce qu'il est
+18|L'**audit**, le **contrôle interne**, la **gestion des risques**, l'audit de **sécurité** et de **conformité**
+19|Une **méthode** de mission complète, de la lettre de mission au suivi
+20|Une pratique domaine par domaine, trois **cas intégrateurs**
+21|Un programme de **recherche** : l'auditologie (A0, A1 sur HAL)
+22|Ce qu'il n'est pas
+23|Un résumé des normes professionnelles
+24|Une préparation à une certification
+25|Un cours de tests d'intrusion
+26|La suite : la **preuve** en UE SEC4031 et SEC4052
+27|Une troisième réponse à côté de OUI et NON : **NEK**, connaissance insuffisante.
+28|Le plan du cours
+29|Un prologue, six parties, trente et un chapitres
+30|Partie
+31|Chapitres
+32|Séances
+33|Prologue · Quarante-cinq questions
+34|I · Fondements : audit, contrôle interne, risque, fraude
+35|II · Méthode de la mission, de la lettre au suivi
+36|III · Normes, référentiels, droit, déontologie
+37|IV · Pratique de l'audit des SI et cas intégrateurs
+38|V et VI · Défis avancés ; recherche
+39|L'organisation des enseignements
+40|60 heures en présentiel, travail personnel hors présentiel
+41|séances en présentiel
+42|labs NDAP SUKULU de 60 minutes
+43|fiches d'auto-évaluation de 40 questions
+44|missions fil rouge : LIZBIZ, SANAGA, MEFOU
+45|Labs et fiches se font **à la maison**, hors des 60 heures. Code du cours : **INF3226**.
+46|Le calendrier (1/3)
+47|Prologue, Parties I et II · jours 1 à 13
+48|Jour
+49|Thème
+50|Ouverture · quarante-cinq questions
+51|Auditer, contrôler, assurer ; grandes défaillances
+52|Contrôle interne ; risque ; gestion des risques ; fraude
+53|Mission ; préparer et planifier ; décomposer
+54|Collecter la preuve ; conclure et rédiger ; suivre
+55|Le calendrier (2/3)
+56|Parties III et IV · jours 14 à 27
+57|Normes ; référentiels ; droit ; déontologie
+58|Gouvernance ; applications ; projets
+59|SMSI ; sécurité technique ; tests d'intrusion
+60|Production et continuité ; tiers et nuage ; conformité
+61|Études de cas intégratrices
+62|Le calendrier (3/3)
+63|Parties V et VI · jours 28 à 30
+64|Audit continu et analyse de données ; auditer l'IA
+65|De l'audit à la preuve judiciaire
+66|L'auditologie ; mesurer l'incertitude ; clôture
+67|Les dix labs de NDAP SUKULU
+68|Une heure chacun
+69|Lab
+70|Sujet
+71|Cartographie des risques de LiZbiZ
+72|Matrice des droits de LiZbiZ
+73|Documents sollicités et échantillons
+74|Contrôler une décomposition du domaine D
+75|Mesurer, situer et comparer les domaines
+76|Conformité des paiements de l'ANPP
+77|Tests substantifs sur les données
+78|Infrastructure des quatre centres
+79|Continuité du système central de la BANQUE SANAGA
+80|**Synthèse** des trois cas
+81|Les outils du cours
+82|Ce que vous retrouverez à chaque séance
+83|Coter ce que l'on sait, et **dire ce que l'on ne sait pas**.
+84|Conformité, incertitude, entropie : trois mesures au lieu d'un taux.
+85|La décomposition
+86|Du domaine à la trace, **sous la borne de sept**.
+87|La fiche d'assertion
+88|Objectif, critère, question, risque, conséquence.
+89|L'observation
+90|Sept éléments, **constatation séparée de l'analyse**.
+91|L'empreinte
+92|Chaque extraction a sa lettre et son SHA-256.
+93|L'évaluation
+94|Indicative, précisée en séance d'ouverture
+95|Composante
+96|Forme
+97|Poids
+98|Contrôle continu
+99|Exercices en séance, fiches et labs NDAP SUKULU
+100|Projet
+101|Un audit sur le modèle d'un cas intégrateur
+102|Examen final
+103|Cas de synthèse : planifier, coter, conclure
+104|Jour 1 · Quarante-cinq questions
+105|Une grille qui échoue
+106|Constatation, impression, opinion
+107|Les trois missions du cours

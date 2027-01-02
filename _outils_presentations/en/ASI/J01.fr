@@ -1,0 +1,115 @@
+1|Jour 1 / 30 · Séance de 2 heures
+2|Ouverture · Quarante-cinq questions
+3|Prologue · Prologue
+4|25 min
+5|**Ce qui s'est passé** ; Pourquoi la grille a échoué
+6|**La mission reprise** ; Les cinq réflexes de l'auditeur
+7|**Le cours et son fil rouge**
+8|20 min
+9|**Exercice** en séance
+10|10 min
+11|**À retenir**, travail à la maison
+12|Prologue
+13|Prologue : Quarante-Cinq Questions
+14|Prologue : Quarante-Cinq Questions et Aucune Réponse Fiable
+15|Reconstituer, à partir de ses traces, la chronologie d'une mission d'audit qui a échoué (opération LIZBIZ).
+16|Distinguer une impression, une constatation et une opinion d'audit, et reconnaître chacune dans un rapport.
+17|Identifier les défauts de méthode qui privent un rapport de toute valeur probante.
+18|Expliquer pourquoi une grille binaire OUI/NON produit des réponses incohérentes sur un système partiellement…
+19|Identifier les trois états de connaissance d'une réponse et utiliser la modalité NEK (connaissance insuffisante).
+20|Ce qui s'est passé
+21|Section 0.1
+22|Date
+23|Événement
+24|Pièce
+25|12 février 2026
+26|Le directeur général demande un audit « de tout le système d'information » par courriel…
+27|Courriel du DG
+28|16 février
+29|L'équipe reprend une grille de 45 questions utilisée dans une autre entreprise…
+30|Fichier de la grille, propriétés du document
+31|17 février – 13 mars
+32|Réponses recueillies par téléphone et par courriel ; l'identité des répondants n'est pas notée…
+33|Grille remplie (une seule colonne de réponses)
+34|16 mars
+35|Le domaine D (contrôle d'accès) présente des réponses contradictoires…
+36|Courriel interne à l'équipe
+37|30 mars
+38|Rapport remis : contrôle d'accès « globalement maîtrisé »
+39|Rapport, version 1
+40|7 avril
+41|Le commissaire aux comptes demande les papiers de travail : il n'en existe pas
+42|Courriel du cabinet
+43|Impression
+44|Définition · Section 0.1
+45|Définition
+46|jugement formé sans démarche ni preuve, souvent à partir d'un entretien, d'une visite ou d'une rumeur. Elle oriente l'investigation ; elle n'entre jamais dans un rapport.
+47|Constatation
+48|fait vérifiable, établi par l'auditeur et appuyé sur une preuve conservée. Un tiers compétent qui refait la même démarche sur les mêmes pièces doit aboutir au même résultat.
+49|Opinion d'audit
+50|conclusion motivée que l'auditeur tire d'un ensemble de constatations, au regard d'un critère connu à l'avance, et dont il assume la responsabilité.
+51|Pourquoi la grille a échoué
+52|Section 0.2
+53|Question (domaine D)
+54|Resp. informatique
+55|Chef d'agence
+56|Centre de Garoua
+57|Les comptes des agents partis sont-ils désactivés ?
+58|Les droits d'accès sont-ils revus chaque trimestre ?
+59|Les mots de passe des comptes d'administration sont-ils changés ?
+60|Réponse NEK
+61|Définition · Section 0.2
+62|troisième modalité de réponse, distincte de OUI et de NON, qui déclare que l'information disponible ne permet pas de conclure. Elle n'est pas un aveu d'échec : c'est une information sur l'état de connaissance de l'organisation.
+63|Instrument trichotomique
+64|grille dont chaque question admet les trois réponses OUI, NON et NEK.
+65|Taux de conformité
+66|Définition · Section 0.3
+67|Taux d'incertitude
+68|Entropie
+69|dispersion des réponses, en bits, H = −Σ p(m) log₂ p(m), la somme portant sur m ∈ {OUI, NON, NEK}, avec 0 ≤ H ≤ log₂ 3 ≈ 1,585, avec la convention 0 log₂ 0 = 0.
+70|La mission reprise
+71|Opération LIZBIZ. Tester D.2.1
+72|**Choix.** Les départs sont peu nombreux (31 de janvier à avril 2026) : AUDIX CONSEIL teste la population entière plutôt qu'un échantillon…
+73|**Constatation.** 31 départs ; 19 comptes désactivés sous 48 heures ; 7 désactivés plus tard ; 5 encore actifs à la date du test.
+74|**Cotation.** NON : le critère n'est pas satisfait, et la preuve est établie sur la population entière.
+75|Les cinq réflexes de l'auditeur
+76|Section 0.4
+77|Réflexe
+78|Ce qu'il évite
+79|Chapitre
+80|Pas d'audit sans mandat écrit
+81|Une mission sans objectif ni périmètre, dont on conteste ensuite les…
+82|Le critère avant le constat
+83|Juger « maîtrisé » sans savoir ce qui serait conforme
+84|La preuve avant la conclusion
+85|Des affirmations qu'aucun tiers ne peut vérifier
+86|Le droit de répondre NEK
+87|Des certitudes forcées, des contradictions tranchées par un vote
+88|Le contradictoire avant le rapport
+89|Un audité qui découvre les conclusions et les conteste
+90|Le cours et son fil rouge
+91|Section 0.5
+92|Cas
+93|Situation
+94|Thèmes
+95|LiZbiZ (Douala)
+96|Logistique, quatre centres de données, douze agences ; écart de stock et réserve du…
+97|Méthode, contrôle interne, fraude, applications, sécurité
+98|BANQUE SANAGA (Douala)
+99|Banque commerciale après une panne de trois jours de son système central
+100|Contrôle interne bancaire (COBAC), changements, SMSI, continuité, tiers
+101|ANPP (Yaoundé)
+102|Agence publique de paiement, auditée par la juridiction des comptes
+103|Audit public, conformité, projets
+104|À retenir
+105|**Un rapport sans papiers de travail n'est pas un rapport** : une conclusion doit pouvoir être reliée à une preuve conservée.
+106|**Impression, constatation, opinion** : seule la constatation est un fait vérifiable…
+107|**Quatre défauts** ont ruiné la première mission : pas de mandat, pas de critère, pas de preuve…
+108|**Une grille binaire force l'ignorance** dans OUI ou NON : elle surestime la conformité (ρ = U)…
+109|**La réponse NEK** déclare une connaissance insuffisante ; elle dit où chercher. Elle ne se confond pas avec « sans objet ».
+110|Le prologue, à relire avec ses exercices
+111|Préparer : chapitre 1
+112|Jour 2 · Auditer, contrôler, donner une assurance
+113|Distinguer audit, contrôle, inspection, conseil…
+114|Utiliser correctement le vocabulaire de l'audit : critère, preuve…
+115|Définir l'assurance raisonnable et l'assurance limitée…

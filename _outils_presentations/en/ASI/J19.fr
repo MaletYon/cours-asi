@@ -1,0 +1,93 @@
+1|Jour 19 / 30 · Séance de 2 heures
+2|Auditer une application en service
+3|L'application fait-elle ce qu'on croit ?
+4|Partie IV · Chapitre 18
+5|**L'audit de la gouvernance** porte sur les décisions : qui décide, comment, avec quelle information…
+6|**Décomposer l'Audit d'une Application** ; Tester les Contrôles d'Application
+7|**Les Contrôles des Entrées, en Détail** ; Interroger les Données
+8|**Analyser les Données en Python** ; Rédiger les Observations
+9|Chapitre 18
+10|Auditer une Application en Service
+11|Distinguer l'audit de fiabilité et l'audit d'efficacité d'une application.
+12|Décomposer l'audit d'une application selon le modèle entrées-traitements-sorties…
+13|Tester un contrôle d'application, après avoir vérifié les contrôles généraux qui le protègent.
+14|Réaliser des tests substantifs sur les données : doublons, équilibre des journaux, seuils, séquences, rapprochements.
+15|Rédiger l'observation d'un audit d'application.
+16|Décomposition de l'audit du cycle achats-paiements (d'après la fiche…
+17|Section 18.1
+18|Contrôles attendus
+19|Entrées
+20|Saisie erronée, incomplète, en double, non autorisée
+21|Contrôles de format et de vraisemblance ; détection des doublons…
+22|Traitements
+23|Calcul faux, traitement incomplet, écriture déséquilibrée
+24|Équilibre automatique des écritures ; totaux de contrôle de fin de…
+25|Sorties
+26|État incomplet, diffusé à la mauvaise personne
+27|Séquence des documents ; validation et diffusion contrôlées des états
+28|Interfaces
+29|Données perdues ou altérées entre modules
+30|Rapprochement des volumes et des montants entre modules…
+31|Données permanentes et paramètres
+32|Fournisseur fictif, seuil modifié
+33|Création des tiers sous double contrôle…
+34|Tester un contrôle programmé
+35|Section 18.2
+36|Inspection du paramétrage (DOC)
+37|Lire la configuration du contrôle dans l'application
+38|Le seuil de double validation vaut 5 000 000 FCFA
+39|Ré-exécution (TEST)
+40|Saisir une transaction d'essai, en environnement de recette, qui doit être rejetée
+41|Un paiement de 5,1 millions est bloqué sans seconde signature
+42|Test sur les données (TEST)
+43|Chercher dans la production les opérations que le contrôle aurait dû empêcher
+44|Paiements validés par une seule personne au-dessus du seuil ; paiements juste sous le seuil
+45|Les six types de contrôles des entrées
+46|Section 18.3
+47|Exemple (achats de LiZbiZ)
+48|Format
+49|Le champ respecte une syntaxe
+50|Le RIB a la longueur et la clé attendues
+51|Plage
+52|La valeur est dans des bornes
+53|Quantité commandée entre 1 et 10 000
+54|Existence
+55|La valeur renvoie à une donnée de référence
+56|Le fournisseur existe et n'est pas bloqué
+57|Cohérence
+58|Deux champs sont compatibles
+59|Date de facture postérieure à la date de commande
+60|Unicité
+61|Pas de doublon
+62|Couple fournisseur et numéro de facture unique (après normalisation)
+63|Total de contrôle
+64|Un total calculé est comparé à un total saisi
+65|Total d'un lot de factures comparé au bordereau
+66|Interroger les Données
+67|Opération LIZBIZ. Les cinq tests de 2025
+68|**Population.** 4 812 paiements fournisseurs, 61 240 lignes d'écritures, 18 340 expéditions livrées (extraction du 15 mai 2026, empreinte au papier de travail PT-21).
+69|**Résultats.** Doublons : 6 paiements payés deux fois, pour 31,4 millions FCFA, tous avec une référence de facture écrite de deux façons. Équilibre : aucune pièce déséquilibrée…
+70|**Analyse** (confiance élevée sur les faits, moyenne sur les causes). Le contrôle du seuil a fonctionné au sens strict : aucun paiement ne l'a dépassé sans seconde signature. Il a été contourné par fractionnement…
+71|Analyser les Données en Python
+72|Section 18.5
+73|Le langage SQL suffit pour la plupart des tests.
+74|Rédiger les Observations
+75|Section 18.6
+76|Une observation d'audit d'application relie un fait tiré des données à un contrôle défaillant, et la recommandation porte sur le contrôle…
+77|**Deux visées** : fiabilité et sécurité, efficacité et performance ; un tableur parallèle est un signal pour les deux.
+78|**Cinq sous-domaines** : entrées, traitements, sorties, interfaces, données permanentes et paramètres…
+79|**Les contrôles généraux d'abord** : un seuil modifiable sans trace ne protège rien.
+80|**Inspection et ré-exécution** montrent qu'un contrôle est en place ; seul le test sur les données dit qu'il a fonctionné.
+81|**Cinq tests de base** : doublons, équilibre, seuils, séquences, rapprochements entre modules.
+82|Écrire les requêtes
+83|Sur les tables PAIEMENT et FOURNISSEUR de LiZbiZ :
+84|Écrivez la requête qui trouve les paiements au-dessus de 5 millions validés par la même personne que celle qui les a saisis.
+85|Écrivez la requête qui trouve les fournisseurs dont les coordonnées bancaires sont identiques à celles d'un salarié.
+86|Pourquoi faut-il normaliser les références de facture avant de chercher les doublons ?
+87|Quelle cotation retenir pour le contrôle des doublons si l'extraction ne couvre que neuf mois de l'exercice ?
+88|Chapitre 18, à relire avec ses exercices
+89|Préparer : chapitre 19
+90|Jour 20 · Auditer les projets informatiques
+91|Distinguer l'audit d'un projet, l'audit de la fonction « études » et…
+92|Décomposer l'audit d'un projet, des enjeux à la mise en production.
+93|Auditer la décision de mise en production : critères, organe…

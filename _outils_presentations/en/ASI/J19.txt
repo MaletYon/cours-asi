@@ -1,0 +1,93 @@
+1|Day 19 / 30 · 2-hour session
+2|Auditing an application in service
+3|Does the application do what one believes?
+4|Part IV · Chapter 18
+5|**Governance audit** bears on decisions: who decides, how, with what information…
+6|**Decomposing an Application Audit**; Testing Application Controls
+7|**Input Controls in Detail**; Querying the Data
+8|**Analysing Data in Python**; Writing the Observations
+9|Chapter 18
+10|Auditing an Application in Service
+11|Distinguish reliability audit and effectiveness audit of an application.
+12|Decompose the audit of an application following the input-processing-output model…
+13|Test an application control, after checking the general controls that protect it.
+14|Perform substantive tests on data: duplicates, balance of entries, thresholds, sequences, reconciliations.
+15|Write the observation of an application audit.
+16|Decomposition of the audit of the purchase-to-pay cycle (according to the sheet…
+17|Section 18.1
+18|Expected controls
+19|Inputs
+20|Wrong, incomplete, duplicate, unauthorised entry
+21|Format and reasonableness checks; duplicate detection…
+22|Processing
+23|Wrong calculation, incomplete processing, unbalanced entry
+24|Automatic balancing of entries; control totals at end of…
+25|Outputs
+26|Incomplete report, sent to the wrong person
+27|Document sequence; controlled approval and distribution of reports
+28|Interfaces
+29|Data lost or altered between modules
+30|Reconciliation of volumes and amounts between modules…
+31|Master data and parameters
+32|Fictitious supplier, modified threshold
+33|Creation of third parties under dual control…
+34|Testing a programmed control
+35|Section 18.2
+36|Inspection of settings (DOC)
+37|Read the configuration of the control in the application
+38|The dual approval threshold is FCFA 5,000,000
+39|Re-performance (TEST)
+40|Enter a test transaction, in a test environment, that must be rejected
+41|A payment of 5.1 million is blocked without a second signature
+42|Test on data (TEST)
+43|Search production for the transactions the control should have prevented
+44|Payments above the threshold approved by one person; payments just below the threshold
+45|The six types of input controls
+46|Section 18.3
+47|Example (LiZbiZ purchases)
+48|Format
+49|The field respects a syntax
+50|The bank details have the expected length and key
+51|Range
+52|The value is within bounds
+53|Quantity ordered between 1 and 10,000
+54|Existence
+55|The value refers to a reference data item
+56|The supplier exists and is not blocked
+57|Consistency
+58|Two fields are compatible
+59|Invoice date later than order date
+60|Uniqueness
+61|No duplicate
+62|Supplier and invoice number pair unique (after normalisation)
+63|Control total
+64|A computed total is compared with an entered total
+65|Total of a batch of invoices compared with the slip
+66|Querying the Data
+67|Operation LIZBIZ. The five tests of 2025
+68|**Population.** 4,812 supplier payments, 61,240 journal entry lines, 18,340 delivered shipments (extraction of 15 May 2026, fingerprint in working paper PT-21).
+69|**Results.** Duplicates: 6 payments paid twice, for FCFA 31.4 million, all with an invoice reference written two ways. Balance: no unbalanced document…
+70|**Analysis** (high confidence on facts, medium on causes). The threshold control worked in the strict sense: no payment exceeded it without a second signature. It was circumvented by splitting…
+71|Analysing Data in Python
+72|Section 18.5
+73|SQL is enough for most tests.
+74|Writing the Observations
+75|Section 18.6
+76|An application audit observation links a fact drawn from data to a failed control, and the recommendation bears on the control…
+77|**Two aims**: reliability and security, effectiveness and performance; a parallel spreadsheet is a signal for both.
+78|**Five sub-domains**: inputs, processing, outputs, interfaces, master data and parameters…
+79|**General controls first**: a threshold changeable without trace protects nothing.
+80|**Inspection and re-performance** show a control is in place; only the test on data says it operated.
+81|**Five basic tests**: duplicates, balance, thresholds, sequences, reconciliations between modules.
+82|Writing the queries
+83|On the PAIEMENT and FOURNISSEUR tables of LiZbiZ:
+84|Write the query that finds payments above 5 million approved by the same person who entered them.
+85|Write the query that finds suppliers whose bank details are identical to those of an employee.
+86|Why must invoice references be normalised before searching for duplicates?
+87|What rating should be given to the duplicate control if the extraction covers only nine months of the year?
+88|Chapter 18, to reread with its exercises
+89|Prepare: chapter 19
+90|Day 20 · Auditing IT projects
+91|Distinguish the audit of a project, of the development function and…
+92|Decompose the audit of a project, from stakes to go-live.
+93|Audit the go-live decision: criteria, body…

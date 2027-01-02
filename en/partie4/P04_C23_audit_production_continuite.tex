@@ -1,0 +1,486 @@
+% ============================================================================
+% File     : en/partie4/P04_C23_audit_production_continuite.tex
+% Title    : Auditing Operations and Continuity
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% ============================================================================
+% Basis: ACSI C17, operations, backup and continuity sections (PX.1 to PX.5;
+% SANAGA MTPD 8 h, RTO 4 h, RPO 15 min, 2022 plan never tested; outage from
+% 9 March 7.30 a.m. to 12 March 8 a.m., 72.5 h; ten controls 2/7/1).
+% Data of the first-quarter 2026 log (basis of labs ACSI-LAB-09 and
+% ASI-LAB-13): 90 days, 88 lines, 84 successes, missing days 14 February and
+% 8 March, one failure without ticket on 27 February; 2025 restorations:
+% two tests out of four, 3 h 40 and 5 h 10; Bonabéri backup site; plan
+% approved on 12 May 2022; former system SIBANK 4.
+% Sources: CHAI guide (sheets 3.3 and 3.5); COBIT 2019 (DSS01, DSS02, DSS04,
+% BAI09); ISO 22301:2019; COBAC R-2016/04 (operational risk).
+% Answer keys: corriges/Corr_C23.tex.
+% ============================================================================
+
+\chapter{Auditing Operations and Continuity}
+\label{chap:audit-continuite}
+\chaptermark{Operations and continuity}
+
+\epigraph{%
+    ``A backup that has never been restored\\
+    is a hypothesis, not a backup.''%
+}{Saying of operations staff}
+
+\niveauChapitre{Intermediate}{%
+    Mastery of Chapter~\ref{chap:audit-technique} (infrastructure) and of
+    Chapter~\ref{chap:preuve} (population tests)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Decompose the audit of operations: running, backups and restorations,
+          support, asset base, maintenance.
+    \item Audit backups through a day-by-day reconciliation, then through their
+          restorations.
+    \item Compute and interpret the gaps between RTO, RPO and observed durations.
+    \item Audit a continuity plan according to ISO~22301: impact analysis,
+          objectives, strategy, plan, exercises, review.
+    \item Attend a restoration test and draw evidence from it.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: could the bank recover in four hours?}
+% ============================================================================
+
+BANQUE SANAGA's continuity plan, approved on 12~May~2022, sets for the core system
+a maximum tolerable period of disruption of 8~hours, a recovery time objective (RTO)
+of 4~hours and a maximum data loss (RPO) of 15~minutes. On 9~March~2026 the
+branches open without a system at 7.30~a.m.; service returns on 12~March at
+8~a.m. No one opened the plan.
+
+COBAC asks Mrs~EKAMBI whether the continuity arrangements were able, before the
+outage, to meet their objectives.
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item Decomposing the audit of operations (section~\ref{sec:c23-production}).
+    \item Auditing backups (section~\ref{sec:c23-sauvegardes}).
+    \item Recovery objectives, in figures (section~\ref{sec:c23-objectifs}).
+    \item Auditing continuity according to ISO~22301
+          (section~\ref{sec:c23-continuite}).
+    \item BANQUE SANAGA's arrangements (section~\ref{sec:c23-sanaga}).
+\end{enumerate}
+Service providers and the cloud, on which continuity often depends, are the subject
+of Chapter~\ref{chap:audit-tiers}.
+
+\separateur
+
+% ============================================================================
+\section{Decomposing the Audit of Operations}
+\label{sec:c23-production}
+% ============================================================================
+
+Operations run every day the systems that projects have delivered. The CHAI guide
+offers two sheets, one for operations, the other for support and the asset
+base~\cite{chai2014guide}.
+
+\begin{tableaucours}{cL{3.0cm}L{5.6cm}L{2.2cm}}{%
+    \tableauHeader{Code} &
+    \tableauHeader{Sub-domain} &
+    \tableauHeader{Controls (after the CHAI guide)} &
+    \tableauHeader{COBIT}
+}
+PX.1 & Running & Jobs scheduled and monitored; alerts raised in real time; releases
+to production controlled by operations; run books up to date & DSS01 \\
+PX.2 & Backups and restorations & Backups matching needs; reports checked; media
+stored off site; restorations tested according to a schedule & DSS04 \\
+PX.3 & Support & Service desk; tickets qualified and escalated; closure times
+monitored; satisfaction measured & DSS02 \\
+PX.4 & Asset base & Inventory of hardware and software; licences; installation from a
+standard configuration & BAI09 \\
+PX.5 & Maintenance & Maintenance contracts for critical hardware and base software;
+obsolescence monitored & DSS01, BAI09 \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{23.1}{Decomposition of the audit of operations}
+
+At LiZbiZ, domains~B (backups) and~E (operations) of Chapter~\ref{chap:conclure}
+fall under this decomposition: domain~E, in opaque non-compliance ($U = 0.30$, then
+$0.40$ in the second cycle), calls first for a search for the missing evidence,
+notably the reports of the overnight jobs.
+
+\begin{boxprocedure}
+\textbf{Auditing overnight jobs (PX.1)}
+\begin{enumerate}
+    \item Obtain the scheduling plan (list of jobs, order, times, dependencies).
+    \item Obtain the execution reports for the period.
+    \item Reconcile, night by night, planned and executed; spot missing, failed or
+          rerun jobs.
+    \item For each failure, find the ticket and the action; check that a manual rerun
+          was approved.
+    \item Check that a person reviews the reports every morning (sign-off, ticket,
+          alert).
+\end{enumerate}
+\end{boxprocedure}
+
+% ============================================================================
+\section{Auditing Backups}
+\label{sec:c23-sauvegardes}
+% ============================================================================
+
+\subsection{The log is not enough}
+
+A backup log says that a copy was written. It does not say that it is complete,
+readable, or that one will know how to restore it in the required time. The CHAI
+guide therefore asks the auditor to cross-check backups against needs, to verify the
+follow-up of reports and media, then to concentrate on restoration: written
+procedures, test schedule, reports and resulting actions.
+
+\begin{tableaucours}{L{3.6cm}L{4.4cm}L{4.2cm}}{%
+    \tableauHeader{Question} &
+    \tableauHeader{Evidence} &
+    \tableauHeader{Test}
+}
+Did all planned backups take place? & Backup log, backup plan & Reconcile planned
+and executed day by day \\
+Are failures handled? & Tickets, reports & For each failure, find the action and its
+date \\
+Are media stored off site? & Dispatch slips & Reconcile the dispatch dates \\
+Do we know how to restore, and in how long? & Restoration reports & Compare the
+observed duration with the RTO \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{23.2}{Auditing backups}
+
+\subsection{The day-by-day reconciliation}
+
+\begin{boxoutils}{Reconciling planned and executed}
+\begin{lstlisting}[language=SQL]
+-- calendrier(jour): every day of the period
+-- journal(jour, statut, ticket): one line per backup run
+SELECT c.jour,
+       COALESCE(j.statut, 'ABSENTE') AS statut,
+       j.ticket
+FROM   calendrier c
+LEFT JOIN journal j ON j.jour = c.jour
+WHERE  j.statut IS NULL OR j.statut <> 'SUCCES'
+ORDER  BY c.jour;
+\end{lstlisting}
+The outer join brings out the days \emph{without} a log line: a missing backup has,
+by definition, left no trace of failure. (\texttt{calendrier} = calendar,
+\texttt{jour} = day, \texttt{statut} = status, \texttt{ABSENTE} = missing.)
+\end{boxoutils}
+
+\begin{boxscenario}{Operation SANAGA. The first quarter of 2026}
+\textbf{Data.} 90~days from 1~January to 31~March~2026; 88~log lines; 84~successful
+backups.
+
+\medskip
+\textbf{Findings.} Two days without a line (14~February and 8~March); four failures,
+one of which, on 27~February, without a ticket. Success rate:
+$84/90 \approx 93~\%$, against a threshold of 98~\% set by the procedure.
+
+\medskip
+\textbf{Analysis} (high confidence). The control ``daily backups successful'' is
+\NON{}. The missing backup of 8~March is that of the eve of the outage: the
+15-minute RPO could not in any case have been met by the daily backup alone.
+\end{boxscenario}
+
+\begin{boxalert}
+\textbf{Typical violation.} Concluding that backups are effective because the log
+shows ``success'' every night.
+
+\smallskip
+\textbf{Rule:} a backup is effective when a recent, documented restoration has
+succeeded within the target time. Without a restoration test, the control ``we know
+how to restore'' is \NEK{}, whatever the log says.
+\end{boxalert}
+
+% ============================================================================
+\section{Recovery Objectives, in Figures}
+\label{sec:c23-objectifs}
+% ============================================================================
+
+\begin{boxdef}
+\termecle{MTPD}\index{maximum tolerable period of disruption} (maximum tolerable
+period of disruption): the duration beyond which the interruption of a service
+endangers the organisation.
+
+\medskip
+\termecle{RTO}\index{RTO} (\textit{recovery time objective}): the target time to
+restore the service after an interruption; it must be shorter than the MTPD.
+
+\medskip
+\termecle{RPO}\index{RPO} (\textit{recovery point objective}): the maximum data loss
+accepted, expressed as a duration: the data of the last minutes or hours that may be
+lost.
+\end{boxdef}
+
+\subsection{Measuring the gaps}
+
+\begin{tableaucours}{L{4.6cm}cccc}{%
+    \tableauHeader{Event} &
+    \tableauHeader{Objective} &
+    \tableauHeader{Observed} &
+    \tableauHeader{Gap} &
+    \tableauHeader{Rating}
+}
+Test restoration, 2025 (1) & RTO 4~h & 3~h~40 & $-20$~min & \OUI{} \\
+Test restoration, 2025 (2) & RTO 4~h & 5~h~10 & $+70$~min & \NON{} \\
+March~2026 outage & RTO 4~h & 72~h~30 & $+68$~h~30 & \NON{} \\
+March~2026 outage & MTPD 8~h & 72~h~30 & $\times 9$ & \NON{} \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{23.3}{Objectives and observed durations, BANQUE SANAGA}
+
+\begin{boxinfo}
+\textbf{The RPO cannot be judged with a daily backup.} A 15-minute RPO implies
+continuous replication (or transaction logs copied at least every fifteen minutes)
+to the backup site. The auditor checks the replication arrangement, its observed lag
+(in minutes) and its alerts; restoring the overnight backup proves nothing about the
+RPO.
+\end{boxinfo}
+
+% ============================================================================
+\section{Auditing Continuity According to ISO 22301}
+\label{sec:c23-continuite}
+% ============================================================================
+
+\subsection{The approach}
+
+ISO~22301 states the requirements of a business continuity management system, on the
+same structure as ISO/IEC~27001 (clauses 4 to 10)~\cite{iso22301_2019}. Its
+operational core (clause~8) chains the impact analysis, the risk assessment, the
+continuity strategy, the plans, then the exercises. The governance course
+(MSN-2S3-MSI03) presents their design; the auditor follows the same chain, and looks
+at each link for the document that proves it.
+
+\begin{boxprocedure}
+\textbf{Auditing a continuity plan}
+\begin{enumerate}
+    \item \textbf{Impact analysis}: dated, reviewed after each major change,
+          approved by the business.
+    \item \textbf{Objectives}: MTPD, RTO and RPO set for each critical service, and
+          consistent (RTO shorter than MTPD).
+    \item \textbf{Strategy and means}: the backup site hosts the production version,
+          and data are replicated there at the pace of the RPO.
+    \item \textbf{Plan}: it describes the \emph{current} system, the people to call,
+          the failover and fallback procedures.
+    \item \textbf{Exercises}: at least once a year for each critical service, with a
+          report, the observed duration and the actions.
+    \item \textbf{Gap and review}: the observed duration, in an exercise or a real
+          incident, is compared with the RTO; a post-incident review is formalised.
+\end{enumerate}
+\end{boxprocedure}
+
+\subsection{Four types of exercise}
+
+\begin{tableaucours}{L{3.2cm}L{5.2cm}L{3.8cm}}{%
+    \tableauHeader{Exercise} &
+    \tableauHeader{Principle} &
+    \tableauHeader{What it proves}
+}
+Tabletop review & Those responsible walk through the plan on a scenario, around a
+table & That the plan is understood and consistent \\
+Partial technical test & A system is restored on the backup site & That restoration
+is possible, and its duration \\
+Planned live failover & A service is run from the backup site & That recovery meets
+the RTO \\
+Unannounced exercise & Triggered without notice & That the organisation reacts
+without preparation \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{23.4}{Continuity exercises}
+
+A tabletop review does not prove that the RTO can be met; only a live failover
+proves it. The auditor therefore rates the control ``RTO met in exercise'' according
+to the nature of the exercise.
+
+% ============================================================================
+\section{BANQUE SANAGA's Arrangements}
+\label{sec:c23-sanaga}
+% ============================================================================
+
+\begin{boxlecture}{Continuity, core system}
+Mrs~EKAMBI rates ten continuity controls of the core system, from the 2022 plan, the
+backup logs of the first quarter of~2026, the 2025 restoration reports and the
+chronology of the outage.
+
+\medskip
+\begin{tableaucours}{L{7.0cm}c}{%
+    \tableauHeader{Control} &
+    \tableauHeader{Rating}
+}
+Impact analysis reviewed since 2022 & \NON{} \\
+RTO and RPO set and approved & \OUI{} \\
+Plan up to date with the current core system & \NON{} \\
+Backup site at the production version & \NON{} \\
+Plan tested within the year & \NON{} \\
+RTO met at the last incident & \NON{} \\
+Daily backups successful (threshold: 98~\%) & \NON{} \\
+Backup media stored off site & \OUI{} \\
+Restoration tested every quarter & \NON{} \\
+Post-recovery review formalised & \NEK{} \\
+\end{tableaucours}
+
+\medskip
+\textbf{Finding.} $\mu = 0.20$; $U = 0.10$; $H \approx 1.16$~bits. The service was
+unavailable for 72.5~hours against an RTO of 4~hours. Over the 90~days of the first
+quarter, 84~backups succeeded (93~\%). In 2025, two of the four planned restoration
+tests took place, one of which exceeded the RTO.
+
+\medskip
+\textbf{Analysis} (high confidence). Clear non-compliance: the bank could not meet
+its objectives. The objectives existed, but the means no longer followed the system:
+the plan and the Bonabéri backup site described the former core system (SIBANK~4).
+The only \NEK{} concerns the post-recovery review: the report to COBAC exists, but no
+formalised internal review was found.
+
+\medskip
+\hfill\lecture{0.20}{0.10}{1.16}
+\end{boxlecture}
+
+\begin{boxmetier}{IS auditor}
+\textbf{Attending a restoration test}
+\begin{enumerate}
+    \item Choose oneself the backup to restore, and the date, within the audited
+          period.
+    \item Note the start time, the incidents, the time at which the service is
+          usable.
+    \item Have a business user check that the restored data are complete (a few known
+          transactions).
+    \item Compare the duration with the RTO, and the date of the latest restored data
+          with the RPO.
+    \item Keep the signed report on file.
+\end{enumerate}
+\end{boxmetier}
+
+\begin{boxmetier}{Risk manager}
+\textbf{Linking continuity and changes.} The lesson of BANQUE SANAGA is that a major
+change (the migration) made the plan obsolete without anyone seeing it. The risk
+manager writes a rule into the register: any major change triggers the review of the
+impact analysis, the plan and the backup site, before going into production.
+\end{boxmetier}
+
+\begin{boxinfo}
+\textbf{What research says.} The axiom of temporal individuation of
+A0~\cite{minka2026auditologie} recalls that the audited object changes: a continuity
+plan accurate in 2022 may be false in 2026 without any of its lines having changed.
+The auditor therefore dates every piece of evidence, and checks that it describes
+the system of the audited period.
+\end{boxinfo}
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{Five sub-domains of operations}: running, backups and
+          restorations, support, asset base, maintenance.
+    \item \textbf{Backups} are reconciled day by day (a missing backup leaves no
+          failure), then audited through their restoration.
+    \item \textbf{RTO, RPO, MTPD}: one measures the gap between objective and
+          observed; the RPO cannot be judged with a daily backup.
+    \item \textbf{Continuity is a chain} (ISO~22301): impact analysis, objectives,
+          strategy and means, plan, exercises, review.
+    \item \textbf{A plan that describes the old system} does not protect the new
+          one: any major change triggers its review.
+\end{itemize}
+\end{boxresume}
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: decompose operations into five sub-domains;
+write the day-by-day reconciliation; compute the gaps to RTO and MTPD; say what is
+needed to judge an RPO; audit a continuity plan in six links; distinguish the four
+types of exercise.
+\end{boxinfo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~23.1. Attaching controls \niveaubase}]
+Attach each control to a sub-domain (PX.1 to PX.5).
+\begin{enumerate}[(a)]
+    \item Installed licences are reconciled with purchased licences.
+    \item Overnight jobs have a report checked every morning.
+    \item The database server is covered by a maintenance contract with intervention
+          within four hours.
+    \item Priority~1 tickets are escalated within 30~minutes.
+    \item A restoration test is run every quarter.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~23.2. RTO and RPO \niveaumoyen}]
+During a restoration test of BANQUE SANAGA's core system, the restoration starts at
+9.00~a.m. and the service is usable at 2.10~p.m. The last transaction present in the
+restored data dates from the previous day at 11.50~p.m.; the tested backup had been
+launched at 11.30~p.m.
+\begin{enumerate}[(a)]
+    \item Is the 4-hour RTO met? Compute the gap.
+    \item Why does this test not allow the 15-minute RPO to be judged?
+    \item Which arrangement does the 15-minute RPO imply, and how is it audited?
+    \item Rate the control ``RTO met in test'' and write the finding.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~23.3. The reconciliation \niveaumoyen}]
+Run the reconciliation query by hand for the week of 6 to 12~March~2026, knowing that
+the log contains successes on the 6th, 7th, 9th, 10th, 11th and 12th, and nothing on
+the 8th. What does the query return? Why is the outer join indispensable?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~23.4. The success rate \niveaubase}]
+Recalculate the first-quarter success rate of BANQUE SANAGA (a) counting the two
+missing days as failures, (b) counting only the log lines. Which is right, and why?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~23.5. Which exercise? \niveaumoyen}]
+LiZbiZ's continuity plan provides for ``an annual exercise''. The 2025 report
+describes a two-hour meeting where those responsible read the plan. Is the control
+``RTO met in exercise'' \OUI{}, \NON{} or \NEK{}? Justify.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~23.6. Overnight jobs \niveaumoyen}]
+LiZbiZ's scheduling plan provides for 12~jobs every night. Over 30~nights, the
+reports show 348~successful runs, 6~failures rerun in the morning without approval,
+and 6~absences. Compute the rates, write the finding and rate PX.1.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~23.7. The post-incident review \niveaumoyen}]
+Write the assertion sheet of the control ``a post-recovery review is formalised'',
+and say what would allow Mrs~EKAMBI to lift the \NEK{}.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~23.8. The ten controls \niveaumoyen}]
+Recalculate $H$ for the reading of BANQUE SANAGA's continuity (2/7/1) and decompose
+it into ignorance and disagreement. What does the decomposition show?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~23.9. The report to COBAC \niveauexpert}]
+Write the seven-element observation on the obsolete continuity plan, and
+Mrs~EKAMBI's answer to COBAC's question (``were the arrangements able to meet their
+objectives?''), in one page.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~23.10. An exercise programme \niveauexpert}]
+Propose to BANQUE SANAGA a two-year programme of continuity exercises, for the core
+system, e-mail and card payments, with the type of exercise, frequency, what it
+proves, and how internal audit will use the reports.
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item ISO~22301:2019~\cite{iso22301_2019}: the continuity management system.
+    \item The CHAI guide~\cite{chai2014guide}: the ``operations'' and ``support and
+          asset base'' sheets.
+    \item ISACA, COBIT~2019~\cite{isaca2018cobitobjectifs}: DSS01, DSS02 and DSS04.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} BANQUE SANAGA's continuity also depends on its service provider,
+DIGICORE AFRIQUE. Chapter~\ref{chap:audit-tiers} audits third parties and the cloud:
+contracts, right to audit, assurance reports, shared responsibility, data location,
+reversibility.
+\end{boxinfo}

@@ -1,0 +1,136 @@
+1|Day 16 / 30 · 2-hour session
+2|The Cameroonian and African legal framework
+3|What does the auditor owe the law?
+4|Part III · Chapter 15
+5|**COBIT 2019** (40 objectives, 5 domains) is a catalogue of practices…
+6|**Overview of the Texts**; The Cybersecurity Law
+7|**CEMAC Banking Regulation**; OHADA Law
+8|**Public Finance Control**; Turning a Text into Criteria
+9|**The Auditor's Liability and Secrecy**
+10|Chapter 15
+11|The Cameroonian and African Legal Framework
+12|Identify the audit and control obligations of Cameroonian and African law: Law No. 2010/012…
+13|Situate the requirements of OHADA accounting law on computerised accounting and archiving…
+14|Situate public finance control: State fiscal regime, Audit Bench…
+15|Analyse the auditor's liability, professional secrecy and the line between an audit finding and a legal characterisation…
+16|The texts framing IS audit in Cameroon…
+17|Section 15.1
+18|Text
+19|Who is bound
+20|What it imposes on audit
+21|Verification
+22|Law No. 2010/012 (cybersecurity)
+23|Operators, IS operators, certification authorities
+24|Mandatory security audit; auditors' secrecy…
+25|Official text read
+26|COBAC Regulation R-2016/04
+27|CEMAC credit institutions
+28|Internal control system, including IT risk
+29|Art. 1 and 2 noted
+30|Revised AUSCGIE (2014)
+31|Commercial companies
+32|Statutory auditor; audit committee of listed companies
+33|Presented, to be verified
+34|Uniform Act on accounting law (2017)
+35|Entities keeping OHADA accounts
+36|Accounting organisation, computerised accounting, retention
+37|Law No. 2010/013 (electronic communications)
+38|Operators and providers of electronic communication services
+39|Operators' obligations, confidentiality of communications
+40|Law No. 2018/012 (fiscal regime)
+41|State and public entities
+42|Internal control, programme managers
+43|According to MINFI
+44|Obligations under Law No. 2010/012 and corresponding audit criteria
+45|Section 15.2
+46|Sec.
+47|Obligation (official text, summary)
+48|Take technical and administrative security measures…
+49|A security risk management process exists and operates
+50|26 (2) and (3)
+51|Put in place mechanisms against attacks on availability, integrity…
+52|The mechanisms exist; the Agency's approval is on file
+53|Retain connection and traffic data for ten years
+54|The retention policy covers ten years
+55|Install mechanisms monitoring data access control
+56|Access to data is logged and monitored
+57|Evaluate and revise security systems as technology changes
+58|A periodic review is traced
+59|The Cybersecurity Law
+60|Section 29, LiZbiZ
+61|AUDIX CONSEIL adds to domain D four controls drawn from the law: Agency approval of security mechanisms (sec. 26(3)), ten-year retention of connection logs (sec. 29…
+62|**Finding.** µ = 0.25; U = 0.25; H = 1.50 bits.
+63|**Analysis** (medium confidence). Opaque non-compliance on a small set. The two NO are legal findings: the report quotes the section…
+64|CEMAC Banking Regulation
+65|Section 15.3
+66|CEMAC credit institutions are subject to COBAC Regulation R-2016/04 on internal control.
+67|For the auditor, the regulation provides the framework; COSO provides the evaluation method, and COBIT or ISO/IEC 27002 the IT criteria.
+68|OHADA Law
+69|Section 15.4
+70|The Uniform Act on commercial companies and economic interest groups (AUSCGIE), revised on 30 January 2014…
+71|The revised Act also makes an audit committee mandatory in listed companies, charged notably with monitoring the effectiveness of…
+72|AUDIX CONSEIL, a contractual auditor, has no such disclosure obligation: it delivers its report to its client, under the engagement letter.
+73|The Uniform Act on accounting law and financial reporting, adopted in 2017, sets the accounting organisation of entities in the OHADA area.
+74|The control bodies, by type
+75|Section 15.5
+76|Type and body
+77|IS control
+78|Administrative: CONSUPE
+79|Supreme audit institution, external audit (Decree No. 2013/287)
+80|Explicit
+81|Administrative: ANTIC
+82|Security audit (Law No. 2010/012, sec. 32)
+83|Explicit (security)
+84|Administrative: internal control, internal audit, inspections
+85|Control and oversight within the administration
+86|Inferred
+87|Parliamentary: National Assembly and Senate
+88|Government action and execution of finance laws
+89|Jurisdictional: Audit Bench
+90|Audit and judgement of accounts
+91|Who is responsible for IS audit?
+92|Degree
+93|Bodies
+94|Extent
+95|Direct
+96|The whole field of information systems
+97|Security
+98|Indirect
+99|Audit Bench, Parliament
+100|Accounts and expenditure relying on systems
+101|Internal control and audit, inspections, data protection
+102|Control of risks and processing
+103|None
+104|Financial controller, CDBF
+105|Use of systems or findings
+106|Public Finance Control
+107|ANPP payments
+108|Mr NJOYA examines a random sample of 40 ANPP payments against four criteria: supporting document on file, beneficiary in service, authorising officer distinct from accountant, financial control approval…
+109|Result: 29 YES; 6 NO, including 4 payments to departed officers whose accounts remained active; 5 NEK, whose document is not in the file provided, the agency stating that it is in the archives.
+110|**Finding.** µ ≈ 0.73; U ≈ 0.13; H ≈ 1.12 bits.
+111|Turning a Text into Criteria
+112|Operation MEFOU. One article, three criteria
+113|**Text** (fiscal regime, presented from the course; to be checked in the official text): public expenditure goes through commitment, certification, authorisation and payment…
+114|**Criteria drawn by Mr NJOYA.** (1) Each payment is preceded by a dated authorisation; (2) the authorising officer and accountant of a payment are two different persons…
+115|**Finding** (40 payments, Chapter 25). One payment has the same officer as authorising officer and accountant: criterion (2) is NO for that payment, whatever the result of the other two.
+116|The Auditor's Liability and Secrecy
+117|Section 15.7
+118|The contractual auditor undertakes, in the engagement letter, to work according to the standards declared.
+119|Secrecy covers the weaknesses found, the data consulted and the report itself.
+120|**Law No. 2010/012** defines the security audit and makes it mandatory and annual for those bound (sec.…
+121|**It protects audit**: auditors' secrecy (sec. 14), penalties for disclosure and obstruction (sec. 61).
+122|**COBAC Regulation R-2016/04** makes IT failure an operational risk…
+123|**OHADA law** organises the statutory auditor, bound to disclose offences, and the audit committee…
+124|**Public control** is administrative, parliamentary and jurisdictional. CONSUPE is responsible for IS audit over the whole field, ANTIC for security.
+125|Writing a legal finding
+126|Take the reading “Section 29, LiZbiZ”.
+127|Write the observation on log retention, in seven elements (Chapter 11).
+128|What document would resolve the NEK on the Agency's approval?
+129|If the IT director refuses to produce it, what legal consequence does this have in a statutory security audit?
+130|Propose a realistic recommendation on retention, taking the personal data law into account.
+131|Chapter 15, to reread with its exercises
+132|Prepare: chapter 16
+133|Day 17 · Ethics and the auditing profession
+134|State the ethical principles common to the codes of the IIA…
+135|Recognise the five threats to independence and choose a…
+136|Resolve an ethical dilemma by a written method.

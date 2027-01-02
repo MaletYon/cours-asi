@@ -826,6 +826,27 @@
   }
 
   // ------------------------------------------------------------ démarrer une tentative
+  // Ouverture directe de l'examen dans Ndap Sukulu Examen (31/12/2026) : le lien ndapsukulu-examen://ouvrir?u=<cette page
+  // #/commencer/<examen>> lance le navigateur d'examen inscrit sur le poste (lanceur de la clé ou installation du poste).
+  function ouvrirDansExamen(evId, motif) {
+    var cible = location.href.split("#")[0] + "#/commencer/" + encodeURIComponent(evId);
+    var lien = "ndapsukulu-examen://ouvrir?u=" + encodeURIComponent(cible);
+    var f = document.createElement("div");
+    f.setAttribute("role", "dialog");
+    f.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px";
+    f.innerHTML = '<div class="carte" style="max-width:560px;width:100%;border-left:6px solid var(--ok);box-shadow:0 10px 40px rgba(0,0,0,.3)"><h2 style="margin-top:0">' +
+      esc("Examen dans Ndap Sukulu Examen") + "</h2>" + (motif ? "<p>" + esc(motif) + "</p>" : "") +
+      "<p>" + esc("Cet examen se passe dans le navigateur d'examen Ndap Sukulu Examen. Il va s'ouvrir sur cette même application : connectez-vous, puis commencez l'examen.") + "</p>" +
+      '<p class="petit">' + esc(SRV ? "Votre navigateur peut demander l'autorisation d'ouvrir Ndap Sukulu Examen : acceptez. Si rien ne s'ouvre, utilisez le raccourci « Ndap Sukulu Examen » du Bureau."
+        : "Votre navigateur peut demander l'autorisation d'ouvrir Ndap Sukulu Examen : acceptez. Si rien ne s'ouvre, lancez Lancer_EXAMEN_NDAP_SUKULU.cmd (clé de la formation) ou le raccourci « Examen » du Bureau.") + "</p>" +
+      '<div class="actions"><a class="btn" id="ns-ouvrir-examen">' + esc("Ouvrir l'examen dans Ndap Sukulu Examen") + '</a> <button class="btn second" type="button">' + esc("Fermer") + "</button></div></div>";
+    document.body.appendChild(f);
+    var a = f.querySelector("#ns-ouvrir-examen");
+    a.href = lien;
+    a.onclick = function () { setTimeout(function () { f.remove(); }, 1500); };
+    f.querySelector("button").onclick = function () { f.remove(); };
+  }
+
   async function commencer(evId) {
     var ev = evParId[evId];
     if (!ev) return (location.hash = "#/accueil");
@@ -836,6 +857,8 @@
     if (epuise(ev, ss)) { alert("Vous avez utilisé vos " + ev.tentatives + " tentatives pour cette évaluation."); return (location.hash = "#/accueil"); }
     if (ACAD && !corrigeDisponible(ev)) { alert("Compte de démonstration : seul le prologue est noté. Les chapitres et les examens sont réservés aux étudiants inscrits."); return (location.hash = "#/accueil"); }
     if (ACAD && ev.type === "examen" && !examOuvert(partieDe(ev))) { alert("L'examen de la partie s'ouvre quand tous ses chapitres sont clos."); return (location.hash = "#/accueil"); }
+    // examen réservé au navigateur d'examen (« examen: {navigateur: true} » dans cours.yaml) ; avec un serveur, c'est lui qui décide
+    if (ev.type === "examen" && !SRV && (CFG.examen || {}).navigateur && !window.NdapExamen) { ouvrirDansExamen(ev.id, ""); return (location.hash = "#/accueil"); }
     var n = ss.length + 1;
     if (!confirm(ev.titre + "\n\nTentative " + n + (ACAD || FC_LIM || !(DEMO || FC) ? " sur " + ev.tentatives : "") + ", durée " + ev.duree + " minutes.\n\n" +
       "La minuterie démarre maintenant et ne s'arrête pas, même si vous quittez l'application. " +
@@ -843,7 +866,11 @@
     if (SRV && (ev.type === "fiche" || ev.type === "examen")) {
       var t;
       try { t = await SRV.demarrer(ev.id); }
-      catch (e) { alert(e.message); return (location.hash = "#/accueil"); }
+      catch (e) {
+        // le serveur exige Ndap Sukulu Examen pour cet examen : on propose de l'ouvrir directement
+        if (ev.type === "examen" && !window.NdapExamen && /ndap/.test(e.navigateur || "")) { ouvrirDansExamen(ev.id, e.message); return (location.hash = "#/accueil"); }
+        alert(e.message); return (location.hash = "#/accueil");
+      }
       if (t.maintenant) DECALAGE = Date.parse(t.maintenant) - Date.now();
       var s2 = depuisServeur(t);
       journal(s2, "début");
@@ -938,6 +965,14 @@
   // Les labs (travail sur des pièces hors de la page) ne sont pas verrouillés.
   var VERROU = null, SORTIES_MAX = 3;
   function aVerrouiller(s) { return !!(s && s.questions && s.statut === "en_cours"); }
+  // Navigateur d'examen Ndap Sukulu Examen (29/12/2026, examens seuls depuis le 30/12/2026) : l'examen en cours et son échéance
+  // (horloge du poste, en millisecondes) sont posés sur <html> ; la barre du navigateur affiche le temps restant et avertit
+  // avant « Quitter ». Les fiches et les labs ne sont pas concernés. Sans effet dans un autre navigateur.
+  function signalerNavigateur(s) {
+    var h = document.documentElement, ev = aVerrouiller(s) && s.type === "examen" ? "en_cours" : "", fin = ev && s.echeance ? String(Math.round(Date.parse(s.echeance) - DECALAGE)) : "";
+    if ((h.getAttribute("data-ns-eval") || "") !== ev) { if (ev) h.setAttribute("data-ns-eval", ev); else h.removeAttribute("data-ns-eval"); }
+    if ((h.getAttribute("data-ns-fin") || "") !== fin) { if (fin) h.setAttribute("data-ns-fin", fin); else h.removeAttribute("data-ns-fin"); }
+  }
   function pleinEcranPossible() { return !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen); }
   function estPleinEcran() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
   function demanderPleinEcran() {
@@ -1134,10 +1169,11 @@
         if (s.statut !== "en_cours") return;
         if (VERROU) VERROU.hors = null;
       }
-      journal(s, "quitter sans enregistrer"); leverVerrou(); ACTIVE = null; clearInterval(CHRONO); await sauver(); location.hash = "#/accueil";
+      journal(s, "quitter sans enregistrer"); leverVerrou(); ACTIVE = null; clearInterval(CHRONO); signalerNavigateur(null); await sauver(); location.hash = "#/accueil";
     };
     clearInterval(CHRONO);
     function tic() {
+      signalerNavigateur(ACTIVE === s ? s : null);
       var r = (Date.parse(s.echeance) - horloge()) / 1000;
       var c = $("chrono"); if (c) c.textContent = reste(r);
       var mi = $("mini"), bt = $("remettre");
@@ -1154,6 +1190,7 @@
 
   async function terminer(s, statut, motif) {
     if (s.statut !== "en_cours") return;
+    signalerNavigateur(null);
     if (VERROU && VERROU.s === s) leverVerrou();
     clearInterval(CHRONO); clearTimeout(SAUVE);
     var f = $("copie");
@@ -1702,7 +1739,7 @@
         if (!confirm("Quitter la session en cours ? Rien n'est remis ; vous pourrez la reprendre jusqu'à " + heure(ACTIVE.echeance) + ".")) {
           history.replaceState(null, "", "#/session/" + ACTIVE.sid); return;
         }
-        journal(ACTIVE, "quitter sans enregistrer"); sauver(); ACTIVE = null; clearInterval(CHRONO);
+        journal(ACTIVE, "quitter sans enregistrer"); sauver(); ACTIVE = null; clearInterval(CHRONO); signalerNavigateur(null);
       }
     }
     var p = (location.hash.replace(/^#\/?/, "") || "accueil").split("/").map(decodeURIComponent);

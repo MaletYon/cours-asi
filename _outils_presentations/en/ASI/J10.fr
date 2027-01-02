@@ -1,0 +1,119 @@
+1|Jour 10 / 30 · Séance de 2 heures
+2|Décomposer l'espace d'audit
+3|Pourquoi la grille de 45 questions a-t-elle échoué ?
+4|Partie II · Chapitre 9
+5|**Les termes de référence** répondent à quatre questions : quand, comment, par qui, avec quoi…
+6|**Pourquoi Décomposer** ; Le Gabarit Canonique
+7|**La Fiche d'Assertion** ; Les Règles de Qualité
+8|**La Décomposition dans le Classeur O4** ; Application : le Domaine D de LiZbiZ
+9|**Les Limites du Gabarit**
+10|Chapitre 9
+11|Décomposer l'Espace d'Audit
+12|Justifier la décomposition de l'espace d'audit par les limites de la mémoire de travail et la structure des systèmes…
+13|Décomposer un domaine selon le gabarit canonique à huit niveaux : domaine, sous-domaine, processus, activité, contrôle…
+14|Rédiger la fiche d'assertion d'un contrôle à plusieurs critères, et en déduire la cote du contrôle.
+15|Appliquer la règle d'atomicité aux objectifs, aux critères et aux questions.
+16|Vérifier qu'une décomposition est exhaustive, non redondante et respecte la borne cognitive…
+17|Espace d'audit
+18|Définition · Section 9.1
+19|ensemble des objets sur lesquels porte une mission (processus, contrôles, données, traces), tel que le délimite la lettre de mission.
+20|Décomposition
+21|découpage hiérarchique de l'espace d'audit en niveaux emboîtés, chaque élément d'un niveau se divisant en éléments du niveau inférieur.
+22|Les niveaux du gabarit canonique
+23|Section 9.2
+24|Niveau
+25|Exemple (domaine D de LiZbiZ)
+26|Domaine
+27|Champ d'audit défini par la lettre de mission
+28|Contrôle d'accès à l'application intégrée
+29|Sous-domaine
+30|Grand ensemble cohérent du domaine
+31|Cycle de vie des comptes
+32|Processus
+33|Suite d'activités qui produit un résultat
+34|Départ d'un agent
+35|Action élémentaire du processus
+36|Retrait des accès
+37|Dispositif qui maîtrise l'activité
+38|Désactivation du compte sous 48 heures
+39|Test
+40|Procédure par laquelle l'auditeur vérifie le contrôle
+41|Rapprocher les départs et les comptes actifs
+42|Les attributs de la fiche d'assertion
+43|Section 9.3
+44|Attribut
+45|Ce que le contrôle doit garantir
+46|À l'infinitif : « S'assurer que… »
+47|La condition vérifiable qui définit la conformité
+48|Au présent : une condition unique, observable
+49|La question posée pour coter le contrôle
+50|Interrogative ; réponse OUI, NON ou NEK
+51|L'état de non-conformité si la réponse est NON
+52|L'antithèse du critère
+53|Conséquence
+54|L'effet sur l'organisation si le risque se réalise
+55|Financier, opérationnel, réglementaire
+56|Les trois conditions d'une bonne décomposition
+57|Section 9.4
+58|Condition
+59|Sens
+60|Défaut si elle manque
+61|Exhaustivité
+62|Les éléments d'un niveau couvrent entièrement leur parent
+63|Une partie du domaine n'est pas auditée
+64|Non-redondance
+65|Deux éléments d'un même niveau ne se recouvrent pas ; chaque élément dérive d'un seul parent
+66|Double comptage, conclusions contradictoires
+67|Borne cognitive
+68|Aucun élément n'a plus de sept enfants environ
+69|Grille illisible, éléments oubliés
+70|Les dix onglets du classeur O4
+71|Section 9.5
+72|Onglet
+73|Mode d'emploi, conventions, règle de cotation
+74|Référence de la mission, objectifs, période, équipe
+75|Seuils de lecture (µ, U), listes de valeurs
+76|Liste des domaines et sous-domaines, avec leur responsable
+77|Une ligne par contrôle, sur les huit niveaux ; la fiche d'assertion est repliée sous la ligne…
+78|Personnes interrogées, fonction, date
+79|Application : le Domaine D de LiZbiZ
+80|Section 9.6
+81|Code
+82|Politique et organisation
+83|Politique d'accès ; rôles ; profils types ; validation des demandes ; communication
+84|Arrivée ; changement de fonction ; départ ; comptes génériques ; revue périodique
+85|Authentification
+86|Mots de passe ; double authentification ; verrouillage ; sessions ; comptes par défaut
+87|Comptes à privilèges
+88|Attribution ; revue ; usage tracé ; comptes de service ; secours
+89|Journalisation et revue
+90|Journaux d'accès ; protection des journaux ; revue des anomalies ; conservation ; alertes
+91|Opération LIZBIZ. Décomposer le domaine D
+92|AUDIX CONSEIL décompose le domaine D (contrôle d'accès à l'application intégrée) en cinq sous-domaines, eux-mêmes découpés en cinq éléments au plus, soit 5 × 5 éléments.
+93|**Vérification.** Chaque sous-domaine compte cinq processus, sous la borne de sept. Les cinq sous-domaines couvrent l'ensemble du contrôle d'accès décrit dans la lettre de mission…
+94|Conditions de validité et adaptations du gabarit
+95|Section 9.7
+96|Situation où elle manque
+97|Adaptation
+98|Richesse suffisante
+99|Un audit de conformité qui vérifie seulement l'existence de documents
+100|Gabarit tronqué (domaine, sous-domaine, contrôle, test)
+101|Cohérence sémantique
+102|Un domaine nouveau, sans regroupements stables (audit d'un système d'IA)
+103|Décomposition provisoire, revue à chaque mission
+104|Hétérogénéité bornée
+105|Une mission qui mêle sécurité, finance et risques opérationnels
+106|Plusieurs arbres, un par domaine
+107|**On décompose parce que la mémoire de travail est limitée** : environ sept éléments par niveau…
+108|**Le gabarit canonique** a huit niveaux : domaine, sous-domaine, processus, activité (ce qui est audité), contrôle, test, preuve…
+109|**La fiche d'assertion** donne à chaque contrôle un objectif, un ou plusieurs critères, des questions…
+110|**L'atomicité** interdit « et » et « ou » dans l'objectif, le critère et la question.
+111|**Une bonne décomposition** est exhaustive, non redondante, et respecte la borne cognitive…
+112|Une fiche complète
+113|Rédigez la fiche d'assertion complète du contrôle D.2.1 (désactivation des comptes des agents partis sous 48 heures), avec deux critères, le test, la preuve et la trace.
+114|Chapitre 9, à relire avec ses exercices
+115|Préparer : chapitre 10
+116|Jour 11 · Collecter la preuve : OUI, NON, NEK
+117|Justifier l'instrument de réponse OUI, NON ou NEK et le distinguer de…
+118|Mesurer le biais du choix forcé d'une grille binaire.
+119|Classer les preuves selon leur source et leur fiabilité.

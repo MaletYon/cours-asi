@@ -1,0 +1,59 @@
+1|Day 27 / 30 · 2-hour session
+2|Part IV · Chapter 26
+3|**The ISSAI 4000 method**: planning (criteria, risks, thresholds), execution (evidence)…
+4|**The register of obligations** writes each obligation atomically, with its owner…
+5|**The Common Method**; Case 1: LiZbiZ, Two Audit Cycles
+6|**Case 2: BANQUE SANAGA before COBAC**; Case 3: ANPP before the Audit…
+7|**Grid of Audit Errors**; Exam Simulation
+8|Chapter 26
+9|Integrative Case Studies
+10|Conduct three complete engagements: LiZbiZ, BANQUE SANAGA and ANPP.
+11|Position each domain by µ, U and H, and deduce the type of recommendation.
+12|Read an engagement over time: second cycle, divergence between cycles, risk of regression.
+13|Recognise the most frequent audit errors, and prepare for the exam.
+14|Quadrant region and type of recommendation
+15|Section 26.1
+16|Type of recommendation
+17|Maintain, monitor; treat the few NO
+18|LiZbiZ, domain A
+19|Correct: action plan, owners, deadlines
+20|SANAGA, core system continuity
+21|Establish the evidence before concluding; priority alert…
+22|LiZbiZ, domain D in May 2026
+23|Establish the evidence and take protective measures on what is already known
+24|LiZbiZ, domain E
+25|Case 1: LiZbiZ, Two Audit Cycles
+26|Operation LIZBIZ. The June 2026 board
+27|The board of directors of LiZbiZ receives the AUDIX CONSEIL report. It asks for three things: a one-page overview, the list of five priority actions, and the timetable for the follow-up audit.
+28|Case 2: BANQUE SANAGA before COBAC
+29|Operation SANAGA. The report to COBAC
+30|The audit committee must send COBAC the internal control evaluation and the outage analysis. It asks Mrs EKAMBI for a summary of her work…
+31|Case 3: ANPP before the Audit Bench
+32|Operation MEFOU. The provisional report
+33|Mr NJOYA must draft the Audit Bench's provisional report on ANPP, and submit it to adversarial comment by the general manager, Mr ESSOMBA…
+34|Twelve audit errors and their antidotes
+35|Section 26.5
+36|Antidote
+37|Concluding on the compliance rate alone
+38|U first, µ next, H as a check
+39|Confusing NEK, NO and not applicable
+40|Confirmed absence: NO; unknown: NEK; irrelevant: excluded
+41|Rating YES on an oral statement
+42|No document, no YES
+43|Aggregating without reading sub-domains or sites
+44|Rate by sub-domain and by site before aggregating
+45|Judging a backup by its log
+46|Require a recent restore
+47|Repeating an indicator without recalculating it
+48|Reproduce from source data
+49|**The quadrant region** dictates the type of recommendation: maintain, correct, establish the evidence, or both.
+50|**Prioritise**: first clear non-compliance on intolerable risks, then high-stake opaque domains.
+51|**Read over time**: divergence between cycles says a domain has changed, U says whether more or less is known…
+52|**Measures do not replace framework rules**: COSO may conclude that a domain in compliance is ineffective…
+53|**Twelve errors** recur from case to case; each has its antidote in the course.
+54|Chapter 26, to reread with its exercises
+55|Prepare: chapter 27
+56|Day 28 · Continuous auditing · auditing AI
+57|Apply computer-assisted audit techniques…
+58|Choose a tool by six criteria, including fit with the context…
+59|Distinguish continuous control and continuous auditing…

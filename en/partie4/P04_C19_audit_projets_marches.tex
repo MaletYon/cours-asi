@@ -1,0 +1,570 @@
+% ============================================================================
+% File     : en/partie4/P04_C19_audit_projets_marches.tex
+% Title    : Auditing IT Projects
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% Basis    : ACSI C15, taken up and developed for INF3226
+% ============================================================================
+% Sources: CHAI IS audit guide (2014), sheets 3.6 "development function", 3.7
+% "projects" (objectives and stakes, opportunity and needs, planning, steering
+% bodies, methods, quality assurance plan, testing and acceptance, change
+% management, going live) and 3.8 "contracts" (risks of IT contracts),
+% paraphrased and transposed outside French law; COBIT 2019 (APO05, BAI01,
+% BAI03, BAI07, BAI11) as criteria. HORIZON (BANQUE SANAGA) and ANPP facts
+% taken from the GCI course. Earned value method: a classical project
+% management technique, presented without normative reference.
+% ============================================================================
+
+\chapter{Auditing IT Projects}
+\label{chap:audit-projets}
+
+\epigraph{%
+    ``A project does not go off course on switchover day.\\
+    It goes off course the day people stop looking at it.''%
+}{Saying of project managers}
+
+\niveauChapitre{Intermediate}{%
+    Mastery of Chapter~\ref{chap:audit-gouvernance} (governance, bodies,
+    indicators) and of Chapter~\ref{chap:audit-applications} (application
+    controls)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Distinguish the audit of a project, the audit of the development
+          function and the audit of an application in service.
+    \item Decompose the audit of a project, from the stakes to going live.
+    \item Audit the go-live decision: criteria, body, rollback.
+    \item Identify the signals of a drifting project, and measure them by earned
+          value.
+    \item Situate the control points of the development function and of IT
+          contracts.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: when should one have looked?}
+% ============================================================================
+
+At BANQUE SANAGA, the HORIZON project replaced the core banking system for
+CFA~francs 3.2~billion. The switchover of 7~March~2026 left the branches without
+service for three days (course MSN-2S3-MSI03). The audit committee asks
+Mrs~EKAMBI: ``What would an audit of the project have seen, and when?''
+
+At ANPP, the 2023 IT master plan provided for nine projects for CFA~francs
+14~billion. Halfway through, three projects have consumed 71~\% of the budget
+without being completed. The Audit Bench wants to know whether there is still time
+to act.
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item Decomposing the audit of a project (section~\ref{sec:c19-decomposer}).
+    \item Auditing going live (section~\ref{sec:c19-production}).
+    \item Spotting and measuring drift (section~\ref{sec:c19-derive}).
+    \item The development function and contracts
+          (section~\ref{sec:c19-etudes}).
+    \item Auditing an IT contract, step by step (section~\ref{sec:c19-marche}).
+\end{enumerate}
+
+\separateur
+
+% ============================================================================
+\section{Decomposing the Audit of a Project}
+\label{sec:c19-decomposer}
+% ============================================================================
+
+\subsection{Project, development function, application}
+
+The CHAI guide insists on a distinction: the audit of a \emph{project} concerns a
+temporary, tailor-made organisation, created to reach an objective within a
+deadline; the audit of the \emph{development function} concerns the permanent
+organisation that develops and maintains applications~\cite{chai2014guide}. The
+audit of an \emph{application in service} (Chapter~\ref{chap:audit-applications})
+begins when the project ends.
+
+A project may be audited at two moments:
+\begin{itemize}
+    \item \textbf{in progress}, at milestones: the audit can still change the course
+          of the project;
+    \item \textbf{after the fact}: it establishes what happened, and draws lessons
+          for the following projects.
+\end{itemize}
+
+\subsection{Five sub-domains}
+
+\begin{tableaucours}{cL{3.0cm}L{5.8cm}L{2.0cm}}{%
+    \tableauHeader{Code} &
+    \tableauHeader{Sub-domain} &
+    \tableauHeader{Controls (after the CHAI guide)} &
+    \tableauHeader{COBIT}
+}
+PR.1 & Stakes and needs & Opportunity and value study; compared scenarios,
+including doing nothing; specifications written by the project owner & APO05,
+BAI03 \\
+PR.2 & Planning and steering & Revised project plan; project risk analysis; active
+steering committee, project committee, user committee, with their delegations &
+BAI01, BAI11 \\
+PR.3 & Quality and method & Method applied; quality assurance plan; quality group
+independent of the team; scope changes formalised and costed & BAI11 \\
+PR.4 & Testing and acceptance & Test plan; acceptance by the project owner; signed
+report; tested data migration; pre-production tests & BAI07 \\
+PR.5 & Going live & Written go-live criteria; decision by the competent body;
+rollback prepared and tested; transfer of responsibility to operations & BAI07 \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{19.1}{Decomposition of the audit of a project}
+
+For each control, the CHAI guide lists the documents to collect: value study,
+project plan, committee minutes, quality assurance plan, test and acceptance plans
+and reports, data migration file, go-live procedure. Their absence is already
+information: a committee without minutes is, for the auditor, a committee that
+decided nothing.
+
+% ============================================================================
+\section{Auditing Going Live}
+\label{sec:c19-production}
+% ============================================================================
+
+\subsection{A decision, not a date}
+
+Going live is the moment when the project's risk becomes the organisation's risk. It
+must result from a decision, taken by the competent body, on criteria written in
+advance: proportion of scenarios accepted, blocking defects resolved, data
+migration validated, rollback tested, operations teams trained.
+
+\begin{boxprocedure}
+\textbf{Auditing a go-live decision.}
+\begin{enumerate}
+    \item \textbf{Criteria}: a go-live grid exists, approved before the decision
+          date.
+    \item \textbf{Measurement}: each criterion is measured, with supporting
+          document (acceptance report, migration report, rollback test).
+    \item \textbf{Body}: the decision is taken by the steering committee, and not
+          by a single person.
+    \item \textbf{Gaps}: an unmet criterion is accepted in writing, with the risk
+          named and the compensating measure.
+    \item \textbf{Rollback}: a point of no return is defined, and the rollback
+          procedure was tested before that point.
+\end{enumerate}
+\end{boxprocedure}
+
+\begin{boxlecture}{HORIZON project, after the fact}
+Mrs~EKAMBI rates after the fact the twenty controls of the HORIZON project, from the
+chronology of the GCI course: acceptance at 63~\% of scenarios on 20~February; last
+steering committee meeting in November~2025; switchover set by the general manager
+to coincide with a commercial launch; IT department's postponement memo left
+without written answer; balance discrepancies on 11~\% of accounts, with no
+possible rollback.
+
+\medskip
+\begin{tableaucours}{L{4.2cm}ccc}{%
+    \tableauHeader{Sub-domain} &
+    \tableauHeader{\OUI{}} & \tableauHeader{\NON{}} & \tableauHeader{\NEK{}}
+}
+PR.1 Stakes and needs & 3 & 1 & 0 \\
+PR.2 Planning and steering & 1 & 3 & 0 \\
+PR.3 Quality and method & 2 & 1 & 1 \\
+PR.4 Testing and acceptance & 1 & 2 & 1 \\
+PR.5 Going live & 0 & 4 & 0 \\
+HORIZON project & 7 & 11 & 2 \\
+\end{tableaucours}
+
+\medskip
+\textbf{Finding.} $\mu = 0.35$; $U = 0.10$; $H \approx 1.34$~bits. The four controls
+of PR.5 are \NON{}. The two \NEK{} concern the independence of quality control and
+the data migration tests, whose reports were not found.
+
+\medskip
+\textbf{Analysis} (high confidence). Clear non-compliance, concentrated in steering
+and going live. The project did not lack method: it lacked a body that decides. An
+audit at the February milestone would have noted a steering committee inactive for
+three months and incomplete acceptance: two facts sufficient to request a written
+decision of the committee.
+
+\medskip
+\hfill\lecture{0.35}{0.10}{1.34}
+\end{boxlecture}
+
+\begin{boxobjet}{PR.5.2: Observation}
+\textbf{1. Standard:} bank project procedure: ``going live is decided by the
+steering committee, on the go-live grid''; COBIT BAI07.
+
+\textbf{2. Finding:} the switchover date was set in January~2026 by email from the
+general manager. The steering committee did not meet after November~2025. No
+go-live grid was produced. Rating \NON{}.
+
+\textbf{3. Risks:} going live with a system that is not ready; loss of service;
+damage to the integrity of balances.
+
+\textbf{4. Auditee's response:} general management states, on 14~April, that the
+date was ``imposed by the market''.
+
+\textbf{5. Analysis} (high confidence): the commercial constraint replaced the
+collegial decision; the IT department's postponement memo received no written
+answer.
+
+\textbf{6. Conclusion:} the control of the go-live decision did not operate.
+
+\textbf{7. Recommendations:} mandatory go-live grid, approved by the steering
+committee; any waiver accepted in writing with the risk named; audit committee
+informed before any switchover of a critical system.
+\end{boxobjet}
+
+\begin{boxalert}
+\textbf{Typical violation.} The auditor, present at the steering committee, declares
+that ``the project can switch over''.
+
+\smallskip
+\textbf{Rule:} the auditor says whether the decision is taken according to the rules
+and on measured criteria; he does not take the decision. Otherwise, he will later
+audit his own decision: that is a self-review threat
+(Chapter~\ref{chap:normes}).
+\end{boxalert}
+
+% ============================================================================
+\section{Spotting and Measuring Drift}
+\label{sec:c19-derive}
+% ============================================================================
+
+\subsection{The signals}
+
+\begin{tableaucours}{L{4.6cm}L{4.0cm}L{3.6cm}}{%
+    \tableauHeader{Signal} &
+    \tableauHeader{Evidence} &
+    \tableauHeader{In our cases}
+}
+The steering committee no longer meets & Calendar and minutes & HORIZON: nothing
+after November~2025 \\
+The date is set by an event external to the project & Emails, announcements &
+HORIZON: commercial launch \\
+Acceptance is reduced to hold the date & Test plan, signed report & HORIZON:
+63~\% \\
+A written alert remains unanswered & Internal memos & HORIZON: IT department
+memo \\
+Budget consumed exceeds progress & Financial monitoring, progress & ANPP: 71~\% of
+the budget for three projects \\
+Scope changes without re-estimation & Change requests & To be checked at ANPP \\
+The project manager changes several times & Project organisation charts & To be
+checked at ANPP \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{19.2}{Signals of a drifting project}
+
+\subsection{Earned value}
+
+The financial signal can be measured. The earned value method, classical in project
+management, compares three quantities: the budget at completion (\emph{BAC}), the
+actual cost already incurred (\emph{AC}) and the \emph{earned value} (\emph{EV}),
+that is, the share of the budget that corresponds to the work actually
+accomplished:
+\[
+    EV = \text{progress} \times BAC, \qquad
+    CPI = \frac{EV}{AC}, \qquad
+    EAC = \frac{BAC}{CPI}.
+\]
+A cost performance index (\emph{CPI}) below 1 means that each franc spent produces
+less than one franc of planned work; \emph{EAC} estimates the final cost if this
+performance continues.
+
+\begin{boxscenario}{Operation MEFOU. Three ANPP projects}
+\textbf{Facts} (financial monitoring and progress reports approved by the project
+owner, amounts in billions of CFA francs).
+
+\medskip
+\begin{tableaucours}{L{3.6cm}cccccc}{%
+    \tableauHeader{Project} &
+    \tableauHeader{BAC} & \tableauHeader{Progr.} & \tableauHeader{EV} &
+    \tableauHeader{AC} & \tableauHeader{CPI} & \tableauHeader{EAC}
+}
+Payroll and pensions & 3.50 & 60~\% & 2.10 & 3.90 & 0.54 & 6.50 \\
+Dematerialisation & 2.60 & 45~\% & 1.17 & 2.84 & 0.41 & 6.31 \\
+Network and hosting & 3.20 & 70~\% & 2.24 & 3.20 & 0.70 & 4.57 \\
+Total & 9.30 & -- & 5.51 & 9.94 & 0.55 & 17.38 \\
+\end{tableaucours}
+
+\medskip
+\textbf{Finding.} The three projects have consumed 9.94~billion, that is, 71~\% of
+the 14~billion of the master plan, for an earned value of 5.51~billion. At constant
+performance, they would cost about 17.4~billion, nearly double their budget.
+
+\medskip
+\textbf{Analysis} (medium confidence: progress rates are declared by the project
+owner and must be checked against the deliverables). The master plan can no longer
+be held within its envelope: the six other projects have only 4.06~billion left.
+The decision to arbitrate belongs to the board of directors; the auditor must make
+it possible for the board, with figures.
+\end{boxscenario}
+
+\begin{boxinfo}
+\textbf{Progress is an assertion.} Earned value rests on a declared progress rate.
+Like any indicator (Chapter~\ref{chap:audit-gouvernance}), it is verified: progress
+not backed by accepted deliverables is rated \NEK{}, and the auditor then presents a
+range rather than a figure.
+\end{boxinfo}
+
+% ============================================================================
+\section{The Development Function and Contracts}
+\label{sec:c19-etudes}
+% ============================================================================
+
+\subsection{The development function}
+
+The development function develops and maintains applications. The CHAI guide
+proposes an audit of its capacity to maintain the application portfolio and to
+conduct the developments of the IT master plan~\cite{chai2014guide}. The essential
+points for the IS auditor are the following:
+\begin{itemize}
+    \item a written dividing line between development and operations, and separate
+          development, test and production environments;
+    \item a maintenance procedure: request approved by the application owner,
+          estimate, prioritisation, acceptance;
+    \item changes grouped into releases, rather than as they come, to limit the
+          risk of regression;
+    \item emergency fixes recorded and reviewed afterwards;
+    \item version control of the code, which shows who changed what.
+\end{itemize}
+
+\subsection{IT contracts}
+
+Projects are often carried out by a contractor, under a public contract or a private
+one. The CHAI guide notes risks specific to these contracts: blurred
+responsibilities between project owner, project manager and assistance, obligations
+of means where results were expected, imprecise scope that locks the buyer into
+dependency. In Cameroon, the framework is the Public Contracts Code (text in force
+to be verified in the Official Gazette); the contractual control points remain the
+same.
+
+\begin{tableaucours}{L{4.4cm}L{7.8cm}}{%
+    \tableauHeader{Control point} &
+    \tableauHeader{What the auditor checks}
+}
+Subject and responsibilities & The roles of the buyer and the contractor are
+written and known to the teams \\
+Deliverables and milestones & The contract requires measurable results, and not a
+number of days of presence \\
+Acceptance & Each deliverable is accepted by signed report, with reservations \\
+Changes & Any change of scope is covered by a costed amendment \\
+Reversibility & The contract provides for the return of data, documentation and,
+for bespoke development, the source code or its deposit with a third party \\
+Warranty and penalties & Penalties are provided for and, in case of delay, actually
+applied \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{19.3}{Control points of an IT contract (after the CHAI guide)}
+
+\begin{boxmetier}{IS auditor}
+\textbf{Auditing a project at a milestone}
+\begin{enumerate}
+    \item Ask for the current project plan, the last three minutes of the steering
+          committee and the project dashboard.
+    \item Check that each planned committee met, and that its minutes contain
+          decisions.
+    \item Recalculate earned value from accepted deliverables, not from declared
+          rates.
+    \item Read the go-live grid of the next milestone; if there is none, report it
+          before the date.
+    \item Give a written opinion on the decision process, without taking the
+          decision.
+\end{enumerate}
+\end{boxmetier}
+
+\begin{boxmetier}{Risk manager}
+\textbf{Monitoring a project portfolio}
+\begin{enumerate}
+    \item Keep for each project the budget, actual cost and earned value, updated
+          each quarter.
+    \item Set an alert threshold, for example a CPI below 0.8.
+    \item Place every project on alert in the organisation's risk register, rated
+          on the common scale.
+    \item Submit to the board, in case of alert, the options: continue, reduce
+          scope, suspend.
+\end{enumerate}
+\end{boxmetier}
+
+% ============================================================================
+
+% ============================================================================
+\section{Auditing an IT Contract}
+\label{sec:c19-marche}
+% ============================================================================
+
+A public IT contract follows steps that the auditor checks one after the other; the
+precise rules are those of the applicable public contracts code (in Cameroon, text
+to be verified in its version in force).
+
+\begin{tableaucours}{L{2.8cm}L{4.6cm}L{4.8cm}}{%
+    \tableauHeader{Step} &
+    \tableauHeader{Audit question} &
+    \tableauHeader{Evidence}
+}
+Need & Is the need defined before a solution is chosen? & Preliminary study, dated
+statement of requirements \\
+Specifications & Are the requirements measurable, and neutral towards suppliers? &
+Specifications, acceptance criteria \\
+Competition & Was the prescribed procedure followed? & Published notice, register of
+bids, opening report \\
+Award & Were the announced criteria applied? & Bid evaluation report, award
+decision \\
+Performance & Do the deliverables conform to the contract, and are they paid after
+acceptance? & Acceptance reports, invoices, payments \\
+Acceptance and reversibility & Can the project owner operate and change the system
+without the contractor? & Documentation, source code or escrow, reversibility
+clause \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{19.4}{The steps of an IT contract and their evidence}
+
+\begin{boxalert}
+\textbf{Typical violation.} Specifications that name a brand or a product
+(``solution based on software X''), followed by a competition that only the reseller
+of X can win.
+
+\smallskip
+\textbf{Rule:} requirements describe a functional need and measurable performance;
+a reference to a product, if unavoidable, is followed by ``or equivalent''. A
+criterion that steers the choice is a finding on the competition.
+\end{boxalert}
+
+\begin{boxscenario}{Operation MEFOU. The dematerialisation contract}
+\textbf{Facts.} ANPP's dematerialisation project (CFA~francs 2.60~billion, 45~\%
+progress) was awarded after a call for tenders whose specifications require
+``native compatibility'' with a vendor's product. Only one bid was received.
+
+\medskip
+\textbf{Analysis} (medium confidence). The criterion may have restricted
+competition; a single bid is a signal, not evidence. Mr~NJOYA asks for the
+evaluation report and the prior exchanges with the vendor, and meanwhile rates
+\NEK{} the control ``competition was effective''.
+\end{boxscenario}
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{Project, development, application}: three audit objects; the
+          project is a temporary organisation, audited in progress or after the
+          fact.
+    \item \textbf{Five sub-domains}: stakes and needs, planning and steering,
+          quality and method, testing and acceptance, going live.
+    \item \textbf{Going live is a decision}: written criteria, competent body, gaps
+          accepted in writing, tested rollback.
+    \item \textbf{The auditor does not decide} on the switchover: he says whether
+          the decision is taken according to the rules.
+    \item \textbf{Drift is spotted} (silent committees, reduced acceptance,
+          unanswered alerts) \textbf{and measured} by earned value.
+    \item \textbf{Contracts} are controlled through deliverables, acceptance,
+          amendments, reversibility and penalties.
+    \item \textbf{An IT contract} is audited step by step, from need to
+          reversibility; specifications that name a product steer competition.
+\end{itemize}
+\end{boxresume}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~19.1. Attaching controls \niveaubase}]
+Attach each control to a sub-domain (PR.1 to PR.5).
+\begin{enumerate}[(a)]
+    \item The ``do nothing'' scenario was costed.
+    \item The data migration was tested on a complete copy.
+    \item The user committee approves the design files.
+    \item The rollback was rehearsed before the point of no return.
+    \item The quality group does not report to the project manager.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~19.2. Calculating earned value \niveaumoyen}]
+A LiZbiZ project has a budget of CFA~francs 800~million. At 30~June, it has consumed
+520~million; the project owner declares 50~\% progress, but only 40~\% of the
+deliverables are accepted.
+\begin{enumerate}[(a)]
+    \item Calculate EV, CPI and EAC with the declared progress.
+    \item Repeat with progress backed by the accepted deliverables.
+    \item Which figure do you present to the board, and in what form?
+    \item Which rating should be retained for the control ``the project's financial
+          monitoring is reliable''?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~19.3. The HORIZON milestone audit \niveauexpert}]
+Place yourself on 21~February~2026, the day after the IT department's memo.
+\begin{enumerate}[(a)]
+    \item Which facts would a milestone audit have established, and with which
+          documents?
+    \item Write the auditor's written opinion to the audit committee, without taking
+          the switchover decision.
+    \item Which ratings in the table of the reading ``HORIZON project'' could have
+          changed if this opinion had been followed?
+    \item How would this opinion have reduced general management's uncertainty at
+          the time of deciding?
+\end{enumerate}
+\end{boxexo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~19.4. Drift signals \niveaubase}]
+Cite four signals of a drifting project, and for each the document that allows it to
+be verified.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~19.5. The go-live decision \niveaumoyen}]
+The switchover of BANQUE SANAGA's core system was decided by email from the IT
+director, without committee. Write the assertion sheet of the control ``going live
+is decided by the prescribed body, in the light of acceptance'' and rate it.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~19.6. Performance index \niveaumoyen}]
+A project has a budget of 800~million, a planned value to date of 400~million, an
+earned value of 300~million and an actual cost of 450~million. Calculate the cost
+and schedule performance indices, and the estimate at completion. Conclude.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~19.7. The specifications \niveaumoyen}]
+Rewrite in a neutral way the requirement ``native compatibility with vendor Y's
+product'', and say what the auditor must check if the organisation keeps the
+requirement.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~19.8. Reversibility \niveaumoyen}]
+ANPP's contract provides neither for delivery of the source code nor for escrow.
+What is the risk, and which clause do you propose?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~19.9. Single bid \niveauexpert}]
+For the dematerialisation contract, design the tests that would allow moving from
+\NEK{} to \OUI{} or to \NON{} on the control ``competition was effective''. What is
+the evidential threshold for rating \NON{} without characterising an offence?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~19.10. Stop or continue? \niveauexpert}]
+With a cost performance index of 0.55 across the three ANPP projects, what can the
+Audit Bench recommend? Distinguish what falls under the auditor's finding and what
+falls under the ministry's decision.
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: decompose the audit of a project; audit a
+go-live decision; calculate earned value and its indices; audit a contract step by
+step; spot specifications that steer competition.
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item The CHAI guide~\cite{chai2014guide}: the ``projects'' and ``IT
+          contracts'' sheets.
+    \item ISACA, COBIT~2019~\cite{isaca2018cobitobjectifs}: the BAI objectives
+          (build, acquire, implement).
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} Once in production, an application rests on an infrastructure
+and on security measures. Chapter~\ref{chap:audit-technique} audits security and
+infrastructure, including the statutory security audit and the audit of an ISMS.
+\end{boxinfo}

@@ -1,0 +1,717 @@
+% ============================================================================
+% File     : en/partie2/P02_C10_collecter_preuve_nek.tex
+% Title    : Collecting Evidence: the YES/NO/NEK Instrument
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% ============================================================================
+% Basis: ACSI C08. Sources: A0, A1 (hal-05701270); INTOSAI GUID 5100;
+% attribute sampling: binomial law and Poisson approximation; monetary unit
+% sampling (classical method).
+% ============================================================================
+
+\chapter[Collecting Evidence]{Collecting Evidence: the YES/NO/NEK Instrument}
+\label{chap:preuve}
+\chaptermark{Collecting evidence}
+
+\epigraph{%
+    ``What is not in the file\\
+    has not been audited.''%
+}{The working paper rule}
+
+\niveauChapitre{Intermediate}{%
+    Mastery of Chapter~\ref{chap:decomposition} (canonical template, assertion
+    sheet) and Chapter~\ref{chap:risque} (detection risk)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Justify the \OUI{}, \NON{} or \NEK{} answering instrument and
+          distinguish it from the answer ``not applicable''.
+    \item Measure the forced-choice bias of a binary grid.
+    \item Classify evidence by its source and reliability.
+    \item Conduct an audit interview from the assertion sheets.
+    \item Prove the attribute sample size formula, apply it with or without
+          expected deviations, and conclude on a sample.
+    \item Size a monetary unit sample.
+    \item Guarantee the integrity of extracts and keep working papers down to the
+          trace.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: how do we know that we know?}
+% ============================================================================
+
+The decomposition of domain~D is ready (Chapter~\ref{chap:decomposition}). For
+each control, a question awaits its answer. Mr~BEYALA sets his team a simple
+rule: an answer is worth only the evidence that supports it, and one has the
+right, indeed the duty, to answer ``I do not know'' when evidence is missing.
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item The \OUI{}, \NON{}, \NEK{} instrument and the forced-choice bias
+          (sections~\ref{sec:c10-instrument} and~\ref{sec:c10-biais}).
+    \item Evidence and its reliability (section~\ref{sec:c10-preuves}).
+    \item Interviews (section~\ref{sec:c10-entretiens}).
+    \item Tests (section~\ref{sec:c10-tests}).
+    \item Attribute sampling, proved (section~\ref{sec:c10-attributs}), and
+          monetary unit sampling (section~\ref{sec:c10-mus}).
+    \item Extracts and working papers (section~\ref{sec:c10-papiers}).
+\end{enumerate}
+
+\separateur
+
+% ============================================================================
+\section{The YES / NO / NEK Instrument}
+\label{sec:c10-instrument}
+% ============================================================================
+
+\subsection{Three answers}
+
+Auditology establishes, from its axioms of partial observability, bounded
+cognition, measurability and strategic interaction, that any valid audit
+answering instrument must include an explicit option for insufficient
+knowledge~\cite{minka2026auditologie}. Article A1 builds the instrument and
+studies its properties~\cite{minka2026nek}.
+
+\begin{boxdef}
+\termecle{Trichotomous response space}\index{trichotomous response space}: set
+$\Omega = \{\OUI, \NON, \NEK\}$ of the answers admitted to an audit question.
+\begin{itemize}
+    \item \OUI{}: the criterion is met, and evidence establishes it.
+    \item \NON{}: the criterion is not met, and evidence establishes it.
+    \item \NEK{} (\textit{Not Enough Knowledge}): the information available does
+          not allow a conclusion, despite normal diligence.
+\end{itemize}
+\end{boxdef}
+
+\subsection{Two uses}
+
+The instrument serves at two moments of the engagement.
+\begin{enumerate}
+    \item \textbf{With respondents}: the same question is put to several
+          interviewees (interviews, questionnaires). For each question~$q$, a
+          distribution of answers is obtained, from which article A1 draws three
+          measures: $\mu_q$, the share of \OUI{}; $U_q$, the share of \NEK{};
+          $H_q$, the entropy~\cite{minka2026nek}.
+    \item \textbf{By the auditor}: after his tests, the auditor rates each control
+          \OUI{}, \NON{} or \NEK{}, with supporting evidence. This is the rating
+          that goes into the report.
+\end{enumerate}
+The two uses respond to each other: a question on which respondents diverge (high
+entropy) calls for tests; the tests then allow the auditor to rate with evidence.
+
+\subsection{NEK is not ``not applicable''}
+
+\begin{boxalert}
+\textbf{Typical violation.} Rating \NEK{} a control that does not apply to the
+scope (for example, two-factor authentication of a service that is not exposed to
+the Internet).
+
+\smallskip
+\textbf{Rule:} a control with no purpose within the scope is \emph{not
+applicable}: it leaves the decomposition, with the reason in writing. \NEK{} is
+reserved for an applicable control whose state cannot be established. Confusing
+them distorts the uncertainty rate~$U$.
+\end{boxalert}
+
+% ============================================================================
+\section{The Forced-Choice Bias}
+\label{sec:c10-biais}
+% ============================================================================
+
+A binary grid forces a respondent who does not know to choose. He most often
+chooses the expected or most comfortable answer: \OUI{}. The binary grid
+therefore \emph{overestimates} compliance. Article A1 measures this
+overestimation with a bias reduction index~\cite{minka2026nek}:
+\[
+    \rho_q = \hat{\mu}_q^{B} - \mu_q^{T},
+\]
+where $\hat{\mu}_q^{B}$ is the share of \OUI{} obtained with the binary instrument
+and $\mu_q^{T}$ that obtained with the trichotomous instrument, on the same
+questions.
+
+\begin{boxlecture}{Domain D, binary then trichotomous}
+In the first engagement, the four interviewees had answered the five questions of
+domain~D with a binary grid: 16~\OUI{} out of 20 answers. In the second pass, with
+\NEK{}: 13~\OUI{}, 2~\NON{}, 5~\NEK{}.
+
+\medskip
+\textbf{Finding.} $\hat{\mu}^{B} = 16/20 = 0.80$; $\mu^{T} = 13/20 = 0.65$;
+$\rho = 0.15$.
+
+\medskip
+\textbf{Analysis} (medium confidence). The binary grid overestimated the domain's
+compliance by fifteen points: three respondents who did not know had answered
+\OUI{}. That is how the first report could conclude that the domain was ``broadly
+under control''.
+
+\medskip
+\hfill\lecture{0.65}{0.25}{1.24}
+\end{boxlecture}
+
+% ============================================================================
+\section{Evidence and its Reliability}
+\label{sec:c10-preuves}
+% ============================================================================
+
+\subsection{Sufficient and appropriate}
+
+\begin{boxdef}
+\termecle{Audit evidence}\index{audit evidence}: information on which the auditor
+bases his rating and conclusions. It must be \emph{sufficient} (in quantity, in
+view of the risk) and \emph{appropriate} (relevant to the criterion, and
+reliable).
+\end{boxdef}
+
+\subsection{A hierarchy of reliability}
+
+\begin{tableaucours}{cL{4.2cm}L{4.4cm}L{2.8cm}}{%
+    \tableauHeader{Rank} &
+    \tableauHeader{Source} &
+    \tableauHeader{Example} &
+    \tableauHeader{Reliability}
+}
+1 & Trace produced by the system, extracted by the auditor & Disabling log
+extracted in his presence & Highest \\
+2 & External document & Bank statement, provider's attestation & High \\
+3 & Approved internal document & Signed review record & Medium \\
+4 & Direct observation & The auditor sees the storekeeper enter a receipt &
+One-off \\
+5 & Oral statement & ``Accounts are reviewed every quarter'' & Lowest \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{10.1}{Reliability of evidence by source}
+
+An oral statement is never enough to rate \OUI{}: it guides the search for
+evidence. When the auditor has only a statement, the rating is \NEK{}, and the
+question becomes ``where is the evidence?''.
+
+\subsection{Corroboration}
+
+Two independent pieces of evidence that agree are worth more than the more
+reliable of the two taken alone. For important controls, the auditor therefore
+seeks a second source: a signed review (rank~3) cross-checked with the dates of
+rights changes in the log (rank~1). If the two sources contradict each other and
+cannot be decided between, the rating is \NEK{}, and the gap itself becomes an
+object of investigation.
+
+% ============================================================================
+\section{Interviews}
+\label{sec:c10-entretiens}
+% ============================================================================
+
+The interview guide (tool~O5) derives from the assertion sheets: each question on
+a sheet becomes an interview question, sorted by interviewee. The audit interview,
+unlike the understanding interview (Chapter~\ref{chap:planifier}), collects
+answers that can be rated; it follows rules.
+
+\begin{boxmetier}{IS auditor}
+\textbf{Conducting an audit interview}
+\begin{enumerate}
+    \item Announce the purpose and duration, and that the answer \NEK{} is
+          admitted.
+    \item Begin with open questions (``How is an agent's departure handled?''),
+          then move to the questions on the sheet.
+    \item Do not suggest the expected answer: ``Are accounts disabled within
+          48~hours?'' rather than ``You do disable the accounts, don't you?''.
+    \item For each affirmative answer, ask for the document that establishes it.
+    \item Conduct the interview in pairs, one asking, the other taking notes.
+    \item Write the minutes the same day and have the interviewee validate them.
+\end{enumerate}
+\end{boxmetier}
+
+\begin{boiteRemarque}{Can the respondent hide behind NEK?}
+Yes: Chapter~\ref{chap:fraude} showed that the \NEK{} rate may rise with the
+stakes. That is why the auditor records the context of each answer (formal
+interview, questionnaire, self-assessment) and compares contexts. A \NEK{} is
+never an end: it calls for a test that looks for the evidence directly in the
+system.
+\end{boiteRemarque}
+
+% ============================================================================
+\section{Testing}
+\label{sec:c10-tests}
+% ============================================================================
+
+\begin{tableaucours}{cL{3.0cm}L{4.4cm}L{3.6cm}}{%
+    \tableauHeader{Code} &
+    \tableauHeader{Type} &
+    \tableauHeader{Principle} &
+    \tableauHeader{Example (domain D)}
+}
+DOC & Document review & Read a procedure, a record, a contract & Read the
+departure procedure \\
+ENT & Interview & Collect a statement, to be confirmed & Question the HR manager
+\\
+OBS & Observation & See the control operate & Attend an account review \\
+TEST & Technical test & Re-perform the control or analyse the data & Reconcile
+departures and active accounts \\
+MIX & Combination & Several types on the same control & Review, then test \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{10.2}{The test types of the test plan (tool O7)}
+
+A test may target the \emph{design} of a control (walkthrough on one case), its
+\emph{effectiveness} (sample over the period) or directly the \emph{data}
+(substantive tests, Chapter~\ref{chap:audit-applications}).
+
+\begin{boxscenario}{Operation LIZBIZ. Testing D.2.1}
+\textbf{Control.} Disabling of departed agents' accounts within 48~hours (sheet in
+the prologue).
+
+\medskip
+\textbf{Choice.} Departures are few (31 over the period): AUDIX CONSEIL tests the
+whole population rather than a sample, by reconciling the human resources list of
+departures with the disabling log.
+
+\medskip
+\textbf{Finding.} 31~departures; 19 accounts disabled within 48~hours, 7 disabled
+later, 5 still active.
+
+\medskip
+\textbf{Rating.} \NON{}: the criterion is not met, and the evidence is established
+over the whole population.
+\end{boxscenario}
+
+\begin{boxoutils}{The D.2.1 reconciliation}
+\begin{lstlisting}[language=SQL]
+-- departs(matricule, date_depart) : human resources (departures)
+-- comptes(login, matricule, date_desactivation) : application (accounts)
+SELECT d.matricule, d.date_depart, c.login, c.date_desactivation,
+  CASE
+    WHEN c.date_desactivation IS NULL THEN 'ACTIVE'
+    WHEN julianday(c.date_desactivation)
+         - julianday(d.date_depart) <= 2 THEN 'WITHIN 48 H'
+    ELSE 'LATE'
+  END AS status
+FROM departs d LEFT JOIN comptes c ON c.matricule = d.matricule;
+\end{lstlisting}
+The identifiers are French: \texttt{departs} (departures), \texttt{matricule}
+(staff number), \texttt{date\_depart} (departure date), \texttt{comptes}
+(accounts), \texttt{date\_desactivation} (disabling date). Over the period, the
+query sorts the 31~departures into 19 ``within 48~h'', 7 ``late'' and 5
+``active''. The outer join (\texttt{LEFT JOIN}) would also show a departure
+without an account, to be examined separately.
+\end{boxoutils}
+
+% ============================================================================
+\section{Attribute Sampling}
+\label{sec:c10-attributs}
+% ============================================================================
+
+\subsection{Three methods}
+
+Not all executions of a control are tested: a \termecle{sample}\index{sample} is
+drawn. Three methods coexist.
+\begin{itemize}
+    \item \textbf{Judgemental}: the auditor chooses the riskiest cases (the
+          largest amounts, the last weeks of the period). He cannot extrapolate,
+          but he targets.
+    \item \textbf{Random}: each item has the same chance of being drawn; the
+          auditor keeps the method and seed of the draw so as to be able to redo
+          it.
+    \item \textbf{Statistical attribute sampling}: a confidence level and a
+          tolerable deviation rate are set, and the sample size is deduced.
+\end{itemize}
+
+\subsection{The formula, proved}
+
+Consider a population in which a proportion $p$ of the executions of the control
+are deviations (the control did not operate). $n$ executions are drawn at random.
+If the population is large, the number of deviations in the sample follows a
+binomial law with parameters $n$ and $p$; the probability of finding \emph{no}
+deviation is
+\[
+    P(0) = (1 - p)^n.
+\]
+The auditor wants to be able to conclude, if he finds no deviation, that $p$ does
+not exceed a tolerable rate $t$, with a risk $\beta$ of being wrong (for example
+$\beta = 5~\%$ for 95~\% confidence). It is therefore necessary that, if the true
+rate were $t$, the probability of finding nothing be at most $\beta$:
+\[
+    (1 - t)^n \le \beta
+    \quad\Longleftrightarrow\quad
+    n \ge \frac{\ln \beta}{\ln(1 - t)}.
+\]
+For small $t$, $\ln(1 - t) \approx -t$, hence the approximation
+\[
+    n \approx \frac{-\ln \beta}{t} = \frac{F}{t},
+    \qquad F = \ln\frac{1}{\beta},
+\]
+with $F = \ln 10 \approx 2.30$ at 90~\% and $F = \ln 20 \approx 3.00$ at 95~\%.
+This is the Poisson approximation: the number of deviations in a large sample
+where $p$ is small approximately follows a Poisson law with mean $np$.
+
+\begin{boxinfo}
+\textbf{Exact or approximate?} For $t = 5~\%$ and 95~\% confidence, the exact
+formula gives $n \ge \ln 0.05 / \ln 0.95 \approx 58.4$, that is 59~executions; the
+approximation gives $3.00 / 0.05 = 60$. For $t = 1~\%$ and a 10~\% risk, $n \ge
+\ln 0.1 / \ln 0.99 \approx 229.1$, that is the 230~items mentioned in
+Chapter~\ref{chap:audit-auditologie}. The approximation is slightly prudent; it is
+sufficient in practice.
+\end{boxinfo}
+
+\subsection{If a deviation is accepted}
+
+When the auditor accepts finding one or two deviations without concluding that the
+control is ineffective, the factor $F$ increases. It is read from the Poisson
+table: it is the largest mean $\lambda$ such that the probability of observing at
+most $k$ deviations is still equal to $\beta$.
+
+\begin{tableaucours}{L{4.2cm}ccc}{%
+    \tableauHeader{Accepted deviations $k$} &
+    \tableauHeader{0} & \tableauHeader{1} & \tableauHeader{2}
+}
+$F$ at 90~\% confidence & 2.31 & 3.89 & 5.32 \\
+$F$ at 95~\% confidence & 3.00 & 4.74 & 6.30 \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{10.3}{Reliability factors (Poisson law)}
+
+\begin{tableaucours}{L{4.0cm}cccc}{%
+    \tableauHeader{Tolerable rate $t$} &
+    \tableauHeader{90~\%, $k=0$} & \tableauHeader{95~\%, $k=0$} &
+    \tableauHeader{90~\%, $k=1$} & \tableauHeader{95~\%, $k=1$}
+}
+10~\% & 23 & 30 & 39 & 47 \\
+5~\% & 46 & 60 & 78 & 95 \\
+2~\% & 116 & 150 & 195 & 237 \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{10.4}{Sample sizes $n = F/t$, rounded to the nearest integer}
+
+\subsection{Concluding on the sample}
+
+After the test, the auditor calculates the \textbf{upper bound} of the deviation
+rate: $p_{\max} = F_k / n$, where $k$ is the number of deviations found. He
+compares it with the tolerable rate: if $p_{\max} \le t$, the control is effective
+at the chosen confidence level; otherwise, it is not.
+
+\begin{boxscenario}{Operation LIZBIZ. Payment approvals}
+\textbf{Test.} The control ``approval by the finance director of every payment''
+is tested on 60~payments drawn at random (95~\%, $t = 5~\%$, no deviation
+expected). One payment in the sample has no approval.
+
+\medskip
+\textbf{Calculation.} $p_{\max} = F_1 / n = 4.74 / 60 \approx 7.9~\%$, more than
+the tolerable 5~\%.
+
+\medskip
+\textbf{Rating.} \NON{}: one cannot conclude, with 95~\% confidence, that the
+deviation rate is below 5~\%. To conclude that the control is effective despite
+this deviation, a sample of 95 (Table~10.4) without any new deviation would have
+been needed.
+\end{boxscenario}
+
+\begin{boxalert}
+\textbf{Typical violation.} Finding a deviation, calling it ``isolated'' and
+concluding that the control is effective.
+
+\smallskip
+\textbf{Rule:} the sample size was calculated for zero deviations; one deviation
+invalidates the intended conclusion. The auditor enlarges the sample according to
+Table~10.4, or concludes that the control is ineffective. He also looks for the
+cause of the deviation: an intentional deviation is never isolated.
+\end{boxalert}
+
+When the data can be extracted, it is often better to test the whole population,
+which removes sampling risk (Chapter~\ref{chap:audit-continu}).
+
+% ============================================================================
+\section{Monetary Unit Sampling}
+\label{sec:c10-mus}
+% ============================================================================
+
+\subsection{The principle}
+
+To test the accuracy of amounts (a population of payments, of invoices), one draws
+not transactions but \emph{francs}: each franc has the same chance of being drawn,
+and the transaction that contains it is examined. Large transactions therefore
+have a greater chance of being selected, which concentrates effort where the
+stakes are highest.
+
+\begin{boxdef}
+\termecle{Monetary unit sampling}\index{monetary unit sampling}: method that draws
+a sample of monetary units from a population of book value $V$, with
+\[
+    n = \frac{V \times F}{S}, \qquad J = \frac{V}{n},
+\]
+where $S$ is the tolerable misstatement (materiality threshold retained for the
+test), $F$ the reliability factor (Table~10.3) and $J$ the sampling interval. Any
+transaction whose amount exceeds $J$ is automatically selected.
+\end{boxdef}
+
+\begin{boxscenario}{Operation LIZBIZ. The 2025 payments}
+\textbf{Data.} 4,812~payments, for a total value of CFA~francs 6,363,640,000; the
+largest payment is CFA~francs 22,784,000.
+
+\medskip
+\textbf{Parameters.} Tolerable misstatement $S = 63.6$~million (1~\% of the
+value), 95~\% confidence, no misstatement expected ($F = 3.00$).
+
+\medskip
+\textbf{Calculation.}
+\[
+n = \frac{6{,}363.64 \times 3.00}{63.6} \approx 300,
+\qquad J = \frac{6{,}363.64}{300} \approx 21.2~\text{million CFA francs}.
+\]
+Payments above 21.2~million (including the 22.8~million one) are automatically
+selected; the others are drawn by running through the cumulative population in
+steps of 21.2~million, from a random starting point.
+
+\medskip
+\textbf{What the method does not see.} Each of the 23~payments of 4.9~million to
+TRANSLOG SERVICES has a probability of about $4.9/21.2 \approx 23~\%$ of being
+drawn: about five are expected in the sample. But these payments are
+\emph{accurate}: their amount matches the invoice. Monetary sampling tests
+accuracy, not the reality of the service; the fictitious supplier fraud is
+detected by the queries of Chapter~\ref{chap:fraude}.
+\end{boxscenario}
+
+% ============================================================================
+\section{Extracts and Working Papers}
+\label{sec:c10-papiers}
+% ============================================================================
+
+\subsection{Guaranteeing the integrity of extracts}
+
+A data extract handed over by the auditee is evidence only if one can establish
+where it comes from and that it has not been modified. INTOSAI GUID~5100
+recommends that it be accompanied by a letter specifying its source, timestamp,
+digital hash, extraction parameters and environment of
+origin~\cite{intosai2019guid5100}.
+
+\begin{boxoutils}{Computing and verifying a hash}
+\textbf{Compute the hash of an extract} (Linux, or NDAP SUKULU terminal):
+
+\texttt{sha256sum comptes\_actifs\_2026-04-30.csv > comptes.sha256}
+
+\medskip
+\textbf{Check later that it has not changed}:
+
+\texttt{sha256sum -c comptes.sha256}
+
+\medskip
+Expected result: \texttt{comptes\_actifs\_2026-04-30.csv: OK}. Any change to the
+file, even of one character, changes the hash. Under Windows, the command
+\texttt{certutil -hashfile file SHA256} gives the same result.
+\end{boxoutils}
+
+\begin{boxscenario}{Operation MEFOU. The extraction letter}
+\textbf{Facts.} The Audit Bench receives from ANPP the extract of the accounts of
+the payment system.
+
+\medskip
+\textbf{Content of the letter} signed by the head of the IT division: production
+database, query used, date and time of extraction, number of rows, SHA-256 hash of
+the file.
+
+\medskip
+\textbf{Analysis} (high confidence). The judge can prove that the discrepancies he
+will report do come from the agency's data, and not from a retouched file: the
+finding becomes enforceable.
+\end{boxscenario}
+
+\begin{boxalert}
+\textbf{Typical violation.} Opening the extract in a spreadsheet, sorting it,
+saving it under the same name, then computing the hash.
+
+\smallskip
+\textbf{Rule:} the hash is computed on the file received, before any opening; the
+auditor works on a copy. The original and its hash remain intact in the file.
+\end{boxalert}
+
+\subsection{The working paper of a test}
+
+\begin{boxprocedure}
+\textbf{The working paper of a test.} So that a third party can redo the test and
+reach the same rating, each working paper states:
+\begin{itemize}
+    \item its reference, and that of the control in the decomposition (for example
+          PT-14, control D.2.1);
+    \item the objective of the test, the criterion and the population or sample,
+          with its selection method (and the seed, if the draw is random);
+    \item the evidence examined, with its source and hash, and the corresponding
+          traces;
+    \item the results, the deviations noted, the upper bound of the deviation rate
+          if sampling is used, and the justified rating;
+    \item the auditor's name, the date, and the reviewer's sign-off.
+\end{itemize}
+\end{boxprocedure}
+
+\begin{boxinfo}
+\textbf{The statutory auditor.} LiZbiZ's statutory auditor may use AUDIX CONSEIL's
+work on access control as a basis for his own opinion on the accounts. He will do
+so only if the working papers enable him to assess the quality of the evidence:
+sampling method, integrity of extracts, justified ratings. A documented \NEK{} is
+more useful to him than an \OUI{} without evidence.
+\end{boxinfo}
+
+\begin{boxmetier}{Security auditor}
+\textbf{Extracting oneself, or having it extracted in one's presence.} For
+security logs, the security auditor supplies the command or query, attends the
+extraction, computes the hash on the spot and has it countersigned by the
+administrator. An extract sent later by e-mail has only the value of an internal
+document.
+\end{boxmetier}
+
+\begin{boxinfo}
+\textbf{What the research says.} Article A1~\cite{minka2026nek} shows that adding
+\NEK{} does not merely add a box: it changes what the instrument measures, by
+separating ignorance ($U$) from non-compliance. Statistical sampling does the same
+for the auditor: the upper bound $p_{\max}$ says what the sample allows one to
+assert, and nothing more.
+\end{boxinfo}
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{Three answers}: \OUI{} and \NON{} rest on evidence; \NEK{}
+          declares insufficient knowledge; ``not applicable'' leaves the scope and
+          is not \NEK{}.
+    \item \textbf{Forced choice overestimates compliance}: the index $\rho =
+          \hat{\mu}^{B} - \mu^{T}$ measures this bias.
+    \item \textbf{Evidence does not all have the same reliability}: a trace
+          extracted by the auditor outweighs an oral statement, which is never
+          enough to rate \OUI{}; two concordant pieces of evidence are worth more
+          than one.
+    \item \textbf{The interview} follows the assertion sheets, without suggesting
+          the answer, and asks for the document.
+    \item \textbf{Attribute sampling} rests on $(1-t)^n \le \beta$, hence $n
+          \approx F/t$; a deviation found changes $F$ and may invalidate the
+          conclusion.
+    \item \textbf{Monetary sampling} concentrates effort on large amounts and
+          tests accuracy, not reality.
+    \item \textbf{The integrity of extracts} is proved by their hash; working
+          papers allow a third party to redo each test.
+\end{itemize}
+\end{boxresume}
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: distinguish \NEK{} and not applicable;
+calculate $\rho$; classify evidence; prove $n \approx F/t$; calculate a bound
+$p_{\max}$; size a monetary sample; compute a SHA-256 hash.
+\end{boxinfo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~10.1. YES, NO, NEK or not applicable? \niveaubase}]
+Rate each situation and justify.
+\begin{enumerate}[(a)]
+    \item The IT manager states that logs are reviewed every week, without being
+          able to show it.
+    \item The disabling log shows that all departures of the quarter were handled
+          within 48~hours.
+    \item The control of remote two-factor authentication, when no remote access
+          exists.
+    \item The anomaly review log exists, but is empty for the last three months,
+          whereas the procedure requires a weekly review.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~10.2. The bias \niveaubase}]
+On a question put to ten respondents, the binary grid gave 8~\OUI{}; the
+trichotomous grid gives 5~\OUI{}, 1~\NON{}, 4~\NEK{}. Calculate $\rho$, $U$ and
+$H$, and interpret.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~10.3. Classifying evidence \niveaubase}]
+Rank by decreasing reliability, for control D.4.2: (a) the signed record of the
+first-quarter review; (b) the statement of the chief information security officer;
+(c) the extract of administration accounts made in front of the auditor; (d) an
+e-mail from the IT director saying ``review done''. Which combination would allow
+you to rate \OUI{}?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~10.4. Proving \niveaumoyen}]
+\begin{enumerate}[(a)]
+    \item Calculate the exact and approximate sample sizes for $t = 10~\%$ and
+          90~\% confidence.
+    \item Show that $\ln(1-t) \approx -t$ using the expansion $\ln(1-t) = -t -
+          t^2/2 - \dots$ and explain why the approximation is prudent.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~10.5. Sizing and concluding \niveaumoyen}]
+\begin{enumerate}[(a)]
+    \item What sample size would you retain to test, with 95~\% confidence and a
+          tolerable deviation rate of 5~\%, the approval of LiZbiZ's stock
+          adjustments?
+    \item The test reveals no deviation. Calculate the upper bound of the deviation
+          rate and conclude.
+    \item The test reveals two deviations. Calculate the bound and conclude. What
+          must the auditor do?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~10.6. Monetary sampling \niveaumoyen}]
+ANPP's payroll comprises 12,400~payments for CFA~francs 18.6~billion in 2025. The
+judge retains a tolerable misstatement of 186~million and 90~\% confidence, with
+no misstatement expected.
+\begin{enumerate}[(a)]
+    \item Calculate $n$ and the sampling interval $J$.
+    \item A payment of 410~million is in the population. What happens to it?
+    \item Why would this method not detect a ghost employee paid correctly every
+          month?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~10.7. The D.2.1 query \niveaumoyen}]
+Modify the chapter's query so that it also displays accounts \emph{used} after the
+departure date (table \texttt{connexions(login, horodatage)}, that is logons with
+login and timestamp). Why does this information change the severity of the
+finding?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~10.8. The hash \niveaubase}]
+An auditor receives \texttt{droits.csv} (rights) by e-mail, opens it, deletes two
+useless columns, saves it, then computes the hash. What has he proved? Describe the
+correct sequence.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~10.9. The test plan of sub-domain D.4 \niveauexpert}]
+\begin{enumerate}[(a)]
+    \item From assertion sheet D.4.2 (Chapter~\ref{chap:decomposition}), write
+          three tests of different types.
+    \item For each, specify the expected evidence, its reliability and the trace
+          sought.
+    \item Write three questions of the interview guide for the security officer.
+    \item Write the extraction letter you will request for the list of
+          administration accounts.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~10.10. Population or sample? \niveauexpert}]
+For each of the following controls, say whether you test the population or a
+sample, and justify by cost, risk and data availability: (a) quarterly access
+review; (b) approval of 4,812~payments; (c) inventory of 3,000~items in four
+warehouses; (d) 18,340~shipments reconciled with invoices.
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item A1, \textit{Modelling Epistemic Uncertainty in IS
+          Audit}~\cite{minka2026nek}: the \OUI{}, \NON{}, \NEK{} instrument and
+          its measures.
+    \item INTOSAI, GUID~5100~\cite{intosai2019guid5100}: evidence and data
+          integrity in IS auditing.
+    \item IAASB, ISA~315 (Revised)~\cite{iaasb2019isa315}: the risk assessment that
+          sets the extent of the work.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} The answers and evidence are collected. It is now necessary
+to conclude: calculate the measures of each domain, decide what they allow one to
+assert, and write the observations and the report. That is the subject of
+Chapter~\ref{chap:conclure}.
+\end{boxinfo}

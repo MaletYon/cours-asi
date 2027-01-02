@@ -1,0 +1,105 @@
+1|Jour 6 / 30 · Séance de 2 heures
+2|Gérer les risques des SI
+3|Comment passer d'une liste à une décision ?
+4|Partie I · Chapitre 5
+5|**Le risque est l'effet de l'incertitude sur les objectifs** : on l'écrit en trois parties (cause, événement…
+6|**Le Processus de Management des Risques** ; Cartographier et Traiter
+7|**La Méthode EBIOS Risk Manager** ; MEHARI et OCTAVE Allegro
+8|**La Méthode FAIR et la Simulation** ; Auditer la Gestion des Risques
+9|Chapitre 5
+10|Gérer les Risques des Systèmes d'Information
+11|Décrire le processus de management des risques de l'ISO 31000 et son application à la sécurité de l'information…
+12|Construire une cartographie des risques et en déduire les priorités de traitement.
+13|Choisir et documenter une option de traitement ; rédiger un plan de traitement et des indicateurs de risque.
+14|Conduire les cinq ateliers de la méthode EBIOS Risk Manager sur un cas.
+15|Situer MEHARI et OCTAVE Allegro, et dire quand les utiliser.
+16|Le Processus de Management des Risques
+17|Section 5.1
+18|L'ISO 31000:2018 décrit un processus en boucle, applicable à tout risque.
+19|L'ISO/IEC 27005 applique ce processus aux risques de sécurité de l'information, au service du système de management de la sécurité de l'ISO/IEC 27001…
+20|Le COSO ERM étend le contrôle interne à la gestion des risques de toute l'entreprise.
+21|Les options de traitement
+22|Section 5.2
+23|Option
+24|Réduire
+25|Ajouter ou renforcer des contrôles
+26|Séparer réception et ajustement (R1)
+27|Transférer
+28|Assurance, sous-traitance, sans transférer la responsabilité
+29|Police d'assurance cyber pour R8
+30|Éviter
+31|Renoncer à l'activité qui crée le risque
+32|Cesser la saisie des paiements hors application
+33|Accepter
+34|Dans les limites de l'appétence, par une décision écrite
+35|R6 résiduel 3, accepté par le comité de direction
+36|Indicateur clé de risque
+37|Définition · Section 5.2
+38|mesure régulière qui signale qu'un risque augmente avant qu'il ne se réalise. Il porte sur une cause ou une vulnérabilité, pas sur l'incident lui-même.
+39|Les cinq ateliers d'EBIOS Risk Manager
+40|Section 5.3
+41|Atelier
+42|Produit
+43|Cadrage et socle de sécurité
+44|Que protège-t-on, et à quelles règles l'organisation est-elle déjà…
+45|Valeurs métier, biens supports, événements redoutés, écarts au socle
+46|Sources de risque
+47|Qui pourrait attaquer, et dans quel but ?
+48|Couples source de risque et objectif visé, retenus
+49|Scénarios stratégiques
+50|Par quel chemin, à travers l'écosystème ?
+51|Cartographie des parties prenantes, scénarios stratégiques
+52|Scénarios opérationnels
+53|Par quels modes opératoires techniques ?
+54|Scénarios opérationnels et leur vraisemblance
+55|Traitement du risque
+56|Que fait-on, et que reste-t-il ?
+57|Stratégie de traitement, plan d'amélioration, risques résiduels
+58|La Méthode EBIOS Risk Manager
+59|Opération LIZBIZ. Atelier 1, cadrage
+60|**Mission retenue.** Livrer et facturer les clients dans les délais.
+61|**Valeurs métier.** VM1 le suivi des expéditions ; VM2 la facturation ; VM3 les paiements aux fournisseurs.
+62|**Biens supports.** L'application intégrée, les quatre centres de données (Douala, Yaoundé, Garoua, Bafoussam), le réseau entre les sites, la messagerie.
+63|Quatre méthodes et leurs usages
+64|Section 5.4
+65|Méthode
+66|Point de départ
+67|Adaptée à
+68|Missions et scénarios d'attaque
+69|Scénarios, plan de traitement
+70|Organisation exposée à des attaquants ciblés
+71|Bases de scénarios et questionnaires
+72|Gravité par scénario, qualité des mesures
+73|Organisation qui veut un diagnostic complet et outillé
+74|OCTAVE Allegro
+75|Actifs informationnels
+76|Risques par actif
+77|Petite équipe, première analyse
+78|Un scénario de perte
+79|Distribution de pertes en valeur
+80|Décision d'investissement
+81|Fréquence des événements de perte
+82|Définition · Section 5.5
+83|nombre d'événements de perte par an. LEF = TEF × V, où TEF est la fréquence des tentatives (threat event frequency) et V la vulnérabilité, probabilité qu'une tentative réussisse.
+84|Ampleur de la perte
+85|perte causée par un événement, primaire (arrêt, reconstitution, rançon) et secondaire (amendes, réputation, contentieux).
+86|distribution de la perte annuelle, résultant de LEF et LM.
+87|La Méthode FAIR et la Simulation
+88|Opération LIZBIZ. R8 en facteurs
+89|**Estimations** (DSI et AUDIX CONSEIL, intervalles à 90 %, valeur la plus probable entre parenthèses) : TEF : de 0,5 à 6 tentatives sérieuses par an (2)…
+90|Auditer la Gestion des Risques
+91|Section 5.6
+92|L'auditeur n'a pas à refaire l'analyse de risques : il juge si le dispositif permet à la direction de connaître et de traiter ses risques.
+93|**Le processus ISO 31000** : contexte, appréciation (identifier, analyser, évaluer), traitement, surveillance…
+94|**La cartographie** montre les priorités ; le plan de traitement les transforme en actions datées et chiffrées…
+95|**Quatre options** : réduire, transférer, éviter, accepter ; la responsabilité ne se transfère pas.
+96|**EBIOS Risk Manager** : cinq ateliers, du cadrage au traitement, qui transforment une cote en chemin d'attaque vérifiable.
+97|**MEHARI** et **OCTAVE Allegro** offrent un diagnostic outillé ou allégé…
+98|Des indicateurs
+99|Proposez un indicateur clé de risque, sa fréquence et son seuil d'alerte pour R2 et R6. Expliquez pourquoi « nombre d'incidents de fraude » n'est pas un bon indicateur clé de risque.
+100|Chapitre 5, à relire avec ses exercices
+101|Préparer : chapitre 6
+102|Jour 7 · La fraude dans et par les SI
+103|Définir la fraude, la distinguer de l'erreur…
+104|Expliquer le triangle et le losange de la fraude…
+105|Classer les schémas de fraude assistés par l'informatique et leurs…

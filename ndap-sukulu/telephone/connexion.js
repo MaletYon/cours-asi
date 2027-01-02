@@ -127,7 +127,7 @@
       location.hash = "#/accueil"; location.reload();
     };
     var s = document.createElement("script");
-    s.src = C.mode === "evaluation" ? "eval.js?v=202612281448" : "app.js?v=202612281448";   // évaluation sans corrigé, ou révision
+    s.src = C.mode === "evaluation" ? "eval.js?v=202701021654" : "app.js?v=202701021654";   // évaluation sans corrigé, ou révision
     if (LANGUE !== "fr" && C.mode === "evaluation") s.src = s.src.replace("/eval.js", "/eval_" + LANGUE + ".js");
     document.body.appendChild(s);
   }

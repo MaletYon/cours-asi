@@ -1,0 +1,98 @@
+1|Day 25 / 30 · 2-hour session
+2|Auditing third parties and the cloud
+3|How does one audit what one cannot see?
+4|Part IV · Chapter 24
+5|**RTO, RPO, MTPD**: one measures the gap between objective and observation…
+6|**Critical Providers**; Auditing a Contract
+7|**Assurance Reports**; The Cloud and Shared Responsibility
+8|**Data Location and Reversibility**
+9|Chapter 24
+10|Auditing Third Parties and the Cloud
+11|Use an ISAE 3402 type 1 or 2 report, and its complementary user entity controls.
+12|Define the cloud service models and allocate responsibilities between provider and customer.
+13|Check data location and reversibility.
+14|Assessing dependency on a provider
+15|Section 24.1
+16|What it reveals
+17|Example (SANAGA)
+18|Which service depends on it?
+19|The impact of a failure
+20|Core system: all activity
+21|Is there an alternative?
+22|The ability to change
+23|No known alternative
+24|How long would it take?
+25|The duration of the dependency
+26|More than 12 months for a new provider
+27|Does the provider subcontract?
+28|The real chain of actors
+29|Unknown (clause missing)
+30|Critical provider
+31|Definition · Section 24.1
+32|a provider whose failure would interrupt a critical service of the organisation, or expose sensitive data, beyond the risk appetite.
+33|Clauses to audit in a service or cloud contract
+34|Section 24.2
+35|Service levels
+36|Availability, time limits, RTO and RPO aligned with those of the organisation; measurement defined…
+37|Right to audit
+38|The organisation, its auditor and its regulator may audit the provider…
+39|Security and incidents
+40|Required controls; incident notification within a set time
+41|Data location
+42|Known storage location, compatible with the personal data law (Chapter 15)
+43|Further subcontracting
+44|Use of other providers subject to approval
+45|Return of data in a usable format, and exit assistance
+46|Auditing a Contract
+47|Operation SANAGA. The DIGICORE AFRIQUE contract
+48|**Facts.** Mrs EKAMBI reads the core system maintenance contract signed with DIGICORE AFRIQUE. It provides service levels and penalties, a confidentiality clause…
+49|**Rating** of the eight clauses: 4 YES, 3 NO, 1 NEK.
+50|**Analysis** (high confidence). Without a right to audit, the bank depends on the report the provider chooses to produce: a type 1 (section 24.3). Without reversibility, it cannot change provider without risk…
+51|ISAE 3402 type 1 and type 2 reports
+52|Section 24.3
+53|What it attests
+54|Use for the customer's auditor
+55|The description of controls and their design, at a date
+56|Understand the arrangements; does not allow effectiveness to be rated
+57|Design and effectiveness of controls over a period (often 6 to 12 months)
+58|Rate effectiveness over the period covered, subject to reported deviations
+59|Assurance Reports
+60|The DIGICORE AFRIQUE type 1 report
+61|The report describes twelve controls and attests their design as at 31 December 2025. It tests no operation.
+62|**Finding.** For the question “did the control operate in 2026?”, the twelve controls are NEK: µ = 0; U = 1; H = 0.
+63|**Analysis** (high confidence). This is the limit case of unanimous ignorance (Chapter 11): zero entropy reflects no certainty, but the complete absence of information on effectiveness…
+64|Service models and shared responsibility
+65|Section 24.4
+66|Model
+67|The provider manages
+68|The customer remains responsible for
+69|IaaS (infrastructure)
+70|Hardware, network, virtualisation
+71|Systems, applications, data, accounts, security configuration
+72|PaaS (platform)
+73|In addition: systems and middleware
+74|Applications, data, accounts, settings
+75|SaaS (software)
+76|In addition: the application
+77|Data, accounts and rights, application security settings
+78|The Cloud and Shared Responsibility
+79|Operation SANAGA. Cloud e-mail
+80|**Facts.** The bank's e-mail has been a cloud service (SaaS) since 2025. The provider produces a type 2 report on its infrastructure…
+81|**Analysis** (high confidence). The provider's report is favourable, but does not cover what falls to the bank: account management and configuration…
+82|Data Location and Reversibility
+83|Operation LIZBIZ. The Garoua contractor
+84|**Facts.** Since September 2026, a contractor has operated the Garoua and Bafoussam centres. The three-page contract provides no activity report, no right to audit, no incident notification.
+85|**Analysis** (high confidence). The rise in uncertainty in the Operations domain (from 0.30 to 0.40, Chapter 12) has its cause here: LiZbiZ outsourced operations without giving itself the means of knowing anything about them…
+86|**One outsources an activity, not one's responsibility**; a critical provider is listed and its dependency assessed.
+87|**A contract is audited clause by clause**, in design then in performance.
+88|**A type 1 ISAE 3402 report** says nothing of effectiveness; type 2 covers a period…
+89|**In the cloud**, responsibility is shared according to the model (IaaS, PaaS, SaaS)…
+90|**Data location and reversibility** are checked in the contract and, for reversibility, by a test.
+91|Rating a contract
+92|Rate the eight clauses of Table 24.2 for the Garoua contractor's contract (scenario of section 24.5), compute µ, U and H, and write the main recommendation.
+93|Chapter 24, to reread with its exercises
+94|Prepare: chapter 25
+95|Day 26 · Auditing compliance
+96|Define compliance audit, its three-party relationship and its…
+97|Conduct a compliance audit under ISSAI 4000…
+98|Build a register of obligations and draw criteria from it.

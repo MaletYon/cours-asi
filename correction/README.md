@@ -1,8 +1,8 @@
 # Livret de correction : accès réservé
 
-Le livret de correction du cours ASI (`ASI_correction.pdf`) réunit :
-- les corrigés expliqués des exercices de chaque chapitre ;
-- la correction des fiches d'exercices de NDAP SUKULU.
+Le livret de correction du cours ASI (`fr/ASI_correction.pdf`) réunit :
+- la correction commentée des fiches d'exercices de chaque journée ;
+- le corrigé de référence des cas pratiques.
 
 Il est réservé aux enseignants et aux étudiants qui ont rendu leur travail. Il n'est donc pas publié dans ce dépôt public.
 

@@ -1,0 +1,59 @@
+1|Jour 27 / 30 · Séance de 2 heures
+2|Partie IV · Chapitre 26
+3|**La méthode de l'ISSAI 4000** : planification (critères, risques, seuils), exécution (preuves)…
+4|**Le registre des obligations** écrit chaque obligation de façon atomique, avec son propriétaire…
+5|**La Méthode Commune** ; Cas 1 : LiZbiZ, Deux Cycles d'Audit
+6|**Cas 2 : la BANQUE SANAGA devant la COBAC** ; Cas 3 : l'ANPP devant la Chambre des…
+7|**Grille des Erreurs d'Audit** ; Simulation d'Examen
+8|Chapitre 26
+9|Études de Cas Intégratrices
+10|Conduire trois missions complètes : LiZbiZ, la BANQUE SANAGA et l'ANPP.
+11|Positionner chaque domaine selon µ, U et H, et en déduire le type de recommandation.
+12|Lire une mission dans le temps : second cycle, divergence entre cycles, risque de régression.
+13|Reconnaître les erreurs d'audit les plus fréquentes, et préparer l'examen.
+14|Région du quadrant et type de recommandation
+15|Section 26.1
+16|Type de recommandation
+17|Maintenir, surveiller ; traiter les quelques NON
+18|LiZbiZ, domaine A
+19|Corriger : plan d'action, responsables, échéances
+20|SANAGA, continuité du système central
+21|Établir la preuve avant de conclure ; alerte prioritaire…
+22|LiZbiZ, domaine D en mai 2026
+23|Établir la preuve et prendre des mesures conservatoires sur ce qui est déjà connu
+24|LiZbiZ, domaine E
+25|Cas 1 : LiZbiZ, Deux Cycles d'Audit
+26|Opération LIZBIZ. Le conseil de juin 2026
+27|Le conseil d'administration de LiZbiZ reçoit le rapport d'AUDIX CONSEIL. Il demande trois choses : une vue d'ensemble en une page, la liste des cinq actions prioritaires, et le calendrier de l'audit de suivi.
+28|Cas 2 : la BANQUE SANAGA devant la COBAC
+29|Opération SANAGA. Le rapport à la COBAC
+30|Le comité d'audit doit transmettre à la COBAC l'évaluation du contrôle interne et l'analyse de la panne. Il demande à Mme EKAMBI une synthèse de ses travaux…
+31|Cas 3 : l'ANPP devant la Chambre des Comptes
+32|Opération MEFOU. Le rapport provisoire
+33|M. NJOYA doit rédiger le rapport provisoire de la Chambre des comptes sur l'ANPP, et le soumettre à la contradiction du directeur général, M. ESSOMBA…
+34|Douze erreurs d'audit et leur antidote
+35|Section 26.5
+36|Antidote
+37|Conclure sur le seul taux de conformité
+38|U d'abord, µ ensuite, H pour contrôler
+39|Confondre NEK, NON et non applicable
+40|Absence confirmée : NON ; inconnu : NEK ; sans objet : écarté
+41|Coter OUI sur une déclaration orale
+42|Pas de pièce, pas de OUI
+43|Agréger sans lire les sous-domaines ni les sites
+44|Coter par sous-domaine et par site avant d'agréger
+45|Juger une sauvegarde sur son journal
+46|Exiger une restauration récente
+47|Reprendre un indicateur sans le recalculer
+48|Reproduire à partir des données sources
+49|**La région du quadrant** dicte le type de recommandation : maintenir, corriger, établir la preuve, ou les deux.
+50|**Prioriser** : d'abord les non-conformités claires sur des risques intolérables, puis les domaines opaques à fort enjeu.
+51|**Lire dans le temps** : la divergence entre cycles dit qu'un domaine a changé, U dit si l'on en sait plus ou moins…
+52|**Les mesures ne remplacent pas les règles des référentiels** : le COSO peut conclure à l'inefficacité d'un domaine en conformité…
+53|**Douze erreurs** reviennent d'un cas à l'autre ; chacune a son antidote dans le cours.
+54|Chapitre 26, à relire avec ses exercices
+55|Préparer : chapitre 27
+56|Jour 28 · Audit continu · auditer l'IA
+57|Appliquer les techniques d'audit assistées par ordinateur…
+58|Choisir un outil selon six critères, dont l'adaptation au contexte…
+59|Distinguer contrôle continu et audit continu…

@@ -1,0 +1,112 @@
+1|Day 9 / 30 · 2-hour session
+2|Preparing and planning the engagement
+3|What must one know before auditing?
+4|Part II · Chapter 8
+5|**Seven principles** guide the auditor under ISO 19011:2018, including the evidence-based and…
+6|**The audit charter** founds the authority and independence of audit…
+7|**Prepare, then Plan**; The Terms of Reference
+8|**The Requested Documents**; Getting to Know the System…
+9|**Assess a Priori and Choose the Areas**; Writing the Audit Plan
+10|Preparing and Planning the Engagement
+11|Draft the terms of reference of an engagement by answering four questions: when, how, by whom, with what.
+12|Draw up the list of requested documents, and rate a missing document NEK or NO as the case requires.
+13|Get to know an information system by layers, by documentary strata and by levels of interviewees…
+14|Assess internal control a priori with a questionnaire and a walkthrough.
+15|Preparatory work
+16|Definition · Section 8.1
+17|the diligences leading to the engagement letter and the formation of the team: prior risk analysis, terms of reference, resources.
+18|Planning
+19|the diligences that prepare the ground from the engagement letter: preliminary study, preliminary risk map, decomposition of the audit space, audit plan.
+20|The four questions of the terms of reference
+21|Section 8.2
+22|Content
+23|When?
+24|Period audited, duration of the engagement
+25|January to April 2026; eight weeks
+26|How?
+27|Type of audit, objectives, scope, frameworks, points of attention of the client
+28|Application audit (stocks) and security audit (access control); COSO, ISO/IEC 27002
+29|By whom?
+30|Profiles required, internal or external auditors, no conflict of interest
+31|A team leader, a network and security auditor, a data auditor (SQL)
+32|With what?
+33|Material means, access, budget
+34|Read access to the database, data analysis tool, travel to Garoua and Bafoussam
+35|The documentary strata
+36|Section 8.3
+37|Stratum
+38|Examples
+39|What they reveal
+40|If absent
+41|1. Strategic
+42|IT master plan, security policy, continuity plan…
+43|Management's commitment
+44|Informal governance, recommendations not followed
+45|2. Organisational
+46|IT department organisation chart, map of applications and…
+47|Who does what
+48|Blurred responsibilities, combined functions
+49|3. Operational
+50|Incident, backup and processing logs; inventories
+51|What is actually done
+52|Impossible to tell what is stated from what is real
+53|The Requested Documents
+54|Requested documents
+55|Out of 21 documents requested on 5 May, by 22 May and after one reminder: 12 are provided and compliant (YES), 3 are provided but outdated (NO), 6 are not provided (NEK), including the continuity plan and the security policy.
+56|**Finding.** µ ≈ 0.57; U ≈ 0.29; H ≈ 1.38 bits.
+57|**Analysis** (medium confidence). Before any test, more than a quarter of basic information is missing, and two of the missing documents belong to the strategic stratum…
+58|The LiZbiZ IS read in four layers
+59|Section 8.4
+60|Layer
+61|What is documented
+62|1. Infrastructure
+63|Hardware, networks, hosting, links
+64|Four data centres (Douala, Yaounde, Garoua, Bafoussam), links with the twelve branches
+65|2. Databases and middleware
+66|Database management systems, interfaces, exchanges
+67|One central database, replication to regional centres, interface with the bank
+68|3. Applications
+69|Modules, settings, automated controls
+70|Integrated application: purchasing, stocks, sales, accounting; parallel spreadsheet at Garoua
+71|4. Data and access
+72|Profiles, rights, logs, retention
+73|About 150 accounts, rights matrix, unprotected administration logs
+74|Preliminary study
+75|Definition · Section 8.4
+76|all the diligences by which the auditor acquires, before fieldwork, sufficient understanding of the organisation, its information system, processes and risks to define a relevant work programme…
+77|Assess a Priori and Choose the Areas
+78|Operation LIZBIZ. A receipt walkthrough
+79|**Facts.** The auditor follows order CA-2026-0412 (200 laptops, Douala): purchase order approved by the CFO on 6 February; receipt entered by Mr…
+80|**Finding.** The automatic order, receipt, invoice matching exists and worked on this transaction. However, Mr…
+81|**Analysis.** The matching control is well designed and will be tested for effectiveness; the absent control over adjustments is already a finding (Chapter 6).
+82|Work programme of the LiZbiZ engagement (extract)
+83|Section 8.6
+84|Area
+85|Main tests
+86|Stocks
+87|Adjustments by storekeeper and by day; matching of receipts and…
+88|Whole population (queries); count at 4 sites
+89|Data auditor
+90|Domain D
+91|Account life cycle, rights review, privileged accounts…
+92|31 departures (population); 25 privileged accounts
+93|Security auditor
+94|Garoua
+95|Reconciliation of spreadsheet and application; interview of the branch manager
+96|The whole of 2025
+97|Payments (added)
+98|Payments below the threshold, shared bank details
+99|Whole population
+100|**Preparation produces the engagement letter; planning uses it.**
+101|**The terms of reference** answer four questions: when, how, by whom, with what; an audit objective can be verified.
+102|**Documents are read by strata**: strategic, organisational, operational…
+103|**A missing document** is rated NEK if one does not know whether it exists, NO if its absence is established while the criterion requires it.
+104|**The preliminary study** reads the IS in four layers, questions by levels, and asks for descriptions rather than confirmations.
+105|Writing objectives
+106|Rewrite as verifiable objectives: (a) “Audit the ANPP payroll”; (b) “See whether the bank is secure”; (c) “Control the contractor DIGICORE”.
+107|Chapter 8, to reread with its exercises
+108|Prepare: chapter 9
+109|Day 10 · Decomposing the audit space
+110|Justify the decomposition of the audit space by the limits of…
+111|Decompose a domain using the eight-level canonical template…
+112|Draft the assertion sheet of a control with several criteria…

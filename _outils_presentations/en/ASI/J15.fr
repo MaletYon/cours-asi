@@ -1,0 +1,81 @@
+1|Jour 15 / 30 · Séance de 2 heures
+2|Les référentiels de contrôle
+3|Par rapport à quoi juge-t-on ?
+4|Partie III · Chapitre 14
+5|**Cinq familles de normes** : audit interne (IIA), audit des SI (ISACA), systèmes de management (ISO)…
+6|**Les Normes mondiales de l'IIA (2024)** remplacent le CRIPP de 2017 : cinq domaines, quinze principes…
+7|**ITAF** encadre l'audit des SI en trois séries ; ses normes sur les assertions et les critères fondent la…
+8|**Évaluer le Contrôle Interne avec le COSO** ; COBIT : un Catalogue d'Objectifs de…
+9|**ISO/IEC 27001 et 27002 : les Mesures de…** ; NIST SP 800-53 et le Guide du CHAI
+10|**Choisir les Référentiels d'une Mission**
+11|Chapitre 14
+12|Les Référentiels de Contrôle
+13|Utiliser le COSO 2013 comme cadre d'évaluation d'un dispositif de contrôle interne.
+14|Utiliser COBIT 2019, et COBIT 4.1 encore cité dans de nombreux dossiers, comme catalogue d'objectifs de contrôle.
+15|Utiliser l'annexe A de l'ISO/IEC 27001 et l'ISO/IEC 27002 comme catalogue de mesures de sécurité.
+16|Situer NIST SP 800-53 et le guide d'audit des SI du CHAI.
+17|Choisir les référentiels d'une mission, en sachant que la conformité à une norme est un choix d'objectif, pas un axiome.
+18|Déficience majeure
+19|Définition · Section 14.1
+20|déficience, ou combinaison de déficiences, qui réduit fortement la probabilité que l'entité atteigne ses objectifs. Elle existe notamment lorsqu'un principe pertinent n'est pas présent et fonctionnel…
+21|Évaluer le Contrôle Interne avec le COSO
+22|Les 17 principes, SANAGA
+23|Pour l'évaluation exigée par la COBAC, Mme EKAMBI cote chacun des dix-sept principes « présent et fonctionnel » : 12 OUI, 3 NON, 2 NEK…
+24|**Constatation.** µ ≈ 0,71 ; U ≈ 0,12 ; H ≈ 1,16 bit. Selon le quadrant du cours, le domaine est en conformité claire.
+25|**Analyse** (confiance élevée). Selon le COSO, le dispositif n'est pas efficace : trois principes ne sont pas présents et fonctionnels, ce sont trois déficiences majeures, et deux autres principes ne peuvent pas être établis…
+26|Les cinq domaines de COBIT 2019 (intitulés traduits)
+27|Section 14.2
+28|Obj.
+29|Exemples utiles à l'auditeur
+30|Évaluer, diriger et surveiller
+31|EDM03, optimisation des risques
+32|Aligner, planifier et organiser
+33|APO12, risques ; APO13, sécurité
+34|Bâtir, acquérir et implémenter
+35|BAI06, changements
+36|Délivrer, servir et soutenir
+37|DSS04, continuité ; DSS05, services de sécurité
+38|Surveiller, évaluer et apprécier
+39|MEA02, contrôle interne ; MEA03, conformité ; MEA04, assurance
+40|ISO/IEC 27001 et 27002 : les Mesures de Sécurité
+41|Section 14.3
+42|L'ISO/IEC 27001 fixe les exigences d'un SMSI ; son annexe A énumère des mesures de sécurité, que l'ISO/IEC 27002 détaille et explique.
+43|Chaque mesure de l'édition 2022 porte des attributs : type de mesure (préventive, détective, corrective), propriétés de sécurité…
+44|Les six fonctions du NIST CSF 2.0
+45|Section 14.4
+46|Fonction
+47|Résultats attendus (reformulés)
+48|Gouverner
+49|Stratégie, rôles, politique et supervision des risques de cybersécurité (fonction ajoutée en…
+50|Identifier
+51|Connaître les actifs, les risques, les fournisseurs
+52|Protéger
+53|Mettre en place les protections (identités, données, plateformes)
+54|Détecter
+55|Repérer les événements et les anomalies
+56|Répondre
+57|Traiter un incident détecté
+58|Rétablir
+59|Restaurer les actifs et les opérations
+60|Choisir les Référentiels d'une Mission
+61|Domaine D.3, deux critères
+62|Au Chapitre 9, la question du sous-domaine D.3 (authentification), posée aux quatre interlocuteurs, est cotée d'après la politique interne de LiZbiZ : 4 OUI sur 4 réponses…
+63|**Constatation.** Le taux de conformité passe de 1,00 à 0,50 ; le taux d'incertitude reste nul.
+64|**Analyse** (confiance élevée). Le référentiel a déplacé µ, pas U : l'état de connaissance de l'auditeur n'a pas changé, seule la cible a changé…
+65|**Le COSO** évalue un dispositif : chaque principe présent et fonctionnel, les composantes intégrées…
+66|**COBIT 2019** (40 objectifs, 5 domaines) est un catalogue de pratiques ; COBIT 4.1 (34 processus) reste très cité…
+67|**L'ISO/IEC 27002:2022** détaille 93 mesures en quatre thèmes ; l'annexe A n'est pas une grille d'audit.
+68|**NIST SP 800-53** est un catalogue détaillé ; la SP 800-53A donne des procédures d'évaluation (examiner, interroger, tester).
+69|**Le guide du CHAI** propose des points de contrôle par thème d'audit.
+70|Conclure selon le COSO
+71|Reprenez la lecture « Les 17 principes, SANAGA ».
+72|Pourquoi un taux de conformité de 0,71 ne permet-il pas de conclure à l'efficacité du dispositif ?
+73|Quelles pièces lèveraient les deux NEK des principes 16 et 17 ?
+74|Si ces deux NEK étaient levés en OUI, la conclusion changerait-elle ? Justifiez.
+75|Rédigez la conclusion de l'évaluation destinée à la COBAC.
+76|Chapitre 14, à relire avec ses exercices
+77|Préparer : chapitre 15
+78|Jour 16 · Le cadre juridique camerounais et africain
+79|Identifier les obligations d'audit et de contrôle du droit…
+80|Situer les exigences du droit comptable OHADA sur la comptabilité…
+81|Situer le contrôle des finances publiques : régime financier de…

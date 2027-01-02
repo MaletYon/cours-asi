@@ -1,0 +1,93 @@
+1|Day 11 / 30 · 2-hour session
+2|Collecting evidence: YES, NO, NEK
+3|How does one know that one knows?
+4|Part II · Chapter 10
+5|**The canonical template** has eight levels: domain, sub-domain, process, activity (what is audited)…
+6|**The YES / NO / NEK Instrument**; The Forced-Choice Bias
+7|**Evidence and its Reliability**; Interviews
+8|**Testing**; Attribute Sampling
+9|**Monetary Unit Sampling**; Extractions and Working Papers
+10|Collecting Evidence
+11|Justify the YES, NO or NEK response instrument and distinguish it from the “not applicable” answer.
+12|Conduct an audit interview from the assertion sheets.
+13|Prove the attribute sample size formula, apply it with or without expected deviations…
+14|Trichotomous response space
+15|Definition · Section 10.1
+16|the set {YES, NO, NEK} of answers admitted to an audit question. YES: the criterion is met and evidence establishes it. NO: the criterion is not met and evidence establishes it…
+17|The Forced-Choice Bias
+18|Domain D, binary then trichotomous
+19|In the first engagement, the four interviewees had answered the five questions of domain D with a binary checklist: 16 YES out of 20 answers. In the second pass, with NEK: 13 YES, 2 NO, 5 NEK.
+20|**Finding.** µ^B = 16/20 = 0.80; µ^T = 13/20 = 0.65; ρ = 0.15.
+21|**Analysis** (medium confidence). The binary checklist overstated the domain's compliance by fifteen points: three respondents who did not know had answered YES…
+22|Reliability of evidence by source
+23|Section 10.3
+24|Rank
+25|Source
+26|Reliability
+27|Trace produced by the system, extracted by the auditor
+28|Deactivation log extracted in the auditor's presence
+29|Highest
+30|External document
+31|Bank statement, contractor's attestation
+32|High
+33|Approved internal document
+34|Signed review minutes
+35|Medium
+36|Direct observation
+37|The auditor watches the storekeeper enter a receipt
+38|One-off
+39|Oral statement
+40|“Accounts are reviewed every quarter”
+41|Lowest
+42|Definition · Section 10.3
+43|information on which the auditor bases the rating and conclusions. It must be sufficient (in quantity, relative to the risk) and appropriate (relevant to the criterion, and reliable).
+44|Interviews
+45|Section 10.4
+46|The interview guide (tool O5) derives from the assertion sheets: each sheet question becomes an interview question, grouped by interviewee.
+47|The types of test in the test plan (tool O7)
+48|Section 10.5
+49|Type
+50|Example (domain D)
+51|Document review
+52|Read a procedure, minutes, a contract
+53|Read the departure procedure
+54|Interview
+55|Collect a statement, to be confirmed
+56|Question the HR manager
+57|Observation
+58|Watch the control being performed
+59|Attend an account review
+60|Technical test
+61|Re-perform the control or analyse the data
+62|Reconcile departures and active accounts
+63|Combination
+64|Several types on the same control
+65|Review, then test
+66|Testing
+67|**Control.** Disabling the accounts of departed officers within 48 hours (prologue sheet).
+68|**Choice.** Departures are few (31 over the period): AUDIX CONSEIL tests the whole population rather than a sample…
+69|**Finding.** 31 departures; 19 accounts disabled within 48 hours, 7 disabled later, 5 still active.
+70|Reliability factors (Poisson law)
+71|Section 10.6
+72|Accepted deviations k
+73|F at 90% confidence
+74|F at 95% confidence
+75|Attribute Sampling
+76|Operation LIZBIZ. Payment approvals
+77|**Test.** The control “approval of every payment by the CFO” is tested on 60 payments drawn at random (95%, t = 5%, no expected deviation). One payment in the sample has no approval.
+78|**Calculation.** p_ = F_1 / n = 4.74 / 60 ≈ 7.9%, more than the tolerable 5%.
+79|**Rating.** NO: one cannot conclude, with 95% confidence, that the deviation rate is below 5%. To conclude on effectiveness despite this deviation, a sample of 95 (Table 10.4) with no further deviation would have been needed.
+80|**Three answers**: YES and NO rest on evidence; NEK declares insufficient knowledge…
+81|**Forced choice overstates compliance**: the index ρ = µ^B - µ^T measures this bias.
+82|**Evidence is not equally reliable**: the trace extracted by the auditor prevails over the oral statement…
+83|**The interview** follows the assertion sheets, without suggesting the answer, and asks for the document.
+84|**Attribute sampling** rests on (1-t)^n ≤ β, hence n ≈ F/t…
+85|Prove
+86|Compute the exact and approximate sample size for t = 10% and 90% confidence.
+87|Show that ln(1-t) ≈ -t using the expansion ln(1-t) = -t - t^2/2 - … and explain why the approximation is prudent.
+88|Chapter 10, to reread with its exercises
+89|Prepare: chapter 11
+90|Day 12 · Conclude and write
+91|Compute, for a question and for a domain…
+92|Prove the decomposition of entropy into an ignorance part and…
+93|Position a domain in the compliance × uncertainty quadrant and…

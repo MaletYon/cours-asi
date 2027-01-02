@@ -1,0 +1,671 @@
+% ============================================================================
+% File     : en/partie2/P02_C11_conclure_rapport.tex
+% Title    : Concluding and Writing: Measures, Quadrant, Observation, Report
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% ============================================================================
+% Basis: ACSI C09 and C22. Sources: A1 (hal-05701270) for measures and
+% quadrant; A0 for known and unknown non-compliance; Shannon (1948) and Cover
+% and Thomas (2006) for the entropy chain rule.
+% ============================================================================
+
+\chapter[Concluding and Writing]{Concluding and Writing: Measures, Quadrant, Observation, Report}
+\label{chap:conclure}
+\chaptermark{Concluding and writing}
+
+\epigraph{%
+    ``To conclude is not to count the \emph{yeses}.\\
+    It is to know what they are worth.''%
+}{A principle of the method}
+
+\niveauChapitre{Intermediate}{%
+    Mastery of Chapter~\ref{chap:preuve} (\OUI{}, \NON{}, \NEK{} instrument,
+    evidence, working papers)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Calculate, for a question and for a domain, the compliance rate~$\mu$,
+          the uncertainty rate~$U$ and the entropy~$H$.
+    \item Prove the decomposition of entropy into a share of ignorance and a share
+          of disagreement, and interpret it.
+    \item Place a domain in the compliance $\times$ uncertainty quadrant and
+          deduce the appropriate action.
+    \item Apply the course's decision rule, which always combines $\mu$, $U$
+          and $H$.
+    \item Grade and write an observation in seven elements.
+    \item Build a complete audit report, from summary to appendices.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: what can be asserted?}
+% ============================================================================
+
+The fieldwork is over. For the five domains of its engagement at LiZbiZ, AUDIX
+CONSEIL has hundreds of answers and dozens of tests. The chief executive expects
+one sentence: ``Do my controls work?'' Mr~BEYALA knows he must answer domain by
+domain, saying both what is wrong and what is not known.
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item The three measures (section~\ref{sec:c11-mesures}).
+    \item The decomposition of entropy (section~\ref{sec:c11-decomp}).
+    \item The quadrant (section~\ref{sec:c11-quadrant}).
+    \item The decision rule (section~\ref{sec:c11-regle}).
+    \item The observation in seven elements (section~\ref{sec:c11-observation}).
+    \item The report (section~\ref{sec:c11-rapport}).
+\end{enumerate}
+Follow-up, cycle comparison and maturity are the subject of
+Chapter~\ref{chap:suivi}.
+
+\separateur
+
+% ============================================================================
+\section{Three Measures}
+\label{sec:c11-mesures}
+% ============================================================================
+
+\subsection{For a question}
+
+For a question~$q$ answered by several respondents, $p_q(\OUI)$, $p_q(\NON)$ and
+$p_q(\NEK)$ denote the shares of each answer. Article A1 defines three
+measures~\cite{minka2026nek}.
+
+\begin{boxdef}
+\termecle{Compliance rate}\index{compliance rate}: $\mu_q = p_q(\OUI)$, the share
+of \OUI{} answers.
+
+\medskip
+\termecle{Uncertainty rate}\index{uncertainty rate}: $U_q = p_q(\NEK)$, the share
+of \NEK{} answers.
+
+\medskip
+\termecle{Entropy}\index{entropy}: dispersion of the answers, in bits,
+\[
+    H_q = -\sum_{m \in \{\OUI, \NON, \NEK\}} p_q(m) \log_2 p_q(m),
+    \qquad 0 \leq H_q \leq \log_2 3 \approx 1.585,
+\]
+with the convention $0 \log_2 0 = 0$.
+\end{boxdef}
+
+Entropy, introduced by Claude Shannon in 1948~\cite{shannon1948}, measures the
+quantity of information that knowing the answer would bring: it is zero when
+everyone gives the same answer, maximal when the three answers are equally
+frequent.
+
+\subsection{For a domain}
+
+At the level of a domain or sub-domain, the course aggregates the answers to all
+its questions before calculating the three measures. This is what was done for
+domain~D in the prologue (20 answers) and in Chapter~\ref{chap:decomposition}
+(sub-domain by sub-domain). The measures of a level are always recalculated from
+the answers, never as an average of the measures of the level below.
+
+\subsection{Four limiting cases}
+
+\begin{tableaucours}{L{4.6cm}cccL{3.4cm}}{%
+    \tableauHeader{Situation} &
+    \tableauHeader{$\mu$} & \tableauHeader{$U$} & \tableauHeader{$H$} &
+    \tableauHeader{Reading}
+}
+All answer \OUI{} & 1 & 0 & 0 & Certain compliance \\
+All answer \NON{} & 0 & 0 & 0 & Certain non-compliance \\
+All answer \NEK{} & 0 & 1 & 0 & \textbf{Unanimous ignorance} \\
+Answers evenly distributed & $1/3$ & $1/3$ & 1.585 & Maximal dispersion \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{11.1}{The limiting cases of the three measures
+(after~\cite{minka2026nek})}
+
+\begin{boxalert}
+\textbf{Typical violation.} Concluding ``certainty'' because the entropy is zero.
+
+\smallskip
+\textbf{Rule:} zero entropy only means that all respondents gave the same answer.
+If that answer is \NEK{}, nobody knows anything: $H = 0$ and $U = 1$. One never
+reads $H$ without $U$ and $\mu$.
+\end{boxalert}
+
+\begin{boxoutils}{Calculating the three measures}
+\begin{lstlisting}[language=Python]
+from math import log2
+def measures(yes, no, nek):
+    n = yes + no + nek
+    p = [yes / n, no / n, nek / n]
+    H = -sum(x * log2(x) for x in p if x > 0)
+    return round(yes / n, 2), round(nek / n, 2), round(H, 2)
+
+print(measures(13, 2, 5))   # domain D: (0.65, 0.25, 1.24)
+\end{lstlisting}
+\end{boxoutils}
+
+% ============================================================================
+\section{Decomposing the Entropy}
+\label{sec:c11-decomp}
+% ============================================================================
+
+\subsection{Two sources of dispersion}
+
+High entropy may come from two very different things: many respondents do not know
+(ignorance), or those who know do not agree (disagreement between \OUI{} and
+\NON{}). The auditor must know which dominates: ignorance is not treated like
+disagreement.
+
+\subsection{The proof}
+
+The answers are first grouped into two classes: \NEK{} (probability $U$) and
+``informed answer'' (\OUI{} or \NON{}, probability $1 - U$). Within the second
+class, the share of \OUI{} is $\mu / (1 - U)$. The chain rule of
+entropy~\cite{shannon1948,cover2006elements} then gives, for $U < 1$:
+\[
+    H = H_b(U) + (1 - U)\, H_b\!\left(\frac{\mu}{1 - U}\right),
+\]
+where $H_b(x) = -x\log_2 x - (1-x)\log_2(1-x)$ is the binary entropy.
+
+\begin{boxinfo}
+\textbf{Direct check.} With $p_{\NEK} = U$, $p_{\OUI} = \mu$ and $p_{\NON} = 1 - U
+- \mu$, the right-hand side is expanded:
+\begin{align*}
+H_b(U) &= -U\log_2 U - (1-U)\log_2(1-U),\\
+(1-U)\,H_b\!\left(\tfrac{\mu}{1-U}\right)
+ &= -\mu\log_2\tfrac{\mu}{1-U} - (1-U-\mu)\log_2\tfrac{1-U-\mu}{1-U}.
+\end{align*}
+Adding them, the terms in $\log_2(1-U)$ cancel ($-(1-U) + \mu + (1-U-\mu) = 0$),
+and there remains $-U\log_2 U - \mu\log_2\mu - (1-U-\mu)\log_2(1-U-\mu)$, that is
+$H$.
+\end{boxinfo}
+
+The first term, $H_b(U)$, is the \textbf{share of ignorance}: it depends only on
+the proportion of \NEK{}. The second is the \textbf{share of disagreement}: the
+dispersion between \OUI{} and \NON{} among those who know, weighted by their
+proportion.
+
+\subsection{LiZbiZ's domains}
+
+\begin{tableaucours}{L{3.0cm}ccccc}{%
+    \tableauHeader{Domain} &
+    \tableauHeader{$H$} &
+    \tableauHeader{$H_b(U)$} &
+    \tableauHeader{Disagreement} &
+    \tableauHeader{Share of ignorance} &
+    \tableauHeader{Reading}
+}
+B. Backups & 1.19 & 0.41 & 0.78 & 35~\% & Mostly disagreement \\
+D. Access control & 1.24 & 0.81 & 0.43 & 66~\% & Mostly ignorance \\
+E. Operations & 1.57 & 0.88 & 0.69 & 56~\% & Both \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{11.2}{Decomposition of the entropy of three domains}
+
+\begin{boxlecture}{Two neighbouring entropies}
+B and D have neighbouring entropies (1.19 and 1.24), but for opposite reasons.
+
+\medskip
+\textbf{Analysis} (high confidence). In domain~B, two thirds of the entropy come
+from disagreement between \OUI{} and \NON{}: respondents know, but sites differ
+(Garoua does not test its restores). One decomposes by site. In domain~D, two
+thirds come from ignorance: one looks for the evidence. The same figure calls for
+two approaches.
+
+\medskip
+\hfill\lecture{0.65}{0.25}{1.24}
+\end{boxlecture}
+
+% ============================================================================
+\section{The Compliance $\times$ Uncertainty Quadrant}
+\label{sec:c11-quadrant}
+% ============================================================================
+
+Article A1 proposes reading compliance and uncertainty together in a quadrant with
+four regions, each calling for a different action~\cite{minka2026nek}. By
+convention, the course retains a threshold of 0.5 for $\mu$ and 0.20 for $U$;
+each engagement may set its own, provided they are written in the audit plan.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\fill[green!18] (3,0) rectangle (6,2);
+\fill[red!15] (0,0) rectangle (3,2);
+\fill[orange!25] (3,2) rectangle (6,5);
+\fill[orange!15] (0,2) rectangle (3,5);
+\draw[thick, color=CouleurPrimaire] (0,0) rectangle (6,5);
+\draw[dashed, color=CouleurPrimaire] (3,0) -- (3,5);
+\draw[dashed, color=CouleurPrimaire] (0,2) -- (6,2);
+\node[align=center, font=\footnotesize\bfseries] at (1.5,1.0) {Clear\\ non-compliance};
+\node[align=center, font=\footnotesize\bfseries] at (4.5,1.0) {Clear\\ compliance};
+\node[align=center, font=\footnotesize\bfseries] at (1.5,3.5) {Opaque\\ non-compliance};
+\node[align=center, font=\footnotesize\bfseries] at (4.5,3.5) {Opaque\\ compliance};
+\foreach \x/\y/\t in {4.8/0.5/A, 4.0/0.8/B, 0.5/0.8/C, 3.9/2.5/D, 2.4/3.0/E}
+    \fill[CouleurAccent] (\x,\y) circle (2.5pt) node[above right, font=\scriptsize\bfseries] {\t};
+\node[font=\scriptsize] at (3,-0.3) {0.5};
+\node[font=\scriptsize] at (-0.35,2) {0.20};
+\node[font=\small] at (3,-0.8) {Compliance rate $\mu$};
+\node[font=\small, rotate=90] at (-0.9,2.5) {Uncertainty rate $U$};
+\end{tikzpicture}
+\end{center}
+\vspace{-0.4em}
+\legendefigure{11.1}{The diagnostic quadrant and LiZbiZ's five domains
+(after~\cite{minka2026nek}; course thresholds; vertical scale $U \times 10$)}
+\end{minipage}
+
+\medskip
+
+\begin{tableaucours}{L{3.4cm}L{4.0cm}L{4.8cm}}{%
+    \tableauHeader{Region} &
+    \tableauHeader{Situation} &
+    \tableauHeader{Action}
+}
+Clear compliance & Confident agreement on compliance & Routine validation \\
+Clear non-compliance & Confident agreement on non-compliance & Corrective action
+\\
+\textbf{Opaque compliance} & Many \OUI{}, but a substantial share of \NEK{} &
+\textbf{Priority alert}: look for the evidence before any corrective action \\
+Opaque non-compliance & Many \NON{} and a substantial share of \NEK{} & Look for
+the evidence and begin first corrections \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{11.3}{The four regions and their actions
+(after~\cite{minka2026nek})}
+
+Opaque compliance is the most dangerous region: a binary grid confuses it with
+clear compliance, whereas it may hide widespread ignorance. That is exactly the
+error of LiZbiZ's first report.
+
+\begin{boxinfo}
+\textbf{Two vocabularies, one idea.} The article \emph{Vers l'auditologie}
+(Towards auditology) distinguishes \emph{known non-compliance}, which calls for
+corrective action, from \emph{unknown non-compliance}, which first calls for
+investigation~\cite{minka2026auditologie}. The first corresponds to clear
+non-compliance; the second to the two opaque regions of the quadrant.
+\end{boxinfo}
+
+% ============================================================================
+\section{The Course's Decision Rule}
+\label{sec:c11-regle}
+% ============================================================================
+
+\begin{boxprocedure}
+\textbf{Concluding on a domain.} The auditor concludes only after recording, in
+workbook O4, for each domain:
+\begin{enumerate}
+    \item \textbf{$U$ first.} If $U \geq 0.20$, the domain is opaque: no
+          conclusion on compliance is possible. The auditor looks for the
+          evidence, or concludes \emph{on the opacity itself}.
+    \item \textbf{$\mu$ next.} If $U < 0.20$, the domain is clear: compliant if
+          $\mu \geq 0.5$, non-compliant otherwise.
+    \item \textbf{$H$ as a check.} High entropy with low $U$ signals disagreement
+          between \OUI{} and \NON{}: the domain is not homogeneous (one site
+          compliant, another not). It is decomposed before concluding
+          (Chapter~\ref{chap:decomposition}). The decomposition of $H$
+          (section~\ref{sec:c11-decomp}) says which of the two, ignorance or
+          disagreement, dominates.
+    \item \textbf{The auditor's ratings prevail.} Respondents' measures guide; the
+          conclusion rests on the controls rated by the auditor, with supporting
+          evidence (Chapter~\ref{chap:preuve}).
+\end{enumerate}
+\end{boxprocedure}
+
+\begin{boxlecture}{LiZbiZ's five domains}
+\begin{tableaucours}{L{4.0cm}cccL{3.2cm}}{%
+    \tableauHeader{Domain} &
+    \tableauHeader{$\mu$} & \tableauHeader{$U$} & \tableauHeader{$H$} &
+    \tableauHeader{Region}
+}
+A. IS governance & 0.80 & 0.05 & 0.88 & Clear compliance \\
+B. Backups & 0.67 & 0.08 & 1.19 & Clear compliance, high $H$ \\
+C. Stock management & 0.08 & 0.08 & 0.82 & Clear non-compliance \\
+D. Access control & 0.65 & 0.25 & 1.24 & \textbf{Opaque compliance} \\
+E. Operations & 0.40 & 0.30 & 1.57 & Opaque non-compliance \\
+\end{tableaucours}
+
+\medskip
+\textbf{Analysis} (medium confidence).
+\begin{itemize}
+    \item \emph{A}: conclusion of compliance.
+    \item \emph{B}: compliant, but the entropy signals disagreement;
+          decomposition by site shows that the Garoua branch does not test its
+          restores.
+    \item \emph{C}: non-compliance established: immediate corrective action
+          (Chapter~\ref{chap:controle-interne}).
+    \item \emph{D}: priority alert: an apparent compliance hides a quarter of
+          unknown answers; evidence to be sought before any conclusion.
+    \item \emph{E}: investigations and first corrections.
+\end{itemize}
+\end{boxlecture}
+
+\begin{boxalert}
+\textbf{Typical violation.} Averaging the five domains to give an overall mark
+(``LiZbiZ's IS is 52~\% compliant'').
+
+\smallskip
+\textbf{Rule:} an average erases the regions of the quadrant. The report presents
+each domain in its region; if a figure summary is needed, it is the counts by
+region (two clear compliant domains, one clear non-compliant, two opaque).
+\end{boxalert}
+
+% ============================================================================
+\section{The Observation in Seven Elements}
+\label{sec:c11-observation}
+% ============================================================================
+
+\subsection{Seven elements}
+
+Each significant non-compliance gives rise to an observation (tool~O8), with an
+invariable structure.
+
+\begin{tableaucours}{cL{3.0cm}L{8.4cm}}{%
+    \tableauHeader{No.} &
+    \tableauHeader{Element} &
+    \tableauHeader{Content}
+}
+1 & Standard & The criterion, and the text or framework it comes from \\
+2 & Finding & The established fact, quantified, with its evidence and rating \\
+3 & Risks & What may happen: the risk of the assertion sheet and its consequence
+\\
+4 & Auditee's response & The auditee's answer in the adversarial procedure, dated
+\\
+5 & Analysis & The cause of the gap and the interpretation, with a confidence
+level \\
+6 & Conclusion & The auditor's final position \\
+7 & Recommendations & What must be done, addressing the cause \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{11.4}{The seven elements of the observation}
+
+\subsection{Seven elements or five?}
+
+Course MSN-2S3-MSI03 presents the audit finding in five elements: finding,
+criterion, cause, consequence, recommendation. The seven elements develop them,
+without contradicting them.
+
+\begin{tableaucours}{L{5.0cm}L{6.0cm}}{%
+    \tableauHeader{Five-element finding} &
+    \tableauHeader{Seven-element observation}
+}
+Criterion & 1. Standard \\
+Finding & 2. Finding \\
+Consequence & 3. Risks \\
+(absent) & 4. Auditee's response \\
+Cause & 5. Analysis \\
+(absent) & 6. Conclusion \\
+Recommendation & 7. Recommendations \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{11.5}{Correspondence between finding and observation}
+
+The observation adds two elements that the method regards as indispensable: the
+record of the adversarial procedure, which makes the observation enforceable
+(Chapter~\ref{chap:mission}), and an explicit conclusion, which separates the
+auditor's position from his analysis.
+
+\begin{boxobjet}{D.2.1. Observation}
+\textbf{1. Standard:} internal access management procedure: disabling of a
+departed agent's account within 48~hours; Law No.~2010/012, Section~26.
+
+\textbf{2. Finding:} out of 31~departures between January and April~2026, 19
+accounts were disabled within 48~hours, 7 later, 5 are still active (exhaustive
+reconciliation, working paper PT-14). Rating \NON{}.
+
+\textbf{3. Risks:} use of a departed agent's account to consult or modify stock
+data; breach of the obligation to secure the system.
+
+\textbf{4. Auditee's response:} the IT manager states, on 2~July, that departures
+are not notified to him by human resources.
+
+\textbf{5. Analysis} (high confidence): the cause is the absence of notification
+of departures, not negligence by IT.
+
+\textbf{6. Conclusion:} control D.2.1 is not effective.
+
+\textbf{7. Recommendations:} automatic notification of departures by human
+resources; immediate disabling of the five accounts; quarterly review of active
+accounts.
+\end{boxobjet}
+
+\subsection{Grading observations}
+
+Not all observations carry the same weight. The course retains three levels of
+severity, to be declared in the audit plan.
+
+\begin{tableaucours}{L{2.6cm}L{5.2cm}L{4.4cm}}{%
+    \tableauHeader{Severity} &
+    \tableauHeader{Criterion} &
+    \tableauHeader{Example at LiZbiZ}
+}
+Major & Intolerable residual risk, or indication of fraud, or breach of law &
+Stock adjustments without supporting document; TRANSLOG SERVICES \\
+Significant & Ineffective control over a risk to be treated within the year &
+D.2.1, five departed agents' accounts active \\
+Minor & Formal defect, with no direct effect on a risk & Undated review record \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{11.6}{Severity levels of observations (course convention)}
+
+\subsection{Writing a recommendation}
+
+A good recommendation addresses the cause, not the symptom; it is achievable,
+verifiable and assigned.
+
+\begin{tableaucours}{L{5.6cm}L{6.6cm}}{%
+    \tableauHeader{Badly written} &
+    \tableauHeader{Well written}
+}
+Strengthen access security & Set up automatic notification of departures from
+human resources to IT before 31~August~2026 (owner: HR director) \\
+Disable useless accounts & Disable within 48~hours the five departed agents'
+accounts identified (appendix~C), then review active accounts every quarter
+(owner: chief information security officer) \\
+Dismiss Mr~FOUDA & (Outside the auditor's role: sanctions are for management,
+after an inquiry.) \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{11.7}{Writing a recommendation}
+
+% ============================================================================
+\section{The Report}
+\label{sec:c11-rapport}
+% ============================================================================
+
+\subsection{The structure}
+
+\begin{boxprocedure}
+\textbf{The outline of the audit report}
+\begin{enumerate}
+    \item \textbf{Summary} (one page): the objective, the conclusion by domain,
+          the major observations, what remains unknown.
+    \item \textbf{Mandate and method}: reminder of the engagement letter, scope,
+          frameworks, method (\OUI{}, \NON{}, \NEK{} instrument, quadrant
+          thresholds), limitations and areas not audited.
+    \item \textbf{Reading of the domains}: for each, $\mu$, $U$, $H$, the quadrant
+          region and the conclusion.
+    \item \textbf{Observations}: in seven elements, ranked by severity.
+    \item \textbf{Recommendations}: prioritised, with proposed owner and deadline.
+    \item \textbf{Appendices}: auditees' written answers, list of documents
+          received and missing, sampling method, hash manifest.
+\end{enumerate}
+\end{boxprocedure}
+
+\subsection{LiZbiZ's summary}
+
+\begin{boxscenario}{Operation LIZBIZ. The report summary (extract)}
+\textit{``The engagement assessed five domains of LiZbiZ's information system
+over the period January to April~2026. Governance (A) and backups (B) are
+compliant, with a reservation on the restores of the Garoua branch. Stock
+management (C) is not compliant: adjustments are neither approved nor justified,
+for CFA~francs 148~million at the Douala warehouse. Access control (D) and
+operations (E) cannot be judged compliant: a quarter and a third of the answers
+reflect insufficient knowledge, for lack of documents; the engagement
+recommends establishing these facts as a priority. Two major observations were
+brought to the chief executive's attention by note of 12~June, in accordance with
+the engagement letter. Business continuity was not audited.''}
+\end{boxscenario}
+
+\begin{boxalert}
+\textbf{Typical violation.} Leaving the opaque domains out of the summary, to
+present only the established non-compliances.
+
+\smallskip
+\textbf{Rule:} what the auditor does not know is part of his conclusion. An opaque
+domain is reported as such, with what would be needed to lift the uncertainty.
+\end{boxalert}
+
+\subsection{Prioritising recommendations}
+
+The quadrant region gives the order: first the major observations, whatever their
+region; then the domains in opaque compliance (where the danger is hidden); then
+the clear non-compliances (where the remedy is known); finally improvements to
+compliant domains.
+
+\begin{boxmetier}{IS auditor}
+\textbf{Re-reading the report before signature}
+\begin{enumerate}
+    \item Does each figure refer to a working paper?
+    \item Does each observation have its seven elements, including the auditee's
+          response?
+    \item Does the summary say what is not known, and what was not audited?
+    \item Does the report contain a criminal characterisation, a name presented as
+          guilty, a recommendation of sanction? (If so, remove them.)
+    \item Are the quadrant and severity thresholds those of the audit plan?
+\end{enumerate}
+\end{boxmetier}
+
+\begin{boxmetier}{Risk manager}
+\textbf{Integrating the audit's conclusions}
+\begin{enumerate}
+    \item Carry the clear non-compliances into the risk register, as risks whose
+          controls are ineffective.
+    \item Treat opaque domains as a risk in themselves: one does not manage what
+          one does not know.
+    \item Follow the recommendations in the follow-up table
+          (Chapter~\ref{chap:suivi}).
+\end{enumerate}
+\end{boxmetier}
+
+\begin{boxinfo}
+\textbf{What the research says.} Article A1~\cite{minka2026nek} proposes the
+quadrant and shows, on audit data, that domains judged compliant by a binary grid
+turn out to be opaque with \NEK{}. The decomposition of entropy in this chapter
+gives a further reading: it separates, within dispersion, what belongs to
+ignorance and what belongs to disagreement.
+\end{boxinfo}
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{Three measures}: $\mu$ (share of \OUI{}), $U$ (share of \NEK{}),
+          $H$ (dispersion); answers are aggregated for a domain.
+    \item \textbf{$H = H_b(U) + (1-U)\,H_b(\mu/(1-U))$}: entropy decomposes into
+          ignorance and disagreement; two equal entropies may call for two
+          opposite approaches.
+    \item \textbf{The compliance $\times$ uncertainty quadrant} distinguishes
+          compliance and non-compliance, clear or opaque; opaque compliance is the
+          priority alert.
+    \item \textbf{The decision rule}: $U$ first, $\mu$ next, $H$ as a check; never
+          $H$ alone, never an overall average.
+    \item \textbf{The seven-element observation} develops the five-element
+          finding; it is graded; the recommendation addresses the cause.
+    \item \textbf{The report} also says what the auditor does not know and what he
+          has not audited.
+\end{itemize}
+\end{boxresume}
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: calculate $\mu$, $U$, $H$; prove the
+decomposition of $H$; place a domain in the quadrant; apply the decision rule;
+write a graded observation; write a recommendation that addresses the cause; write
+a summary that reports opacity.
+\end{boxinfo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~11.1. Calculating and placing \niveaubase}]
+For each of the following distributions (20 answers), calculate $\mu$, $U$ and
+$H$, then place the domain in the quadrant.
+\begin{enumerate}[(a)]
+    \item 15 \OUI{}, 4 \NON{}, 1 \NEK{}.
+    \item 6 \OUI{}, 4 \NON{}, 10 \NEK{}.
+    \item 0 \OUI{}, 0 \NON{}, 20 \NEK{}.
+    \item 3 \OUI{}, 16 \NON{}, 1 \NEK{}.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~11.2. Decomposing \niveaumoyen}]
+Decompose the entropy of distributions (a) and (b) of exercise~11.1, and say for
+each whether ignorance or disagreement dominates. What approach do you deduce?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~11.3. Proving a limiting case \niveaumoyen}]
+From the decomposition, show that $H = 0$ if and only if a single answer is given
+by all. Then show that, for fixed $U$, $H$ is maximal when $\mu = (1-U)/2$.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~11.4. Applying the rule \niveaumoyen}]
+Apply the decision rule to the following domains of BANQUE SANAGA: (a) changes
+0.58/0.17; (b) DIGICORE 0.50/0.13 with $H = 1.41$; (c) continuity 0.20/0.10. For
+(b), what do you do about the entropy?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~11.5. Writing an observation \niveaumoyen}]
+Write the seven-element observation on the stock adjustments of the Douala
+warehouse (Chapter~\ref{chap:fraude}), and state its severity.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~11.6. Correcting recommendations \niveaumoyen}]
+Rewrite: (a) ``Improve backup management''; (b) ``Train staff in security''; (c)
+``Put an end to the Garoua spreadsheet''.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~11.7. An overall mark \niveaumoyen}]
+LiZbiZ's chief executive asks for ``a mark out of 20'' for his board. What do you
+propose instead, and why? Write the table you hand over.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~11.8. Reviewing a report \niveaumoyen}]
+A report summary states: ``Access control is broadly under control (65~\%
+compliance). Mr~KOUNOU bears responsibility for the failings. We recommend his
+replacement.'' List the defects and rewrite the summary.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~11.9. Two domains, one entropy \niveauexpert}]
+Construct two distributions of 20 answers that have the same entropy (to within
+0.02) but very different shares of ignorance (less than 20~\% for one, more than
+70~\% for the other). Explain to the audit committee, in five lines, why they do
+not call for the same action.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~11.10. The AUDIX CONSEIL report \niveauexpert}]
+From the reading of LiZbiZ's five domains and the previous chapters:
+\begin{enumerate}[(a)]
+    \item Write the detailed outline of the report, section by section.
+    \item Prioritise five recommendations, relying on severity and the quadrant.
+    \item Write the section ``Limitations and areas not audited''.
+\end{enumerate}
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item A1~\cite{minka2026nek}: the measures, the quadrant and their limiting
+          cases.
+    \item C.~Shannon, \textit{A Mathematical Theory of
+          Communication}~\cite{shannon1948}: the origin of entropy.
+    \item T.~Cover and J.~Thomas, \textit{Elements of Information
+          Theory}~\cite{cover2006elements}: the chain rule and the
+          Kullback-Leibler divergence, with their proofs.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} The report is delivered. But the audit does not stop there:
+recommendations must be followed up, and the next engagement must say whether the
+system has changed. Chapter~\ref{chap:suivi} presents follow-up, cycle comparison
+and maturity.
+\end{boxinfo}

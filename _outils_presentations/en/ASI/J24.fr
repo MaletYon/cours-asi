@@ -1,0 +1,93 @@
+1|Jour 24 / 30 · Séance de 2 heures
+2|Auditer la production et la continuité
+3|La banque pouvait-elle reprendre en quatre heures ?
+4|Partie IV · Chapitre 23
+5|**Un test** suit quatre phases (planification, découverte, attaque, rapport), en boîte noire…
+6|**Décomposer l'Audit de la Production** ; Auditer les Sauvegardes
+7|**Les Objectifs de Reprise, en Chiffres** ; Auditer la Continuité selon l'ISO 22301
+8|**Le Dispositif de la BANQUE SANAGA**
+9|Chapitre 23
+10|Auditer la Production et la Continuité
+11|Décomposer l'audit de la production : exploitation, sauvegardes et restaurations, support, parc, maintenance.
+12|Auditer des sauvegardes par un rapprochement jour par jour, puis par leurs restaurations.
+13|Calculer et interpréter les écarts entre RTO, RPO et durées constatées.
+14|Auditer un plan de continuité selon l'ISO 22301 : analyse d'impact, objectifs, stratégie, plan, exercices, revue.
+15|Assister à un test de restauration et en tirer une preuve.
+16|Décomposition de l'audit de la production
+17|Section 23.1
+18|Traitements planifiés et suivis ; alertes remontées en temps réel…
+19|Sauvegardes et restaurations
+20|Sauvegardes conformes aux besoins ; comptes rendus contrôlés…
+21|Centre de services ; tickets qualifiés et escaladés…
+22|Parc
+23|Inventaire du matériel et des logiciels ; licences…
+24|Maintenance
+25|Contrats de maintenance des matériels critiques et des logiciels de…
+26|Auditer les sauvegardes
+27|Section 23.2
+28|Toutes les sauvegardes prévues ont-elles eu lieu ?
+29|Journal de sauvegarde, plan de sauvegarde
+30|Rapprocher jour par jour le planifié et l'exécuté
+31|Les échecs sont-ils traités ?
+32|Tickets, comptes rendus
+33|Pour chaque échec, retrouver l'action et sa date
+34|Les supports sont-ils externalisés ?
+35|Bordereaux de sortie
+36|Rapprocher les dates d'externalisation
+37|Sait-on restaurer, et en combien de temps ?
+38|Comptes rendus de restauration
+39|Comparer la durée constatée au RTO
+40|Auditer les Sauvegardes
+41|Opération SANAGA. Le premier trimestre 2026
+42|**Données.** 90 jours du 1er janvier au 31 mars 2026 ; 88 lignes de journal ; 84 sauvegardes en succès.
+43|**Constatations.** Deux jours sans ligne (14 février et 8 mars) ; quatre échecs, dont un, le 27 février, sans ticket. Taux de réussite : 84/90 ≈ 93 %, pour un seuil de 98 % fixé par la procédure.
+44|**Analyse** (confiance élevée). Le contrôle « sauvegardes quotidiennes réussies » est NON. La sauvegarde du 8 mars, absente, est celle de la veille de la panne : le RPO de 15 minutes n'aurait de toute façon pas pu être tenu par…
+45|Définition · Section 23.3
+46|durée au delà de laquelle l'interruption d'un service met en danger l'organisation.
+47|durée visée pour rétablir le service après une interruption ; il doit être inférieur à la DMIA.
+48|perte de données maximale admise, exprimée en durée : les données des dernières minutes ou heures qui peuvent être perdues.
+49|Les exercices de continuité
+50|Section 23.4
+51|Exercice
+52|Ce qu'il prouve
+53|Revue sur table
+54|Les responsables déroulent le plan sur un scénario, autour d'une table
+55|Que le plan est compris et cohérent
+56|Test technique partiel
+57|On restaure un système sur le site de secours
+58|Que la restauration est possible, et sa durée
+59|Bascule réelle planifiée
+60|On fait tourner un service depuis le site de secours
+61|Que la reprise tient le RTO
+62|Exercice inopiné
+63|Déclenchement sans préavis
+64|Que l'organisation réagit sans préparation
+65|Le Dispositif de la BANQUE SANAGA
+66|Section 23.5
+67|Analyse d'impact revue depuis 2022
+68|RTO et RPO fixés et approuvés
+69|Plan à jour du système central actuel
+70|Site de secours à la version de production
+71|Plan testé dans l'année
+72|RTO tenu lors du dernier incident
+73|Continuité, système central
+74|Mme EKAMBI cote dix contrôles de continuité du système central, à partir du plan de 2022, des journaux de sauvegarde du premier trimestre 2026, des comptes rendus de restauration de 2025 et de la chronologie de la panne.
+75|**Constatation.** µ = 0,20 ; U = 0,10 ; H ≈ 1,16 bit. Le service a été indisponible 72,5 heures pour un RTO de 4 heures. Sur les 90 jours du premier trimestre, 84 sauvegardes ont réussi (93 %)…
+76|**Analyse** (confiance élevée). Non-conformité claire : la banque ne pouvait pas tenir ses objectifs. Les objectifs existaient, les moyens ne suivaient plus le système : le plan et le site de secours de Bonabéri décrivaient…
+77|**Cinq sous-domaines de production** : exploitation, sauvegardes et restaurations, support, parc, maintenance.
+78|**Les sauvegardes** se rapprochent jour par jour (une sauvegarde absente ne laisse pas d'échec)…
+79|**RTO, RPO, DMIA** : on mesure l'écart entre objectif et constaté ; le RPO ne se juge pas avec une sauvegarde quotidienne.
+80|**La continuité est une chaîne** (ISO 22301) : analyse d'impact, objectifs, stratégie et moyens, plan, exercices, revue.
+81|**Un plan qui décrit l'ancien système** ne protège pas le nouveau : tout changement majeur déclenche sa revue.
+82|RTO et RPO
+83|Lors d'un test de restauration du système central de la BANQUE SANAGA, la restauration commence à 9 h 00 et le service est utilisable à 14 h 10…
+84|Le RTO de 4 heures est-il tenu ? Calculez l'écart.
+85|Pourquoi ce test ne permet-il pas de juger le RPO de 15 minutes ?
+86|Quel dispositif le RPO de 15 minutes suppose-t-il, et comment l'auditer ?
+87|Cotez le contrôle « RTO tenu en test » et rédigez la constatation.
+88|Chapitre 23, à relire avec ses exercices
+89|Préparer : chapitre 24
+90|Jour 25 · Auditer les tiers et le nuage
+91|Identifier les prestataires critiques et évaluer la dépendance.
+92|Auditer un contrat de prestation clause par clause.
+93|Utiliser un rapport ISAE 3402 de type 1 ou 2…

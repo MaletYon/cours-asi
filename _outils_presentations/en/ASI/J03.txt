@@ -1,0 +1,135 @@
+1|Day 3 / 30 · 2-hour session
+2|Major failures and the birth of IS audit
+3|Why study disasters?
+4|Part I · Chapter 2
+5|**Assurance is never absolute**: the auditor samples (probability of seeing nothing (1-t)^n), judges…
+6|**Reading a Case Methodically**; Enron (2001): the Scheme Nobody…
+7|**Société Générale (2008): the Alerts…**; Equifax (2017): the Patch that was not…
+8|**Wirecard (2020): the Cash that…**; Five Recurring Patterns
+9|Chapter 2
+10|Major Failures and the Birth of IS Audit
+11|Read a real case methodically: separate established facts, their sources and their interpretation.
+12|Distinguish a primary source from a secondary one, and a neutral source from a party to the dispute.
+13|Analyse four documented cases (Enron, Société Générale, Equifax, Wirecard): the mechanism…
+14|Explain why the Sarbanes-Oxley Act made IT controls an audit subject…
+15|Recognise five failure patterns that recur from one case to another, and find them in the LiZbiZ case.
+16|The grid for reading a case
+17|Section 2.1
+18|Question
+19|What one looks for
+20|What happened?
+21|The facts, dated, quantified, sourced
+22|What was the mechanism?
+23|How the loss, fraud or leak technically happened
+24|Which control was missing?
+25|The control absent, badly designed, or designed but not operating
+26|Which signal was ignored?
+27|The alert, the doubt, the question that would have allowed one to see
+28|Why did audit not see it?
+29|Independence, evidence, scope, method
+30|What changed afterwards?
+31|Law, standard, professional practice
+32|Primary source
+33|Definition · Section 2.1
+34|a document produced by the actor or authority that established the fact: court decision, report of a control authority, the company's regulatory filing, legal text.
+35|Secondary source
+36|a document that reports or comments on a primary source: press article, book, online encyclopaedia.
+37|Party source
+38|a primary source produced by an actor with an interest in the case (the company, the accused). It establishes what that actor asserts; it is not enough to establish that it is true.
+39|Enron (2001): the Scheme Nobody Read
+40|Section 2.2
+41|In the late 1990s, Enron was one of the largest American companies, active in energy trading.
+42|At the end of October 2001, the board of directors set up a special investigation committee chaired by William Powers.
+43|The partnership companies were **special purpose entities**: structures created for a specific transaction…
+44|The Powers report calls several levels into question.
+45|The Société Générale case (according to the bank and the Banking Commission)
+46|Section 2.3
+47|Fact (according to the bank)
+48|A trader on the so-called Delta One desk takes unauthorised positions reaching about…
+49|January 2008
+50|New unauthorised positions, of nearly 50 billion euros…
+51|18 January 2008
+52|An alert leads to an internal investigation; on 19 and 20 January…
+53|21-23 January
+54|Unwinding of the positions, over three days
+55|24 January 2008
+56|Public announcement: loss of 4.9 billion euros (unwinding losses of 6.3 billion…
+57|4 July 2008
+58|The Banking Commission issues the bank a reprimand and a fine of 4 million euros for…
+59|Société Générale (2008): the Silenced Alerts
+60|One alert, three responses
+61|**Situation.** A second-level control flags a transaction with no confirmed counterparty. The trader replies by e-mail that it is an input error, corrected the same day.
+62|**Response 1 (accepted in 2007).** The explanation is plausible: the alert is closed, in effect rated YES.
+63|**Response 2.** The explanation is not proven: the alert stays open, rated NEK, until confirmed by the counterparty.
+64|Timeline of the Equifax attack (according to)
+65|Section 2.4
+66|Date (2017)
+67|Fact (according to report GAO-18-559)
+68|8 March
+69|The federal cybersecurity alert body publishes a vulnerability in the Apache framework…
+70|10 March
+71|Unknown parties scan Equifax's systems looking for this vulnerability…
+72|Mid-March
+73|Equifax circulates the alert to its administrators; an internal scan a week later…
+74|13 May
+75|Start of the attack proper
+76|13 May – 29 July
+77|The attackers move from 3 databases to 48 others…
+78|29 July
+79|An administrator replaces an expired certificate; traffic inspection resumes and reveals…
+80|The fall of Wirecard (according to the KPMG report and the press releases…
+81|Section 2.5
+82|Fact
+83|Press articles and short sellers cast doubt on the company's accounts
+84|February 2019
+85|The German financial supervisory authority (BaFin) bans short selling for two months…
+86|October 2019
+87|Under investor pressure, the company entrusts a special investigation to KPMG
+88|28 April 2020
+89|KPMG report: the firm could not verify the revenue from third-party partners…
+90|18 June 2020
+91|The statutory auditor, EY, refuses to certify the 2019 accounts: it cannot…
+92|22 June 2020
+93|The company states that these balances probably do not exist
+94|Wirecard (2020): the Cash that did not Exist
+95|Operation LIZBIZ. One statement too many
+96|**Situation.** To support the cash of its Bafoussam branch, LiZbiZ hands AUDIX CONSEIL a bank statement in PDF format, sent by e-mail by the branch accountant.
+97|**Analysis** (high confidence). The statement is an electronic copy handed over by the auditee: exactly the type of document KPMG could not authenticate at Wirecard…
+98|Four cases read with the same grid
+99|Section 2.6
+100|Case
+101|Missing control
+102|What was believed
+103|What changed
+104|Enron
+105|Monitoring of conflicts of interest; information to the board
+106|That the schemes were approved and understood
+107|Sarbanes-Oxley Act, independence, report on internal control
+108|Société Générale
+109|Closing alerts on evidence; nominal monitoring
+110|The trader's explanations
+111|Monitoring of nominal amounts, cancellations, leave…
+112|Equifax
+113|Patches, inventory, monitoring, segmentation
+114|That an installed tool was a working tool
+115|2019 settlement, strengthened security requirements
+116|Wirecard
+117|Direct confirmation of cash
+118|Copies of documents handed over by third parties
+119|Reform of supervision in Germany
+120|**A case is read with a grid**: facts, mechanism, missing control, ignored signal, audit failure, reform.
+121|**Sources are criticised**: primary or secondary, neutral or party…
+122|**Enron** led to the Sarbanes-Oxley Act: its section 404 requires a report on internal control…
+123|**Société Générale**: 75 alerts, all closed with explanations; an alert is closed only on evidence.
+124|**Equifax**: a patch not installed, monitoring blind for months…
+125|The Equifax timeline
+126|From Table 2.3:
+127|How many days elapsed between publication of the vulnerability and the start of the attack proper? What should have allowed…
+128|For each of the five factors in Table 2.4, write an atomic audit question, ratable YES, NO or NEK, and the expected evidence.
+129|Which of these controls, had it worked, would have most reduced the duration of the attack? Justify.
+130|Chapter 2, to reread with its exercises
+131|Prepare: chapter 3
+132|Day 4 · Internal control and its components
+133|Define internal control, its three categories of objectives and its…
+134|State the five components and seventeen principles of COSO 2013…
+135|Classify a control by timing, mode of execution and scope…

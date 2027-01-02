@@ -1,0 +1,828 @@
+% ============================================================================
+% File     : en/partie1/P01_C02_grandes_defaillances.tex
+% Title    : Major Failures and the Birth of IS Auditing
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% ============================================================================
+% Case chapter. Sources checked on 01/11/2026: Enron (8-K of 8/11/2001, Powers
+% report, SOX 2002); Société Générale (bank document, June 2016; Banking
+% Commission decision, 4/07/2008); Equifax (GAO-18-559); Wirecard (KPMG report,
+% 28/04/2020). Knight Capital (2012) and TSB (2018) are covered in course GCI.
+% ============================================================================
+
+\chapter[Major Failures and the Birth of IS Auditing]{Major Failures and the Birth of IS Auditing}
+\label{chap:defaillances}
+\chaptermark{Major failures}
+
+\epigraph{%
+    ``Every disaster had its controls.\\
+    They existed on paper; nobody checked that they worked.''%
+}{The common lesson of the four affairs in this chapter}
+
+\niveauChapitre{Fundamental}{%
+    Mastery of Chapter~\ref{chap:audit-auditologie} (criterion, evidence,
+    finding; assurance; three lines)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Read a real affair methodically: separate established facts, their
+          sources and their interpretation.
+    \item Distinguish a primary from a secondary source, and a neutral source
+          from a source that is party to the dispute.
+    \item Analyse four documented affairs (Enron, Société Générale, Equifax,
+          Wirecard): the mechanism, the missing control, the audit that did not
+          see it, the reform that followed.
+    \item Explain why the Sarbanes-Oxley Act made IT controls an audit subject,
+          and what its section~404 says.
+    \item Recognise five failure patterns that recur from one affair to another,
+          and find them in the LiZbiZ case.
+    \item Link each pattern to the \NEK{} answer: an alert closed on a statement
+          is a \NEK{} disguised as a \OUI{}.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: why study disasters?}
+% ============================================================================
+
+A civil engineer studies bridges that have collapsed; an aeronautical engineer,
+accident reports. They are not looking for culprits but for mechanisms: what
+gave way, why the protections did not work, what was changed afterwards. The
+auditor does the same. The great affairs of recent history are not anecdotes:
+each has left a rule, a standard or a law that the auditor applies today.
+
+This chapter studies four, chosen to cover different ground: an accounting
+scheme (Enron, 2001), an internal fraud on a trading floor (Société Générale,
+2008), a cyberattack (Equifax, 2017), an accounting fraud in a payment company
+(Wirecard, 2020). Two other affairs, Knight Capital (2012) and the IT migration
+of TSB bank (2018), are studied in course MSN-2S3-MSI03 from the angle of
+governance.
+
+The chapter begins with a reading method (section~\ref{sec:c02-methode}), tells
+the four affairs (sections~\ref{sec:c02-enron} to~\ref{sec:c02-wirecard}), then
+draws out the common patterns (section~\ref{sec:c02-schemas}).
+
+\separateur
+
+% ============================================================================
+\section{Reading an Affair Methodically}
+\label{sec:c02-methode}
+% ============================================================================
+
+\subsection{Six questions}
+
+An affair is read like an audit engagement: with a grid, and separating what is
+established from what one thinks about it. The course uses six questions.
+
+\begin{tableaucours}{cL{4.2cm}L{7.4cm}}{%
+    \tableauHeader{No.} &
+    \tableauHeader{Question} &
+    \tableauHeader{What is sought}
+}
+1 & What happened? & The facts, dated, quantified, sourced \\
+2 & What was the mechanism? & How the loss, fraud or leak technically occurred
+\\
+3 & Which control was missing? & The control that was absent, badly designed, or
+designed but not operating \\
+4 & Which signal was ignored? & The alert, the doubt, the question that would
+have made it visible \\
+5 & Why did the audit not see it? & Independence, evidence, scope, method \\
+6 & What changed afterwards? & Law, standard, professional practice \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{2.1}{The grid for reading an affair}
+
+\subsection{Source criticism}
+
+A famous affair is told by hundreds of sources, which do not all say the same
+thing. The auditor applies to sources the same discipline as to evidence
+(Chapter~\ref{chap:preuve}).
+
+\begin{boxdef}
+\termecle{Primary source}\index{primary source}: a document produced by the actor
+or authority that established the fact: court decision, supervisory report,
+company regulatory filing, legal text.
+
+\medskip
+\termecle{Secondary source}\index{secondary source}: a document that reports or
+comments on a primary source: press article, book, online encyclopaedia.
+
+\medskip
+\termecle{Interested-party source}\index{interested-party source}: a primary
+source produced by an actor with a stake in the affair (the company, the
+accused). It establishes what that actor asserts; it is not enough to establish
+that it is true.
+\end{boxdef}
+
+In this chapter, each fact is tied to a primary source, cited in the
+bibliography. When a source is party to the dispute, the text says so
+(``according to the bank''). When two sources diverge, the text points it out
+instead of choosing in silence.
+
+\begin{boxalert}
+\textbf{Typical violation.} Repeating in a report or a dissertation a figure read
+in an article, without going back to the source, then seeing it repeated by
+others.
+
+\smallskip
+\textbf{Rule:} a figure is cited only if its primary source has been read.
+Failing that, one writes ``according to the press'' or ``to be verified'', just
+as one rates \NEK{} an answer that cannot be proved.
+\end{boxalert}
+
+% ============================================================================
+\section{Enron (2001): the Scheme Nobody Read}
+\label{sec:c02-enron}
+% ============================================================================
+
+\subsection{The facts}
+
+At the end of the 1990s, Enron was one of the largest American companies, active
+in energy trading. On 8~November 2001, it told the US securities regulator
+(\sigle{SEC}) that it was restating its accounts from 1997 to the first half of
+2001: published earnings were reduced by about 586~million dollars and its debt
+increased by about 2.59~billion, mainly because partner companies should have
+been consolidated~\cite{enron2001restatement}. On 2~December 2001, Enron filed
+for bankruptcy protection.
+
+At the end of October~2001 the board of directors had set up a special
+investigation committee, chaired by William Powers. Its report, made public on
+1~February 2002, describes the transactions concluded with these partner
+companies and the failures that allowed them~\cite{powers2002enron}.
+
+\subsection{The mechanism}
+
+The partner companies were \termecle{special purpose entities}\index{special
+purpose entity}: structures created for a precise transaction, which the
+accounting rules of the time allowed, under conditions, not to consolidate.
+Enron transferred assets to them or entered into hedges with them, booked
+earnings, and left the debts off its balance sheet. Several of these entities
+were run by Enron executives, including the chief financial officer: in effect,
+the company was dealing with itself.
+
+\subsection{The controls that were missing}
+
+The Powers report faults several levels~\cite{powers2002enron}.
+\begin{itemize}
+    \item \textbf{Governance}: the board authorised the chief financial officer
+          to run entities that dealt with Enron, which required waiving the code
+          of conduct, without putting in place oversight commensurate with the
+          conflict of interest.
+    \item \textbf{Transaction controls}: the controls provided for these
+          transactions (reviews, approvals) did not operate as intended, and were
+          not verified.
+    \item \textbf{Information to the board}: the audit committee received
+          presentations too general to understand highly complex schemes.
+\end{itemize}
+
+\subsection{The audit that did not see}
+
+Enron's statutory auditor was Arthur Andersen, then one of the five major global
+firms. The firm approved the accounting for several of these schemes. In
+June~2002, it was convicted of obstruction of justice for destroying documents
+related to Enron; the conviction was overturned in May~2005 by the US Supreme
+Court because of a defect in the jury instructions. In the meantime, the firm had
+ceased its audit business and disappeared. The audit failing most often analysed
+is that of independence: a firm that also drew large consulting fees from Enron
+was poorly placed to contradict its client.
+
+\subsection{What changed: the Sarbanes-Oxley Act}
+
+On 30~July 2002, the United States adopted the Sarbanes-Oxley
+Act~\cite{sox2002}. Three of its provisions directly concern auditing.
+\begin{itemize}
+    \item It creates an oversight body for the auditors of listed companies, the
+          \sigle{PCAOB}, which sets their standards and inspects them.
+    \item It prohibits the auditor from providing its client with certain
+          services other than audit.
+    \item Its section~404 requires a report on internal control.
+\end{itemize}
+
+\begin{boxjuris}
+\textbf{Sarbanes-Oxley Act, section~404 (a) and (b)} (15 U.S.C.~7262,
+summarised): the annual report of every listed company contains a report on
+internal control, which (1) states management's responsibility for establishing
+and maintaining adequate internal control and procedures for financial
+reporting, and (2) assesses, at the end of the financial year, the effectiveness
+of that arrangement. The firm auditing the accounts attests to management's
+assessment and reports on it.
+
+\medskip
+\textbf{Bearing on IS auditing.} Financial information is produced by
+applications. Assessing internal control over financial reporting therefore means
+assessing IT controls: who can modify a program, who can access the data, how
+operations are monitored. \emph{IT general controls} have since become an
+unavoidable part of the audit (Chapter~\ref{chap:controle-interne}).
+\end{boxjuris}
+
+\begin{boiteRemarque}{And outside the United States?}
+The Sarbanes-Oxley Act applies only to companies listed in the United States.
+But it has inspired, in many countries, rules on the audit committee, the
+independence of statutory auditors and the internal control report. OHADA law and
+CEMAC banking regulation bear its mark, in their own way
+(Chapter~\ref{chap:droit}).
+\end{boiteRemarque}
+
+% ============================================================================
+\section{Société Générale (2008): the Silenced Alerts}
+\label{sec:c02-socgen}
+% ============================================================================
+
+\subsection{The facts}
+
+The facts below are those established by the bank, a party to the dispute, in a
+document published in 2016~\cite{sg2016kerviel}; the court decisions it cites
+confirmed the guilt of the perpetrator of the fraud.
+
+\begin{tableaucours}{L{2.8cm}L{9.4cm}}{%
+    \tableauHeader{Date} &
+    \tableauHeader{Fact (according to the bank)}
+}
+2007 & A trader in the so-called \emph{Delta One} team takes unauthorised
+positions reaching about 30~billion euros; at year end they show an unrealised
+gain of 1.4~billion, which is concealed \\
+January 2008 & New unauthorised positions, of nearly 50~billion euros, more than
+the bank's own funds \\
+18 January 2008 & An alert leads to an internal inquiry; on 19 and 20~January the
+concealed positions are discovered \\
+21--23 January & Unwinding of the positions, over three days \\
+24 January 2008 & Public announcement: loss of 4.9~billion euros (unwinding
+losses of 6.3~billion, less the concealed gain of 1.4) \\
+4 July 2008 & The Banking Commission issues the bank a reprimand and a fine of
+4~million euros for internal control failings \\
+2010--2014 & The trader is convicted, notably of forgery and use of forged
+documents and of fraudulent introduction of data into an automated processing
+system (judgment of 5~October 2010, rulings of 24~October 2012 and 19~March
+2014) \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{2.2}{The Société Générale affair
+(from~\cite{sg2016kerviel} and the Banking Commission decision)}
+
+The risk limit of the team, eight traders, was 125~million euros at the end of
+the day~\cite{sg2016kerviel}. The positions discovered exceeded it about four
+hundred times.
+
+\subsection{The mechanism}
+
+To mask his positions, the trader entered \emph{fictitious trades}: trades in the
+opposite direction, which made the net position appear small in the systems.
+According to the bank, he recorded several hundred of them, which he cancelled
+and replaced before they triggered the confirmation
+controls~\cite{sg2016kerviel}. He had worked for more than two years as an
+assistant in the trade monitoring functions, and knew from the inside the
+controls he was defeating.
+
+\subsection{The missing control: the alerts}
+
+This is where the affair most interests the auditor. The controls \emph{did}
+react. The bank itself mentions \textbf{75~alerts} over the period. Each was
+closed: the trader provided an explanation, and sometimes a forgery, for example
+fake emails (the bank mentions seven), and the control departments accepted the
+explanation. The bank acknowledges that its controls were spread
+across several departments without a cross-cutting
+view~\cite{sg2016kerviel}.
+
+\begin{boxscenario}{One alert, three responses}
+\textbf{Situation.} A second-level control reports a trade with no confirmed
+counterparty. The trader replies by email that it is an input error, corrected
+the same day.
+
+\medskip
+\textbf{Response 1 (accepted in 2007).} The explanation is plausible: the alert
+is closed, in effect rated \OUI{}.
+
+\textbf{Response 2.} The explanation is not proven: the alert stays open, rated
+\NEK{}, until the counterparty confirms.
+
+\textbf{Response 3.} Confirmation is requested directly from the counterparty,
+without going through the trader: the reply establishes the trade, or reveals
+that it does not exist.
+
+\medskip
+\textbf{Analysis} (high confidence). Response~1 turns a statement into evidence:
+that is exactly the error of the first LiZbiZ engagement. An alert closed on an
+unverified explanation is a \NEK{} disguised as a \OUI{}. Response~3 is the
+auditor's: it obtains evidence from a source independent of the person being
+controlled.
+\end{boxscenario}
+
+\subsection{What changed}
+
+According to the bank, the remediation plan covered monitoring of risks in
+nominal amounts (and not only net positions), monitoring of trade cancellations,
+monitoring of leave taken, and the creation of a cross-cutting department
+overseeing the security of operations~\cite{sg2016kerviel}. Each of these
+measures answers a mechanism of the fraud:
+\begin{itemize}
+    \item the \emph{nominal} makes visible positions that the net masked;
+    \item monitoring \emph{cancellations} detects fictitious trades replaced in a
+          chain;
+    \item mandatory \emph{leave} interrupts a fraud that requires continuous
+          presence to be maintained;
+    \item \emph{centralising} alerts makes it possible to see that one person is
+          generating many of them.
+\end{itemize}
+
+\begin{boxmetier}{Internal controller}
+\textbf{What the affair teaches him}
+\begin{enumerate}
+    \item An alert is closed only on evidence, never on an explanation.
+    \item Alerts are centralised and counted by person: ten ``explained'' alerts
+          for the same operator form a signal.
+    \item A former trade monitoring staff member who moves to risk-taking knows
+          the controls: this is a risk factor to follow, not a guarantee of
+          rigour.
+    \item Mandatory leave is a control, and compliance with it is verified.
+\end{enumerate}
+\end{boxmetier}
+
+% ============================================================================
+\section{Equifax (2017): the Patch That Never Arrived}
+\label{sec:c02-equifax}
+% ============================================================================
+
+\subsection{The facts}
+
+Equifax is one of the three major American consumer credit reporting agencies. It
+holds personal data on the majority of the country's adults. The report of the US
+Government Accountability Office (\sigle{GAO}) retraces the attack from the
+company's statements~\cite{gao2018equifax}.
+
+\begin{tableaucours}{L{2.8cm}L{9.4cm}}{%
+    \tableauHeader{Date (2017)} &
+    \tableauHeader{Fact (according to report GAO-18-559)}
+}
+8 March & The federal cybersecurity alert body publishes a vulnerability in the
+Apache Struts framework that allows remote command execution \\
+10 March & Unknown parties scan Equifax's systems for this vulnerability, and
+find it on the consumers' online dispute portal \\
+Mid-March & Equifax circulates the alert to its administrators; an internal scan
+a week later does not detect the vulnerability on this portal \\
+13 May & Start of the attack proper \\
+13 May -- 29 July & The attackers move from 3 databases to 48 others, run about
+9\,000 queries and extract the data in small quantities \\
+29 July & An administrator replaces an expired certificate; traffic inspection
+resumes and reveals the intrusion, after about 76 days \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{2.3}{Timeline of the Equifax attack
+(from~\cite{gao2018equifax})}
+
+The data of at least 145.5~million people were affected~\cite{gao2018equifax}.
+In July~2019, the company reached a settlement with the federal authorities and
+the states of up to 700~million dollars~\cite{cfpb2019equifax}.
+
+\subsection{The controls that were missing}
+
+After investigation, the company itself identified four factors, plus a
+fifth~\cite{gao2018equifax}. They translate into controls that every security
+auditor can name.
+
+\begin{tableaucours}{L{2.8cm}L{5.0cm}L{4.4cm}}{%
+    \tableauHeader{Factor} &
+    \tableauHeader{What happened} &
+    \tableauHeader{Failed control}
+}
+Identification & The alert distribution list was out of date; those who should
+have patched did not receive it; the scan did not see the flaw & Vulnerability
+and patch management; asset inventory \\
+Detection & An expired certificate prevented the tool from inspecting encrypted
+traffic & Monitoring; certificate management \\
+Segmentation & The databases were not isolated from one another & Network and
+data compartmentalisation \\
+Data governance & One database held cleartext credentials giving access to other
+databases & Secrets and access management \\
+Query frequency & No limit: 9\,000 queries without an alarm & Anomaly detection
+\\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{2.4}{Factors of the Equifax attack and the corresponding
+controls}
+
+\subsection{A control in place that did not work}
+
+The ``detection'' factor deserves particular attention. Equifax \emph{had}
+installed a traffic inspection tool: on paper, the control existed. But,
+according to the GAO, the certificate that allowed it to read encrypted traffic
+had expired about ten months before the attack~\cite{gao2018equifax}. Throughout
+that time the tool saw nothing, and nobody noticed.
+
+This is the fundamental distinction between the \emph{design} of a control (it
+exists, it is suited to the risk) and its \emph{operating effectiveness} (it
+actually worked over the period). An auditor who had checked that the tool
+existed would have rated \OUI{}; one who had checked that it produced alerts over
+the period would have rated \NON{}. Chapter~\ref{chap:controle-interne} develops
+this distinction.
+
+\begin{boiteRemarque}{Ten months or nineteen months?}
+The GAO report states that the certificate had expired about ten months before
+the attack~\cite{gao2018equifax}. The report of the House of Representatives
+oversight committee, published in December~2018, states that the monitoring
+device had been inactive for nineteen months~\cite{house2018equifax}. The two
+reports may not describe the same equipment, or the same starting point. An
+auditor does not decide between two primary sources without an additional
+document: he cites both and says that the gap remains to be explained. Here, the
+conclusion does not depend on the gap: in both cases, monitoring was blind
+throughout the attack.
+\end{boiteRemarque}
+
+\begin{boxmetier}{CISO}
+\textbf{The questions the affair puts to him}
+\begin{enumerate}
+    \item Is my security alert distribution list up to date, and who checks that
+          a critical patch has been installed everywhere?
+    \item Is my inventory of Internet-facing applications complete? Does the
+          scan cover the whole inventory?
+    \item Who tracks the expiry date of the certificates of my monitoring tools,
+          and who notices that a tool no longer sees anything?
+    \item Does a compromised database give access to the others?
+\end{enumerate}
+\end{boxmetier}
+
+% ============================================================================
+\section{Wirecard (2020): the Cash That Did Not Exist}
+\label{sec:c02-wirecard}
+% ============================================================================
+
+\subsection{The facts}
+
+Wirecard was a German payment processing company that entered the main German
+stock index in 2018. A large part of its business went through third-party
+partners in Asia, and the corresponding funds were presented as held in escrow
+accounts.
+
+\begin{tableaucours}{L{2.8cm}L{9.4cm}}{%
+    \tableauHeader{Date} &
+    \tableauHeader{Fact}
+}
+2015--2019 & Press articles and short sellers cast doubt on the company's
+accounts \\
+February 2019 & The German financial supervisory authority (BaFin) bans short
+selling of the share for two months; complaints target journalists and short
+sellers \\
+October 2019 & Under investor pressure, the company entrusts a special
+investigation to KPMG \\
+28 April 2020 & KPMG report: the firm was unable to verify the revenue from the
+third-party partners, or a large part of the cash balances; it received, almost
+always, only electronic copies of documents whose authenticity it could not
+verify~\cite{wirecard2020kpmg} \\
+18 June 2020 & The statutory auditor, EY, refuses to certify the 2019 accounts:
+it cannot confirm the existence of 1.9~billion euros of bank balances \\
+22 June 2020 & The company states that these balances probably do not exist \\
+25 June 2020 & Application to open insolvency proceedings \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{2.5}{The fall of Wirecard (from the KPMG
+report~\cite{wirecard2020kpmg} and company releases, as reported by the press)}
+
+\subsection{The mechanism and the audit}
+
+The declared cash rested on confirmations and statements supplied by
+intermediaries, not obtained directly from the banks. According to the press,
+two Philippine banks whose names appeared on these documents stated that they had
+never had any relationship with the company for these accounts. The statutory
+auditor had certified the accounts for several years; it was the special
+investigation, then the refusal to certify, that revealed that evidence of the
+existence of the cash had never been independently established.
+
+The audit rule at stake is an old one: \termecle{direct
+confirmation}\index{direct confirmation}. To make sure that a bank balance
+exists, the auditor himself asks the bank to confirm it, and receives the reply
+directly, without its passing through the audited entity. A statement handed over
+by the auditee, or by a third party it designates, is not a confirmation.
+
+\subsection{What changed}
+
+The affair led to the resignation of the heads of the financial supervisory
+authority, to a Bundestag committee of inquiry opened in 2020, and to a reform of
+the control of financial reporting and of auditor oversight in Germany. It was
+also a reminder that the regulator itself can aim at the wrong target: in 2019,
+it was protecting the company against those who accused it.
+
+\begin{boxscenario}{Operation LIZBIZ. One statement too many}
+\textbf{Situation.} To justify the cash of its Bafoussam branch, LiZbiZ gives
+AUDIX CONSEIL a bank statement in PDF format, sent by email by the branch
+accountant.
+
+\medskip
+\textbf{Analysis} (high confidence). The statement is an electronic copy handed
+over by the auditee: exactly the type of document that KPMG could not
+authenticate at Wirecard. As long as the bank has not confirmed the balance
+directly to the auditor, the rating is \NEK{}, not \OUI{}. AUDIX CONSEIL requests
+the confirmation, on LiZbiZ letterhead signed by the finance director, and the
+bank replies to the firm's address.
+\end{boxscenario}
+
+\begin{boxmetier}{IS auditor}
+\textbf{Authenticating a digital document}
+\begin{enumerate}
+    \item Prefer the document obtained directly at source (extract made in the
+          auditor's presence, confirmation from the bank) to the document handed
+          over by the auditee.
+    \item For a file handed over, record its provenance, date and hash, and seek
+          independent corroboration.
+    \item Rate \NEK{} as long as authenticity is not established; never rate
+          \OUI{} on a copy alone.
+\end{enumerate}
+\end{boxmetier}
+
+% ============================================================================
+\section{Five Recurring Patterns}
+\label{sec:c02-schemas}
+% ============================================================================
+
+\subsection{Synthesis of the four affairs}
+
+\begin{tableaucours}{L{2.0cm}L{3.4cm}L{3.4cm}L{3.4cm}}{%
+    \tableauHeader{Affair} &
+    \tableauHeader{Missing control} &
+    \tableauHeader{What was believed} &
+    \tableauHeader{What changed}
+}
+Enron & Oversight of the conflict of interest; information to the board & That
+the schemes were approved and understood & Sarbanes-Oxley Act, independence,
+internal control report \\
+Société Générale & Closing alerts on evidence; monitoring in nominal amounts &
+The trader's explanations & Monitoring of nominal, cancellations, leave;
+cross-cutting oversight \\
+Equifax & Patches, inventory, monitoring, segmentation & That an installed tool
+was a working tool & 2019 settlement, stronger security requirements \\
+Wirecard & Direct confirmation of cash & Copies of documents handed over by third
+parties & Reform of supervision in Germany \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{2.6}{Four affairs read with the same grid}
+
+\subsection{Five patterns}
+
+Read together, these affairs reveal five failure patterns. They are found again
+in ordinary audits, on another scale.
+
+\begin{enumerate}
+    \item \textbf{The control written but not applied.} There is a rule, a
+          procedure, a tool; nobody checks that it works (Equifax, Enron).
+    \item \textbf{The alert closed on a statement.} The control reacted, but an
+          unproven explanation was enough to silence it (Société Générale).
+    \item \textbf{Evidence supplied by the interested party.} The auditor accepts
+          a document handed over by the person or entity he controls, without
+          independent confirmation (Wirecard).
+    \item \textbf{Compromised independence.} The assessor has an interest in not
+          seeing: fees, closeness, relationships (Enron).
+    \item \textbf{Blind monitoring.} The detection device exists but no longer
+          sees anything, and nobody monitors the monitoring (Equifax).
+\end{enumerate}
+
+\begin{boxinfo}
+\textbf{What the research says.} Patterns~2 and~3 illustrate the \emph{strategic
+interaction} axiom of the article \emph{Vers
+l'auditologie}~\cite{minka2026auditologie}: the auditee is not a neutral source,
+he has an interest in the answer. Patterns~1 and~5 illustrate \emph{partial
+observability}: the auditor sees the system only through traces, and a missing
+trace (a tool that no longer logs) does not say that all is well. In all four
+affairs, what should have been rated \NEK{} was treated as \OUI{}.
+\end{boxinfo}
+
+\subsection{The same patterns at LiZbiZ}
+
+The five patterns are found, on their own scale, in the running case. The
+following chapters will examine them one by one.
+
+\begin{tableaucours}{L{3.6cm}L{6.0cm}c}{%
+    \tableauHeader{Pattern} &
+    \tableauHeader{At LiZbiZ} &
+    \tableauHeader{Chapter}
+}
+Control written, not applied & The procedure for disabling accounts within
+48~hours: 5 accounts of departed staff still active & \ref{chap:preuve} \\
+Alert closed on a statement & The first engagement keeps the majority answers,
+without evidence & \ref{chap:prologue} \\
+Evidence supplied by the interested party & Explanations of month-end stock
+adjustments, given by the person who enters them & \ref{chap:fraude} \\
+Compromised independence & The first engagement conducted by a team dependent on
+the management assessed & \ref{chap:audit-auditologie} \\
+Blind monitoring & No record of access reviews; the IT manager holds all rights
+in the application & \ref{chap:controle-interne} \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{2.7}{The five patterns in the LiZbiZ case}
+
+\begin{boxmetier}{Risk manager}
+\textbf{The risks the affairs make visible}
+
+None of these affairs was unforeseeable in the strict sense: conflict of
+interest, internal fraud, unpatched flaw, unconfirmed cash are known risks. What
+was missing was verification that the treatment measures worked. The risk
+manager takes away that a risk is ``treated'' only when the effectiveness of its
+measure has been demonstrated (Chapter~\ref{chap:gestion-risques}).
+\end{boxmetier}
+
+\begin{boxmetier}{Compliance officer}
+\textbf{The cost of non-compliance}
+
+Equifax's 2019 settlement is a reminder that protecting personal data has a cost,
+and that the authorities may exact it after the fact. In Cameroon, Law
+No.~2024/017 on personal data makes the security of processing a legal
+obligation; Chapter~\ref{chap:audit-conformite} shows how to audit it.
+\end{boxmetier}
+
+\begin{boxinfo}
+\textbf{And African affairs?} Failures that have occurred in Central Africa are
+rarely documented by complete public sources: unpublished inquiry reports,
+confidential proceedings. The course cites only affairs whose primary sources are
+accessible. Exercise~2.10 invites you to research one, with the same rigour.
+\end{boxinfo}
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{An affair is read with a grid}: facts, mechanism, missing
+          control, ignored signal, audit failing, reform.
+    \item \textbf{Sources are criticised}: primary or secondary, neutral or
+          interested; a divergence is reported, not settled in silence.
+    \item \textbf{Enron} led to the Sarbanes-Oxley Act: its section~404 requires
+          a report on internal control, and made IT controls an audit subject.
+    \item \textbf{Société Générale}: 75 alerts, all closed on explanations; an
+          alert is closed only on evidence.
+    \item \textbf{Equifax}: a patch not installed, monitoring blind for months;
+          an installed control is not a working control.
+    \item \textbf{Wirecard}: cash never directly confirmed; a copy handed over by
+          the auditee proves nothing.
+    \item \textbf{Five patterns}: control written but not applied, alert closed
+          on a statement, evidence supplied by the interested party, compromised
+          independence, blind monitoring. All amount to treating a \NEK{} as a
+          \OUI{}.
+\end{itemize}
+\end{boxresume}
+
+\begin{boxinfo}
+\textbf{Checkpoints.} You have understood this chapter if you can:
+\begin{itemize}
+    \item apply the six-question grid to an affair you did not know;
+    \item say whether a source is primary or secondary, neutral or interested;
+    \item explain, in three sentences, why section~404 changed the audit of
+          information systems;
+    \item distinguish the design of a control from its operating effectiveness,
+          using the Equifax example;
+    \item recognise the five patterns in a new situation.
+\end{itemize}
+\end{boxinfo}
+
+% ============================================================================
+\section*{Exercises}
+% ============================================================================
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~2.1. Primary or secondary? \niveaubase}]
+Classify each of the following sources (primary, secondary, interested party) and
+say what it can establish.
+\begin{enumerate}[(a)]
+    \item Report GAO-18-559 on the Equifax attack.
+    \item An online encyclopaedia article on Wirecard.
+    \item The Société Générale document on the 2008 affair.
+    \item The text of section~404 of the Sarbanes-Oxley Act.
+    \item The release by which Wirecard publishes the KPMG report.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~2.2. The Société Générale loss \niveaubase}]
+\begin{enumerate}[(a)]
+    \item Using Table~2.2, reconstruct how the loss of 4.9~billion euros is
+          formed.
+    \item How many times did the January~2008 positions exceed the team's limit?
+    \item Why could a limit expressed as a net position not reveal the fraud?
+          Which indicator would have revealed it?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~2.3. The Equifax timeline \niveaumoyen}]
+Using Table~2.3:
+\begin{enumerate}[(a)]
+    \item How many days passed between publication of the vulnerability and the
+          start of the attack proper? What should this interval have made
+          possible?
+    \item For each of the five factors in Table~2.4, write an atomic audit
+          question, rateable \OUI{}, \NON{} or \NEK{}, and the expected evidence.
+    \item Which of these controls, had it worked, would have most reduced the
+          duration of the attack? Justify.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~2.4. Design or operation? \niveaumoyen}]
+For each of the following situations, say whether the flaw lies in the design of
+the control or in its operation, and which test would have revealed it.
+\begin{enumerate}[(a)]
+    \item Equifax's traffic inspection tool, with an expired certificate.
+    \item A LiZbiZ procedure that provides for accounts to be disabled within
+          48~hours, although human resources do not report departures.
+    \item A risk limit expressed as a net position, although positions can be
+          offset by fictitious trades.
+    \item An audit committee that receives presentations too general to
+          understand the schemes put to it.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~2.5. Closing an alert \niveaumoyen}]
+LiZbiZ's payment control reports, for financial year 2025, twenty-three payments
+of CFA~francs 4.9~million to the same supplier, just below the
+double-signature threshold of 5~million. Mrs~OWONA, who entered them, explains
+that these were deliveries split at the supplier's request.
+\begin{enumerate}[(a)]
+    \item How would the alert have been handled under Société Générale's
+          ``response 1''? Under ``response 3''?
+    \item What evidence independent of Mrs~OWONA must be obtained before closing
+          the alert?
+    \item What is the rating while that evidence is missing?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~2.6. Direct confirmation \niveaumoyen}]
+\begin{enumerate}[(a)]
+    \item Describe, step by step, a procedure for direct confirmation of a bank
+          balance, stating who sends, who receives and through which channel.
+    \item Why is a PDF statement handed over by the auditee not enough, even if
+          it bears the bank's logo?
+    \item Propose two other situations, in IS auditing, where a direct
+          confirmation from a third party replaces a document handed over by the
+          auditee.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~2.7. Section 404 and IT controls \niveaumoyen}]
+A listed company uses an enterprise resource planning package to produce its
+financial statements.
+\begin{enumerate}[(a)]
+    \item Cite four IT controls whose effectiveness the statutory auditor will
+          have to assess in order to attest management's report.
+    \item For each, state the evidence the auditor will request.
+    \item Why did section~404 increase the demand for information systems
+          auditors?
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~2.8. The five patterns \niveaumoyen}]
+For each of the following situations, identify the pattern or patterns of the
+chapter, and propose the missing control.
+\begin{enumerate}[(a)]
+    \item ANPP's firewall logs connections, but the log disk has been full for
+          four months.
+    \item The internal auditor of BANQUE SANAGA assesses a procedure he wrote.
+    \item LiZbiZ's service provider itself supplies the monthly report on its
+          availability, with no other source.
+    \item The stocktake gaps of the Garoua branch are explained each month by the
+          branch manager, and the explanation is accepted.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~2.9. Analysing an affair \niveauexpert}]
+Choose one of the affairs of the chapter and write a two-page note that:
+\begin{enumerate}[(a)]
+    \item applies the six questions of Table~2.1, tying each fact to a primary
+          source;
+    \item writes, for the missing control, a complete assertion sheet (objective,
+          criterion, question, risk, consequence), with the test, evidence and
+          trace;
+    \item says what an auditor applying the rule ``statement alone = \NEK{}''
+          would have seen, and when.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~2.10. An African affair \niveauexpert}]
+Research an internal control or security failure that occurred in Africa,
+documented by at least one accessible primary source (report of an audit court,
+decision of a regulator, court judgment, official report).
+\begin{enumerate}[(a)]
+    \item Present the source and its status (primary, interested, neutral).
+    \item Apply the six-question grid, distinguishing what the source establishes
+          from what it leaves open (\NEK{}).
+    \item Link the affair to one of the five patterns, or show that it reveals a
+          sixth.
+\end{enumerate}
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item Report GAO-18-559~\cite{gao2018equifax}: some forty pages, a model of
+          a factual investigation report.
+    \item The report of Enron's special committee~\cite{powers2002enron}, to see
+          how a board investigates itself.
+    \item The text of the Sarbanes-Oxley Act~\cite{sox2002}, sections~201, 302
+          and~404.
+    \item KPMG's report on Wirecard~\cite{wirecard2020kpmg}, to see what an
+          auditor writes when he cannot conclude.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} The four affairs have one thing in common: an internal
+control arrangement that existed on paper and did not work.
+Chapter~\ref{chap:controle-interne} defines that arrangement, its components and
+principles, and shows how to design it so that it really works.
+\end{boxinfo}

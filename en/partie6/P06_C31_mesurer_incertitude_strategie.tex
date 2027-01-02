@@ -1,0 +1,451 @@
+% ============================================================================
+% File     : en/partie6/P06_C31_mesurer_incertitude_strategie.tex
+% Title    : Measuring Uncertainty and Strategy
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% Basis    : ACSI C22, taken up and developed for INF3226
+% ============================================================================
+% Sources: A1 (hal-05701270): space Omega_q, distribution p_q, conditions C1
+% to C4 of the NEK answer, metrics H_q, U_q, mu_q, rho_q, D_KL, quadrant,
+% limit cases, SUI (per-respondent logistic model, exogenous stake score,
+% three reservations), pre-registered three-arm protocol (G1, G2, G3).
+% Decision of 06/11/2026 (author's point 12): unpublished works (A2 to A5)
+% are removed; extensions rely on published and verifiable works (Fellingham
+% and Newman 1985, Spence 1973, JCGM 100).
+% WARNING: Proposition 1 (entropy decomposition) of preprint A1, HAL version
+% included, carries an extra term "+ U_q"; for the uniform distribution it
+% leads to H > log2 3, which is impossible. The course gives the exact
+% identity (grouping property of entropy), checked on the course values.
+% Erratum for A1 to be decided by the author.
+% ============================================================================
+
+\chapter{Measuring Uncertainty and Strategy}
+\label{chap:incertitude}
+\chaptermark{Uncertainty and strategy}
+
+\epigraph{%
+    ``Distinguish what is known,\\
+    what has been deposited, and what remains to be proved.''%
+}{Rule of the chapter}
+
+\niveauChapitre{Research}{%
+    Mastery of Chapter~\ref{chap:auditologie} (axioms and pillars) and of
+    Chapter~\ref{chap:conclure} (measures)%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Deepen the trichotomous instrument and its metrics (A1): conditions of the
+          \NEK{} answer, entropy decomposition, limit cases.
+    \item Understand the strategic use index (SUI), its identification conditions and
+          its limits.
+    \item Link the instrument to published work: game theory of auditing, signalling,
+          expression of measurement uncertainty.
+    \item Distinguish what is established, what is deposited as a preprint and what
+          remains to be validated.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: what is what we measure worth?}
+% ============================================================================
+
+The course has computed dozens of values of $\mu$, $U$ and $H$. They rest on an
+instrument formalised in article A1~\cite{minka2026nek}. This chapter takes up its
+foundations, then links it to published work that sheds light on its extensions: the
+strategy of respondents and of the auditor, and the expression of a measurement
+uncertainty. It ends with a reading rule: not everything has the same status.
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item The trichotomous instrument (section~\ref{sec:c31-instrument}).
+    \item Strategy: the strategic use index (section~\ref{sec:c31-sui}).
+    \item Published work to extend the instrument (section~\ref{sec:c31-travaux}).
+    \item Established, deposited, to be validated (section~\ref{sec:c31-statut}).
+\end{enumerate}
+
+\separateur
+
+% ============================================================================
+\section{The Trichotomous Instrument}
+\label{sec:c31-instrument}
+% ============================================================================
+
+\subsection{The answer space}
+
+For each question $q$ of a set $I$, A1 replaces the binary space by
+$\Omega_q = \{\OUI{}, \NON{}, \NEK{}\}$. For a population of respondents $R$, the
+observed distribution is
+\[
+    p_q(m) = \frac{1}{|R|} \sum_{r \in R} \mathbf{1}[x_{r,q} = m],
+    \qquad m \in \Omega_q,
+\]
+and one writes $\mu_q = p_q(\OUI{})$ and $U_q = p_q(\NEK{})$. The formalism makes no
+assumption on how beliefs are formed: the commitments bear on the use of \NEK{}.
+
+\subsection{Four conditions for \NEK{}}
+
+A1 states four conditions which, together, distinguish a legitimate \NEK{} from a
+misuse. The course has applied them without naming them.
+
+\begin{tableaucours}{L{3.6cm}L{5.0cm}L{3.6cm}}{%
+    \tableauHeader{Condition (A1)} &
+    \tableauHeader{Meaning} &
+    \tableauHeader{In the course}
+}
+C1. Specificity of the object & \NEK{} bears on the precise object of the question,
+not on the theme & One question per control, atomic
+(Chapter~\ref{chap:decomposition}) \\
+C2. Access asymmetry & The information exists in the organisation, but the respondent
+has no access to it & The document not handed over whose existence is unknown
+(Chapter~\ref{chap:planifier}) \\
+C3. No deferral & \NEK{} is not ``I will check and come back'': if one can check
+within the measurement period, one answers & Written deadline for producing documents
+(Chapter~\ref{chap:droit}) \\
+C4. Neutrality & \NEK{} neither approves nor disapproves: no scoring scheme must make
+it equivalent to \OUI{} or to \NON{} & No ``half point'' for \NEK{} \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{31.1}{Conditions C1 to C4 of the \NEK{} answer (after A1)}
+
+\subsection{The metrics}
+
+\begin{tableaucours}{cL{4.2cm}L{6.4cm}}{%
+    \tableauHeader{Measure} &
+    \tableauHeader{Definition} &
+    \tableauHeader{Interpretation}
+}
+$H_q$ & $-\sum_m p_q(m) \log_2 p_q(m)$ & Dispersion of respondents' states of
+knowledge \\
+$U_q$ & $p_q(\NEK{})$ & Collective knowledge gap \\
+$\mu_q$ & $p_q(\OUI{})$ & Compliance rate; matches the binary rate when $U_q$ is
+low \\
+$\rho_q$ & $\hat\mu_q^{B} - \mu_q^{T}$ & Forced-choice bias, from binary to
+trichotomous \\
+$D_{\mathrm{KL}}$ & $\sum_m p^{(t+1)}(m) \log_2 \frac{p^{(t+1)}(m)}{p^{(t)}(m)}$
+& Informational cost of predicting cycle $t+1$ from cycle $t$ \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{31.2}{The metrics of the instrument (after A1)}
+
+Two remarks by A1 on divergence are worth retaining. It is asymmetric: it is computed
+in the direction of time, from the past cycle to the present one. And it requires that
+a modality observed at cycle $t+1$ was also observed at cycle $t$; otherwise, the
+frequencies of small samples are smoothed.
+
+\subsection{Decomposing entropy}
+
+Trichotomous entropy mixes two sources of dispersion: respondents' ignorance, and
+disagreement among those who know. The grouping property of
+entropy~\cite{shannon1948} separates them exactly. Writing
+$H_b(x) = -x\log_2 x - (1-x)\log_2(1-x)$ for binary entropy:
+\[
+    H_q \;=\; H_b(U_q) \;+\; (1 - U_q)\, H_b\!\left(\frac{\mu_q}{1 - U_q}\right).
+\]
+The first term measures the share of ignorance; the second, weighted by the share of
+informed respondents, measures their disagreement. A binary grid observes only the
+second, and only after forcing the ignorant to choose.
+
+\begin{boxlecture}{Two entropies, two causes}
+\begin{tableaucours}{L{2.4cm}cccccc}{%
+    \tableauHeader{Domain} &
+    \tableauHeader{Y/N/K} & \tableauHeader{$U$} &
+    \tableauHeader{$H_b(U)$} & \tableauHeader{Disagreement} &
+    \tableauHeader{$H$} & \tableauHeader{Ignorance share}
+}
+D, May~2026 & 13/2/5 & 0.25 & 0.81 & 0.42 & 1.24 & 66~\% \\
+E, May~2026 & 8/6/6 & 0.30 & 0.88 & 0.69 & 1.57 & 56~\% \\
+B, May~2026 & 8/3/1 & 0.08 & 0.41 & 0.77 & 1.19 & 35~\% \\
+\end{tableaucours}
+
+\medskip
+\textbf{Finding.} All three domains have an entropy above 1~bit, for different
+reasons. In D, two thirds of the entropy come from ignorance; in B, nearly two thirds
+come from disagreement among informed respondents.
+
+\medskip
+\textbf{Analysis} (high confidence in the calculation). The decomposition says what to
+do: in D, seek the evidence; in B, seek why respondents who know do not say the same
+thing (a site, a procedure, a period). It is the ``high $H$, low $U$'' reading of
+Chapter~\ref{chap:conclure}, made quantitative.
+
+\medskip
+\hfill\lecture{0.65}{0.25}{1.24}
+\end{boxlecture}
+
+\subsection{Limit cases}
+
+A1 states four limit cases. Unanimous agreement on \OUI{} gives $H = 0$, $U = 0$,
+$\mu = 1$; on \NON{}, $H = 0$, $U = 0$, $\mu = 0$. Unanimous ignorance gives $H = 0$
+and $U = 1$: zero entropy, but maximal revelation, since everyone knows that he does
+not know. The uniform distribution gives $H = \log_2 3$ and $U = \mu = 1/3$. Hence the
+course rule: one never reads $H$ alone.
+
+% ============================================================================
+\section{Strategy: the Strategic Use Index}
+\label{sec:c31-sui}
+% ============================================================================
+
+\subsection{The identification problem}
+
+A \NEK{} is \emph{authentic} if it reflects a real limit of knowledge; it is
+\emph{strategic} if the respondent knows, but avoids the consequences of a clear-cut
+answer. For a single answer, the two are indistinguishable. A1 proposes to distinguish
+them at the level of the \emph{profile}: authentic ignorance follows access to
+information, which does not depend, on average, on the stake of the question;
+strategic ignorance concentrates on high-stakes questions.
+
+\subsection{The construction}
+
+For each question $q$, a stake score $s_q \in [0, 1]$ is fixed \emph{before}
+collection by a panel of independent experts. For each respondent $r$, A1 estimates a
+logistic model
+\[
+    \log \frac{\Pr[\NEK{}_{r,q} = 1]}{1 - \Pr[\NEK{}_{r,q} = 1]}
+    \;=\; \alpha_r + \beta_r\, s_q + \gamma_r^{\top} \mathbf{z}_q,
+\]
+where $\mathbf{z}_q$ contains controls (domain, length, technical difficulty), and
+defines $\mathrm{SUI}_r = \hat\beta_r$. An index close to zero is compatible with
+authentic use; a positive and significant index signals strategic use. The intercept
+$\alpha_r$ absorbs each person's propensity to answer \NEK{}: a respondent who uses it
+a lot, but everywhere, is not strategic.
+
+\begin{boxscenario}{Operation LIZBIZ. Two contexts, same questions}
+In Chapter~\ref{chap:fraude}, the same ten questions on the Douala inventory, put to
+the same two managers, gave 17~\OUI{}, 2~\NON{}, 1~\NEK{} in self-assessment, and
+9~\OUI{}, 3~\NON{}, 8~\NEK{} in formal interview. The gap between the two contexts is
+the signal that A0 also describes for domain~D. It is not enough to compute a SUI: one
+would need stake scores fixed in advance by independent experts, and enough questions
+per respondent to estimate the model.
+\end{boxscenario}
+
+\begin{boxalert}
+\textbf{Three reservations of A1, never to be forgotten.}
+\begin{enumerate}
+    \item A positive SUI signals a correlation between \NEK{} and stake, which may
+          have other causes: harder questions, more restricted access.
+    \item The stake score must be exogenous: if it is set by the respondents
+          themselves, the index is not identified.
+    \item The SUI is a population indicator, \emph{not} a diagnosis of individual
+          fault: it does not establish intent and grounds no sanction.
+\end{enumerate}
+\end{boxalert}
+
+% ============================================================================
+\section{Published Work to Extend the Instrument}
+\label{sec:c31-travaux}
+% ============================================================================
+
+\subsection{The game between auditor and auditee}
+
+The idea that auditing is a game, in which each anticipates the other's strategy, is
+old in accounting research. J.~Fellingham and D.~Newman modelled as early as 1985 the
+interaction between the auditor's effort and the auditee's
+behaviour~\cite{fellingham1985strategic}; the theory of games of incomplete
+information, formalised by J.~Harsanyi, gives its framework~\cite{harsanyi1967}. A0's
+axiom~4 (strategic interaction) belongs to this tradition; A1's SUI is an empirical
+measure of it.
+
+\subsection{The costly signal}
+
+M.~Spence showed that a signal informs only if it costs more to the one who would want
+to deceive~\cite{spence1973signaling}. Applied to auditing: a \NEK{} answer costs
+nothing to give; it therefore cannot, on its own, be a reliable signal of sincere
+ignorance. That is why the SUI compares answers according to stake, rather than taking
+them at face value.
+
+\subsection{Expressing a measurement uncertainty}
+
+Metrology has long had a framework for expressing the uncertainty of a measurement:
+the \emph{Guide to the Expression of Uncertainty in
+Measurement}~\cite{jcgm2008gum}. It distinguishes statistical evaluations (Type~A)
+from others (Type~B, based on judgement and available information). The course
+measures fall into both: $\mu$ and $U$ are observed proportions, for which an interval
+can be given (Type~A); the quadrant thresholds are declared conventions (Type~B). A
+rigorous report says so.
+
+\begin{boxinfo}
+\textbf{An interval for $U$.} With 5~\NEK{} out of 20~answers, $U = 0.25$. The 95~\%
+confidence interval of a proportion observed on 20 cases is wide: approximately 0.11
+to 0.47 (Wilson method). Classifying a domain as ``opaque'' on a threshold of 0.20
+with so few answers is therefore a decision, to be justified, more than a finding.
+This is one more reason to multiply respondents on important domains.
+\end{boxinfo}
+
+% ============================================================================
+\section{Established, Deposited, To Be Validated}
+\label{sec:c31-statut}
+% ============================================================================
+
+\begin{tableaucours}{L{3.6cm}L{3.4cm}L{5.2cm}}{%
+    \tableauHeader{Element} &
+    \tableauHeader{Status} &
+    \tableauHeader{What remains to be done}
+}
+Entropy, divergence, grouping & Established (information theory) & Nothing: classical
+results \\
+Auditology programme (A0) & HAL preprint, 2026 & Discussion by the community; tests of
+the predictions \\
+\OUI{}/\NON{}/\NEK{} instrument, metrics, SUI (A1) & HAL preprint, 2026;
+pre-registered protocol & Three-arm experiment: foundation, validation and
+generalisation groups, each in binary and in trichotomous form \\
+Audit game, costly signal, measurement uncertainty & Established (published work) &
+Apply them explicitly to the \NEK{} instrument \\
+Course cases (LiZbiZ, SANAGA, ANPP) & Fictitious, pedagogical & They illustrate; they
+prove nothing \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{31.3}{The status of the elements presented in the course}
+
+\begin{boiteRemarque}{Why insist on status?}
+Because auditology applies to itself what it asks of the auditor: to distinguish what
+is established (\OUI{}), what is refuted (\NON{}) and what remains unknown (\NEK{}). A
+student who cites the SUI as a validated result would make the error the course
+teaches to avoid: rating \OUI{} without evidence.
+\end{boiteRemarque}
+
+\begin{boxmetier}{IS auditor}
+\textbf{Contributing to research without betraying the engagement}
+\begin{enumerate}
+    \item Keep the ratings question by question, with the context (interview,
+          self-assessment) and the date.
+    \item Keep the same questions and criteria from one cycle to the next, so that
+          divergence has a meaning.
+    \item Anonymise before any sharing, with the client's written agreement.
+    \item Never use a research indicator, such as the SUI, to implicate a person.
+\end{enumerate}
+\end{boxmetier}
+
+% ============================================================================
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{\NEK{} obeys four conditions} (A1): specificity of the object, access
+          asymmetry, no deferral, neutrality.
+    \item \textbf{Entropy decomposes} into a share of ignorance, $H_b(U)$, and a share
+          of disagreement among informed respondents; it says whether to seek the
+          evidence or the cause of disagreement.
+    \item \textbf{The SUI} spots strategic use of \NEK{} at population level, from
+          stakes fixed in advance; it names no culprit.
+    \item \textbf{Published work sheds light on the instrument}: the audit game, the
+          costly signal, the expression of measurement uncertainty (interval around
+          $U$).
+    \item \textbf{Established, deposited, to be validated}: the course applies to its
+          own sources the \OUI{}, \NON{}, \NEK{} distinction.
+\end{itemize}
+\end{boxresume}
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: state the four conditions of \NEK{}; compute
+$\mu$, $U$, $H$ and decompose $H$; say what the SUI measures and does not measure;
+give an interval around $U$; distinguish Type~A and Type~B uncertainty; give the
+status of each source.
+\end{boxinfo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~31.1. Which condition? \niveaubase}]
+Indicate the condition C1 to C4 that each situation disregards.
+\begin{enumerate}[(a)]
+    \item A branch manager answers \NEK{} to the whole ``security'' section, which he
+          does not know.
+    \item A respondent ticks \NEK{} while waiting to consult a file that is on his
+          desk.
+    \item A grid counts \NEK{} as half a point of compliance.
+    \item An IT director answers \NEK{} on a control he administers himself.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~31.2. Decomposing entropy \niveaumoyen}]
+\begin{enumerate}[(a)]
+    \item Decompose the entropy of LiZbiZ's domain~E in November~2026 (8/4/8) and
+          compare the ignorance share with that of May.
+    \item Check the grouping identity on the uniform distribution (1/1/1).
+    \item Decompose the purchase-to-payment cycle after tests (14/6/0) and interpret.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~31.3. Preparing a thesis topic \niveauexpert}]
+Choose a prediction of the falsifiability matrix (Chapter~\ref{chap:auditologie}) or a
+hypothesis of A1.
+\begin{enumerate}[(a)]
+    \item Formulate the research question and the hypothesis.
+    \item Describe the field, the data, and the agreement to be obtained.
+    \item State what would refute the hypothesis, and what would be revised.
+    \item Indicate the status of each source cited: published and peer reviewed, or
+          deposited as a preprint.
+\end{enumerate}
+\end{boxexo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~31.4. An interval for U \niveaumoyen}]
+In November~2026, LiZbiZ's domain~E has 8~\NEK{} out of 20~answers. Compute the 95~\%
+Wilson interval of $U$ and say whether one can assert that $U$ has fallen compared
+with a cycle where it was 0.60 on 20~answers.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~31.5. Type A or Type B? \niveaubase}]
+Classify according to the GUM: (a) the interval around $U$; (b) the threshold of 0.20
+that classifies a domain as ``opaque''; (c) the threshold of 0.8 for the impact ratio;
+(d) the standard deviation of an error rate estimated by sampling; (e) an expert's
+judgement on the reliability of a log.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~31.6. Making the signal costly \niveaumoyen}]
+A \NEK{} answer costs nothing. Propose two rules of the instrument that make a
+concealing \NEK{} more costly than a sincere one, relying on Spence and on the four
+conditions.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~31.7. An inspection game \niveaumoyen}]
+An employee gains 10 by committing an undetected irregularity and loses 30 if it is
+detected during a check. The check always detects the irregularity. At what checking
+probability does the employee become indifferent? What happens above and below? What
+lesson for audit planning?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~31.8. The status of sources \niveaubase}]
+Give the status of each source (established, deposited, to be validated, not citable):
+ISO~31000; article A1; Spence (1973); an unsigned blog post; an undefended master's
+thesis; the GUM.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~31.9. Writing the uncertainty \niveauexpert}]
+Write the report paragraph that presents LiZbiZ's domain~E in November~2026 (8/4/8),
+with its measures, the interval of $U$, the ignorance share of $H$ and the
+conventional nature of the thresholds, without unnecessary technicality for the audit
+committee.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~31.10. Designing an experiment \niveauexpert}]
+Design an experiment that compares a binary grid and a trichotomous grid in the same
+field: groups, assignment, measures, hypothesis, refutation condition, and ethical
+precautions.
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item Article A1~\cite{minka2026nek}.
+    \item T.~Cover and J.~Thomas, \emph{Elements of Information
+          Theory}~\cite{cover2006elements}.
+    \item The GUM~\cite{jcgm2008gum}; M.~Spence~\cite{spence1973signaling};
+          J.~Fellingham and D.~Newman~\cite{fellingham1985strategic}.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Course conclusion.} To audit is to reduce a third party's uncertainty about a
+system he cannot observe alone. The profession provides the practices; auditology
+seeks the reasons for them, and accepts being refuted. The appendices gather the
+glossary, tools and templates for practice.
+\end{boxinfo}

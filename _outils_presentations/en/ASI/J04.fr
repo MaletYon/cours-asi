@@ -1,0 +1,105 @@
+1|Jour 4 / 30 · Séance de 2 heures
+2|Le contrôle interne et ses composantes
+3|Où passaient les 186 millions ?
+4|Partie I · Chapitre 3
+5|**Une affaire se lit avec une grille** : faits, mécanisme, contrôle manquant, signal ignoré, défaut d'audit…
+6|**Qu'est-ce que le Contrôle Interne ?** ; Le Cadre COSO 2013
+7|**Classer les Contrôles** ; Les Contrôles Généraux Informatiques
+8|**Séparer les Tâches** ; Concevoir un Dispositif
+9|**Évaluer un Contrôle** ; Le Contrôle Interne dans les Banques
+10|Chapitre 3
+11|Le Contrôle Interne et ses Composantes
+12|Définir le contrôle interne, ses trois catégories d'objectifs et ses limites.
+13|Appliquer la séparation des tâches à une matrice des droits, et détecter les conflits par une requête SQL.
+14|Concevoir un dispositif à l'aide d'une matrice des risques et des contrôles complète.
+15|Les objectifs du contrôle interne
+16|Section 3.1
+17|Catégorie
+18|Exemple chez LiZbiZ
+19|Opérations
+20|Les activités sont-elles efficaces et efficientes, les actifs protégés ?
+21|Le stock enregistré correspond au stock réel
+22|Information
+23|L'information financière et non financière est-elle fiable ?
+24|Les états financiers reflètent la valeur du stock
+25|Conformité
+26|Les lois et règlements sont-ils respectés ?
+27|Les données personnelles des clients sont protégées (loi n° 2024/017)
+28|Contrôle interne
+29|Définition · Section 3.1
+30|processus mis en œuvre par l'organe de gouvernance, la direction et l'ensemble du personnel, destiné à fournir une assurance raisonnable quant à la réalisation d'objectifs liés aux opérations, à l'information (reporting) et à la conformité.
+31|Les composantes et les principes du COSO 2013 (notre reformulation)
+32|Section 3.2
+33|Principe (reformulé)
+34|Environnement de contrôle
+35|Afficher un engagement envers l'intégrité et l'éthique
+36|Faire superviser le contrôle interne par un organe de gouvernance indépendant de la direction
+37|Définir les structures, les rattachements, les pouvoirs et les responsabilités
+38|Attirer, développer et retenir des personnes compétentes
+39|Faire rendre compte chacun de ses responsabilités de contrôle
+40|Évaluation des risques
+41|Fixer des objectifs suffisamment clairs pour identifier les risques
+42|Le Cadre COSO 2013
+43|Opération LIZBIZ. Les cinq composantes
+44|**Constatations** (entretiens et documents remis à AUDIX CONSEIL) : Environnement de contrôle : pas de comité d'audit ; les pouvoirs de validation ne sont écrits nulle part…
+45|**Analyse** (confiance moyenne). Les activités de contrôle ne peuvent pas compenser l'absence des quatre autres composantes. L'écart de stock est le symptôme d'un dispositif qui n'a jamais été conçu.
+46|Les modes d'exécution d'un contrôle
+47|Section 3.3
+48|Mode
+49|Forces
+50|Faiblesses
+51|Manuel
+52|Jugement humain, adaptable
+53|Variable, oublié en période de charge, preuve souvent absente
+54|Automatisé
+55|Constant, exhaustif, rapide
+56|Ne vaut que si le paramétrage est protégé ; une erreur se répète à chaque opération
+57|Semi-automatisé
+58|Combine exhaustivité et jugement
+59|Dépend à la fois de l'exactitude de la liste et de la diligence de la personne
+60|Contrôle préventif
+61|Définition · Section 3.3
+62|empêche l'anomalie de se produire (une validation obligatoire avant paiement).
+63|Contrôle détectif
+64|repère l'anomalie après coup (le rapprochement mensuel du stock et des inventaires).
+65|Contrôle correctif
+66|corrige l'anomalie et ses effets (la restauration d'une sauvegarde après une suppression).
+67|Les quatre familles de contrôles généraux informatiques
+68|Section 3.4
+69|Contrôles typiques
+70|Accès
+71|Seules les personnes autorisées accèdent aux programmes et aux données…
+72|Création et retrait des comptes, revue des droits, comptes à privilèges, authentification
+73|Changements
+74|Aucune modification de programme ou de paramètre n'est mise en production sans être demandée…
+75|Demande, tests, approbation, séparation des environnements, journal des mises en production
+76|Exploitation
+77|Les traitements s'exécutent comme prévu et les données sont récupérables
+78|Ordonnancement, sauvegardes, restaurations, gestion des incidents
+79|Développement et acquisition
+80|Les nouveaux systèmes satisfont aux exigences de contrôle
+81|Exigences, recette, migration des données (Chapitre 19)
+82|Séparation des tâches
+83|Définition · Section 3.5
+84|répartition, entre des personnes différentes, des fonctions dont le cumul permettrait de commettre et de dissimuler une erreur ou une fraude. On sépare en principe quatre fonctions : autoriser une opération, l'enregistrer, garder l'actif concerné…
+85|Règle des quatre yeux
+86|toute opération sensible est réalisée par une personne et validée par une autre.
+87|Séparer les Tâches
+88|Opération LIZBIZ. Qui peut faire quoi ?
+89|AUDIX CONSEIL extrait de l'application intégrée les droits de six utilisateurs sur cinq fonctions sensibles : F1 créer ou modifier un fournisseur ; F2 saisir une commande d'achat ; F3 enregistrer une réception en entrepôt…
+90|**Paires incompatibles retenues.** F1 et F5 (créer un fournisseur fictif, puis le payer) ; F2 et F3 (commander, puis attester soi-même une réception qui n'a pas eu lieu)…
+91|**Constatation.** Quatre utilisateurs sur six cumulent au moins une paire incompatible : M. KOUNOU (toutes), M. FOUDA (F3 et F4), Mme OWONA (F1 et F5) et M. NANGA (F2 et F3).
+92|**Le contrôle interne est un processus**, porté par tous, qui donne une assurance raisonnable sur les opérations…
+93|**Cinq composantes, dix-sept principes** (COSO 2013) : les activités de contrôle ne suffisent pas sans environnement…
+94|**Un contrôle se classe** selon le moment, le mode et la portée ; les contrôles généraux (accès, changements, exploitation…
+95|**Un contrôle automatisé** se teste sur un cas positif et un cas négatif, si les contrôles généraux sont efficaces.
+96|**La séparation des tâches** interdit le cumul des fonctions qui permettraient de commettre et de dissimuler…
+97|Le COSO et le SI
+98|Travail individuel, puis mise en commun.
+99|Pour les principes 3, 9, 11 et 16 du COSO, rédigez une question d'audit portant sur le système d'information de la BANQUE SANAGA, et la preuve que vous demanderiez pour y répondre.
+100|Chapitre 3, à relire avec ses exercices
+101|Préparer : chapitre 4
+102|Jour 5 · Le risque, notions et mesure
+103|Définir le risque, la menace, la vulnérabilité, le risque inhérent…
+104|Distinguer le risque, qui porte sur les objectifs de l'organisation…
+105|Coter un risque en probabilité et en impact sur une échelle commune…

@@ -1,0 +1,164 @@
+1|Jour 2 / 30 · Séance de 2 heures
+2|Auditer, contrôler, donner une assurance
+3|Qu'achète-t-on quand on paie un audit ?
+4|Partie I · Chapitre 1
+5|Rappel de la séance précédente
+6|Jour 1 · Ouverture · Quarante-cinq questions
+7|**Un rapport sans papiers de travail n'est pas un rapport** : une conclusion doit pouvoir être reliée à une…
+8|**Audit, Contrôle, Inspection, Conseil** ; Le Vocabulaire de l'Audit
+9|**Ce que l'Audit Garantit, et ce qu'il ne…** ; Qui Audite ? Interne, Externe, Public
+10|**D'où Vient l'Audit Informatique** ; Classer les Missions
+11|**Le Cadre Camerounais en un Coup d'Œil** ; L'Audit comme Réduction de l'Incertitude
+12|Chapitre 1
+13|Auditer, Contrôler, Donner une Assurance
+14|Distinguer audit, contrôle, inspection, conseil, certification et expertise, par la question posée…
+15|Utiliser correctement le vocabulaire de l'audit : critère, preuve, constatation, conclusion, opinion.
+16|Définir l'assurance raisonnable et l'assurance limitée, rédiger une conclusion dans chacune des deux formes…
+17|Estimer, par un calcul simple, le risque de ne pas voir une anomalie quand on travaille sur un échantillon.
+18|Situer l'audit interne, l'audit externe et l'audit public, et appliquer le modèle des trois lignes à une organisation.
+19|Six activités d'examen à ne pas confondre
+20|Section 1.1
+21|Activité
+22|Question posée
+23|Qui l'exerce
+24|Livrable
+25|Audit
+26|La situation est-elle conforme aux critères…
+27|Auditeur indépendant de l'activité
+28|Rapport et opinion motivée
+29|Contrôle
+30|L'opération en cours est-elle correcte ?
+31|Les opérationnels, la hiérarchie
+32|Une opération validée ou rejetée
+33|Inspection
+34|La règle est-elle respectée ici et maintenant ?
+35|Une autorité de tutelle
+36|Procès-verbal, sanction éventuelle
+37|Conseil
+38|Comment faire mieux ?
+39|Consultant, expert
+40|Recommandations, dispositif conçu
+41|Certification
+42|Le système satisfait-il la norme ?
+43|Organisme accrédité
+44|Certificat, pour une durée donnée
+45|Expertise
+46|Que s'est-il passé techniquement ?
+47|Expert désigné
+48|Rapport d'expertise
+49|Définition · Section 1.1
+50|examen méthodique, indépendant et documenté, qui confronte une situation à des critères connus à l'avance, et conduit à une opinion motivée sur cette situation, fondée sur des preuves.
+51|dispositif ou action, intégré au fonctionnement de l'organisation, qui vise à maîtriser une activité au fil de l'eau (vérifier une saisie, approuver un paiement, rapprocher deux comptes)…
+52|vérification ponctuelle de la conformité d'un objet ou d'une opération à une règle, souvent par une autorité de tutelle, et souvent à visée de sanction.
+53|Critère d'audit
+54|Définition · Section 1.2
+55|exigence de référence à laquelle on compare ce que l'on observe : une procédure interne, une norme, un article de loi, un contrat.
+56|Preuve d'audit
+57|information vérifiable, pertinente pour le critère, sur laquelle l'auditeur fonde son appréciation (document, extraction, observation, réponse corroborée).
+58|Constatation d'audit
+59|résultat de la comparaison des preuves avec le critère : conformité, non-conformité, ou, dans ce cours, impossibilité de conclure (NEK).
+60|Le Vocabulaire de l'Audit
+61|Opération LIZBIZ. Du critère à l'opinion
+62|**Critère.** Procédure interne : le compte d'un agent parti est désactivé sous 48 heures.
+63|**Preuve.** Extraction des départs signée par les ressources humaines, journal des désactivations, avec leurs empreintes (PT-14).
+64|**Constatation.** Sur 31 départs, 19 comptes désactivés sous 48 heures, 7 plus tard, 5 encore actifs : NON.
+65|Deux niveaux d'assurance
+66|Section 1.3
+67|Assurance raisonnable
+68|Assurance limitée
+69|Travaux
+70|Tests étendus des contrôles, tests sur les données
+71|Entretiens, revue documentaire, procédures analytiques
+72|Forme de l'opinion
+73|Positive
+74|Négative
+75|Exemple de formulation
+76|« À notre avis, les contrôles d'accès de l'application ont fonctionné efficacement de janvier…
+77|« Nous n'avons rien relevé qui nous conduise à penser que les contrôles d'accès n'ont pas…
+78|Coût et durée
+79|Élevés
+80|Modérés
+81|Usage typique
+82|Audit légal des comptes, audit de contrôle interne
+83|Revue de conformité, examen préliminaire
+84|Définition · Section 1.3
+85|niveau élevé, mais non absolu, de confiance que l'auditeur exprime sous une forme positive (« nous estimons que le dispositif est efficace »), après des travaux étendus.
+86|niveau de confiance plus faible, exprimé sous une forme négative (« nous n'avons rien relevé qui laisse penser que… »), après des travaux moins étendus, comme une revue documentaire et des entretiens.
+87|Les familles d'auditeurs
+88|Section 1.4
+89|Famille
+90|Rôle
+91|Commanditaire
+92|Exemple
+93|Audit interne
+94|Assurance et conseil sur la maîtrise des opérations
+95|Organe de gouvernance (comité d'audit)
+96|Direction de l'audit interne de la BANQUE SANAGA
+97|Audit externe légal
+98|Certification des comptes
+99|Assemblée des associés, la loi
+100|Le commissaire aux comptes de LiZbiZ
+101|Audit externe contractuel
+102|Mission ponctuelle sur un sujet défini
+103|La direction
+104|AUDIX CONSEIL chez LiZbiZ
+105|Audit de certification
+106|Attestation de conformité à une norme de management
+107|L'organisation qui veut être certifiée
+108|Certification ISO/IEC 27001 d'un centre de données
+109|Audit réglementaire de sécurité
+110|Audit de sécurité imposé par la loi
+111|La loi, l'autorité de régulation
+112|Audit de sécurité au titre de la loi n° 2010/012
+113|Audit public
+114|Contrôle de l'emploi des fonds publics
+115|La loi, la juridiction
+116|La juridiction des comptes à l'ANPP
+117|Les approches de l'audit informatique
+118|Section 1.5
+119|Approche
+120|Principe
+121|Limite
+122|Autour de l'ordinateur
+123|On rapproche les entrées et les sorties sans examiner les traitements
+124|Aveugle aux traitements automatisés et aux volumes
+125|À travers l'ordinateur
+126|On teste les contrôles programmés et la logique des traitements
+127|Demande des compétences techniques
+128|Avec l'ordinateur
+129|On utilise des outils pour analyser l'ensemble des données (techniques d'audit assistées par…
+130|Demande des extractions fiables
+131|Quatre critères de classement d'une mission
+132|Section 1.6
+133|Critère
+134|Modalités
+135|Objet
+136|Gouvernance, application, projet, sécurité, production, continuité, tiers
+137|Les contrôles d'accès de l'application de LiZbiZ
+138|Objectif
+139|Conformité (la règle est-elle respectée ?), efficacité (le dispositif atteint-il son but ?)…
+140|Efficacité des contrôles d'accès
+141|Moment
+142|A priori (avant la mise en œuvre), en cours, a posteriori
+143|A posteriori, sur janvier-avril 2026
+144|Niveau d'assurance
+145|Raisonnable, limitée
+146|Raisonnable
+147|**Audit, contrôle, inspection, conseil, certification, expertise** sont six activités distinctes…
+148|**Le vocabulaire** : critère et preuve donnent une constatation ; les constatations donnent une conclusion…
+149|**L'assurance n'est jamais absolue** : l'auditeur échantillonne (probabilité de ne rien voir (1-t)^n), juge, ne voit pas tout…
+150|**Assurance raisonnable** (opinion positive, travaux étendus) ou **limitée** (opinion négative, travaux restreints)…
+151|**Familles d'auditeurs** : interne, externe légal ou contractuel, de certification, réglementaire, public…
+152|Le risque de ne pas voir
+153|20 minutes, en binôme
+154|Une population de 6 000 bons de sortie contient une proportion inconnue t de bons non signés.
+155|Calculez la probabilité de ne voir aucun bon non signé dans un échantillon aléatoire de 50 bons, si t = 3 %.
+156|Quelle taille d'échantillon ramène cette probabilité sous 5 %, pour t = 3 % ?
+157|L'auditeur tire 50 bons et n'en trouve aucun non signé. Peut-il conclure que tous les bons sont signés ? Que peut-il dire ?
+158|Pourquoi le calcul suppose-t-il que la population est grande devant l'échantillon ? Que se passe-t-il si l'on tire 50 bons sur 60 ?
+159|Chapitre 1, à relire avec ses exercices
+160|Préparer : chapitre 2
+161|Jour 3 · Grandes défaillances et naissance de l'audit des SI
+162|Lire une affaire réelle avec méthode : séparer les faits établis…
+163|Distinguer une source primaire d'une source secondaire…
+164|Analyser quatre affaires documentées (Enron, Société Générale…

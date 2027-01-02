@@ -1,0 +1,117 @@
+1|Day 7 / 30 · 2-hour session
+2|Fraud in and through information systems
+3|Error or fraud?
+4|Part I · Chapter 6
+5|**The ISO 31000 process**: context, assessment (identify, analyse, evaluate), treatment…
+6|**The map** shows priorities; the treatment plan turns them into dated and…
+7|**Defining Fraud**; Why Fraud Happens
+8|**Computer-Assisted Fraud Schemes…**; The Anti-Fraud Arrangement
+9|**Spotting Fraud in the Data**; Benford's Law
+10|**Spotting Concealment in Answers**; From Audit to Investigation
+11|Chapter 6
+12|Fraud In and Through Information Systems
+13|Define fraud, distinguish it from error, and classify its forms.
+14|Explain the fraud triangle and diamond, and relate them to the strategic interaction between auditor and auditee.
+15|Classify computer-assisted fraud schemes and their signals in the data.
+16|Write detection queries for the main schemes and apply Benford's law, knowing its limits.
+17|Design a fraud risk management arrangement following the COSO and ACFE guide.
+18|Three families of fraud (usual classification of the profession)
+19|Section 6.1
+20|Asset misappropriation
+21|Appropriation of the organisation's goods or funds
+22|Theft of goods masked by a stock adjustment
+23|Corruption
+24|Use of one's position to obtain an undue advantage, often with a third party
+25|Commission paid by a carrier to be selected
+26|Fraudulent financial reporting
+27|Misleading presentation of the financial statements
+28|Stock overvalued to improve the result
+29|Fraud
+30|Definition · Section 6.1
+31|an intentional act, committed by one or more persons inside or outside the organisation, using deception to obtain an undue advantage or cause harm.
+32|Error
+33|an unintentional inaccuracy (input mistake, misinterpretation of a rule, failure).
+34|Why Fraud Happens
+35|Section 6.2
+36|In the 1950s, the criminologist Donald Cressey studied people convicted of embezzlement.
+37|The auditor and internal controller have little hold on pressure or rationalisation.
+38|Auditology posits that auditor and auditee pursue distinct interests, and that their actions are understood as moves in a game of…
+39|Fraud schemes and signals
+40|Section 6.3
+41|Scheme
+42|Vulnerability exploited
+43|Signal in the data
+44|Fictitious supplier
+45|Combined supplier creation and payment
+46|Segregation of duties, validation of new suppliers
+47|Bank details shared with an employee, no address
+48|Change of bank details
+49|Master data changeable without validation
+50|Dual validation, change log
+51|Bank details change followed by a payment within days
+52|False receipt
+53|Combined ordering and receipt
+54|Receipt confirmed by a distinct person
+55|Receipt without delivery note, at closing time
+56|Stock adjustment
+57|Combined receipt and adjustment
+58|Validation above a threshold
+59|Adjustments concentrated at month end, without documents
+60|Splitting
+61|Known validation threshold
+62|Control of totals per supplier
+63|Repeated payments just below the threshold
+64|Dormant account
+65|Accounts of departed staff not disabled
+66|Periodic account review
+67|Login after the departure date
+68|The five components of fraud risk management (according to COSO and…
+69|Section 6.4
+70|Component
+71|Content (reworded)
+72|Governance
+73|A written fraud risk management policy, carried by the governing body and…
+74|Assessment
+75|A regular and complete fraud risk assessment, scheme by scheme
+76|Control activities
+77|Preventive and detective controls chosen for the identified schemes
+78|Investigation and correction
+79|A reporting arrangement and a coordinated approach to investigations and…
+80|Monitoring
+81|Evaluations checking that the five components work…
+82|Spotting Fraud in the Data
+83|Operation LIZBIZ. What the data say
+84|**Tests performed** by AUDIX CONSEIL on extractions from the integrated application, for 2025 and the first quarter of 2026.
+85|**Finding 1.** The supplier “TRANSLOG SERVICES”, created in March 2025 by Mrs OWONA, received 23 payments of FCFA 4.9 million each, i.e. FCFA 112.7 million. The dual validation threshold is FCFA 5 million…
+86|**Finding 2.** At the Douala warehouse, negative stock adjustments entered by Mr FOUDA total FCFA 148 million, 71% of them on the last working day of the month. None is supported by a count record.
+87|Benford's Law
+88|Section 6.6
+89|Digit
+90|Observed
+91|Observed share
+92|Expected share
+93|Operation LIZBIZ. The first-digit test
+94|**Data.** The 4,812 supplier payments of 2025 (file paiements_fournisseurs_2025.csv).
+95|**Finding.** Chi-square with 8 degrees of freedom: 10.4, below the critical value of 15.5 at the 5% level; mean absolute deviation (MAD): 0.0035. The distribution conforms to Benford's law.
+96|**First-two-digits test.** Amounts beginning with “49” number 60, against 42.2 expected. The standardised gap is about (60 - 42.2)/42.2 ≈ 2.7: it is significant, while the overall distribution remains conforming.
+97|Spotting Concealment in Answers
+98|Douala warehouse
+99|The same ten questions on Douala stock management are put to the same two managers, first as a written self-assessment, then in a formal interview, after the adjustments were discovered.
+100|**Finding.** The NEK rate rises from 5% to 40% as the stakes rise, for the same persons and the same questions.
+101|**Analysis** (low to medium confidence). Sincere ignorance should not depend on context. This shift is a signal of strategic use of NEK, not proof: other explanations are possible…
+102|**Fraud is intentional and concealed**; that is what distinguishes it from error and gives it schemes…
+103|**The fraud triangle**: pressure, opportunity, rationalisation; the diamond adds capability…
+104|**Computer-assisted schemes** exploit combined rights, unprotected master data…
+105|**Benford's law** guides: the first-two-digits test is finer than the first-digit one; neither proves.
+106|**An anti-fraud programme** has five components: governance, assessment, controls, investigation and correction, monitoring.
+107|The TRANSLOG SERVICES triangle
+108|Take finding 1 of section 6.5.
+109|Identify the element of the fraud diamond on which LiZbiZ can act, and the corresponding controls.
+110|Write the finding factually, without criminal characterisation.
+111|Propose two further tests that would confirm or refute the fictitious nature of the supplier.
+112|Chapter 6, to reread with its exercises
+113|Prepare: chapter 7
+114|Day 8 · The audit engagement: principles and cycle
+115|State the seven principles of auditing under ISO 19011:2018 and the…
+116|Draft the headings of an audit charter and an engagement letter.
+117|Share roles in an audit team and organise…

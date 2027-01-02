@@ -1,0 +1,93 @@
+1|Jour 11 / 30 · Séance de 2 heures
+2|Collecter la preuve : OUI, NON, NEK
+3|Comment savoir qu'on sait ?
+4|Partie II · Chapitre 10
+5|**Le gabarit canonique** a huit niveaux : domaine, sous-domaine, processus, activité (ce qui est audité)…
+6|**L'Instrument OUI / NON / NEK** ; Le Biais du Choix Forcé
+7|**Les Preuves et leur Fiabilité** ; Les Entretiens
+8|**Tester** ; L'Échantillonnage par Attributs
+9|**L'Échantillonnage en Unités Monétaires** ; Extractions et Papiers de Travail
+10|Collecter la Preuve
+11|Justifier l'instrument de réponse OUI, NON ou NEK et le distinguer de la réponse « non applicable ».
+12|Conduire un entretien d'audit à partir des fiches d'assertion.
+13|Démontrer la formule de taille d'échantillon par attributs, l'appliquer avec ou sans écart attendu…
+14|Espace de réponse trichotomique
+15|Définition · Section 10.1
+16|ensemble = {OUI, NON, NEK} des réponses admises à une question d'audit. OUI : le critère est satisfait, et une preuve l'établit. NON : le critère n'est pas satisfait, et une preuve l'établit…
+17|Le Biais du Choix Forcé
+18|Domaine D, binaire puis trichotomique
+19|Lors de la première mission, les quatre interlocuteurs avaient répondu aux cinq questions du domaine D avec une grille binaire : 16 OUI sur 20 réponses. Au second passage, avec NEK : 13 OUI, 2 NON, 5 NEK.
+20|**Constatation.** µ^B = 16/20 = 0,80 ; µ^T = 13/20 = 0,65 ; ρ = 0,15.
+21|**Analyse** (confiance moyenne). La grille binaire surestimait la conformité du domaine de quinze points : trois répondants qui ne savaient pas avaient répondu OUI…
+22|Fiabilité des preuves selon leur source
+23|Section 10.3
+24|Rang
+25|Source
+26|Fiabilité
+27|Trace produite par le système, extraite par l'auditeur
+28|Journal des désactivations extrait en sa présence
+29|La plus élevée
+30|Document externe
+31|Relevé bancaire, attestation d'un prestataire
+32|Élevée
+33|Document interne approuvé
+34|Compte rendu de revue signé
+35|Moyenne
+36|Observation directe
+37|L'auditeur voit le magasinier saisir une réception
+38|Ponctuelle
+39|Déclaration orale
+40|« Les comptes sont revus chaque trimestre »
+41|La plus faible
+42|Définition · Section 10.3
+43|information sur laquelle l'auditeur fonde sa cotation et ses conclusions. Elle doit être suffisante (en quantité, au regard du risque) et appropriée (pertinente pour le critère, et fiable).
+44|Les Entretiens
+45|Section 10.4
+46|Le guide d'entretien (outil O5) dérive des fiches d'assertion : chaque question de fiche devient une question d'entretien, classée par interlocuteur.
+47|Les types de tests du plan de tests (outil O7)
+48|Section 10.5
+49|Type
+50|Exemple (domaine D)
+51|Revue documentaire
+52|Lire une procédure, un compte rendu, un contrat
+53|Lire la procédure de départ
+54|Entretien
+55|Recueillir une déclaration, à confirmer
+56|Interroger le responsable RH
+57|Observation
+58|Voir le contrôle s'exécuter
+59|Assister à une revue des comptes
+60|Test technique
+61|Ré-exécuter le contrôle ou analyser les données
+62|Rapprocher départs et comptes actifs
+63|Combinaison
+64|Plusieurs types sur un même contrôle
+65|Revue, puis test
+66|Tester
+67|**Contrôle.** Désactivation des comptes des agents partis sous 48 heures (fiche du prologue).
+68|**Choix.** Les départs sont peu nombreux (31 sur la période) : AUDIX CONSEIL teste la population entière plutôt qu'un échantillon…
+69|**Constatation.** 31 départs ; 19 comptes désactivés sous 48 heures, 7 désactivés plus tard, 5 encore actifs.
+70|Facteurs de fiabilité (loi de Poisson)
+71|Section 10.6
+72|Écarts acceptés k
+73|F à 90 % de confiance
+74|F à 95 % de confiance
+75|L'Échantillonnage par Attributs
+76|Opération LIZBIZ. Les validations de paiements
+77|**Test.** Le contrôle « validation par le DAF de tout paiement » est testé sur 60 paiements tirés au hasard (95 %, t = 5 %, aucun écart attendu). Un paiement de l'échantillon n'a pas de validation.
+78|**Calcul.** p_ = F_1 / n = 4,74 / 60 ≈ 7,9 %, plus que les 5 % tolérables.
+79|**Cotation.** NON : on ne peut pas conclure, avec 95 % de confiance, que le taux d'écart est inférieur à 5 %. Pour conclure à l'efficacité malgré cet écart, il aurait fallu un échantillon de 95 (Tableau 10.4) sans nouvel écart.
+80|**Trois réponses** : OUI et NON s'appuient sur une preuve ; NEK déclare une connaissance insuffisante…
+81|**Le choix forcé surestime la conformité** : l'indice ρ = µ^B - µ^T mesure ce biais.
+82|**Les preuves n'ont pas la même fiabilité** : la trace extraite par l'auditeur l'emporte sur la déclaration orale…
+83|**L'entretien** suit les fiches d'assertion, sans suggérer la réponse, et demande la pièce.
+84|**L'échantillonnage par attributs** repose sur (1-t)^n ≤ β, d'où n ≈ F/t…
+85|Démontrer
+86|Calculez la taille exacte et la taille approchée de l'échantillon pour t = 10 % et 90 % de confiance.
+87|Montrez que (1-t) ≈ -t en utilisant le développement (1-t) = -t - t^2/2 - … et expliquez pourquoi l'approximation est prudente.
+88|Chapitre 10, à relire avec ses exercices
+89|Préparer : chapitre 11
+90|Jour 12 · Conclure et rédiger
+91|Calculer, pour une question et pour un domaine…
+92|Démontrer la décomposition de l'entropie en une part d'ignorance et…
+93|Situer un domaine dans le quadrant conformité × incertitude et en…

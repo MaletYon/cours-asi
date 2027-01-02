@@ -1,0 +1,510 @@
+% ============================================================================
+% File     : en/partie4/P04_C21_audit_securite_technique.tex
+% Title    : Auditing the Technical Security of the Infrastructure
+% Author   : MINKA MI NGUIDJOÏ Thierry Emmanuel
+% Version  : 1.0 -- November 2026 (English version: January 2027)
+% ============================================================================
+% Basis: ACSI C16 (IN.1 to IN.5; flow matrix; LiZbiZ's four centres Douala
+% 4/1/0, Yaoundé 4/1/0, Garoua 0/4/1, Bafoussam 0/3/2, overall 8/9/3,
+% mu 0.40 U 0.15 H 1.46; unauthorised flows DMZ->users 445 and
+% users->database 1433). Basis of lab ASI-LAB-11.
+% Sources: ISO/IEC 27002:2022 (controls 8.8, 8.9, 8.15, 8.20, 8.22, 8.24,
+% numbers to be checked in the edition in force); Center for Internet
+% Security, CIS Benchmarks and CIS Controls v8; FIRST, CVSS v3.1; NIST
+% SP 800-115 (technical security assessment); CHAI guide.
+% Answer keys: corriges/Corr_C21.tex.
+% ============================================================================
+
+\chapter{Auditing the Technical Security of the Infrastructure}
+\label{chap:audit-technique}
+\chaptermark{Technical security}
+
+\epigraph{%
+    ``A security policy says what should be closed.\\
+    A configuration says what is.''%
+}{Saying of technical auditors}
+
+\niveauChapitre{Intermediate to expert}{%
+    Mastery of Chapter~\ref{chap:audit-smsi} (ISMS, controls) and of the network
+    and system notions of the engineering curriculum%
+}
+
+\begin{boxobjectifs}
+\begin{itemize}
+    \item Decompose the audit of an infrastructure: segmentation, hardening,
+          protocols, vulnerabilities and patches, logging.
+    \item Compare authorised flows and observed flows from a firewall export.
+    \item Verify hardening from a configuration guide (CIS Benchmarks) and system
+          commands.
+    \item Audit vulnerability and patch management, and read a CVSS score.
+    \item Verify centralised logging.
+    \item Rate by site before aggregating.
+\end{itemize}
+\end{boxobjectifs}
+
+\bigskip
+
+% ============================================================================
+\section*{Guiding question: is what is written also configured?}
+% ============================================================================
+
+LiZbiZ operates four data centres, in Douala, Yaoundé, Garoua and Bafoussam. Its
+security policy forbids cleartext administration protocols, requires default
+passwords to be changed and separates user workstations from database servers.
+Domain~D showed that access was poorly managed
+(Chapter~\ref{chap:decomposition}). AUDIX CONSEIL must now say whether the
+infrastructure is configured as the policy writes it.
+
+\medskip
+\textbf{Chapter outline.}
+\begin{enumerate}
+    \item Decomposing the infrastructure audit (section~\ref{sec:c21-decomposer}).
+    \item Segmentation: authorised flows, observed flows
+          (section~\ref{sec:c21-flux}).
+    \item Hardening and protocols (section~\ref{sec:c21-durcissement}).
+    \item Vulnerabilities and patches (section~\ref{sec:c21-vuln}).
+    \item Logging (section~\ref{sec:c21-journaux}).
+    \item Four centres, one policy (section~\ref{sec:c21-lizbiz}).
+\end{enumerate}
+Active tests (scans, penetration tests) and their legal framing are the subject of
+Chapter~\ref{chap:intrusion}; this chapter relies on exports and readings of
+configurations, without action on the systems.
+
+\separateur
+
+% ============================================================================
+\section{Decomposing the Infrastructure Audit}
+\label{sec:c21-decomposer}
+% ============================================================================
+
+\begin{tableaucours}{cL{3.0cm}L{5.6cm}L{2.2cm}}{%
+    \tableauHeader{Code} &
+    \tableauHeader{Sub-domain} &
+    \tableauHeader{Key control} &
+    \tableauHeader{ISO/IEC 27002}
+}
+IN.1 & Architecture and segmentation & Only the flows authorised by the flow matrix
+cross the zones & 8.20, 8.22 \\
+IN.2 & Hardening & No default account is active with its original password & 8.9 \\
+IN.3 & Protocols & No cleartext administration or transfer protocol & 8.20,
+8.24 \\
+IN.4 & Vulnerabilities and patches & Critical patches are applied within the policy
+deadline & 8.8 \\
+IN.5 & Logging and monitoring & Equipment sends its logs to a monitored central
+point & 8.15 \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{21.1}{Decomposition of the infrastructure audit (numbers of the 2022
+edition, to be verified)}
+
+IN.5 joins Section~29 of Law No.~2010/012 (access monitoring, log retention,
+Chapter~\ref{chap:droit}) and sub-domain D.5 of access control: the auditor reuses
+the same evidence.
+
+\begin{boxinfo}
+\textbf{A reading, not an attack.} All the checks in this chapter are done on
+exports produced by the operator (firewall rules, configuration files, account
+lists, patch status) or through read commands run by an administrator in the
+auditor's presence. They change nothing and do not expose the auditor to
+Sections~65 and~69 of Law No.~2010/012, provided the engagement letter provides for
+them.
+\end{boxinfo}
+
+% ============================================================================
+\section{Segmentation: Authorised Flows, Observed Flows}
+\label{sec:c21-flux}
+% ============================================================================
+
+\subsection{Two matrices}
+
+Segmentation is verified by comparing two matrices: that of the flows the policy
+authorises between zones, and that of the flows the firewall rules actually let
+through. The gap between the two is the finding.
+
+\begin{tableaucours}{L{3.0cm}cccc}{%
+    \tableauHeader{From \textbackslash{} to} &
+    \tableauHeader{DMZ} & \tableauHeader{Application} &
+    \tableauHeader{Users} & \tableauHeader{Administration}
+}
+Internet & 443 & (none) & (none) & (none) \\
+DMZ & (none) & 8443 & \textbf{445 (observed)} & (none) \\
+Users & 443 & 8443 \textbf{+ 1433 (observed)} & (none) & (none) \\
+Administration & 22 & 22 & 22 & (none) \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{21.2}{Flow matrix of a data centre: authorised ports, and in bold the
+unauthorised flows observed}
+
+In this example, two unauthorised flows are open: from the DMZ to the workstations
+(a compromised web server could reach users through file sharing), and from the
+workstations to the database (port~1433: a user can bypass the application and
+attack the database).
+
+\subsection{Reading a rule export}
+
+\begin{boxoutils}{Spotting unauthorised flows in an export}
+\begin{lstlisting}[language=Python]
+import csv
+# firewall export: source, destination, port, action
+# authorised matrix: (source zone, destination zone, port)
+autorises = {("internet", "dmz", 443), ("dmz", "app", 8443),
+             ("users", "app", 8443), ("users", "dmz", 443),
+             ("admin", "dmz", 22), ("admin", "app", 22),
+             ("admin", "users", 22)}
+with open("regles_garoua.csv", encoding="utf-8") as f:
+    for r in csv.DictReader(f, delimiter=";"):
+        cle = (r["zone_src"], r["zone_dst"], int(r["port"]))
+        if r["action"] == "allow" and cle not in autorises:
+            print("NOT AUTHORISED:", cle, "rule", r["id"])
+\end{lstlisting}
+The test retains only the rules that \emph{allow}. A rule that \emph{denies} an
+unplanned flow is not a gap: it is the expected behaviour.
+\end{boxoutils}
+
+\begin{boxalert}
+\textbf{Typical violation.} Counting as a gap a deny rule, or a rule placed after a
+``deny all'' rule that will never be reached.
+
+\smallskip
+\textbf{Rule:} a firewall applies its rules in order; the auditor reconstructs the
+actual effect of the list, not the presence of each line.
+\end{boxalert}
+
+% ============================================================================
+\section{Hardening and Protocols}
+\label{sec:c21-durcissement}
+% ============================================================================
+
+\subsection{Configuration guides}
+
+\begin{boxdef}
+\termecle{Hardening}\index{hardening}: reducing a system's attack surface through its
+configuration: unnecessary services stopped, default accounts removed or modified,
+security settings enabled.
+\end{boxdef}
+
+The Center for Internet Security publishes configuration guides by product (systems,
+databases, browsers, network equipment), the \emph{CIS Benchmarks}, and a set of
+priority measures, the \emph{CIS Controls}~\cite{cis2021controls}. The organisation
+chooses its baseline configuration; the auditor checks the gap between the baseline
+and the actual state.
+
+\subsection{Some command-line checks}
+
+\begin{boxoutils}{Reading a Linux server (run by the administrator)}
+\begin{lstlisting}[language=bash_forensique]
+ss -tlnp                           # listening services and ports
+awk -F: '$3 == 0 {print $1}' /etc/passwd   # superuser accounts
+grep -Ei '^(PermitRootLogin|PasswordAuthentication)' /etc/ssh/sshd_config
+systemctl list-unit-files --state=enabled  # services enabled at boot
+\end{lstlisting}
+Expectations of LiZbiZ's policy: no Telnet or FTP service; a single UID~0 account;
+direct \texttt{root} login forbidden over SSH.
+\end{boxoutils}
+
+\begin{boxoutils}{Reading a Windows server (PowerShell, administrator)}
+\begin{lstlisting}[language=bash_forensique]
+Get-LocalUser | Select Name, Enabled, PasswordLastSet
+Get-NetTCPConnection -State Listen | Select LocalPort, OwningProcess
+auditpol /get /category:*          # event audit policy
+\end{lstlisting}
+Expectations: ``Administrator'' account renamed or disabled; no active ``Guest''
+account; logon auditing enabled.
+\end{boxoutils}
+
+\begin{boxalert}
+\textbf{Typical violation.} Running commands oneself on a production server with an
+account lent by the administrator.
+
+\smallskip
+\textbf{Rule:} the administrator runs, the auditor observes and receives the output,
+time-stamped and accompanied by its hash. The auditor never acts on an audited
+system with another person's identity: that would be impersonation, and the evidence
+would be challengeable.
+\end{boxalert}
+
+\subsection{Cleartext protocols}
+
+Telnet, FTP, HTTP for administration, SNMP version~1 or~2c transmit credentials in
+cleartext over the network. Their presence is read in the list of listening services
+and in the equipment configuration. The criterion is simple: no cleartext
+administration protocol; a redirection from HTTP to HTTPS is not a gap if no
+sensitive data travel before the redirection.
+
+% ============================================================================
+\section{Vulnerabilities and Patches}
+\label{sec:c21-vuln}
+% ============================================================================
+
+\subsection{The expected process}
+
+Vulnerability management follows a cycle: monitoring (vendor bulletins), inventory
+of the systems concerned, severity assessment, correction within a deadline set
+according to severity, verification. The Equifax affair
+(Chapter~\ref{chap:defaillances}) shows what a missing step costs.
+
+\subsection{Reading a CVSS score}
+
+\begin{boxdef}
+\termecle{CVSS}\index{CVSS} (\textit{Common Vulnerability Scoring System}): a system
+for scoring the severity of vulnerabilities, from 0 to 10, published by
+FIRST~\cite{first2019cvss}. The base score combines the attack vector (network,
+adjacent, local, physical), complexity, privileges required, user interaction, and
+the effect on confidentiality, integrity and availability.
+\end{boxdef}
+
+\begin{tableaucours}{L{3.0cm}cL{6.0cm}}{%
+    \tableauHeader{Severity} &
+    \tableauHeader{Base score} &
+    \tableauHeader{Patching deadline (LiZbiZ policy)}
+}
+Critical & 9.0 to 10.0 & 30 days (7 days if actively exploited) \\
+High & 7.0 to 8.9 & 30 days \\
+Medium & 4.0 to 6.9 & 90 days \\
+Low & 0.1 to 3.9 & At the next maintenance \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{21.3}{CVSS severities and patching deadlines (the deadlines are those
+of LiZbiZ's policy)}
+
+\subsection{Testing the deadline}
+
+\begin{boxprocedure}
+\textbf{Auditing the patching deadline}
+\begin{enumerate}
+    \item Obtain the list of critical patches published during the period for the
+          systems in scope.
+    \item Obtain, for each server, the installation date of each patch (patch
+          management tool, or read command).
+    \item Compute, for each server and patch pair, the time between publication and
+          installation.
+    \item Rate \NON{} beyond the deadline, \NEK{} if the installation date cannot be
+          established.
+\end{enumerate}
+\end{boxprocedure}
+
+\begin{boxalert}
+\textbf{Typical violation.} Counting as ``late'' a patch installed on exactly the
+thirtieth day.
+
+\smallskip
+\textbf{Rule:} read the policy: ``within 30~days'' includes the thirtieth; ``in less
+than 30~days'' does not. The auditor writes the convention in the assertion sheet
+before the test.
+\end{boxalert}
+
+% ============================================================================
+\section{Logging}
+\label{sec:c21-journaux}
+% ============================================================================
+
+A log that stays on the machine it monitors can be erased by whoever compromised
+it. The expected control is real-time forwarding to a central point (log server,
+security event management tool), protected and monitored.
+
+\begin{tableaucours}{L{4.0cm}L{4.2cm}L{4.0cm}}{%
+    \tableauHeader{Question} &
+    \tableauHeader{Evidence} &
+    \tableauHeader{Rating if absent}
+}
+Does equipment send its logs? & Forwarding configuration; presence of the logs at
+the central point & \NON{} \\
+Are the logs protected? & Rights on the central point, hashes & \NON{} \\
+Are they monitored? & Alert rules, records of alert handling & \NON{} if no rule;
+\NEK{} if not shown \\
+Are they kept long enough? & Oldest log available, retention policy & \NON{} \\
+\end{tableaucours}
+\vspace{-0.8em}
+\legendetableau{21.4}{Auditing logging}
+
+% ============================================================================
+\section{Four Centres, One Policy}
+\label{sec:c21-lizbiz}
+% ============================================================================
+
+\begin{boxlecture}{LiZbiZ's four centres}
+AUDIX CONSEIL rates, for each centre, the key control of each of the five
+sub-domains, from the configuration exports provided by the IT department.
+
+\medskip
+\begin{tableaucours}{L{2.6cm}cccccc}{%
+    \tableauHeader{Centre} &
+    \tableauHeader{IN.1} & \tableauHeader{IN.2} & \tableauHeader{IN.3} &
+    \tableauHeader{IN.4} & \tableauHeader{IN.5} & \tableauHeader{Y/N/K}
+}
+Douala & \NON{} & \OUI{} & \OUI{} & \OUI{} & \OUI{} & 4 / 1 / 0 \\
+Yaoundé & \OUI{} & \NON{} & \OUI{} & \OUI{} & \OUI{} & 4 / 1 / 0 \\
+Garoua & \NON{} & \NON{} & \NON{} & \NEK{} & \NON{} & 0 / 4 / 1 \\
+Bafoussam & \NON{} & \NON{} & \NON{} & \NEK{} & \NEK{} & 0 / 3 / 2 \\
+Overall & & & & & & 8 / 9 / 3 \\
+\end{tableaucours}
+
+\medskip
+\textbf{Finding.} Overall: $\mu = 0.40$; $U = 0.15$; $H \approx 1.46$~bits. Douala
+and Yaoundé each have one gap; Garoua and Bafoussam apply practically none of the
+policy. For these two centres, patch status could not be established: no export was
+produced.
+
+\medskip
+\textbf{Analysis} (medium confidence). Clear non-compliance overall, but the cause is
+located: according to the IT department, the Garoua and Bafoussam centres were
+installed by a service provider, without applying the baseline configuration (to be
+confirmed by the installation files). An average of the four centres would be
+misleading; the recommendation bears on a baseline configuration imposed on every
+new site, and verified before it is put into service.
+
+\medskip
+\hfill\lecture{0.40}{0.15}{1.46}
+\end{boxlecture}
+
+\begin{boxinfo}
+\textbf{Decomposing the entropy.} With $U = 0.15$, the ignorance share is
+$H_b(0.15) \approx 0.61$~bit, about 42~\% of $H$; the rest comes from the
+disagreement between \OUI{} and \NON{}, that is, from the difference between the two
+compliant centres and the other two (Chapter~\ref{chap:conclure}). The breakdown by
+site confirms what the entropy says.
+\end{boxinfo}
+
+\begin{boxmetier}{Security auditor}
+\textbf{Reading a configuration export}
+\begin{enumerate}
+    \item Check the date, the equipment and the hash of the export.
+    \item List the exposed services and compare them with the baseline
+          configuration.
+    \item Look for default accounts and cleartext protocols (Telnet, FTP,
+          administration HTTP).
+    \item Reconstruct the flows authorised by the rules, in their order, and compare
+          them with the flow matrix.
+    \item Rate each control by centre, before any aggregation.
+\end{enumerate}
+\end{boxmetier}
+
+\begin{boxmetier}{Chief information security officer}
+\textbf{Preparing a technical audit}
+\begin{enumerate}
+    \item Provide the authorised flow matrix and the baseline configuration of each
+          type of equipment.
+    \item Produce the requested exports, with their date and hash.
+    \item Designate an administrator per site to run the read commands in front of
+          the auditor.
+    \item Treat findings in order of severity, and document each correction for the
+          follow-up audit.
+\end{enumerate}
+\end{boxmetier}
+
+\separateur
+
+\begin{boxresume}
+\textbf{Key points of this chapter:}
+\begin{itemize}
+    \item \textbf{Five infrastructure sub-domains}: segmentation, hardening,
+          protocols, vulnerabilities, logging.
+    \item \textbf{Segmentation is proved} by comparing authorised and observed flows,
+          reading the rules in their order.
+    \item \textbf{Hardening is measured} against a baseline configuration (CIS
+          Benchmarks); the administrator runs, the auditor observes.
+    \item \textbf{Patches} are judged against a deadline tied to CVSS severity,
+          written in the policy; an unknown date is \NEK{}.
+    \item \textbf{Logs} are worth something if they are centralised, protected,
+          monitored and retained.
+    \item \textbf{Rate by site before aggregating}: an average can hide two centres
+          outside the policy.
+\end{itemize}
+\end{boxresume}
+
+\begin{boxinfo}
+\textbf{Student checkpoints.} I can: draw up a matrix of authorised and observed
+flows; read a rule export in order; interpret the output of read commands; associate
+a CVSS score with a severity and a deadline; audit logging; rate by site.
+\end{boxinfo}
+
+\bigskip
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~21.1. Attaching \niveaubase}]
+Attach to IN.1 to IN.5: (a) SNMP v2c enabled with the ``public'' community; (b) no
+forwarding of the Garoua firewall logs; (c) the router's ``admin'' account has its
+factory password; (d) workstations can reach the database on 1433; (e) a critical
+patch installed after 75~days.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~21.2. Flow matrix \niveaumoyen}]
+LiZbiZ's policy authorises: Internet to DMZ on 443; DMZ to application on 8443;
+users to application on 8443; administration to all zones on 22. The Bafoussam
+firewall export also shows: users to application on 1433 and on 3389; Internet to
+administration on 23.
+\begin{enumerate}[(a)]
+    \item Draw up the matrix of authorised and observed flows.
+    \item Rank the gaps by severity, with justification.
+    \item Which rating should be retained for IN.1 and for IN.3 at Bafoussam?
+    \item Write the finding of the most serious observation.
+\end{enumerate}
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~21.3. The order of rules \niveaumoyen}]
+A firewall applies: (1) deny everything from ``users'' to ``app'' on 1433; (2) allow
+everything from ``users'' to ``app''; (3) deny everything. Does the users' 1433 flow
+to the database get through? And the 3389 flow? What becomes of the result if rules
+1 and 2 are swapped?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~21.4. Interpreting outputs \niveaumoyen}]
+On a Linux server in Garoua, \texttt{ss -tlnp} shows ports 21, 22, 23 and 3306
+listening; \texttt{awk} on \texttt{/etc/passwd} returns \texttt{root} and
+\texttt{support}. Which findings do you make, which ratings for IN.2 and IN.3, and
+which further checks do you request?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~21.5. CVSS and deadlines \niveaubase}]
+Three vulnerabilities are published on 1~March~2026: score 9.8 (actively exploited),
+7.5 and 5.3. The patches are installed in Douala on 6~March, 31~March and 15~May.
+Rate each patch according to Table~21.3.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~21.6. The thirtieth-day patch \niveaumoyen}]
+The policy says ``within 30~days''. A patch published on 2~April is installed on
+2~May. Is it within the deadline? How does the auditor avoid the answer depending on
+his mood?
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~21.7. Logging \niveaumoyen}]
+In Yaoundé, logs are sent to the central server, but the system administrator has
+write and delete rights there. Rate the four questions of Table~21.4 and write the
+recommendation.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~21.8. The flow script \niveaumoyen}]
+Modify the script of section~\ref{sec:c21-flux} so that it takes rule order into
+account (the first matching rule applies). Describe your algorithm, then write it.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~21.9. A baseline configuration \niveauexpert}]
+Write the ten controls of the baseline configuration that AUDIX CONSEIL recommends
+imposing on every new LiZbiZ centre, each with its criterion and the command or
+export that allows it to be verified.
+\end{boxexo}
+
+\begin{boxexo}[title={\ding{45}\quad Exercise~21.10. To aggregate or not \niveauexpert}]
+The general manager wants a single line for the infrastructure in the summary. Write
+it from the reading of the four centres, without hiding the difference between
+sites, and propose the priority of the recommendations.
+\end{boxexo}
+
+\bigskip
+
+\begin{boxinfo}
+\textbf{Further reading.}
+\begin{itemize}
+    \item Center for Internet Security, \textit{CIS Controls}
+          v8~\cite{cis2021controls} and the CIS Benchmarks.
+    \item FIRST, \textit{CVSS v3.1 Specification}~\cite{first2019cvss}.
+    \item NIST, SP~800-115~\cite{nist2008sp800115}: the guide to technical security
+          assessment.
+    \item ISO/IEC~27002:2022~\cite{iso27002_2022}: technological controls.
+\end{itemize}
+\end{boxinfo}
+
+\begin{boxinfo}
+\textbf{Transition.} Reading configurations shows what is set; it does not show what
+an attacker could do with it. Chapter~\ref{chap:intrusion} presents penetration
+testing and code audit, their legal framework and their report.
+\end{boxinfo}
